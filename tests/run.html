@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>planner tests</title></head>
+<body>
+<pre id="out">RUNNING</pre>
+<script>window.LOADERR = [];</script>
+<script src="../metro.js" onerror="LOADERR.push('metro.js')"></script>
+<script src="../data.js" onerror="LOADERR.push('data.js')"></script>
+<script src="../diary.js" onerror="LOADERR.push('diary.js')"></script>
+<script src="../hours.js" onerror="LOADERR.push('hours.js')"></script>
+<script src="../meal_overrides.js"></script>
+<script src="../planner.js" onerror="LOADERR.push('planner.js')"></script>
+<script src="cases.js" onerror="LOADERR.push('cases.js')"></script>
+<script src="checks.js" onerror="LOADERR.push('checks.js')"></script>
+<script>
+(function () {
+  var TODAY = new Date(2026, 10, 18);   // planner 需要 Date 物件
+  var out = { today: "2026-11-18", loadErrors: LOADERR, hasHours: !!window.HOURS, results: [], fatal: null };
+  function finish() {
+    try { document.getElementById("out").textContent = JSON.stringify(out); } catch (e) { document.getElementById("out").textContent = JSON.stringify({ fatal: "stringify: " + e }); }
+    document.title = "done";
+  }
+  function runOne(c) {
+    var r = { name: c.name, ms: 0, error: null, text: "", intent: null, checks: {}, info: {} };
+    var res = null, t0 = performance.now();
+    try {
+      if (c.form) res = window.Planner.runForm(c.form, TODAY);
+      else res = window.Planner.run(c.q, TODAY);
+    } catch (e) { r.error = String((e && e.stack) || e).slice(0, 600); }
+    r.ms = Math.round(performance.now() - t0);
+    if (res) { r.intent = res.intent; r.text = res.text || ""; }
+    (c.checks || []).forEach(function (n) {
+      var fn = window.CHECKS && window.CHECKS[n];
+      if (!fn) { r.checks[n] = ["檢查函式不存在：" + n]; return; }
+      try {
+        var ctx = { info: r.info, ms: r.ms, error: r.error, today: TODAY };
+        var e = fn(res, c, ctx);
+        r.checks[n] = e && e.length ? e.map(String) : null;
+      } catch (ex) { r.checks[n] = ["檢查本身例外：" + String(ex).slice(0, 200)]; }
+    });
+    return r;
+  }
+  window.addEventListener("load", function () {
+    try {
+      if (!window.Planner) { out.fatal = "window.Planner 不存在（planner.js 載入失敗或有語法錯誤）"; return finish(); }
+      if (!window.CASES || !window.CHECKS) { out.fatal = "cases.js 或 checks.js 載入失敗"; return finish(); }
+      var i = 0;
+      (function next() {
+        if (i >= window.CASES.length) return finish();
+        out.results.push(runOne(window.CASES[i++]));
+        setTimeout(next, 0);
+      })();
+    } catch (e) { out.fatal = String(e); finish(); }
+  });
+  window.addEventListener("error", function (ev) { out.jsErrors = (out.jsErrors || []).concat([String(ev.message).slice(0, 200)]); });
+})();
+</script>
+</body></html>

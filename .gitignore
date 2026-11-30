@@ -1,0 +1,38 @@
+# ==== 私人資料與工作檔：絕對不上傳 ====
+# 備忘錄原文、Takeout、API 金鑰、照片盤點（含 GPS）
+_source/
+# 工具程式、備份、Claude 設定與交接文件
+_tools/
+_backups/
+.claude/
+CLAUDE.md
+HANDOFF.md
+# 所有備份檔（data_before_*.js、diary_before_*.js…）
+*_before_*
+
+# 根目錄的 txt 都是工作清單或私人筆記（之後要放 robots.txt 時已預先放行）
+/*.txt
+!/robots.txt
+
+# Google 雲端硬碟捷徑
+*.gdoc
+*.gsheet
+*.gslides
+
+# 照片：只上傳「人工看過」的（_tools/make_public_photos.py 產生 photos.public.js 和清單，
+# 再用 git add -f --pathspec-from-file=_source/public_photos.txt 加入）。完整清單 photos.js 只在本機用
+photos/
+photos.js
+
+# 後台模式（打叉刪照片，只在本機 ?admin=1 用）
+admin.js
+
+# 測試的暫存結果
+tests/last_result.json
+
+# 系統與 Python 暫存
+__pycache__/
+*.pyc
+desktop.ini
+Thumbs.db
+.DS_Store

@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>美食地圖</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<style>
+  :root {
+    --bg: #faf7f2; --panel: #ffffff; --ink: #2b2622; --muted: #7d746b;
+    --line: #e8e1d6; --accent: #d9480f; --accent-soft: #fff1e6; --star: #f08c00;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1917; --panel: #262320; --ink: #f1ebe3; --muted: #a79d92;
+      --line: #3a3531; --accent: #ff922b; --accent-soft: #3a2a1c; --star: #ffa94d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .layout { display: grid; grid-template-columns: 440px 1fr; height: 100vh; }
+  .side { display: flex; flex-direction: column; min-height: 0; min-width: 0; border-right: 1px solid var(--line); }
+  header { padding: 18px 20px 10px; }
+  header h1 { margin: 0; font-size: 1.5rem; letter-spacing: .02em; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
+  .controls { padding: 0 20px 10px; }
+  .search {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); font: inherit; font-size: .92rem;
+  }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 4px; scrollbar-width: thin; }
+  .chip {
+    flex: none; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); font: inherit; font-size: .86rem; cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip .n { opacity: .7; margin-left: 4px; font-size: .78rem; }
+  .list { flex: 1; overflow-y: auto; padding: 4px 20px 24px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    padding: 14px 16px; margin-top: 12px; cursor: pointer; transition: border-color .15s;
+  }
+  .card:hover, .card.open { border-color: var(--accent); }
+  .card-head { display: flex; gap: 12px; align-items: flex-start; }
+  .card-emoji {
+    flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft);
+    display: grid; place-items: center; font-size: 1.4rem;
+  }
+  .card-title { flex: 1; min-width: 0; }
+  .card-title h2 { margin: 0; font-size: 1.05rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .meta { color: var(--muted); font-size: .82rem; margin-top: 2px; }
+  .rating { flex: none; font-weight: 700; color: var(--star); font-size: 1.05rem; white-space: nowrap; }
+  .summary { margin: 10px 0 0; font-size: .92rem; }
+  .detail { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .card.open .detail { display: block; }
+  .detail ul { list-style: none; margin: 0; padding: 0; }
+  .detail li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: .9rem; }
+  .detail li span:last-child { color: var(--star); font-weight: 600; white-space: nowrap; }
+  .note { color: var(--muted); font-size: .86rem; margin: 0 0 6px; }
+  .visit { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .visit:first-of-type { border-top: 0; padding-top: 0; }
+  .visit h3 { margin: 0 0 6px; font-size: .9rem; }
+  .visit h3 span { font-weight: 400; color: var(--muted); }
+  .dish { display: flex; justify-content: space-between; gap: 12px; padding: 5px 10px; margin: 6px 0 4px;
+    background: var(--accent-soft); border-radius: 8px; font-size: .9rem; font-weight: 600; }
+  .dish i { font-style: normal; font-weight: 400; color: var(--muted); }
+  .dish span:last-child { color: var(--star); white-space: nowrap; }
+  .line { margin: 3px 0; font-size: .87rem; overflow-wrap: anywhere; }
+  .tag { margin: 2px 0; font-size: .76rem; color: var(--muted); }
+  .photos { display: flex; gap: 8px; overflow-x: auto; margin: 4px 0 10px; padding-bottom: 4px; scrollbar-width: thin; }
+  .ph { position: relative; flex: none; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 10px; line-height: 0; }
+  .ph img { height: 130px; width: auto; max-width: 240px; object-fit: cover; border-radius: 10px; display: block; background: var(--line); }
+  .ph:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ph-more { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 6px;
+    background: rgba(0,0,0,.45); color: #fff; font-size: .95rem; line-height: 1; }
+  .pop-photos { display: flex; gap: 4px; margin: 6px 0 4px; }
+  .pop-photos .ph img { height: 62px; width: 62px; object-fit: cover; border-radius: 6px; }
+  .card-emoji.has-photo { overflow: visible; background: var(--line); }
+  .card-emoji .cthumb { width: 42px; height: 42px; object-fit: cover; border-radius: 12px; display: block; }
+  .card-emoji .cbadge { position: absolute; right: -6px; bottom: -6px; font-size: .9rem; line-height: 1;
+    background: var(--panel); border-radius: 999px; padding: 2px; }
+  /* 照片放大檢視 */
+  .lb { position: fixed; inset: 0; z-index: 3000; background: rgba(0,0,0,.92); display: flex; align-items: center; justify-content: center; }
+  .lb[hidden] { display: none; }
+  .lb figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+  .lb img { max-width: 94vw; max-height: calc(100vh - 90px); object-fit: contain; border-radius: 6px; }
+  .lb figcaption { color: #eee; font-size: .9rem; margin-top: 8px; padding: 0 16px; text-align: center; }
+  .lb button { position: absolute; width: 44px; height: 44px; border: 0; border-radius: 999px; cursor: pointer;
+    background: rgba(255,255,255,.15); color: #fff; font-size: 1.6rem; line-height: 1; }
+  .lb button:hover { background: rgba(255,255,255,.28); }
+  .lb button[hidden] { display: none; }
+  .lb-x { top: 14px; right: 14px; }
+  .lb-prev, .lb-next { top: 50%; transform: translateY(-50%); }
+  .lb-prev { left: 12px; } .lb-next { right: 12px; }
+  .maps-link {
+    display: inline-block; margin-top: 12px; padding: 7px 14px; border-radius: 999px;
+    background: var(--accent); color: #fff; text-decoration: none; font-size: .86rem; font-weight: 600;
+  }
+  .empty { color: var(--muted); text-align: center; padding: 40px 0; }
+  #map { height: 100%; width: 100%; background: var(--line); }
+  .pin {
+    width: 40px; height: 40px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+    background: #fff; border: 2px solid #d9480f; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+    display: grid; place-items: center;
+  }
+  .pin span { transform: rotate(45deg); font-size: 1.25rem; line-height: 1; }
+  .cluster {
+    width: 42px; height: 42px; border-radius: 50%; background: #d9480f; color: #fff;
+    border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+    display: grid; place-items: center; font-weight: 700; font-size: .95rem;
+  }
+  .chips.cats { padding-top: 4px; }
+  .chips.cats:empty, .chips.areas:empty { display: none; }
+  .chips.cats .chip { font-size: .82rem; padding: 4px 10px; }
+  .more { display: block; width: 100%; margin-top: 14px; padding: 10px; border-radius: 12px; cursor: pointer;
+    border: 1px dashed var(--line); background: transparent; color: var(--accent); font: inherit; font-weight: 600; }
+  .chips.areas { padding-top: 4px; }
+  .chips.areas .chip { font-size: .8rem; padding: 3px 10px; }
+  .chips.areas .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .leaflet-popup-content { font-family: inherit; margin: 12px 14px; }
+  .pop-name { font-weight: 700; font-size: 1rem; }
+  .pop-rating { color: #f08c00; font-weight: 700; }
+  .pop-link, .pop-more { color: #d9480f; font-weight: 600; text-decoration: none; }
+  .pop-meta { color: #555; font-size: .82rem; }
+  .pop-sum { margin: 6px 0; font-size: .86rem; line-height: 1.5; color: #222;
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .pop-dish { display: flex; justify-content: space-between; gap: 10px; font-size: .84rem; padding: 2px 0; color: #222; }
+  .pop-dish span:last-child { color: #f08c00; font-weight: 700; white-space: nowrap; }
+  .pop-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: .86rem; }
+  .card { scroll-margin-top: 8px; }
+  /* ---- 美食地圖／旅遊日記 切換 ---- */
+  .modes { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--panel); }
+  .mode { border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 700; font-size: 1.02rem;
+    padding: 6px 16px; border-radius: 999px; cursor: pointer; }
+  .mode[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .side.diary .controls, .side.diary #list, .side.plan .controls, .side.plan #list { display: none; }
+  .side:not(.diary) #diary { display: none; }
+  .side:not(.plan) #planner { display: none; }
+  .side.plan #diary { display: none; }
+  .modes { max-width: 100%; }
+  .mode { padding: 6px 12px; font-size: .96rem; white-space: nowrap; }
+  @media (max-width: 480px) { .mode { padding: 6px 8px; font-size: .88rem; } }
+  #pq, .pf input[type="text"], .pf input[type="date"], .pf input[type="number"], .pf select { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); font: inherit; font-size: .92rem; }
+  #pq { resize: vertical; }
+  .pf { margin: 10px 0; }
+  .pf > label, .pf-row label { display: block; font-size: .82rem; font-weight: 700; margin-bottom: 4px; }
+  .pf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pf .pf-chk { display: flex; align-items: center; gap: 6px; font-weight: 400; margin: 0; }
+  .pf .pf-chk input { width: auto; }
+  .pf-g { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; }
+  .pf-g > b { min-width: 3.6em; font-size: .78rem; color: var(--muted); }
+  .chips.pchips { flex-wrap: wrap; overflow-x: visible; padding: 2px 0; }
+  #pf-cities { display: block; }
+  .chips.pchips .chip { font-size: .84rem; padding: 4px 11px; }
+  .pf-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+  .pf-btns .pgo { margin: 0; }
+  .pgo.alt { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
+  .chips.pex { flex-wrap: wrap; overflow-x: visible; }
+  .chips.pex .chip { font-size: .8rem; padding: 4px 10px; text-align: left; }
+  .pgo { margin: 8px 0 4px; padding: 9px 20px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .p-day { margin: 14px 0 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .p-day h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .p-day h3 small { display: block; font-weight: 400; color: var(--muted); font-size: .76rem; margin: 2px 0 0; }
+  .p-sec { margin: 3px 0; font-size: .92rem; line-height: 1.6; }
+  .p-sec b { display: inline-block; min-width: 3.4em; color: var(--accent); }
+  .p-snack { font-size: .86rem; margin-top: -2px; }
+  .p-it { color: var(--ink); text-decoration: underline dotted; cursor: pointer; }
+  .p-tag { font-size: .74rem; color: var(--muted); }
+  .p-rep { font-size: .74rem; color: var(--muted); }
+  .p-foot { margin-top: 14px; font-size: .8rem; color: var(--muted); white-space: pre-line; }
+  .p-budget { margin: 14px 0 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--accent-soft); font-size: .85rem; }
+  .p-budget > b { color: var(--accent); }
+  .p-budget table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; }
+  .p-budget td { padding: 2px 6px 2px 0; vertical-align: top; }
+  .p-budget td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .p-warn { color: #c92a2a; }
+  .prefchips { flex-wrap: wrap; overflow-x: visible; }
+  .prefchips .chip[data-lv="1"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .prefchips .chip[data-lv="-1"] { color: var(--muted); border-style: dashed; }
+  .p-why { margin: 0 0 2px 1em; }
+  .backbar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2500; display: none; padding: 10px 20px; border: 0; border-radius: 999px;
+    background: var(--accent); color: #fff; font: inherit; font-weight: 700; box-shadow: 0 6px 20px rgba(0,0,0,.25); cursor: pointer; }
+  .backbar.on { display: block; }
+  .hcard { position: fixed; z-index: 3000; width: 300px; max-width: calc(100vw - 24px); padding: 10px 12px; background: var(--panel); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.2); font-size: .82rem; line-height: 1.55; pointer-events: none; display: none; }
+  .hcard h4 { margin: 0 0 3px; font-size: .95rem; }
+  .hcard .m { color: var(--muted); font-size: .76rem; }
+  .hcard .q { margin-top: 6px; padding-left: 8px; border-left: 3px solid var(--line); }
+  .hcard .hint { margin-top: 6px; color: var(--muted); font-size: .72rem; }
+  .p-copy { margin-top: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 14px; font: inherit; font-size: .82rem; cursor: pointer; }
+  .flag { height: .95em; width: auto; vertical-align: -.1em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+  .card-emoji .flag { height: 22px; max-width: 34px; object-fit: contain; }
+  .card-emoji { position: relative; }
+  .card-emoji .more { position: absolute; right: -5px; bottom: -5px; background: var(--accent); color: #fff; font-size: .62rem; font-weight: 700;
+    line-height: 1.35; padding: 0 5px; border-radius: 9px; }
+  .trip-flags { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; margin-right: 6px; }
+  .trip-flags .flag { height: 18px; }
+  .pin.dpin { border-color: #1971c2; }
+  .pin.dpin img { transform: rotate(45deg); width: 24px; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+  .cluster.dcl { background: #1971c2; }
+  .back { border: 0; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; padding: 8px 0 0; }
+  .trip-h { margin: 6px 0 0; font-size: 1.25rem; }
+  .day-h { margin: 12px 0 4px; font-size: 1.05rem; }
+  .chips.regions { padding-top: 2px; flex-wrap: wrap; overflow-x: visible; }
+  .chips.regions .chip { font-size: .82rem; padding: 4px 10px; }
+  .dpin.unv { filter: grayscale(.85); opacity: .85; border-style: dashed; }
+  .region-h { margin: 18px 0 6px; font-size: .95rem; color: var(--accent); display: flex; align-items: baseline; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  .region-h span { font-weight: 400; color: var(--muted); font-size: .78rem; }
+  .day-h span { font-weight: 400; color: var(--muted); font-size: .86rem; margin-left: 6px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+  .fact { font-size: .8rem; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); }
+  .d-time { margin: 2px 0; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .d-spot { margin: 6px 0; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid #1971c2;
+    border-radius: 10px; background: var(--panel); cursor: pointer; scroll-margin-top: 8px; }
+  .d-spot.hl { border-color: #1971c2; box-shadow: 0 0 0 2px rgba(25,113,194,.25); }
+  .d-spot-h { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: .95rem; }
+  .d-cost { flex: none; font-weight: 600; font-size: .8rem; color: var(--accent); white-space: nowrap; }
+  .d-spot .line { margin-top: 4px; }
+  .d-meal { margin: 6px 0; padding: 7px 12px; border-radius: 10px; background: var(--accent-soft); font-size: .88rem; }
+  .d-meal-h { display: flex; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
+  .d-meal-h a { color: var(--accent); font-weight: 600; }
+  .d-meal-h span:last-child { color: var(--muted); white-space: nowrap; }
+  .d-meal-h b { color: var(--star); }
+  .d-gap { height: 8px; }
+  .daynav { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+  .daynav button { border: 1px solid var(--line); background: var(--panel); color: var(--accent); font: inherit; font-weight: 600;
+    border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .pop-cost { color: #d9480f; font-weight: 700; }
+  .d-more { margin-top: 6px; }
+  .d-more summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .84rem; }
+  .d-more .dish { background: var(--panel); }
+  .d-more .to-shop { display: inline-block; margin-top: 6px; font-size: .84rem; color: var(--accent); font-weight: 600; }
+  .pinwrap { position: relative; width: 40px; height: 40px; }
+  .ord { position: absolute; top: -7px; right: -9px; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 11px;
+    color: #fff; font-size: .74rem; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.35); white-space: nowrap; }
+  .mdot { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 2px solid #888; display: grid;
+    place-items: center; font-size: .8rem; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+  .chip .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  @media (max-width: 820px) {
+    .d-spot { scroll-margin-top: calc(42vh + 8px); }
+    .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: 42vh auto; height: auto; }
+    .map-wrap { order: -1; position: sticky; top: 0; z-index: 500; height: 42vh; }
+    .side { border-right: 0; }
+    .list { overflow: visible; }
+    .card { scroll-margin-top: calc(42vh + 8px); }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="side">
+    <header>
+      <div class="modes" role="group" aria-label="切換內容">
+        <button class="mode" data-mode="food" aria-pressed="true">美食地圖</button>
+        <button class="mode" data-mode="diary" data-group="國外" aria-pressed="false">國外旅遊</button>
+        <button class="mode" data-mode="diary" data-group="台灣" aria-pressed="false">台灣旅遊</button>
+        <button class="mode" data-mode="plan" aria-pressed="false">行程助手</button>
+      </div>
+      <p id="count"></p>
+    </header>
+    <div class="controls">
+      <input class="search" id="search" type="search" placeholder="搜尋店名、品項或評論…" aria-label="搜尋">
+      <div class="chips" id="chips" role="group" aria-label="料理大類"></div>
+      <div class="chips cats" id="cats" role="group" aria-label="細分類"></div>
+      <div class="chips areas" id="areas" role="group" aria-label="地區篩選"></div>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="list" id="diary"></div>
+    <div class="list" id="planner">
+      <form id="pform" onsubmit="return false" autocomplete="off">
+        <p class="note">填下面的條件（沒填的用預設值），我會用「我的旅遊日記＋美食地圖」幫你排行程。目的地後面的數字是資料庫裡有幾天的紀錄。</p>
+        <div class="pf"><label>目的地（可多選）</label><div class="chips pchips" id="pf-cities"></div></div>
+        <div class="pf pf-row"><div><label for="pf-start">出發日</label><input type="date" id="pf-start"></div><div><label for="pf-end">回程日</label><input type="date" id="pf-end"></div></div>
+        <div class="pf pf-row"><div><label for="pf-days">或只填天數</label><input type="number" id="pf-days" min="1" max="14" placeholder="例如 5"></div><div><label for="pf-people">人數</label><input type="number" id="pf-people" min="1" max="30" value="2"></div></div>
+        <div class="pf"><label>同行的人</label><div class="chips pchips" id="pf-who" data-single="1"></div></div>
+        <div class="pf"><label>行程緊湊度</label><div class="chips pchips" id="pf-pace" data-single="1"></div></div>
+        <div class="pf"><label>想看的主題（可多選）</label><div class="chips pchips" id="pf-themes"></div></div>
+        <div class="pf"><label>偏好（點一下＝多一點、再點＝少一點、第三下恢復）</label><div class="chips prefchips" id="pf-prefs"></div></div>
+        <div class="pf pf-row"><label class="pf-chk"><input type="checkbox" id="pf-night" checked> 要排夜間景點（夜楓、點燈）</label><label class="pf-chk"><input type="checkbox" id="pf-breakfast"> 要排早餐（11 點前）</label></div>
+        <div class="pf pf-row"><label class="pf-chk"><input type="checkbox" id="pf-late"> 要排宵夜（20:30 後）</label><div><label for="pf-dessert">要甜點（排在正餐後）</label><select id="pf-dessert"><option value="">不排</option><option value="午餐後">午餐後</option><option value="晚餐後">晚餐後</option><option value="午晚都要">午晚都要</option><option value="兩天一次">兩天一次</option></select></div></div>
+        <div class="pf"><label for="pf-hotel">住哪間飯店（有填才推薦那間飯店的餐廳）</label><input type="text" id="pf-hotel" placeholder="例如：星のや沖繩、礁溪老爺酒店"></div>
+        <div class="pf"><label class="pf-chk"><input type="checkbox" id="pf-metro"> 只排六都（台北、新北、桃園、台中、台南、高雄）的景點和餐廳</label></div>
+        <div class="pf pf-row"><div><label for="pf-stars">餐廳幾顆星以上</label><select id="pf-stars"><option value="3.5">3.5 星以上（建議）</option><option value="4">4 星以上</option><option value="4.3">4.3 星以上</option><option value="4.5">4.5 星以上</option><option value="-1">不限</option></select></div>
+          <div><label for="pf-budget">每人每餐預算上限</label><select id="pf-budget"><option value="0">不限</option><option value="300">NT$300 內</option><option value="600">NT$600 內</option><option value="1000">NT$1,000 內</option><option value="3000">NT$3,000 內</option></select></div></div>
+        <div class="pf"><label>想吃什麼（可多選）</label><div class="chips pchips" id="pf-likes"></div></div>
+        <div class="pf"><label for="pf-avoid">想避開（填地名＝整個城市／地區都不排；填其他字＝名稱含這個字的景點和店不排；用逗號分隔）</label><input type="text" id="pf-avoid" placeholder="例如：威尼斯, 洛杉磯, 清水寺"></div>
+        <div class="pf"><label for="pq">補充說明（可不填；也可以直接用一句話描述需求）</label><textarea id="pq" rows="2" placeholder="例如：11/26-11/30 京都大阪楓葉，早上下午都只要一個景點"></textarea></div>
+        <div class="pf-btns"><button type="button" id="pgo" class="pgo">幫我規劃行程</button><button type="button" id="psearch" class="pgo alt">只找餐廳／景點</button><button type="button" id="pclear" class="pgo alt">清除</button></div>
+        <div class="chips pex" id="pex"></div>
+      </form>
+      <div id="pout"></div>
+    </div>
+  </div>
+  <div class="map-wrap"><div id="map"></div></div>
+</div>
+<div id="lb" class="lb" hidden role="dialog" aria-label="照片">
+  <button type="button" class="lb-x" aria-label="關閉">×</button>
+  <button type="button" class="lb-prev" aria-label="上一張">‹</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button type="button" class="lb-next" aria-label="下一張">›</button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="data.js"></script>
+<script src="diary.js"></script>
+<script src="metro.js"></script>
+<script src="hours.js"></script>
+<script src="meal_overrides.js"></script>
+<script src="planner.js"></script>
+<script>
+// 照片清單：本機（localhost）讀完整的 photos.js；上線版（GitHub Pages）讀只含人工看過照片的 photos.public.js（_tools/make_public_photos.py 產生）
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) document.write('<script src="photos.js"><\/script>');
+</script>
+<script>if (!window.PHOTOS) document.write('<script src="photos.public.js"><\/script>');</script>
+<script>
+// 照片：photos.js（_tools/photo_match.py 產生）→ 店家卡片、地圖小卡、日記景點／餐點的縮圖；點了放大，可左右切換（手機可滑）
+window.PhotoUI = (function () {
+  var GAL = {};
+  // 後台模式（打叉刪照片）：只在本機（localhost／127.0.0.1）而且網址有 ?admin=1 才開；朋友看的網站不會載入 admin.js
+  var ADMIN = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && /[?&]admin=1(&|$)/.test(location.search);
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function list(kind, id) { var a = ((window.PHOTOS || {})[kind] || {})[id]; return a ? a.slice() : []; }
+  function shop(r) {   // photos.js 的照片＋舊的 r.photos（字串路徑）
+    var a = list("shop", r.id);
+    (r.photos || []).forEach(function (p) { a.push(typeof p === "string" ? { f: p, t: p } : p); });
+    return a;
+  }
+  function strip(key, a, title, opt) {
+    if (!a || !a.length) return "";
+    opt = opt || {};
+    reg(key, a, title);
+    var max = Math.min(opt.max || a.length, a.length);
+    return '<div class="' + (opt.cls || "photos") + '">' + a.slice(0, max).map(function (p, i) {
+      var more = i === max - 1 && a.length > max ? '<b class="ph-more">+' + (a.length - max) + "</b>" : "";
+      var b = '<button type="button" class="ph" data-g="' + esc(key) + '" data-i="' + i + '" aria-label="放大照片">' +
+        '<img loading="lazy" src="' + esc(p.t || p.f) + '" alt="' + esc(title) + '">' + more + "</button>";
+      return ADMIN ? '<span class="ph-w" data-f="' + esc(p.f || p.t) + '">' + b +
+        '<button type="button" class="ph-x" data-g="' + esc(key) + '" data-i="' + i + '" aria-label="刪除／取消刪除這張"></button></span>' : b;
+    }).join("") + "</div>";
+  }
+  function reg(key, a, title) { GAL[key] = { list: a, title: title }; }
+  function thumb(a) { return a && a.length ? a[0].t || a[0].f : ""; }
+  var lb, img, cap, cur = null, idx = 0;
+  function build() {
+    lb = document.getElementById("lb"); img = document.getElementById("lb-img"); cap = document.getElementById("lb-cap");
+    lb.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (b && b.classList.contains("lb-prev")) show(idx - 1);
+      else if (b && b.classList.contains("lb-next")) show(idx + 1);
+      else if (b && b.classList.contains("lb-del")) return;   // 後台模式的刪除鈕（admin.js 自己處理）
+      else if (b || e.target === lb || e.target.tagName === "FIGURE") close();
+    });
+    var sx = null;
+    lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+    });
+  }
+  function show(i) {
+    var n = cur.list.length, p;
+    idx = (i % n + n) % n; p = cur.list[idx];
+    img.src = p.f || p.t; img.alt = cur.title;
+    cap.textContent = cur.title + (p.d ? " · " + p.d.replace(/-/g, "/") : "") + (n > 1 ? "（" + (idx + 1) + " / " + n + "）" : "");
+    lb.querySelector(".lb-prev").hidden = lb.querySelector(".lb-next").hidden = n < 2;
+    if (n > 1) { var q = cur.list[(idx + 1) % n]; (new Image()).src = q.f || q.t; }   // 先載下一張
+    if (window.PhotoAdmin) window.PhotoAdmin.onShow();
+  }
+  function open(key, i) {
+    if (!GAL[key]) return;
+    if (!lb) build();
+    cur = GAL[key]; lb.hidden = false; document.body.style.overflow = "hidden"; show(i);
+    lb.querySelector(".lb-x").focus();
+  }
+  var trigger = null;
+  function close() {
+    lb.hidden = true; img.removeAttribute("src"); document.body.style.overflow = "";
+    if (trigger && document.contains(trigger)) trigger.focus({ preventScroll: true });   // 焦點回到剛剛點的縮圖
+  }
+  // 捕獲階段處理：點縮圖不會同時觸發卡片開合、地圖飛過去等原本的點擊動作
+  document.addEventListener("click", function (e) {
+    var x = ADMIN && e.target.closest && e.target.closest(".ph-x");
+    if (x) {                                           // 後台：縮圖右上角的 ×
+      e.preventDefault(); e.stopPropagation();
+      if (window.PhotoAdmin) window.PhotoAdmin.toggle(x.getAttribute("data-g"), +x.getAttribute("data-i"));
+      return;
+    }
+    var b = e.target.closest && e.target.closest(".ph");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    trigger = b;
+    open(b.getAttribute("data-g"), +b.getAttribute("data-i"));
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (!lb || lb.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(idx - 1);
+    else if (e.key === "ArrowRight") show(idx + 1);
+  });
+  function item(key, i) { var g = GAL[key]; return g && g.list[i] ? { p: g.list[i], title: g.title, i: i, n: g.list.length } : null; }
+  function current() { return cur && lb && !lb.hidden ? { p: cur.list[idx], title: cur.title, i: idx, n: cur.list.length } : null; }
+  if (ADMIN) { var s = document.createElement("script"); s.src = "admin.js"; document.body.appendChild(s); }
+  return { list: list, shop: shop, strip: strip, thumb: thumb, open: open, reg: reg, item: item, current: current, admin: ADMIN };
+})();
+</script>
+<script>
+(function () {
+  var CATS = window.CATEGORIES || {};
+  var GROUP_EMOJI = window.GROUP_EMOJI || {};
+  var PAGE = 60;
+  var DATA = (window.RESTAURANTS || []).slice().sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
+  var state = { group: "全部", cat: "全部", area: "全部", q: "", openId: null, limit: PAGE };
+  var current = [];
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function emojiOf(r) { return (CATS[r.category] && CATS[r.category].emoji) || window.DEFAULT_EMOJI || "🍽️"; }
+  function groupOf(r) { return r.group || (CATS[r.category] && CATS[r.category].group) || "其他"; }
+  function mapsUrl(r) {
+    if (r.mapsUrl) return r.mapsUrl;
+    var q = r.name + (r.address ? " " + r.address : "");
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  }
+  function star(n) { return typeof n === "number" ? "★ " + n.toFixed(1) : ""; }
+  function shopStar(r) {
+    return star(r.rating) || (r.tier ? (/\d/.test(r.tier) ? "★ " : "") + r.tier : "") || r.grade || "";
+  }
+  function fmtDate(d) { return String(d || "").replace(/-/g, "/"); }
+  function textLine(t) {
+    var m = /^((?:⭐️?|🌟|❤️?|⚠️?)\s*[^：:]{1,8}[：:])(.*)$/.exec(t);
+    return m ? "<p class=\"line\"><b>" + esc(m[1]) + "</b>" + esc(m[2]) + "</p>" : "<p class=\"line\">" + esc(t) + "</p>";
+  }
+  function visitHtml(v) {
+    var h = '<section class="visit"><h3>' + esc(fmtDate(v.date)) + (v.meta ? '<span> · ' + esc(v.meta) + "</span>" : "") +
+      (v.cost ? '<span> · <b class="cost">' + esc(v.cost) + "</b></span>" : "") + "</h3>";
+    (v.lines || []).forEach(function (l) {
+      if (l.t === "dish") {
+        h += '<div class="dish"><span>' + esc(l.name) + (l.price ? ' <i>' + esc(l.price) + "</i>" : "") + "</span><span>" +
+          (star(l.rating) || esc(l.grade || "")) + "</span></div>";
+      } else if (l.t === "tag") { h += '<p class="tag">' + esc(l.text) + "</p>"; }
+      else { h += textLine(l.text); }
+    });
+    return h + "</section>";
+  }
+
+  // ---- 地圖 ----
+  // markercluster 的已知問題：同一次 moveend 裡圖層剛好被移除，_moveEnd 還是會被呼叫 → 讀 null 當機。沒掛在地圖上就直接略過。
+  ["_moveEnd", "_zoomEnd"].forEach(function (k) {
+    var orig = L.MarkerClusterGroup.prototype[k];
+    L.MarkerClusterGroup.prototype[k] = function () { if (this._map) return orig.apply(this, arguments); };
+  });
+  var map = L.map("map", { zoomControl: true }).setView([23.7, 121], 7);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+  var layer = L.markerClusterGroup({
+    maxClusterRadius: 46, showCoverageOnHover: false, spiderfyOnMaxZoom: true, disableClusteringAtZoom: 17,
+    iconCreateFunction: function (c) {
+      return L.divIcon({ className: "", html: '<div class="cluster">' + c.getChildCount() + "</div>", iconSize: [42, 42] });
+    }
+  }).addTo(map);
+  var markers = {};
+
+  function pinIcon(r) {
+    return L.divIcon({
+      className: "",
+      html: '<div class="pin"><span>' + emojiOf(r) + "</span></div>",
+      iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -38]
+    });
+  }
+
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    return DATA.filter(function (r) {
+      if (state.group !== "全部" && groupOf(r) !== state.group) return false;
+      if (state.cat !== "全部" && r.category !== state.cat) return false;
+      if (state.area !== "全部" && r.area !== state.area) return false;
+      if (!q) return true;
+      var hay = [r.name, r.category, groupOf(r), r.region, r.summary, r.address, r.cost || ""].concat(r.info || []);
+      (r.visits || []).forEach(function (v) {
+        if (v.cost) hay.push(v.cost);
+        (v.lines || []).forEach(function (l) { if (l.t === "dish") hay.push(l.name); });
+      });
+      hay = hay.join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+  }
+
+  function renderChips() {
+    // 第一排：大類（日式料理、中式料理…）
+    var gc = {};
+    DATA.forEach(function (r) { var g = groupOf(r); gc[g] = (gc[g] || 0) + 1; });
+    var groups = Object.keys(gc).sort(function (a, b) { return gc[b] - gc[a]; });
+    var html = chip("group", "全部", "", DATA.length, state.group);
+    groups.forEach(function (g) { html += chip("group", g, GROUP_EMOJI[g] || "", gc[g], state.group); });
+    document.getElementById("chips").innerHTML = html;
+    // 第二排：選了大類後才出現的細分類（拉麵、壽司…）
+    var inGroup = DATA.filter(function (r) { return state.group === "全部" || groupOf(r) === state.group; });
+    var counts = {};
+    inGroup.forEach(function (r) { counts[r.category] = (counts[r.category] || 0) + 1; });
+    var names = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var ch = "";
+    if (state.group !== "全部" && names.length > 1) {
+      ch = chip("cat", "全部", "", inGroup.length, state.cat);
+      names.forEach(function (n) { ch += chip("cat", n, (CATS[n] && CATS[n].emoji) || window.DEFAULT_EMOJI, counts[n], state.cat); });
+    }
+    document.getElementById("cats").innerHTML = ch;
+    function chip(kind, name, emoji, n, cur) {
+      return '<button class="chip" data-' + kind + '="' + esc(name) + '" aria-pressed="' + (cur === name) + '">' +
+        (emoji ? emoji + " " : "") + esc(name) + '<span class="n">' + n + "</span></button>";
+    }
+    // 地區按鈕：數量依目前選的分類計算
+    var ac = {}, base = inGroup.filter(function (r) { return state.cat === "全部" || r.category === state.cat; });
+    base.forEach(function (r) { if (r.area) ac[r.area] = (ac[r.area] || 0) + 1; });
+    var areas = Object.keys(ac).sort(function (a, b) { return ac[b] - ac[a]; });
+    var ah = areaChip("全部", "全部地區", base.length);
+    areas.forEach(function (a) { ah += areaChip(a, a, ac[a]); });
+    document.getElementById("areas").innerHTML = areas.length > 1 ? ah : "";
+    function areaChip(value, label, n) {
+      return '<button class="chip" data-area="' + esc(value) + '" aria-pressed="' + (state.area === value) + '">' +
+        esc(label) + '<span class="n">' + n + "</span></button>";
+    }
+  }
+
+  function renderList(rows) {
+    var el = document.getElementById("list");
+    if (!rows.length) { el.innerHTML = '<p class="empty">沒有符合的餐廳</p>'; return; }
+    var more = rows.length > state.limit
+      ? '<button class="more" id="more">顯示更多（還有 ' + (rows.length - state.limit) + " 家）</button>" : "";
+    el.innerHTML = rows.slice(0, state.limit).map(function (r) {
+      var nv = (r.visits || []).length;
+      var meta = [r.category, r.region, fmtDate(r.visitDate), nv > 1 ? "造訪 " + nv + " 次" : "", r.cost || "",
+        r.closed ? "已歇業" : "", typeof r.lat !== "number" ? "尚未定位" : ""].filter(Boolean).map(esc).join(" · ");
+      var notes = (r.info || []).map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("");
+      var items = (r.visits || []).map(visitHtml).join("");
+      var sb = !items && !r.summary && r.sib ? shopById(r.sib) : null;      // 這家分店沒寫食評：顯示同品牌那家的食評
+      if (sb) items = '<p class="note">這家分店沒有寫食評，以下是同品牌「' + esc(sb.name) + "」的食評：</p>" + (sb.summary ? '<p class="summary">' + esc(sb.summary) + "</p>" : "") + (sb.visits || []).map(visitHtml).join("");
+      var pl = PhotoUI.shop(r), photos = PhotoUI.strip("shop:" + r.id, pl, r.name);
+      var head = pl.length ? '<div class="card-emoji has-photo"><img class="cthumb" loading="lazy" src="' + esc(PhotoUI.thumb(pl)) + '" alt=""><span class="cbadge">' + emojiOf(r) + "</span></div>"
+        : '<div class="card-emoji">' + emojiOf(r) + "</div>";
+      return '<article class="card' + (state.openId === r.id ? " open" : "") + '" data-id="' + esc(r.id) + '">' +
+        '<div class="card-head">' + head +
+        '<div class="card-title"><h2>' + esc(r.name) + '</h2><div class="meta">' + meta + "</div></div>" +
+        '<div class="rating">' + esc(shopStar(r)) + "</div></div>" +
+        (r.summary ? '<p class="summary">' + esc(r.summary) + "</p>" : "") +
+        '<div class="detail">' + photos + notes + items +
+        '<a class="maps-link" href="' + esc(mapsUrl(r)) + '" target="_blank" rel="noopener">在 Google 地圖開啟</a></div>' +
+        "</article>";
+    }).join("") + more;
+  }
+
+  function renderMarkers(rows, fit) {
+    layer.clearLayers(); markers = {};
+    var pts = [];
+    rows.forEach(function (r) {
+      if (typeof r.lat !== "number" || typeof r.lng !== "number") return;
+      var m = L.marker([r.lat, r.lng], { icon: pinIcon(r), title: r.name }).addTo(layer);
+      var latest = (r.visits || [])[0];
+      var dishes = latest ? (latest.lines || []).filter(function (l) { return l.t === "dish"; }).slice(0, 3) : [];
+      m.bindPopup('<div class="pop-name">' + emojiOf(r) + " " + esc(r.name) + "</div>" +
+        '<div class="pop-meta"><span class="pop-rating">' + esc(shopStar(r)) + "</span> · " + esc(r.category) +
+        (latest ? " · " + esc(fmtDate(latest.date)) : "") + (r.cost ? " · " + esc(r.cost) : "") + (r.closed ? " · 已歇業" : "") + "</div>" +
+        PhotoUI.strip("shop:" + r.id, PhotoUI.shop(r), r.name, { max: 4, cls: "pop-photos" }) +
+        (r.summary ? '<p class="pop-sum">' + esc(r.summary) + "</p>" : "") +
+        dishes.map(function (l) {
+          return '<div class="pop-dish"><span>' + esc(l.name) + "</span><span>" + (star(l.rating) || esc(l.grade || "")) + "</span></div>";
+        }).join("") +
+        '<div class="pop-actions"><a class="pop-more" href="#" data-id="' + esc(r.id) + '">看完整食評 ↓</a>' +
+        '<a class="pop-link" href="' + esc(mapsUrl(r)) + '" target="_blank" rel="noopener">Google 地圖 →</a></div>',
+        { maxWidth: 300, minWidth: 220 });
+      m.on("click", function () { openCard(r.id, false); });
+      markers[r.id] = m; pts.push([r.lat, r.lng]);
+    });
+    if (fit && pts.length) {
+      // 預設（沒有篩選）時先看台灣的店，避免被國外的店把視角拉得太遠
+      var home = rows.filter(function (r) { return !r.region && typeof r.lat === "number"; })
+        .map(function (r) { return [r.lat, r.lng]; });
+      var isDefault = state.area === "全部" && !state.q.trim();
+      map.fitBounds(isDefault && home.length ? home : pts, { padding: [50, 50], maxZoom: 15 });
+    }
+  }
+
+  function render(fit) {
+    var rows = current = filtered();
+    document.getElementById("count").textContent = "共 " + DATA.length + " 家餐廳" +
+      (rows.length !== DATA.length ? "，顯示 " + rows.length + " 家" : "");
+    renderChips(); renderList(rows); renderMarkers(rows, fit);
+  }
+
+  function openCard(id, fly) {
+    // 清單是分批顯示的；要開的那家若還沒畫出來，先把清單加長到它
+    var idx = -1;
+    for (var i = 0; i < current.length; i++) { if (current[i].id === id) { idx = i; break; } }
+    if (idx >= state.limit) { state.limit = idx + 20; renderList(current); }
+    state.openId = state.openId === id && fly ? null : id;
+    document.querySelectorAll(".card").forEach(function (c) {
+      c.classList.toggle("open", c.getAttribute("data-id") === state.openId);
+    });
+    var m = markers[id];
+    if (state.openId && m) {
+      if (fly) {
+        // 等地圖移動、群聚重新展開完再開泡泡，否則標記重繪時泡泡會被關掉
+        map.once("moveend", function () {
+          setTimeout(function () { layer.zoomToShowLayer(m, function () { m.openPopup(); }); }, 60);
+        });
+        map.setView(m.getLatLng(), Math.max(map.getZoom(), 16));
+      }
+      else {
+        var card = document.querySelector('.card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest(".pop-more"); if (!a) return;
+    e.preventDefault();
+    var id = a.getAttribute("data-id");
+    if (!document.querySelector('.card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]')) {
+      state.group = "全部"; state.cat = "全部"; state.area = "全部"; state.q = "";
+      document.getElementById("search").value = ""; render(false);
+    }
+    state.openId = null; openCard(id, false);
+  });
+
+  document.getElementById("chips").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    state.group = b.getAttribute("data-group"); state.cat = "全部"; state.area = "全部"; state.limit = PAGE; render(true);
+  });
+  document.getElementById("cats").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    state.cat = b.getAttribute("data-cat"); state.area = "全部"; state.limit = PAGE; render(true);
+  });
+  document.getElementById("areas").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    state.area = b.getAttribute("data-area"); state.limit = PAGE; render(true);
+  });
+  document.getElementById("search").addEventListener("input", function (e) {
+    state.q = e.target.value; state.limit = PAGE; render(true);
+  });
+  document.getElementById("list").addEventListener("click", function (e) {
+    if (e.target.id === "more") { state.limit += 120; renderList(current); return; }
+    if (e.target.closest("a")) return;
+    var c = e.target.closest(".card"); if (c) openCard(c.getAttribute("data-id"), true);
+  });
+
+  // ================= 旅遊日記 =================
+  var DI = window.DIARY || { trips: [], spots: [] };
+  var OV = -1;   // 總覽分頁（花費總表＋整趟景點）；Day 0（出發日）是一般的一天
+  var dstate = { trip: null, day: 1, group: "國外", region: "全部" };   // group：國外旅遊日記／台灣旅遊日記（分開顯示）；region：台灣旅行的區域篩選
+  var REGIONS = ["北部", "東北岸・宜蘭", "山區", "東部", "中部", "南部", "離島"];
+  function inRegion(t) { return dstate.group !== "台灣" || dstate.region === "全部" || t.region === dstate.region; }
+  function gTrips() { return DI.trips.filter(function (t) { return (t.group || "國外") === dstate.group && inRegion(t); }); }
+  function gSpots() { return DI.spots.filter(function (s) { var t = tripOf(s.trip); return t && (t.group || "國外") === dstate.group && inRegion(t); }); }
+  function tripSpan(t) { return t.undated ? "只存景點" : fmtDate(t.start) + "–" + fmtDate(t.end).slice(5); }
+  var mode = "food";
+  var dMarkers = {};
+  var dLayer = L.markerClusterGroup({
+    maxClusterRadius: 40, showCoverageOnHover: false, spiderfyOnMaxZoom: true, disableClusteringAtZoom: 16,
+    iconCreateFunction: function (c) {
+      return L.divIcon({ className: "", html: '<div class="cluster dcl">' + c.getChildCount() + "</div>", iconSize: [42, 42] });
+    }
+  });
+  var RE_FLAGS = /(?:\uD83C[\uDDE6-\uDDFF]){2}|🏴(?:\uDB40[\uDC61-\uDC7A])+󠁿/g;
+  // Windows 不會畫國旗表情符號（只顯示 JP 兩個字母），所以國旗一律換成圖片
+  function flagUrl(f) {
+    var cps = Array.from(f).map(function (c) { return c.codePointAt(0); });
+    var code = "";
+    if (cps[0] === 0x1F3F4) {
+      var tag = cps.slice(1, -1).map(function (c) { return String.fromCharCode(c - 0xE0000); }).join("");
+      code = tag.slice(0, 2) + "-" + tag.slice(2);
+    } else if (cps.length === 2 && cps[0] >= 0x1F1E6 && cps[0] <= 0x1F1FF) {
+      code = cps.map(function (c) { return String.fromCharCode(c - 0x1F1E6 + 97); }).join("");
+    }
+    return code ? "https://flagcdn.com/w40/" + code + ".png" : "";
+  }
+  function fx(s) {   // 跳脫 HTML 並把國旗換成圖片
+    return esc(s).replace(RE_FLAGS, function (f) { return '<img class="flag" src="' + flagUrl(f) + '" alt="' + f + '">'; });
+  }
+  function iconHtml(icon) { var u = flagUrl(icon); return u ? '<img class="flag" src="' + u + '" alt="' + icon + '">' : esc(icon); }
+  function tripOf(id) { for (var i = 0; i < DI.trips.length; i++) if (DI.trips[i].id === id) return DI.trips[i]; return null; }
+  function spotOf(id) { for (var i = 0; i < DI.spots.length; i++) if (DI.spots[i].id === id) return DI.spots[i]; return null; }
+  function wday(d) { return "日一二三四五六".charAt(new Date(d + "T00:00:00").getDay()); }
+  function spotMaps(s) {
+    return s.mapsUrl || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.name + " " + (tripOf(s.trip) || {}).country);
+  }
+  // 日記裡的店名 → 美食地圖的同一家店（忽略空白、大小寫、店名後面的星等）
+  var SHOP_IDX = null;
+  function nk(s) { return String(s || "").replace(/\s*(?:⭐️?|🌟).*$/, "").replace(/\s+/g, "").toLowerCase(); }
+  function shopOf(name) {
+    if (!SHOP_IDX) { SHOP_IDX = {}; DATA.forEach(function (r) { var k = nk(r.name); if (!(k in SHOP_IDX)) SHOP_IDX[k] = r; }); }
+    return SHOP_IDX[nk(name)] || null;
+  }
+  var DAY_COLORS = ["#e03131", "#1971c2", "#2f9e44", "#f08c00", "#9c36b5", "#0c8599", "#d6336c", "#5c940d"];
+  function dayColor(n) { return DAY_COLORS[(n - 1) % DAY_COLORS.length]; }
+  function inBox(t, lat, lng) { var b = t.box; return !b || (lat >= b[0] && lat <= b[1] && lng >= b[2] && lng <= b[3]); }
+  function detailLine(l) {
+    var m = /^(.*?)\s*(?:⭐️?|🌟)\s*(\d(?:\.\d+)?)\s*$/.exec(l);
+    return m && m[1] ? '<div class="dish"><span>' + fx(m[1]) + "</span><span>★ " + Number(m[2]).toFixed(1) + "</span></div>" : textLine(l);
+  }
+
+  function dayHtml(t, dy) {
+    var h = t.undated ? '<h3 class="day-h">景點清單<span>' + fx(dy.title) + "</span></h3>"
+      : '<h3 class="day-h">Day ' + dy.n + " · " + fmtDate(dy.date) + "（" + wday(dy.date) + "）<span>" + fx(dy.title) + "</span></h3>";
+    if (dy.facts.length) h += '<div class="facts">' + dy.facts.map(function (f) { return '<span class="fact">' + fx(f) + "</span>"; }).join("") + "</div>";
+    dy.blocks.forEach(function (b) {
+      if (b.t === "time") h += '<p class="d-time">' + fx(b.text) + "</p>";
+      else if (b.t === "gap") h += '<div class="d-gap"></div>';
+      else if (b.t === "text") h += '<p class="line">' + fx(b.text) + "</p>";
+      else if (b.t === "spot") {
+        var s = spotOf(b.id) || {};
+        h += '<div class="d-spot" data-spot="' + esc(b.id) + '"><div class="d-spot-h"><span>' + iconHtml(s.icon || "📍") + " " + fx(b.name) +
+          '</span>' + (b.cost || s.cost ? '<span class="d-cost">' + esc(b.cost || s.cost) + "</span>" : "") + "</div>" +
+          b.lines.map(function (l) { return '<p class="line">' + fx(l) + "</p>"; }).join("") +
+          PhotoUI.strip("spot:" + b.id, PhotoUI.list("spot", b.id), b.name) + "</div>";
+      } else if (b.t === "meal") {
+        var sr = b.shop ? shopOf(b.shop) : null;
+        var toShop = sr ? '<a href="#" class="to-shop" data-id="' + esc(sr.id) + '">在美食地圖開啟這家店 →</a>' : "";
+        var det = (b.detail || []).length
+          ? '<details class="d-more"><summary>看完整食評（' + b.detail.filter(function (l) { return /(?:⭐️?|🌟)\s*\d/.test(l); }).length + " 道）</summary>" +
+            b.detail.map(detailLine).join("") + toShop + "</details>"
+          : (toShop ? '<div class="d-more">' + toShop + "</div>" : "");
+        h += '<div class="d-meal"><div class="d-meal-h"><span>🍴 ' + fx(b.meal) + (b.dish ? "｜" + fx(b.dish) : "") + (b.shop ? " · <b style=\"color:inherit\">" + fx(b.shop) + "</b>" : "") +
+          "</span><span>" + (typeof b.rating === "number" ? "<b>★ " + b.rating.toFixed(1) + "</b>" : "") +
+          (b.price ? (typeof b.rating === "number" ? " · " : "") + esc(b.price) : "") + "</span></div>" +
+          b.lines.map(function (l) { return '<p class="line">' + fx(l) + "</p>"; }).join("") +
+          (sr ? PhotoUI.strip("meal:" + sr.id + ":" + dy.date, PhotoUI.shop(sr).filter(function (p) { return p.d === dy.date; }), sr.name) : "") +   // 這一餐當天拍的照片
+          det + "</div>";
+      }
+    });
+    return h;
+  }
+
+  function renderDiary(fit) {
+    var el = document.getElementById("diary");
+    document.getElementById("count").textContent = "共 " + gTrips().length + " 趟" + (dstate.group === "台灣" ? "台灣" : "國外") + "旅行、" + gSpots().length + " 個景點";
+    var t = dstate.trip && tripOf(dstate.trip);
+    if (!t) {
+      function tripCard(tr) {
+        var n = DI.spots.filter(function (s) { return s.trip === tr.id; }).length;
+        // 列表只放一個小圖示（多國旅行：指定的 icon，或第一面旗加「+N」）；點進去才顯示有去到的所有國家
+        var one = tr.icon || tr.flags[0], more = !tr.icon && tr.flags.length > 1 ? '<span class="more">+' + (tr.flags.length - 1) + "</span>" : "";
+        return '<article class="card" data-trip="' + esc(tr.id) + '"><div class="card-head"><div class="card-emoji">' +
+          iconHtml(one) + more + '</div><div class="card-title"><h2>' + fx(tr.title) + '</h2><div class="meta">' +
+          esc(tr.country) + " · " + (tr.unvisited ? "我還沒去過的景點 · " : tr.noDiary ? "去過、還沒寫日記的景點 · " : tr.undated ? "只存景點 · " : tripSpan(tr) + " · " + tr.days.length + " 天 · ") + n + " 個景點</div></div></div>" +
+          (tr.total ? '<p class="summary">總花費 ' + esc(tr.total) + "</p>" : "") + "</article>";
+      }
+      var list = gTrips(), html = "";
+      if (dstate.group === "台灣") {   // 台灣旅行分區域：上面是區域篩選，選「全部」時依區域分段
+        var all = DI.trips.filter(function (x) { return x.group === "台灣"; });
+        var cnt = {}; all.forEach(function (x) { cnt[x.region || "其他"] = (cnt[x.region || "其他"] || 0) + 1; });
+        html += '<div class="chips regions" id="regionchips"><button class="chip" data-region="全部" aria-pressed="' + (dstate.region === "全部") + '">全部<span class="n">' + all.length + "</span></button>" +
+          REGIONS.filter(function (r) { return cnt[r]; }).map(function (r) {
+            return '<button class="chip" data-region="' + esc(r) + '" aria-pressed="' + (dstate.region === r) + '">' + esc(r) + '<span class="n">' + cnt[r] + "</span></button>";
+          }).join("") + "</div>";
+        if (dstate.region === "全部") {
+          REGIONS.concat(["其他"]).forEach(function (r) {
+            var rows = list.filter(function (x) { return (x.region || "其他") === r; });
+            if (rows.length) html += '<h3 class="region-h">' + esc(r) + "<span>" + rows.length + " 趟</span></h3>" + rows.map(tripCard).join("");
+          });
+        } else html += list.map(tripCard).join("");
+      } else html += list.map(tripCard).join("");
+      el.innerHTML = list.length ? html : html + '<p class="empty">還沒有旅遊日記</p>';
+    } else {
+      var chips = '<button class="chip" data-day="-1" aria-pressed="' + (dstate.day === OV) + '">總覽</button>' + t.days.map(function (dy) {
+        return '<button class="chip" data-day="' + dy.n + '" aria-pressed="' + (dstate.day === dy.n) + '"><i class="dot" style="background:' +
+          dayColor(dy.n) + '"></i>Day ' + dy.n +
+          '<span class="n">' + Number(dy.date.slice(5, 7)) + "/" + Number(dy.date.slice(8)) + "</span></button>";
+      }).join("");
+      var body = "";
+      if (dstate.day === OV) {
+        body = '<h3 class="day-h">花費總表</h3>' + (t.summary.length ? t.summary.map(function (l) { return '<p class="line">' + fx(l) + "</p>"; }).join("")
+          : '<p class="note">這趟沒有花費總表</p>');
+      } else {
+        var dy = t.days.filter(function (d) { return d.n === dstate.day; })[0] || t.days[0];
+        var i = t.days.indexOf(dy);
+        body = dayHtml(t, dy) + '<div class="daynav">' +
+          (i > 0 ? '<button data-day="' + t.days[i - 1].n + '">← Day ' + t.days[i - 1].n + "</button>" : "<span></span>") +
+          (i < t.days.length - 1 ? '<button data-day="' + t.days[i + 1].n + '">Day ' + t.days[i + 1].n + " →</button>" : "<span></span>") + "</div>";
+      }
+      el.innerHTML = '<button class="back">← 所有旅行</button><h2 class="trip-h"><span class="trip-flags">' + t.flags.map(iconHtml).join("") + "</span>" + fx(t.title) +
+        '</h2><div class="meta">' + esc(t.country) + (t.region ? " · " + esc(t.region) : "") + " · " + tripSpan(t) +
+        '</div>' + (t.undated ? "" : '<div class="chips" id="daychips">' + chips + "</div>") + body;
+    }
+    renderSpots(fit);
+  }
+
+  var rLayer = L.layerGroup();   // 點進一趟旅行時用：不群聚，照順序畫出每天的路徑
+  var POP = { maxWidth: 300, minWidth: 220 };
+  function spotIcon(s, ord, color) {
+    var u = flagUrl(s.icon);
+    return L.divIcon({ className: "", html: '<div class="pinwrap"><div class="pin dpin' + (s.unvisited ? " unv" : "") + '" style="border-color:' + color + '">' +
+      (u ? '<img src="' + u + '" alt="">' : "<span>" + esc(s.icon) + "</span>") + "</div>" +
+      (ord ? '<b class="ord" style="background:' + color + '">' + ord + "</b>" : "") + "</div>",
+      iconSize: [40, 40], iconAnchor: [20, 40], popupAnchor: [0, -38] });
+  }
+  function spotPopup(s, day) {
+    var t = tripOf(s.trip) || {};
+    return '<div class="pop-name">' + iconHtml(s.icon) + " " + esc(s.name) + "</div>" +
+      '<div class="pop-meta">' + fx(t.title || "") + (s.cost ? ' · <span class="pop-cost">' + esc(s.cost) + "</span>" : "") + "</div>" +
+      (s.unvisited ? '<div class="pop-meta">資料庫推薦・我還沒去過</div>' : s.noDiary ? '<div class="pop-meta">我去過・還沒寫日記</div>' : "") +
+      PhotoUI.strip("spot:" + s.id, PhotoUI.list("spot", s.id), s.name, { max: 4, cls: "pop-photos" }) +
+      s.visits.map(function (v) {
+        return '<div class="pop-meta">' + (v.date ? "Day " + v.day + " · " + fmtDate(v.date) : "景點清單") + "</div>" +
+          (v.lines.length ? '<p class="pop-sum">' + v.lines.map(fx).join("<br>") + "</p>" : "");
+      }).join("") +
+      '<div class="pop-actions"><a class="pop-day" href="#" data-trip="' + esc(s.trip) + '" data-day="' + day + '" data-spot="' + esc(s.id) +
+      '">讀這天的遊記 ↓</a><a class="pop-link" href="' + esc(spotMaps(s)) + '" target="_blank" rel="noopener">Google 地圖 →</a></div>';
+  }
+
+  var routes = [], arrows = [];
+  function renderSpots(fit) {
+    dLayer.clearLayers(); rLayer.clearLayers(); dMarkers = {}; routes = []; arrows = [];
+    var pts = [];
+    var t = dstate.trip && tripOf(dstate.trip);
+    if (mode === "diary") {
+      if (t) { map.removeLayer(dLayer); map.addLayer(rLayer); } else { map.removeLayer(rLayer); map.addLayer(dLayer); }
+    }
+    if (!t) {   // 所有旅行：群聚顯示全部景點
+      gSpots().forEach(function (s) {
+        if (typeof s.lat !== "number") return;
+        var m = L.marker([s.lat, s.lng], { title: s.name, icon: spotIcon(s, "", "#1971c2") }).addTo(dLayer);
+        m.bindPopup(spotPopup(s, s.visits[0].day), POP);
+        dMarkers[s.id] = m; pts.push([s.lat, s.lng]);
+      });
+    } else {    // 一趟旅行：每天一條路徑（顏色＝Day 分頁上的圓點），景點上的數字是當天的順序
+      var seen = {}, order = [];
+      t.days.forEach(function (dy) {
+        if (dstate.day !== OV && dy.n !== dstate.day) return;
+        var color = dayColor(dy.n), line = [], k = 0;
+        function stop(lat, lng) {
+          var last = line[line.length - 1];
+          if (last && last[0] === lat && last[1] === lng) return false;
+          line.push([lat, lng]); pts.push([lat, lng]); return true;
+        }
+        // 當天景點的中心：美食地圖同名連鎖店（Lawson、小倉山莊…）可能是別城市的分店，離中心太遠就不算路徑上的一站
+        var anc = (function () {
+          var la = [], ln = [];
+          dy.blocks.forEach(function (b) { if (b.t === "spot") { var s = spotOf(b.id); if (s && typeof s.lat === "number") { la.push(s.lat); ln.push(s.lng); } } });
+          if (la.length < 2) return null;
+          la.sort(function (x, y) { return x - y; }); ln.sort(function (x, y) { return x - y; });
+          return [la[la.length >> 1], ln[ln.length >> 1]];
+        })();
+        function farFromDay(lat, lng) {
+          if (!anc) return false;
+          var dla = (lat - anc[0]) * 111, dln = (lng - anc[1]) * 111 * Math.cos(anc[0] * Math.PI / 180);
+          return Math.sqrt(dla * dla + dln * dln) > 40;
+        }
+        dy.blocks.forEach(function (b) {
+          if (b.t === "spot") {
+            var s = spotOf(b.id);
+            if (!s || typeof s.lat !== "number" || !stop(s.lat, s.lng)) return;
+            k++;
+            if (!seen[s.id]) { seen[s.id] = { s: s, ord: [], color: color, day: dy.n }; order.push(s.id); }
+            if (dstate.day !== OV) seen[s.id].ord.push(k);
+          } else if (b.t === "meal" && b.shop) {   // 餐廳（美食地圖有座標的）也是路徑上的一站，用小圓點表示
+            var r = shopOf(b.shop);
+            if (!r || typeof r.lat !== "number" || !inBox(t, r.lat, r.lng) || farFromDay(r.lat, r.lng) || !stop(r.lat, r.lng)) return;
+            L.marker([r.lat, r.lng], { title: r.name, icon: L.divIcon({ className: "", html: '<div class="mdot" style="border-color:' + color + '">🍴</div>',
+              iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12] }) }).addTo(rLayer)
+              .bindPopup('<div class="pop-name">🍴 ' + esc(r.name) + '</div><div class="pop-meta">Day ' + dy.n + " · " + fx(b.meal) +
+                (typeof b.rating === "number" ? ' · <span class="pop-rating">★ ' + b.rating.toFixed(1) + "</span>" : "") +
+                (b.price ? ' · <span class="pop-cost">' + esc(b.price) + "</span>" : "") + "</div>" +
+                (b.lines[0] ? '<p class="pop-sum">' + fx(b.lines[0]) + "</p>" : "") +
+                '<div class="pop-actions"><a class="to-shop pop-link" href="#" data-id="' + esc(r.id) + '">看完整食評 →</a></div>', POP);
+          }
+        });
+        if (line.length > 1 && !t.spotsOnly) {   // 只存景點的清單不是行程，不畫路線
+          L.polyline(line, { color: "#fff", weight: 8, opacity: .9, interactive: false }).addTo(rLayer);
+          L.polyline(line, { color: color, weight: 4, opacity: .95, interactive: false }).addTo(rLayer);
+          routes.push({ line: line, color: color });
+        }
+      });
+      order.forEach(function (id) {
+        var e = seen[id], s = e.s;
+        var m = L.marker([s.lat, s.lng], { title: s.name, icon: spotIcon(s, t.spotsOnly ? "" : e.ord.join("·"), e.color), zIndexOffset: 500 }).addTo(rLayer);
+        m.bindPopup(spotPopup(s, e.day), POP);
+        dMarkers[s.id] = m;
+      });
+    }
+    if (fit && pts.length) map.fitBounds(pts, { padding: [50, 50], maxZoom: 15 });
+    drawArrows();
+  }
+
+  // 路徑方向箭頭：畫在每一段的中點；太短的線段不畫（縮放後重算），免得擠成一團
+  function drawArrows() {
+    arrows.forEach(function (a) { rLayer.removeLayer(a); });
+    arrows = [];
+    if (mode !== "diary" || !dstate.trip) return;
+    routes.forEach(function (rt) {
+      for (var i = 0; i < rt.line.length - 1; i++) {
+        var a = map.latLngToLayerPoint(rt.line[i]), b = map.latLngToLayerPoint(rt.line[i + 1]);
+        var dx = b.x - a.x, dy = b.y - a.y;
+        if (dx * dx + dy * dy < 50 * 50) continue;
+        var mk = L.marker(map.layerPointToLatLng(L.point((a.x + b.x) / 2, (a.y + b.y) / 2)), {
+          interactive: false, keyboard: false, zIndexOffset: -1000,
+          icon: L.divIcon({ className: "", iconSize: [20, 20], iconAnchor: [10, 10],
+            html: '<svg width="20" height="20" viewBox="0 0 20 20" style="display:block;transform:rotate(' + (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1) +
+              'deg)"><path d="M3 2.5 L18 10 L3 17.5 L7 10 Z" fill="' + rt.color + '" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>' })
+        }).addTo(rLayer);
+        arrows.push(mk);
+      }
+    });
+  }
+  map.on("zoomend", drawArrows);
+
+  function gotoShop(id) {   // 從日記跳到美食地圖，打開那家店的完整食評
+    state.group = "全部"; state.cat = "全部"; state.area = "全部"; state.q = ""; state.openId = null;
+    document.getElementById("search").value = "";
+    setMode("food"); openCard(id, true);
+    var card = document.querySelector('.card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+    if (card) card.scrollIntoView({ block: "start" });
+  }
+
+  function highlightSpot(id) {
+    var el = document.querySelector('.d-spot[data-spot="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+    document.querySelectorAll(".d-spot.hl").forEach(function (x) { x.classList.remove("hl"); });
+    if (el) { el.classList.add("hl"); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+
+  function setMode(m, g) {
+    mode = m;
+    if (m === "diary" && g && g !== dstate.group) { dstate.group = g; dstate.trip = null; dstate.day = 1; }   // 換到另一個日記分類：回到旅行列表
+    document.querySelector(".side").classList.toggle("diary", m === "diary");
+    document.querySelector(".side").classList.toggle("plan", m === "plan");
+    document.querySelectorAll(".mode").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m && (m !== "diary" || b.getAttribute("data-group") === dstate.group));
+    });
+    map.closePopup();
+    if (m === "diary") { map.removeLayer(layer); renderDiary(true); }
+    else if (m === "plan") {
+      map.removeLayer(layer); map.removeLayer(dLayer); map.addLayer(rLayer);
+      document.getElementById("count").textContent = "用我的旅遊日記回答你的行程問題";
+      if (!document.getElementById("pex").children.length) initPlanner();
+      drawPlanMarkers(false);
+    }
+    else { map.removeLayer(dLayer); map.removeLayer(rLayer); map.addLayer(layer); render(true); }
+  }
+
+  // ================= 行程助手 =================
+  var planState = { res: null };
+  var PF_WHO = ["朋友／家人", "情侶", "親子", "長輩"], PF_PACE = ["悠閒", "適中", "緊湊"], PF_THEMES = [["leaf", "楓葉"], ["sakura", "櫻花"], ["onsen", "溫泉"], ["night", "夜景"], ["shop", "購物"]],
+    PF_LIKES = ["拉麵", "燒肉", "壽司", "鰻魚", "海鮮", "蕎麥麵", "烏龍麵", "牛排", "火鍋", "咖啡", "抹茶", "甜點"],
+    PF_PREFS = [["nature", "自然風景"], ["heritage", "建築古蹟"], ["fun", "娛樂玩樂"], ["museum", "博物館藝文"], ["market", "市場小吃"], ["view", "觀景夜景"]];
+  var planItems = [];      // 目前畫面上行程的每個項目（懸浮小卡用）
+  function prefChip(b, lv) { b.setAttribute("data-lv", String(lv)); b.textContent = (lv > 0 ? "＋" : lv < 0 ? "－" : "") + b.getAttribute("data-t"); b.title = lv > 0 ? "多一點" : lv < 0 ? "少一點" : "一般"; }
+  function setPrefs(p) { document.querySelectorAll("#pf-prefs .chip").forEach(function (b) { prefChip(b, (p || {})[b.getAttribute("data-p")] || 0); }); }
+  function prefVals() { var o = {}; document.querySelectorAll("#pf-prefs .chip").forEach(function (b) { var v = +b.getAttribute("data-lv"); if (v) o[b.getAttribute("data-p")] = v; }); return o; }
+  function chipsHtml(items, pressed) {
+    return items.map(function (it) {
+      var v = Array.isArray(it) ? it[0] : it, t = Array.isArray(it) ? it[1] : it;
+      return '<button class="chip" type="button" data-v="' + esc(v) + '" aria-pressed="' + (pressed && pressed.indexOf(v) >= 0 ? "true" : "false") + '">' + esc(t) + "</button>";
+    }).join("");
+  }
+  function pressedOf(id) { return Array.prototype.map.call(document.querySelectorAll("#" + id + ' .chip[aria-pressed="true"]'), function (b) { return b.getAttribute("data-v"); }); }
+  function setChips(id, vals) { document.querySelectorAll("#" + id + " .chip").forEach(function (b) { b.setAttribute("aria-pressed", vals.indexOf(b.getAttribute("data-v")) >= 0 ? "true" : "false"); }); }
+  function isoDate(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function nextDate(m, d) { var t = new Date(), y = t.getFullYear(), x = new Date(y, m - 1, d); if (x < new Date(y, t.getMonth(), t.getDate())) x = new Date(y + 1, m - 1, d); return x; }
+  function fillForm(f) {
+    setChips("pf-cities", f.cities || []); setChips("pf-themes", f.themes || []); setChips("pf-who", f.who ? [f.who] : []); setChips("pf-pace", f.pace ? [f.pace] : []); setChips("pf-likes", f.likes || []);
+    document.getElementById("pf-start").value = f.start || ""; document.getElementById("pf-end").value = f.end || ""; document.getElementById("pf-days").value = f.days || "";
+    document.getElementById("pf-people").value = f.people || 2; document.getElementById("pf-night").checked = f.night !== false; document.getElementById("pf-metro").checked = !!f.metro;
+    document.getElementById("pf-breakfast").checked = !!f.breakfast; document.getElementById("pf-late").checked = !!f.late; document.getElementById("pf-dessert").value = f.dessert || (f.tea ? "午餐後" : ""); document.getElementById("pf-hotel").value = f.hotel || "";
+    document.getElementById("pf-stars").value = String(f.stars == null ? 3.5 : f.stars); document.getElementById("pf-budget").value = String(f.budget || 0);
+    document.getElementById("pf-avoid").value = f.avoid || ""; document.getElementById("pq").value = f.note || "";
+    setPrefs(f.prefs);
+  }
+  function formVals() {
+    var who = pressedOf("pf-who")[0] || "", pace = pressedOf("pf-pace")[0] || "";
+    return { cities: pressedOf("pf-cities"), themes: pressedOf("pf-themes"), likes: pressedOf("pf-likes"), who: who, pace: pace,
+      start: document.getElementById("pf-start").value, end: document.getElementById("pf-end").value, days: +document.getElementById("pf-days").value || 0,
+      people: +document.getElementById("pf-people").value || 0, night: document.getElementById("pf-night").checked, metro: document.getElementById("pf-metro").checked,
+      breakfast: document.getElementById("pf-breakfast").checked, late: document.getElementById("pf-late").checked, dessert: document.getElementById("pf-dessert").value, hotel: document.getElementById("pf-hotel").value.trim(),
+      minStars: parseFloat(document.getElementById("pf-stars").value), budget: +document.getElementById("pf-budget").value || 0,
+      avoid: document.getElementById("pf-avoid").value, note: document.getElementById("pq").value.trim(), prefs: prefVals() };
+  }
+  function initPlanner() {
+    var chip = function (v, t, n) { return '<button class="chip" type="button" data-v="' + esc(v) + '" aria-pressed="false">' + esc(t) + '<span class="n">' + n + "</span></button>"; };
+    var cs = window.Planner.cityStats(), gh = '<div class="pf-g"><b>大範圍</b>' + window.Planner.regionStats().map(function (r) { return chip("@" + r.name, r.name, r.days); }).join("") + "</div>";
+    ["日本", "台灣", "歐洲", "英國", "北美", "非洲", "其他亞洲"].forEach(function (g) {
+      var list = cs.filter(function (c) { return c.group === g; });
+      if (list.length) gh += '<div class="pf-g"><b>' + esc(g) + "</b>" + list.map(function (c) { return chip(c.name, c.name, c.days); }).join("") + "</div>";
+    });
+    document.getElementById("pf-cities").innerHTML = gh;
+    document.getElementById("pf-who").innerHTML = chipsHtml(PF_WHO); document.getElementById("pf-pace").innerHTML = chipsHtml(PF_PACE);
+    document.getElementById("pf-themes").innerHTML = chipsHtml(PF_THEMES); document.getElementById("pf-likes").innerHTML = chipsHtml(PF_LIKES);
+    var pp = document.getElementById("pf-prefs");
+    pp.innerHTML = PF_PREFS.map(function (x) { return '<button class="chip" type="button" data-p="' + x[0] + '" data-t="' + esc(x[1]) + '" data-lv="0">' + esc(x[1]) + "</button>"; }).join("");
+    pp.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (!b) return; var v = +b.getAttribute("data-lv"); prefChip(b, v === 0 ? 1 : v === 1 ? -1 : 0); });
+    document.getElementById("pform").addEventListener("click", function (e) {
+      var b = e.target.closest(".pchips .chip"); if (!b) return;
+      var box = b.parentNode, on = b.getAttribute("aria-pressed") === "true";
+      if (box.getAttribute("data-single")) box.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", on ? "false" : "true");
+    });
+    var s = nextDate(11, 26), e2 = new Date(s.getTime() + 4 * 864e5), s2 = nextDate(3, 28), e3 = new Date(s2.getTime() + 2 * 864e5);
+    var EX = [["京都大阪楓葉 5 天", { cities: ["京都", "大阪"], themes: ["leaf"], start: isoDate(s), end: isoDate(e2), people: 2, pace: "悠閒", stars: 4, night: true }],
+      ["東京櫻花 3 天", { cities: ["東京"], themes: ["sakura"], start: isoDate(s2), end: isoDate(e3), people: 2, pace: "適中", stars: 4, budget: 1000 }],
+      ["台南美食 2 天", { cities: ["台南"], days: 2, people: 4, who: "長輩", stars: 4, night: false }]];
+    var ex = document.getElementById("pex");
+    ex.innerHTML = '<span class="p-tag" style="align-self:center">範例：</span>' + EX.map(function (x, i) { return '<button class="chip" type="button" data-i="' + i + '">' + esc(x[0]) + "</button>"; }).join("");
+    ex.addEventListener("click", function (e) { var b = e.target.closest(".chip[data-i]"); if (b) { fillForm(EX[+b.getAttribute("data-i")][1]); runPlanner(); } });
+    document.getElementById("pgo").addEventListener("click", runPlanner);
+    document.getElementById("psearch").addEventListener("click", function () { runPlanner(true); });
+    document.getElementById("pclear").addEventListener("click", function () { fillForm({}); document.getElementById("pout").innerHTML = ""; planState.res = null; drawPlanMarkers(false); });
+  }
+  function mealHtml(it, pi) {      // 行程裡的一家店（正餐、早餐、甜點、宵夜、順便吃）
+    var nm = it.shopId ? '<a class="p-it to-shop" href="#" data-pi="' + pi + '" data-id="' + esc(it.shopId) + '">' + fx(it.name) + "</a>" : '<a class="p-it p-spot" data-pi="' + pi + '" data-lat="' + (it.lat || "") + '" data-lng="' + (it.lng || "") + '">' + fx(it.name) + "</a>";
+    var mx = [it.hotel ? "你住的飯店" : "", it.far ? "離行程約 " + it.far + " 公里，附近沒有更近的" : "", it.price, it.wtxt].filter(Boolean);
+    return nm + (it.rating ? " ★" + (it.est ? "約" : "") + it.rating.toFixed(1) : "") + (mx.length ? ' <span class="p-tag">（' + esc(mx.join("｜")) + "）</span>" : "") +
+      (it.replaced ? ' <span class="p-rep">［原本的 ' + esc(it.replaced) + " 低於門檻，換成這家］</span>" : "");
+  }
+  function runPlanner(searchOnly) {
+    var f = formVals(), out = document.getElementById("pout");
+    if (!f.cities.length && !f.note && !f.days && !f.start) { out.innerHTML = '<p class="empty">請至少選一個目的地，或在補充說明寫一句話。</p>'; return; }
+    var res = searchOnly === true ? window.Planner.searchForm(f) : window.Planner.runForm(f);
+    if (res.intent === "need") { out.innerHTML = '<p class="empty">' + esc(res.text) + "</p>"; return; }
+    planState.res = res;
+    if (res.intent === "plan") {
+      var plan = res.plan, h = "";
+      planItems = [];
+      if (!plan.days.length) h = '<p class="empty">資料庫裡找不到符合的行程（城市：' + esc(plan.req.cities.join("、") || "未指定") + "）。</p>";
+      plan.days.forEach(function (d, i) {
+        var col = dayColor(i + 1);
+        h += '<div class="p-day"><h3><i class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:' + col + '"></i>' + esc(d.label) +
+          "<small>" + esc([d.city, d.nSpots + " 個景點", d.commute ? "市內移動約 " + (d.commute >= 60 ? Math.floor(d.commute / 60) + " 小時 " + (d.commute % 60) + " 分" : d.commute + " 分鐘") : ""].filter(Boolean).join(" · ")) + "</small></h3>" +
+          (d.move ? '<div class="p-sec p-tag">🚆 移動：' + esc(d.move) + "</div>" : "");
+        d.sections.forEach(function (s) {
+          h += '<div class="p-sec"><b>' + esc(s.label) + "：</b>" + s.items.map(function (it) {
+            if (it.type === "note") return '<span class="p-tag">' + esc(it.text) + "</span>";
+            var pi = planItems.push({ it: it, day: d.label, sec: s.label }) - 1;
+            if (it.type === "spot") {
+              var ex = [it.range].concat(it.tags, [it.ticket], [it.unvisited ? "資料庫推薦，我沒去過" : ""], [it.wtxt], [it.note]).filter(Boolean);
+              return '<a class="p-it p-spot" data-pi="' + pi + '" data-sid="' + esc(it.id) + '" data-lat="' + it.lat + '" data-lng="' + it.lng + '">' + fx(it.name) + "</a>" +
+                (ex.length ? ' <span class="p-tag">（' + esc(ex.join("、")) + "）</span>" : "") + (it.closed ? ' <span class="p-tag p-warn">⚠ 這天公休</span>' : "");
+            }
+            return mealHtml(it, pi);
+          }).join("、") + "</div>";
+          s.items.forEach(function (it) {      // 小吃：寫在景點下面「順便吃」
+            if (!it.snacks || !it.snacks.length) return;
+            h += '<div class="p-sec p-snack"><b></b>🍢 順便吃（' + esc(it.name) + " 旁）：" + it.snacks.map(function (x) { return mealHtml(x, planItems.push({ it: x, day: d.label, sec: "順便吃" }) - 1); }).join("、") + "</div>";
+          });
+        });
+        if (d.legs.length) h += '<div class="p-sec p-tag">🚌 交通：' + d.legs.map(function (g) { return esc(g.from) + " → " + esc(g.to) + " " + esc(g.text); }).join("；") + "</div>";
+        h += "</div>";
+      });
+      var b = plan.budget, nt = function (n) { return Math.round(n).toLocaleString(); };
+      if (b && plan.days.length) {
+        h += '<div class="p-budget"><b>💰 預算參考（每人）約 NT$' + nt(b.perPerson.lo) + "–" + nt(b.perPerson.hi) + "</b>" +
+          (b.people > 1 ? ' <span class="p-tag">' + b.people + " 人合計約 NT$" + nt(b.perPerson.lo * b.people) + "–" + nt(b.perPerson.hi * b.people) + "</span>" : "") +
+          "<table>" + b.items.map(function (x) { return "<tr><td>" + esc(x.k) + '</td><td class="n">NT$' + nt(x.lo) + "–" + nt(x.hi) + '</td><td class="p-tag">' + esc(x.note || "") + "</td></tr>"; }).join("") + "</table>" +
+          '<span class="p-tag">' + esc(b.note) + "。" + (b.ref ? "對照：你過去 " + b.ref.n + " 趟" + esc(b.ref.country) + "旅行，日記記的總花費平均每天約 NT$" + nt(b.ref.perDay) + "（可能含機票、住宿）。" : "") + "</span></div>";
+      }
+      var foot = res.text.split("\n").filter(function (l) { return /^資料來源|^楓葉狀況|^（資料庫|^（提醒/.test(l); }).join("\n");
+      out.innerHTML = '<p class="note"><b>我推薦：</b><br><span class="p-tag">條件：' + esc(window.Planner.conditions(res.plan.req)) + "</span></p>" + h + '<div class="p-foot">' + esc(foot) + '</div><button class="p-copy" type="button">複製行程文字</button>';
+    } else {
+      var r = res.results, h2 = '<p class="note">' + esc(res.text) + "</p>";
+      if (r.shops.length) h2 += "<h3 class=\"day-h\">餐廳（依評分）</h3>" + r.shops.map(function (s) {
+        return '<div class="p-sec"><a class="p-it to-shop" href="#" data-id="' + esc(s.id) + '">' + fx(s.name) + "</a> ★" + (s.est ? "約" : "") + (s.rating || 0).toFixed(1) + ' <span class="p-tag">' + esc([s.category, s.cost].filter(Boolean).join("｜")) + "</span>" +
+          (s.why ? '<div class="p-tag p-why">提到：' + esc(s.why) + "</div>" : "") + "</div>";
+      }).join("");
+      if (r.spots.length) h2 += "<h3 class=\"day-h\">景點</h3>" + r.spots.map(function (s) {
+        return '<div class="p-sec"><a class="p-it p-spot" data-sid="' + esc(s.id) + '" data-lat="' + s.lat + '" data-lng="' + s.lng + '">' + fx(s.name) + '</a> <span class="p-tag">' + esc((tripOf(s.trip) || {}).title || "") + "</span></div>";
+      }).join("");
+      out.innerHTML = h2;
+    }
+    drawPlanMarkers(true);
+  }
+  function drawPlanMarkers(fit) {
+    rLayer.clearLayers();
+    var res = planState.res, pts = [];
+    if (!res || mode !== "plan") return;
+    if (res.intent === "plan") {
+      res.plan.days.forEach(function (d, i) {
+        var col = dayColor(i + 1), line = [];
+        d.sections.forEach(function (s) { s.items.forEach(function (it) {
+          if (typeof it.lat !== "number" || typeof it.lng !== "number") return;
+          pts.push([it.lat, it.lng]); line.push([it.lat, it.lng]);
+          if (it.type === "spot") L.marker([it.lat, it.lng], { title: it.name, icon: spotIcon({ icon: it.icon || "📍" }, "", col) }).addTo(rLayer).bindPopup('<div class="pop-name">' + esc(it.name) + '</div><div class="pop-meta">' + esc(d.label) + " · " + esc(s.label) + "</div>", POP);
+          else L.marker([it.lat, it.lng], { title: it.name, icon: L.divIcon({ className: "", html: '<div class="mdot" style="border-color:' + col + '">🍴</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(rLayer).bindPopup('<div class="pop-name">🍴 ' + esc(it.name) + "</div>", POP);
+        }); });
+        if (line.length > 1) L.polyline(line, { color: col, weight: 3, opacity: .7, interactive: false, dashArray: "6 6" }).addTo(rLayer);
+      });
+    } else {
+      res.results.spots.forEach(function (s) { pts.push([s.lat, s.lng]); L.marker([s.lat, s.lng], { title: s.name, icon: spotIcon(s, "", "#1971c2") }).addTo(rLayer).bindPopup('<div class="pop-name">' + esc(s.name) + "</div>", POP); });
+      res.results.shops.forEach(function (s) { pts.push([s.lat, s.lng]); L.marker([s.lat, s.lng], { title: s.name, icon: L.divIcon({ className: "", html: '<div class="mdot" style="border-color:#d9480f">🍴</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(rLayer).bindPopup('<div class="pop-name">🍴 ' + esc(s.name) + '</div><div class="pop-meta">★ ' + (s.rating || 0).toFixed(1) + "</div>", POP); });
+    }
+    if (fit && pts.length) map.fitBounds(pts, { padding: [50, 50], maxZoom: 14 });
+  }
+  document.getElementById("planner").addEventListener("click", function (e) {
+    var c = e.target.closest(".p-copy");
+    if (c && planState.res) { try { navigator.clipboard.writeText(planState.res.text); c.textContent = "已複製"; } catch (x) { c.textContent = "請手動選取文字複製"; } return; }
+    var sp = e.target.closest(".p-spot");
+    if (sp && sp.getAttribute("data-lat")) map.setView([+sp.getAttribute("data-lat"), +sp.getAttribute("data-lng")], Math.max(map.getZoom(), 14));
+  });
+
+  // ---- 行程／搜尋結果的景點、餐廳：滑鼠移上去，旁邊直接跳出小卡（點下去仍然跳到地圖或完整食評；手機沒有滑鼠就不顯示） ----
+  var hcard = document.createElement("div"); hcard.className = "hcard"; hcard.setAttribute("role", "tooltip"); document.body.appendChild(hcard);
+  var SHOP_BY = null, SPOT_BY = null, hTimer = null, hEl = null;
+  function shopById(id) { if (!SHOP_BY) { SHOP_BY = {}; (window.RESTAURANTS || []).forEach(function (r) { SHOP_BY[r.id] = r; }); } return SHOP_BY[id] || null; }
+  function spotById(id) { if (!SPOT_BY) { SPOT_BY = {}; (DI.spots || []).forEach(function (s) { SPOT_BY[s.id] = s; }); } return SPOT_BY[id] || null; }
+  function hoursTxt(kind, id, it) { if (it && it.wtxt) return it.wtxt; var H = window.HOURS, w = H && H[kind] && H[kind][id]; return w && window.Planner.winText ? window.Planner.winText(w) : ""; }
+  function clip(s, n) { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n) + "…" : s; }
+  function shopCard(r, P) {
+    var it = P && P.it, v = (r.visits || []).slice().sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); }), txt = [];
+    v.forEach(function (x) { (x.lines || []).forEach(function (l) { var t = typeof l === "string" ? l : (l && (l.text || l.name)) || ""; if (t) txt.push(t); }); });
+    var verdict = txt.filter(function (t) { return /^總評/.test(t); })[0] || r.summary || txt[0] || "";
+    var sb = !verdict && r.sib ? shopById(r.sib) : null;      // 分店沒寫食評：用同品牌那家的
+    if (sb) { var st = []; (sb.visits || []).forEach(function (x) { (x.lines || []).forEach(function (l) { var t = typeof l === "string" ? l : (l && (l.text || l.name)) || ""; if (t) st.push(t); }); }); verdict = "同品牌「" + sb.name + "」：" + (sb.summary || st.join("、")); }
+    var star = r.rating ? "★" + r.rating.toFixed(1) : (r.score ? "★約" + r.score.toFixed(1) : "");
+    var meta = [star, r.category || r.group, r.cost, r.area].filter(Boolean).join("｜"), hrs = hoursTxt("shop", r.id, it);
+    return "<h4>🍴 " + fx(r.name) + '</h4><div class="m">' + esc(meta) + "</div>" + (P ? '<div class="m">' + esc(P.day + "・" + P.sec) + "</div>" : "") +
+      (hrs ? "<div>🕒 " + esc(hrs) + "</div>" : "") +
+      (v.length ? '<div class="m">去過 ' + v.length + " 次" + (v[0].date ? "，最近 " + esc(v[0].date) : "") + "</div>" : '<div class="m">' + (sb ? "這家分店沒寫食評" : "清單收藏，還沒寫食評") + "</div>") +
+      (verdict ? '<div class="q">' + esc(clip(verdict, 110)) + "</div>" : "") + '<div class="hint">點一下看完整食評</div>';
+  }
+  function spotCard(s, P, el) {
+    var it = P && P.it, lines = [];
+    if (s) (s.visits || []).forEach(function (v) { (v.lines || []).forEach(function (l) { if (l && String(l).trim()) lines.push(l); }); });
+    var name = s ? s.name : (it ? it.name : el.textContent), t0 = s && tripOf(s.trip), trips = it && it.trips ? it.trips : (t0 ? [t0.title] : []);
+    var dates = s ? (s.visits || []).map(function (v) { return v.date; }).filter(Boolean) : [], hrs = hoursTxt("spot", s ? s.id : (it && it.id), it), meta = [];
+    if (it && it.tags && it.tags.length) meta.push(it.tags.join("、"));
+    if (s && s.cost) meta.push(s.cost); else if (it && it.ticket) meta.push(it.ticket);
+    if (it && it.dwell) meta.push("停留約 " + it.dwell + " 分");
+    if (s && s.unvisited) meta.push("Google ★" + (s.rating || "?") + (s.reviews ? "（" + s.reviews + " 則）" : ""));
+    return "<h4>📍 " + fx(name) + "</h4>" + (meta.length ? '<div class="m">' + esc(meta.join("｜")) + "</div>" : "") + (P ? '<div class="m">' + esc(P.day + "・" + P.sec) + "</div>" : "") +
+      (hrs ? "<div>🕒 " + esc(hrs) + (it && it.closed ? '　<span class="p-warn">這天公休</span>' : "") + "</div>" : "") +
+      (trips.length ? '<div class="m">來自：' + esc(trips.slice(0, 3).join("、")) + (dates.length ? "（" + esc(dates[0]) + (dates.length > 1 ? " 等 " + dates.length + " 次" : "") + "）" : "") + "</div>" : "") +
+      (lines.length ? '<div class="q">' + esc(clip(lines.slice(0, 3).join(" "), 130)) + "</div>" : '<div class="m">去過但沒寫心得</div>') + '<div class="hint">點一下在地圖上看位置</div>';
+  }
+  function showCard(el) {
+    var pi = el.getAttribute("data-pi"), P = pi != null ? planItems[+pi] : null, html = "";
+    if (el.classList.contains("to-shop")) { var r = shopById(el.getAttribute("data-id")); if (r) html = shopCard(r, P); }
+    else html = spotCard(el.getAttribute("data-sid") ? spotById(el.getAttribute("data-sid")) : null, P, el);
+    if (!html) return;
+    hcard.innerHTML = html; hcard.style.display = "block";
+    var rc = el.getBoundingClientRect(), w = hcard.offsetWidth, hh = hcard.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    var x = rc.right + 12, y = rc.top - 6;
+    if (x + w > vw - 8) x = rc.left - w - 12;      // 右邊放不下就放左邊
+    if (x < 8) { x = Math.max(8, Math.min(vw - w - 8, rc.left)); y = rc.bottom + 6; }      // 兩邊都放不下（窄螢幕）就放下面
+    if (y + hh > vh - 8) y = Math.max(8, (x === Math.max(8, Math.min(vw - w - 8, rc.left)) ? rc.top - hh - 6 : vh - hh - 8));
+    hcard.style.left = x + "px"; hcard.style.top = y + "px";
+  }
+  function hideCard() { clearTimeout(hTimer); hEl = null; hcard.style.display = "none"; }
+  var canHover = window.matchMedia ? window.matchMedia("(hover: hover)").matches : true, plEl = document.getElementById("planner");
+  plEl.addEventListener("mouseover", function (e) {
+    if (!canHover) return;
+    var el = e.target.closest(".p-it"); if (!el || el === hEl) return;
+    hEl = el; clearTimeout(hTimer); hTimer = setTimeout(function () { if (hEl === el) showCard(el); }, 120);
+  });
+  plEl.addEventListener("mouseout", function (e) { var el = e.target.closest(".p-it"); if (el && !el.contains(e.relatedTarget)) hideCard(); });
+  plEl.addEventListener("scroll", hideCard, true);
+  plEl.addEventListener("click", hideCard);
+  document.querySelector(".modes").addEventListener("click", function (e) {
+    var b = e.target.closest(".mode"); if (!b) return;
+    var m = b.getAttribute("data-mode"), g = b.getAttribute("data-group");
+    if (m !== mode || (m === "diary" && g !== dstate.group)) setMode(m, g);
+  });
+  document.getElementById("diary").addEventListener("click", function (e) {
+    if (e.target.closest(".to-shop, .d-more")) return;   // 交給下面的 document 處理／讓 <details> 自己展開
+    if (e.target.closest(".back")) { dstate.trip = null; renderDiary(true); return; }
+    var rg = e.target.closest("[data-region]");
+    if (rg) { dstate.region = rg.getAttribute("data-region"); renderDiary(true); document.getElementById("diary").scrollTop = 0; return; }
+    var d = e.target.closest("[data-day]");
+    if (d) { dstate.day = Number(d.getAttribute("data-day")); renderDiary(true); document.getElementById("diary").scrollTop = 0; return; }
+    var c = e.target.closest(".card[data-trip]");
+    if (c) { dstate.trip = c.getAttribute("data-trip"); dstate.day = ((tripOf(dstate.trip).days || [])[0] || { n: 1 }).n; renderDiary(true); document.getElementById("diary").scrollTop = 0; return; }
+    var sp = e.target.closest(".d-spot");
+    if (sp) {
+      var m = dMarkers[sp.getAttribute("data-spot")];
+      document.querySelectorAll(".d-spot.hl").forEach(function (x) { x.classList.remove("hl"); });
+      sp.classList.add("hl");
+      if (m) {
+        map.setView(m.getLatLng(), Math.max(map.getZoom(), 13));
+        setTimeout(function () { m.openPopup(); }, 350);
+      }
+    }
+  });
+  // ---- 從行程助手點「看完整食評」→ 美食地圖：畫面下方出現「← 回到行程助手」（瀏覽器／手機的返回鍵也可以），回去時行程、捲動位置、地圖都還在 ----
+  var backTo = null, backBtn = document.createElement("button");
+  backBtn.type = "button"; backBtn.className = "backbar"; backBtn.textContent = "← 回到行程助手";
+  document.body.appendChild(backBtn);
+  function clearBack() { backTo = null; backBtn.classList.remove("on"); }
+  function goBackToPlan() {
+    if (!backTo) return;
+    var b = backTo; clearBack();
+    setMode("plan");
+    var pl = document.getElementById("planner"), sd = document.querySelector(".side");
+    if (b.center) map.setView(b.center, b.zoom);
+    var restore = function () { pl.scrollTop = b.scroll; if (sd) sd.scrollTop = b.sideScroll; window.scrollTo(0, b.winY); };      // 桌機捲的是行程區塊、手機捲的是整頁：都記
+    restore(); setTimeout(restore, 50);
+  }
+  backBtn.addEventListener("click", function () { if (history.state && history.state.fromPlan) history.back(); else goBackToPlan(); });
+  window.addEventListener("popstate", function () { if (backTo) goBackToPlan(); });
+  document.querySelector(".modes").addEventListener("click", function (e) { if (e.target.closest(".mode")) clearBack(); });      // 自己切換模式就不用顯示
+
+  document.addEventListener("click", function (e) {
+    var sh = e.target.closest(".to-shop");
+    if (sh) {
+      e.preventDefault(); map.closePopup();
+      if (mode === "plan") {
+        var sd0 = document.querySelector(".side");
+        backTo = { scroll: document.getElementById("planner").scrollTop, sideScroll: sd0 ? sd0.scrollTop : 0, winY: window.scrollY || 0, center: map.getCenter(), zoom: map.getZoom() };
+        try { history.pushState({ fromPlan: 1 }, ""); } catch (x) { /* 不支援就只用按鈕 */ }
+      }
+      gotoShop(sh.getAttribute("data-id"));
+      if (backTo) backBtn.classList.add("on");
+      return;
+    }
+    var a = e.target.closest(".pop-day"); if (!a) return;
+    e.preventDefault();
+    dstate.trip = a.getAttribute("data-trip"); dstate.day = Number(a.getAttribute("data-day"));
+    var sid = a.getAttribute("data-spot");
+    map.closePopup(); renderDiary(false); highlightSpot(sid);
+  });
+
+  render(true);
+  setTimeout(function () { map.invalidateSize(); }, 100);
+})();
+</script>
+</body>
+</html>
