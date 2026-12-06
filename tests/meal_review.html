@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>meal review</title></head>
+<body>
+<pre id="out">RUNNING</pre>
+<script src="../metro.js"></script>
+<script src="../data.js"></script>
+<script src="../diary.js"></script>
+<script src="../hours.js"></script>
+<script src="../meal_overrides.js"></script>
+<script src="../planner.js"></script>
+<script>
+// 六類分類的待審清單：_tools/meal_review.py 用無頭 Edge 讀這頁的輸出
+window.addEventListener("load", function () {
+  var out = { counts: {}, review: [], conflicts: [], fatal: null };
+  try {
+    var P = window.Planner, L = P._shops(), byName = {}, names = {}, listed = {};
+    function hav(a, b) { var x = (b.lat - a.lat) * Math.PI / 180, y = (b.lng - a.lng) * Math.PI / 180, s = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(y / 2) * Math.sin(y / 2); return 12742 * Math.asin(Math.sqrt(s)); }
+    L.forEach(function (r) { (byName[r.name] = byName[r.name] || []).push(r); });
+    L.forEach(function (r) { names[r.name] = 1 + byName[r.name].filter(function (o) { return hav(o, r) > 0.5; }).length; });      // 同名、同位置（兩趟旅行各一筆）＝同一家；同名但不同位置才算不同店
+    L.forEach(function (r) {
+      var k = P._mealKind(r), ov = P._mealOverride(r), row;
+      out.counts[k.kind] = (out.counts[k.kind] || 0) + 1;
+      if (listed[r.name]) return;      // 同名（同一家店在兩趟旅行各一筆）只問一次，人工確認以店名套用
+      var hotelish = k.kind === "飯店" || /飯店/.test(k.why || "");
+      if ((r.rating || 0) < 3.5 && !hotelish) return;      // 3.5 星以下的店不會被排進正餐／小吃／宵夜，分類不影響行程
+      var meta = ((r.sec || "") + " " + (r.visits || []).map(function (v) { return v.meta || ""; }).join(" ")).replace(/\s+/g, " ").trim();
+      row = { id: r.id, name: r.name, cat: r.category || "", cost: (r.cost || "").replace(/^約|\/人$/g, ""), rating: r.rating, meta: meta.slice(0, 30), sum: (r.summary || "").replace(/\s+/g, " ").slice(0, 40), dup: names[r.name] };
+      if (!ov && k.review) { row.kind = k.kind; row.why = k.why; out.review.push(row); listed[r.name] = 1; return; }
+      var six = window.MEAL_OVERRIDES_SIX || [];
+      if (ov === "正餐" && six.indexOf(r.name) < 0 && six.indexOf(r.id) < 0) {      // 之前（甜點 vs 正餐）確認是正餐，但現在有六類：規則有把握是早餐／宵夜／飯店／小吃的才再問；六類時確認過的不再問
+        var rk = P._ruleKind(r);
+        if (/^(?:早餐|宵夜|飯店)$/.test(rk.kind) || (rk.kind === "小吃" && !rk.review)) { row.kind = rk.kind; row.why = "之前確認是正餐（相對甜點），規則認為是" + rk.kind + "：" + rk.why; row.old = ov; out.conflicts.push(row); listed[r.name] = 1; }
+      }
+    });
+  } catch (e) { out.fatal = String((e && e.stack) || e).slice(0, 600); }
+  document.getElementById("out").textContent = JSON.stringify(out);
+});
+</script>
+</body></html>
