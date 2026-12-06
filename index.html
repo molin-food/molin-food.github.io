@@ -283,6 +283,29 @@
     .list { overflow: visible; }
     .card { scroll-margin-top: calc(42vh + 8px); }
   }
+  .cta-footer {
+    flex: none; padding: 10px 16px 12px; border-top: 1px solid var(--line);
+    background: var(--panel); display: flex; flex-direction: column; gap: 8px;
+  }
+  .cta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .cta-text { margin: 0; font-size: .82rem; color: var(--muted); line-height: 1.4; flex: 1; min-width: 0; }
+  .cta-btn {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 36px; padding: 6px 13px; border-radius: 999px; font-size: .82rem; font-weight: 700;
+    text-decoration: none; white-space: nowrap; transition: opacity .15s;
+  }
+  .cta-btn:hover { opacity: .9; }
+  .cta-ig { background: var(--accent); color: #fff; }
+  .cta-line { background: #058a3c; color: #fff; }
+  @media (max-width: 540px) {
+    .cta-footer { padding: 14px 16px 24px; gap: 10px; }
+    .cta-row {
+      flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 12px;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+    }
+    .cta-text { font-size: .86rem; color: var(--ink); }
+    .cta-btn { width: 100%; min-height: 44px; font-size: .9rem; }
+  }
 </style>
 </head>
 <body>
@@ -342,6 +365,18 @@
       </form>
       <div id="pout"></div>
     </div>
+    <!-- SLOT:FOOTER_CTA_START -->
+    <footer class="cta-footer" aria-label="追蹤與候補名單">
+      <div class="cta-row">
+        <p class="cta-text">想看更多不踩雷的店？追蹤我的 IG</p>
+        <a class="cta-btn cta-ig" href="{{IG_URL}}" target="_blank" rel="noopener noreferrer">📸 追蹤 IG</a>
+      </div>
+      <div class="cta-row">
+        <p class="cta-text">踩雷紀錄與後續更新，登記候補</p>
+        <a class="cta-btn cta-line" href="{{LINE_URL}}" target="_blank" rel="noopener noreferrer">💬 加入 LINE 候補名單</a>
+      </div>
+    </footer>
+    <!-- SLOT:FOOTER_CTA_END -->
   </div>
   <div class="map-wrap"><div id="map"></div></div>
 </div>
