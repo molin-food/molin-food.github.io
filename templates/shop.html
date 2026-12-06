@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google Analytics 4（只在正式網址記錄，本機預覽不算） -->
+<script>
+  if (location.hostname === 'molin-food.github.io') {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MNK5Z192BJ';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MNK5Z192BJ');
+  }
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="{{CANONICAL_URL}}">
+<meta property="og:type" content="{{OG_TYPE}}">
+<meta property="og:site_name" content="美食地圖">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESCRIPTION}}">
+<meta property="og:url" content="{{OG_URL}}">
+<meta property="og:image" content="{{OG_IMAGE}}">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/templates/pages.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-link" href="/">🍽️ 美食地圖</a>
+    <a class="header-back" href="/">← 返回地圖</a>
+  </div>
+</header>
+
+<main class="page">
+  <nav class="breadcrumb" aria-label="麵包屑導覽">
+    <a href="/">首頁</a>
+    <span aria-hidden="true">›</span>
+    <a href="county.html">某縣市 4.5 星以上餐廳</a>
+    <span aria-hidden="true">›</span>
+    <span>巷口手工牛肉麵</span>
+  </nav>
+
+  <!-- SLOT:SHOP_HERO_START -->
+  <section class="shop-hero">
+    <div class="shop-hero-top">
+      <div class="hero-emoji" aria-hidden="true">🍜</div>
+      <div class="shop-hero-main">
+        <div class="shop-hero-head">
+          <span class="badge">牛肉麵 · 範例東區</span>
+          <span class="rating-badge">★ 4.9 / 5.0</span>
+        </div>
+        <h1>巷口手工牛肉麵</h1>
+        <p class="lead">清燉湯頭清甜回甘、半筋半肉軟嫩入味，搭配手工寬麵條特別有嚼勁（此為版面預覽用樣本資料）。</p>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">所在縣市與區域</span>
+        <span class="info-val">某縣市 · 範例東區</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">料理分類</span>
+        <span class="info-val">台式小吃 / 牛肉麵</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">消費參考</span>
+        <span class="info-val">約 NT$180–260 / 人</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">推薦用餐時段</span>
+        <span class="info-val">午餐・晚餐（樣本參考）</span>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <a class="btn-primary" href="/">🗺️ 在地圖上看這家店</a>
+      <a class="btn-secondary" href="county.html">← 回某縣市排行榜</a>
+    </div>
+  </section>
+  <!-- SLOT:SHOP_HERO_END -->
+
+  <section class="content-card" aria-labelledby="sec-photos">
+    <h2 class="section-title" id="sec-photos">📷 餐點與店內照片（樣板示意區）</h2>
+    <!-- SLOT:SHOP_PHOTOS_START -->
+    <div class="photo-strip">
+      <div class="photo-placeholder">
+        <strong>🍜</strong>
+        <span>照片位置佔位 1<br>（正式建置時填入實拍圖）</span>
+      </div>
+      <div class="photo-placeholder">
+        <strong>🥢</strong>
+        <span>照片位置佔位 2<br>（橫向滑動瀏覽多張）</span>
+      </div>
+      <div class="photo-placeholder">
+        <strong>🥟</strong>
+        <span>照片位置佔位 3<br>（支援點擊放大預覽）</span>
+      </div>
+    </div>
+    <!-- SLOT:SHOP_PHOTOS_END -->
+  </section>
+
+  <section class="content-card" aria-labelledby="sec-dishes">
+    <h2 class="section-title" id="sec-dishes">⭐ 推薦必點品項</h2>
+    <!-- SLOT:SHOP_DISHES_START -->
+    <ul class="dish-list">
+      <li class="dish-item">
+        <div class="dish">
+          <span>清燉半筋半肉麵（寬麵）</span>
+          <span class="dish-score">★ 4.9</span>
+        </div>
+        <p class="dish-note">牛骨與蔬菜熬煮的湯頭甘甜不燥口，牛筋軟Ｑ不黏牙，第一次來必點這碗。</p>
+      </li>
+      <li class="dish-item">
+        <div class="dish">
+          <span>紅燒滿漢牛肉麵</span>
+          <span class="dish-score">★ 4.8</span>
+        </div>
+        <p class="dish-note">豆瓣醬香溫潤不死鹹，加一匙店家自製辣牛油後香氣立刻提升。</p>
+      </li>
+      <li class="dish-item">
+        <div class="dish">
+          <span>涼拌花干與滷牛肚拼盤</span>
+          <span class="dish-score">★ 4.7</span>
+        </div>
+        <p class="dish-note">花干孔洞吸滿滷汁，搭配蒜苗與微辣醬油膏非常開胃。</p>
+      </li>
+    </ul>
+    <!-- SLOT:SHOP_DISHES_END -->
+  </section>
+
+  <section class="content-card" aria-labelledby="sec-visits">
+    <h2 class="section-title" id="sec-visits">📝 實吃造訪紀錄</h2>
+    <!-- SLOT:SHOP_VISITS_START -->
+    <article class="visit-block">
+      <h3 class="visit-date">2026-11-18 <span>第 2 次造訪・晚餐</span></h3>
+      <ul class="visit-lines">
+        <li>平日傍晚 6 點到店免排隊，出餐速度快，湯頭跟上次一樣穩定。</li>
+        <li>清燉湯頭加一點九層塔與薑絲很爽口，小菜花干建議點一份分食。</li>
+      </ul>
+    </article>
+    <article class="visit-block">
+      <h3 class="visit-date">2026-08-03 <span>第 1 次造訪・午餐</span></h3>
+      <ul class="visit-lines">
+        <li>中午用餐人潮較多，大約等 10 分鐘入座，翻桌率算快。</li>
+        <li>寬麵條帶勁不易爛，吃到最後一口依然保留口感。</li>
+      </ul>
+    </article>
+    <!-- SLOT:SHOP_VISITS_END -->
+  </section>
+
+  <section class="content-card" aria-labelledby="sec-related">
+    <h2 class="section-title" id="sec-related">📍 同縣市其他 4.5 星以上推薦</h2>
+    <!-- SLOT:SHOP_RELATED_START -->
+    <div class="related-grid">
+      <a class="related-card" href="shop.html">
+        <strong>🍣 木造板前旬味壽司</strong>
+        <span>★ 4.8 · 日式料理 · 範例中區</span>
+      </a>
+      <a class="related-card" href="shop.html">
+        <strong>☕ 老窗台淺焙咖啡廳</strong>
+        <span>★ 4.8 · 咖啡甜點 · 範例西區</span>
+      </a>
+      <a class="related-card" href="article.html">
+        <strong>📖 某縣市週末美食路線</strong>
+        <span>精選 3 間從早吃到晚實吃筆記</span>
+      </a>
+    </div>
+    <!-- SLOT:SHOP_RELATED_END -->
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>美食地圖 — 個人實吃紀錄與推薦清單</div>
+    <!-- SLOT:FOOTER_CTA -->
+    <div class="footer-links">
+      <a href="/">美食地圖首頁</a>
+      <a href="county.html">某縣市排行榜</a>
+      <a href="article.html">美食攻略文章</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
