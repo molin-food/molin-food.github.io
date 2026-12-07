@@ -16,9 +16,140 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1917" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
 <title>{{TITLE}}</title>
 <meta name="description" content="{{DESCRIPTION}}">
 <link rel="canonical" href="{{CANONICAL_URL}}">
+<!-- 發佈週更文章（存為 /articles/<slug>.html）時請同步完成：
+     1) 替換 {{TITLE}}／{{DESCRIPTION}}／{{CANONICAL_URL}}、OG 標籤與下方 JSON-LD 的真實欄位及 /shop/shop-xxxxxxxx.html、/ranking/<county>.html 網址；
+     2) 將新文章網址加入根目錄 sitemap.xml，並回填對應縣市排行榜的 SLOT:COUNTY_ARTICLES（及收錄店家的 SLOT:SHOP_ARTICLES）。 -->
+<!-- SLOT:JSON_LD_START -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://molin-food.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "各縣市排行榜",
+          "item": "https://molin-food.github.io/ranking/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "某縣市 4.5 星以上餐廳",
+          "item": "https://molin-food.github.io/ranking/taipei.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "某縣市週末不踩雷美食路線（樣本文章）",
+          "item": "{{CANONICAL_URL}}"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "{{CANONICAL_URL}}#article",
+      "headline": "某縣市週末不踩雷美食路線：從早吃到晚 3 間私藏名單",
+      "description": "{{DESCRIPTION}}",
+      "url": "{{CANONICAL_URL}}",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "{{CANONICAL_URL}}"
+      },
+      "inLanguage": "zh-Hant",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "articleSection": "縣市美食排行榜",
+      "author": {
+        "@type": "Person",
+        "name": "墨林"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "美食地圖",
+        "url": "https://molin-food.github.io/"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "{{CANONICAL_URL}}#featured-shops",
+      "name": "某縣市週末不踩雷美食路線推薦店家",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 3,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "巷口手工牛肉麵",
+          "url": "https://molin-food.github.io/templates/shop.html",
+          "item": {
+            "@type": "Restaurant",
+            "name": "巷口手工牛肉麵",
+            "servesCuisine": "牛肉麵",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "某縣市",
+              "addressLocality": "範例東區",
+              "addressCountry": "TW"
+            },
+            "url": "https://molin-food.github.io/templates/shop.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "老窗台淺焙咖啡廳",
+          "url": "https://molin-food.github.io/templates/shop.html",
+          "item": {
+            "@type": "Restaurant",
+            "name": "老窗台淺焙咖啡廳",
+            "servesCuisine": "咖啡甜點",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "某縣市",
+              "addressLocality": "範例西區",
+              "addressCountry": "TW"
+            },
+            "url": "https://molin-food.github.io/templates/shop.html"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "暖胃老火砂鍋粥",
+          "url": "https://molin-food.github.io/templates/shop.html",
+          "item": {
+            "@type": "Restaurant",
+            "name": "暖胃老火砂鍋粥",
+            "servesCuisine": "中式鍋物",
+            "address": {
+              "@type": "PostalAddress",
+              "addressRegion": "某縣市",
+              "addressLocality": "範例北區",
+              "addressCountry": "TW"
+            },
+            "url": "https://molin-food.github.io/templates/shop.html"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<!-- SLOT:JSON_LD_END -->
 <meta property="og:type" content="{{OG_TYPE}}">
 <meta property="og:site_name" content="美食地圖">
 <meta property="og:title" content="{{OG_TITLE}}">
@@ -26,22 +157,28 @@
 <meta property="og:url" content="{{OG_URL}}">
 <meta property="og:image" content="{{OG_IMAGE}}">
 <meta property="og:locale" content="zh_TW">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/templates/pages.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand-link" href="/">🍽️ 美食地圖</a>
-    <a class="header-back" href="/">← 返回地圖</a>
+    <nav class="header-nav" aria-label="主導覽">
+      <a class="header-nav-link" href="/ranking/">🏆 排行榜</a>
+      <a class="header-back" href="/">← 返回地圖</a>
+    </nav>
   </div>
 </header>
 
-<main class="page">
+<main class="page" id="main-content">
   <nav class="breadcrumb" aria-label="麵包屑導覽">
     <a href="/">首頁</a>
     <span aria-hidden="true">›</span>
-    <a href="county.html">某縣市 4.5 星以上餐廳</a>
+    <a href="/ranking/">各縣市排行榜</a>
+    <span aria-hidden="true">›</span>
+    <a href="/ranking/taipei.html">某縣市 4.5 星以上餐廳</a>
     <span aria-hidden="true">›</span>
     <span>某縣市週末不踩雷美食路線（樣本文章）</span>
   </nav>
@@ -52,13 +189,14 @@
     <h1>某縣市週末不踩雷美食路線：從早吃到晚 3 間私藏名單</h1>
     <p class="lead">想在某縣市安排一趟不趕時間、每一餐都穩穩好吃的一日吃喝行程嗎？這篇樣本文章示範如何把高分正餐、午後咖啡與晚餐宵夜串在一起。</p>
     <div class="meta-pills">
-      <span class="meta-pill">📅 發布日期：2026-12-06</span>
+      <span class="meta-pill">📅 發布日期：<time datetime="2026-12-06">2026-12-06</time></span>
       <span class="meta-pill">⏱️ 閱讀時間：約 3 分鐘</span>
       <span class="meta-pill">📍 地區：某縣市（樣本資料）</span>
     </div>
   </section>
   <!-- SLOT:ARTICLE_HERO_END -->
 
+  <!-- SLOT:ARTICLE_TOC_START -->
   <nav class="toc-box" aria-label="文章目錄">
     <h2>快速目錄</h2>
     <ol class="toc-list">
@@ -68,6 +206,7 @@
       <li><a href="#tips">順遊小提醒與交通安排</a></li>
     </ol>
   </nav>
+  <!-- SLOT:ARTICLE_TOC_END -->
 
   <!-- SLOT:ARTICLE_BODY_START -->
   <article class="article-body">
@@ -76,34 +215,60 @@
     <p>如果同行有兩個人以上，可以一碗點清燉、一碗點紅燒分著喝湯，再搭一份吸飽滷汁的花干，就是很滿足的開場。</p>
     <div class="embed-shop">
       <div class="embed-shop-head">
-        <a class="embed-shop-name" href="shop.html">🍜 巷口手工牛肉麵</a>
+        <!-- 發佈時請改為真實單店頁 /shop/shop-xxxxxxxx.html -->
+        <a class="embed-shop-name" href="/templates/shop.html">🍜 巷口手工牛肉麵</a>
         <span class="rating">★ 4.9</span>
       </div>
       <p>牛肉麵｜範例東區 — 推薦清燉半筋半肉寬麵，湯頭清爽甘甜不膩。</p>
-      <a class="card-link" href="shop.html">看完整單店評分 →</a>
+      <div class="embed-shop-foot">
+        <span class="rank-tag">必點：清燉半筋半肉麵</span>
+        <div class="embed-shop-actions">
+          <a class="card-link" href="/templates/shop.html">看單店完整食評 →</a>
+          <a class="card-link card-link-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B7%B7%E5%8F%A3%E6%89%8B%E5%B7%A5%E7%89%9B%E8%82%89%E9%BA%B5" target="_blank" rel="nofollow noopener noreferrer">📍 Google 地圖</a>
+        </div>
+      </div>
     </div>
+
+    <!-- 插入實拍圖範本（務必保留 width/height 與 loading="lazy" 避免 CLS 並保護首屏效能）：
+    <figure class="article-figure">
+      <img src="/photos_web/example.webp" alt="餐點實拍描述" width="960" height="640" loading="lazy" decoding="async">
+      <figcaption>清燉半筋半肉寬麵實拍（圖說範例）</figcaption>
+    </figure>
+    -->
 
     <h2 id="stop-2">第二站（下午茶）：老窗台淺焙咖啡廳 — 散步後的布丁時光</h2>
     <p>吃完午餐後沿著街區散步消化一下，下午很適合找間安靜的咖啡店歇腳。這類帶點老宅窗景的空間，特別適合點一杯手沖淺焙豆配焦糖布丁，放慢旅行節奏。</p>
     <p>若遇到假日客滿時段，建議先看是否提供現場候位，順便在附近逛逛小店打發時間。</p>
     <div class="embed-shop">
       <div class="embed-shop-head">
-        <a class="embed-shop-name" href="shop.html">☕ 老窗台淺焙咖啡廳</a>
+        <a class="embed-shop-name" href="/templates/shop.html">☕ 老窗台淺焙咖啡廳</a>
         <span class="rating">★ 4.8</span>
       </div>
       <p>咖啡甜點｜範例西區 — 推薦耶加雪菲手沖搭配手作焦糖布丁。</p>
-      <a class="card-link" href="shop.html">看完整單店評分 →</a>
+      <div class="embed-shop-foot">
+        <span class="rank-tag">必點：耶加雪菲手沖＋布丁</span>
+        <div class="embed-shop-actions">
+          <a class="card-link" href="/templates/shop.html">看單店完整食評 →</a>
+          <a class="card-link card-link-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%80%81%E7%AA%97%E5%8F%B0%E6%B7%BA%E7%84%99%E5%92%96%E5%95%A1%E5%BB%B3" target="_blank" rel="nofollow noopener noreferrer">📍 Google 地圖</a>
+        </div>
+      </div>
     </div>
 
     <h2 id="stop-3">第三站（晚餐）：暖胃老火砂鍋粥 — 微涼夜裡的一鍋鮮甜</h2>
     <p>傍晚氣溫降下來後，晚餐很適合換成熱呼呼的砂鍋粥收尾。現點現煮的粥品通常需要等 20 分鐘左右，趁著等鍋的時間可以先點一兩道熱炒開胃。</p>
     <div class="embed-shop">
       <div class="embed-shop-head">
-        <a class="embed-shop-name" href="shop.html">🍲 暖胃老火砂鍋粥</a>
+        <a class="embed-shop-name" href="/templates/shop.html">🍲 暖胃老火砂鍋粥</a>
         <span class="rating">★ 4.7</span>
       </div>
       <p>中式鍋物｜範例北區 — 推薦干貝鮮蝦砂鍋粥，米粒綿密充滿海味。</p>
-      <a class="card-link" href="shop.html">看完整單店評分 →</a>
+      <div class="embed-shop-foot">
+        <span class="rank-tag">必點：干貝鮮蝦砂鍋粥</span>
+        <div class="embed-shop-actions">
+          <a class="card-link" href="/templates/shop.html">看單店完整食評 →</a>
+          <a class="card-link card-link-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9A%96%E8%83%83%E8%80%81%E7%81%AB%E7%A0%82%E9%8D%8B%E7%B2%A5" target="_blank" rel="nofollow noopener noreferrer">📍 Google 地圖</a>
+        </div>
+      </div>
     </div>
 
     <h2 id="tips">順遊小提醒與交通安排</h2>
@@ -113,10 +278,38 @@
       <li>想依自己的出發時間與同行人數自動排路線，也可以直接回到首頁切換「行程助手」。</li>
     </ul>
     <div class="callout-tip">
-      💡 <strong>小秘訣：</strong>如果時間有限只想先挑一兩家吃，可以先看<a href="county.html">某縣市 4.5 星以上餐廳排行榜</a>，從最順路的區域開始挑選。
+      💡 <strong>小秘訣：</strong>如果時間有限只想先挑一兩家吃，可以先看<a href="/ranking/taipei.html">某縣市 4.5 星以上餐廳排行榜</a>，從最順路的區域開始挑選。
     </div>
+
+    <aside class="eeat-note" aria-label="評分標準說明">
+      <strong>評分標準說明</strong>
+      <p>本系列文章所有推薦店家皆為單人實際用餐後、以同一把尺評分之個人紀錄；3.5★ 以下店家不列入公開推薦清單，亦不接受影響評分的業配合作。</p>
+    </aside>
   </article>
   <!-- SLOT:ARTICLE_BODY_END -->
+
+  <!-- SLOT:ARTICLE_RELATED_START -->
+  <section class="content-card article-links-card" aria-labelledby="sec-article-related">
+    <h2 class="section-title" id="sec-article-related">🔗 延伸閱讀與即時排行榜</h2>
+    <div class="article-link-grid">
+      <a class="article-link-card" href="/ranking/taipei.html">
+        <span class="article-link-tag">即時榜單</span>
+        <strong>🏆 某縣市 4.5 星以上餐廳前 10 名</strong>
+        <span class="article-link-meta">同步查詢同縣市所有上榜高分店家與必點菜色</span>
+      </a>
+      <a class="article-link-card" href="/articles/taichung-top10.html">
+        <span class="article-link-tag">週更文章（範例連結）</span>
+        <strong>📖 下一篇：台中高分餐廳實吃散步路線</strong>
+        <span class="article-link-meta">互相內連其他縣市週更文章，強化主題叢集探索</span>
+      </a>
+      <a class="article-link-card" href="/ranking/">
+        <span class="article-link-tag">全站總覽</span>
+        <strong>🗺️ 台灣 17 縣市餐廳排行榜總表</strong>
+        <span class="article-link-meta">依縣市快速切換比較全台實吃高分名單</span>
+      </a>
+    </div>
+  </section>
+  <!-- SLOT:ARTICLE_RELATED_END -->
 
   <section class="back-box" aria-label="延伸閱讀與返回">
     <div>
@@ -124,7 +317,7 @@
       <p>查看完整前 10 名排行榜，或回到互動地圖探索附近店家。</p>
     </div>
     <div class="action-row">
-      <a class="btn-primary" href="county.html">🏆 看某縣市排行榜</a>
+      <a class="btn-primary" href="/ranking/taipei.html">🏆 看某縣市即時排行榜</a>
       <a class="btn-secondary" href="/">🗺️ 返回美食地圖</a>
     </div>
   </section>
@@ -145,10 +338,11 @@
       </div>
     </div>
     <!-- SLOT:FOOTER_CTA_END -->
+    <!-- 週更文章集中目錄 /articles/ 上線後，可於此補入 /articles/ 連結 -->
     <div class="footer-links">
       <a href="/">美食地圖首頁</a>
-      <a href="county.html">某縣市排行榜</a>
-      <a href="shop.html">單店評分樣板</a>
+      <a href="/ranking/">各縣市排行榜</a>
+      <a href="/templates/shop.html">單店評分樣板</a>
     </div>
   </div>
 </footer>
