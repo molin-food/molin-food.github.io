@@ -9,34 +9,46 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MNK5Z192BJ';
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    window.gtag = function(){dataLayer.push(arguments);};
     gtag('js', new Date());
     gtag('config', 'G-MNK5Z192BJ');
   }
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1917" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
 <title>阿川紅燒土魠魚焿｜台南旅行美食食評 ★3.5｜美食地圖</title>
 <meta name="description" content="阿川紅燒土魠魚焿，台南的旅行美食，個人評分 3.5 星。">
 <link rel="canonical" href="https://molin-food.github.io/shop/shop-319f72ef.html">
+<!-- SLOT:JSON_LD_START -->
+<!-- seo_build.py 可於此插槽輸出靜態 JSON-LD（BreadcrumbList + Restaurant + 個人 Review，含 geo/address）；未替換前由 seo-ld.js 依 DOM 即時補齊 -->
+<script defer src="/templates/seo-ld.js"></script>
+<!-- SLOT:JSON_LD_END -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="美食地圖">
 <meta property="og:title" content="阿川紅燒土魠魚焿｜台南旅行美食食評 ★3.5｜美食地圖">
 <meta property="og:description" content="阿川紅燒土魠魚焿，台南的旅行美食，個人評分 3.5 星。">
 <meta property="og:url" content="https://molin-food.github.io/shop/shop-319f72ef.html">
 <meta property="og:locale" content="zh_TW">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/templates/pages.css">
+<script defer src="/analytics.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main-content">跳至主要內容</a>
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand-link" href="/">🍽️ 美食地圖</a>
-    <a class="header-back" href="/">← 返回地圖</a>
+    <nav class="header-nav" aria-label="主導覽">
+      <a class="header-nav-link" href="/ranking/">🏆 排行榜</a>
+      <a class="header-back" href="/">← 返回地圖</a>
+    </nav>
   </div>
 </header>
 
-<main class="page">
+<main class="page" id="main-content">
   <nav class="breadcrumb" aria-label="麵包屑導覽">
     <a href="/">首頁</a>
     <span aria-hidden="true">›</span>
@@ -80,6 +92,10 @@
     </div>
   <!-- SLOT:SHOP_RELATED_END -->
   </section>
+
+  <!-- SLOT:SHOP_ARTICLES_START -->
+  <!-- 週更文章反向內連插槽：若有 /articles/*.html 提及本店 /shop/shop-xxxxxxxx.html，由 seo_build.py 填入「收錄這家店的美食攻略」區塊；無則留空 -->
+  <!-- SLOT:SHOP_ARTICLES_END -->
 </main>
 
 <footer class="site-footer">
