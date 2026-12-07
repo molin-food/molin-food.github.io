@@ -171,7 +171,8 @@
         placeName = cleanPlaceName((document.querySelector("h1") || {}).textContent || a.textContent || "");
       }
 
-      track("google_maps_click", {
+      // GA4 保留 google_ 前綴，故使用 maps_outbound_click
+      track("maps_outbound_click", {
         aida_stage: "action",
         place_name: clip(placeName, 80),
         place_type: placeType,
