@@ -34,6 +34,13 @@
   const PF_LIKES = ["拉麵", "燒肉", "壽司", "鰻魚", "海鮮", "蕎麥麵", "烏龍麵", "牛排", "火鍋", "咖啡", "抹茶", "甜點"];
   const PF_PREFS = [["nature", "自然風景"], ["heritage", "建築古蹟"], ["fun", "娛樂玩樂"], ["museum", "博物館藝文"], ["market", "市場小吃"], ["view", "觀景夜景"]];
   const LV_TXT = ["0 不排", "1 很少", "2 少一點", "3 一般", "4 多一點", "5 只排"];
+  const MODE_LABELS = { all: "全部", food: "美食", diary: "旅遊日記", planner: "搜尋助手", pure: "純賞地圖" };
+  const ASSISTANT_LABELS = { plan: "排行程", spots: "景點推薦", food: "美食推薦" };
+  function gaTrack(name, params) {
+    if (window.MolinGA && typeof window.MolinGA.track === "function") {
+      window.MolinGA.track(name, params);
+    }
+  }
 
   const state = {
     dataLoaded: false,
@@ -888,7 +895,7 @@
       `;
       el.addEventListener("click", ev => {
         ev.stopPropagation();
-        selectRegion(rg.id);
+        selectRegion(rg.id, { source: "globe_medallion" });
       });
       const marker = new maplibregl.Marker({ element: el, anchor: "center" })
         .setLngLat(rg.medallionLngLat)
@@ -1249,7 +1256,7 @@
     `).join("");
 
     dock.querySelectorAll(".portal-btn").forEach(btn => {
-      btn.addEventListener("click", () => selectRegion(btn.dataset.region));
+      btn.addEventListener("click", () => selectRegion(btn.dataset.region, { source: "portal_dock" }));
     });
   }
 
@@ -1269,8 +1276,18 @@
 
   function selectRegion(regionId, options) {
     const rg = REGION_BY_ID[regionId] || REGION_BY_ID.global;
+    const prevRegion = state.region;
+    const curMode = state.mode;
     stopSpin();
     state.region = rg.id;
+    gaTrack("globe_portal_click", {
+      aida_stage: "interest",
+      region_id: rg.id,
+      region_name: rg.name,
+      from_region: prevRegion,
+      portal_source: (options && options.source) || "unknown",
+      current_mode: curMode
+    });
     state.activeSubFilter = null;
     state.selectedShopId = null;
     state.selectedSpotId = null;
@@ -1411,9 +1428,20 @@
     if (openEl) openEl.scrollIntoView({ block: "start" });
   }
 
-  function setMode(mode) {
+  function setMode(mode, source) {
+    const prevMode = state.mode;
     stopSpin();
     clearBackBar();
+    if (mode !== prevMode) {
+      gaTrack("globe_mode_switch", {
+        aida_stage: "interest",
+        from_mode: prevMode,
+        to_mode: mode,
+        mode_label: MODE_LABELS[mode] || mode,
+        region: state.region,
+        trigger_source: source || "unknown"
+      });
+    }
     if (mode === "pure") {
       state.prevMode = state.mode === "pure" ? "all" : state.mode;
       state.mode = "pure";
@@ -1545,10 +1573,10 @@
       ${regionCards}
     `;
 
-    body.querySelector("#btn-go-sa")?.addEventListener("click", () => selectRegion("south-america"));
-    body.querySelector("#btn-go-planner")?.addEventListener("click", () => setMode("planner"));
+    body.querySelector("#btn-go-sa")?.addEventListener("click", () => selectRegion("south-america", { source: "global_cta" }));
+    body.querySelector("#btn-go-planner")?.addEventListener("click", () => setMode("planner", "global_cta"));
     body.querySelectorAll("[data-jump-region]").forEach(el => {
-      el.addEventListener("click", () => selectRegion(el.dataset.jumpRegion));
+      el.addEventListener("click", () => selectRegion(el.dataset.jumpRegion, { source: "region_card" }));
     });
   }
 
@@ -1681,8 +1709,8 @@
     body.querySelector("#btn-launch-featured")?.addEventListener("click", () => {
       if (featuredTrip) openTrip(featuredTrip, featuredTrip.days && featuredTrip.days.length ? featuredTrip.days[0].n : -1);
     });
-    body.querySelector("#btn-more-diary")?.addEventListener("click", () => setMode("diary"));
-    body.querySelector("#btn-more-food")?.addEventListener("click", () => setMode("food"));
+    body.querySelector("#btn-more-diary")?.addEventListener("click", () => setMode("diary", "region_more"));
+    body.querySelector("#btn-more-food")?.addEventListener("click", () => setMode("food", "region_more"));
     body.querySelectorAll("[data-open-trip]").forEach(el => {
       el.addEventListener("click", () => {
         const trip = DB.trips.find(t => t.id === el.dataset.openTrip);
@@ -1995,7 +2023,7 @@
 
     renderFoodResultsOnly(rg);
 
-    body.querySelectorAll("[data-food-region]").forEach(b => b.addEventListener("click", () => selectRegion(b.dataset.foodRegion)));
+    body.querySelectorAll("[data-food-region]").forEach(b => b.addEventListener("click", () => selectRegion(b.dataset.foodRegion, { source: "food_step1" })));
     bindExplorerStep2Events(body, rg);
 
     const inp = body.querySelector("#food-search-inp");
@@ -2609,7 +2637,15 @@
     // 綁定分頁切換與表單事件
     body.querySelectorAll(".psub [data-ps]").forEach(b => b.addEventListener("click", () => {
       syncPlannerFormFromDom();
-      state.assistantPage = b.dataset.ps;
+      const nextPg = b.dataset.ps;
+      if (nextPg !== state.assistantPage) {
+        gaTrack("assistant_tab_switch", {
+          aida_stage: "interest",
+          assistant_mode: nextPg,
+          assistant_label: ASSISTANT_LABELS[nextPg] || nextPg
+        });
+      }
+      state.assistantPage = nextPg;
       if (!state.assistantResults[state.assistantPage]) state.assistantFormCollapsed = false;
       clearRoute();
       clearTimeline();
@@ -2688,10 +2724,10 @@
         pace: ex.pace || "", stars: ex.stars || "3.5", budget: ex.budget || "0",
         night: ex.night !== false, prefLv: {}, likes: [], note: ""
       });
-      executeAssistantRun();
+      executeAssistantRun("example", ex.label);
     }));
 
-    body.querySelector("#pgo")?.addEventListener("click", () => { syncPlannerFormFromDom(); executeAssistantRun(); });
+    body.querySelector("#pgo")?.addEventListener("click", () => { syncPlannerFormFromDom(); executeAssistantRun("submit"); });
     body.querySelector("#pclear")?.addEventListener("click", () => {
       state.assistantForm = { step: 1, groups: [], cities: [], start: "", end: "", days: "", people: 2, who: "", pace: "", themes: [], prefLv: {}, night: true, breakfast: false, late: false, dessert: "", hotel: "", stars: "3.5", budget: "0", likes: [], avoid: "", note: "" };
       state.assistantResults[pg] = null;
@@ -2709,7 +2745,7 @@
     }
   }
 
-  function executeAssistantRun() {
+  function executeAssistantRun(source, exampleLabel) {
     const P = window.Planner;
     if (!P) return;
     const pg = state.assistantPage;
@@ -2724,6 +2760,24 @@
       showToast(res.text);
       return;
     }
+
+    const reqObj = res.intent === "plan" ? (res.plan && res.plan.req) : res.req;
+    const cities = (reqObj && reqObj.cities && reqObj.cities.length) ? reqObj.cities : rawReq.cities;
+    const dest = cities && cities.length ? cities.join("、") : (rawReq.note ? "(free_text)" : "(unspecified)");
+    const resCount = res.intent === "plan" ? ((res.plan && res.plan.days) ? res.plan.days.length : 0)
+      : res.intent === "spots" ? ((res.spots || []).length)
+      : res.intent === "shops" ? (res.total != null ? res.total : (res.shops || []).length)
+      : 0;
+    gaTrack("assistant_use", {
+      aida_stage: "action",
+      assistant_mode: pg,
+      assistant_label: ASSISTANT_LABELS[pg] || pg,
+      trigger_source: source || "submit",
+      example_label: exampleLabel || undefined,
+      destination: dest,
+      result_count: resCount,
+      has_results: resCount > 0
+    });
 
     state.assistantResults[pg] = res;
     state.assistantFormCollapsed = true;
@@ -2983,6 +3037,11 @@
     body.querySelector("#btn-copy-plan")?.addEventListener("click", async () => {
       const res = state.assistantResults.plan;
       if (!res) return;
+      gaTrack("assistant_copy_plan", {
+        aida_stage: "action",
+        assistant_mode: "plan",
+        days: res.plan && res.plan.days ? res.plan.days.length : 0
+      });
       try {
         await navigator.clipboard.writeText(window.Planner.toText(res.plan));
         const b = body.querySelector("#btn-copy-plan");
@@ -3097,10 +3156,10 @@
   }
 
   function bindGlobalControls() {
-    document.getElementById("seal-home-btn")?.addEventListener("click", () => selectRegion("global"));
-    document.getElementById("restore-ui-btn")?.addEventListener("click", () => setMode(state.prevMode || "all"));
+    document.getElementById("seal-home-btn")?.addEventListener("click", () => selectRegion("global", { source: "home_seal" }));
+    document.getElementById("restore-ui-btn")?.addEventListener("click", () => setMode(state.prevMode || "all", "restore_ui"));
 
-    document.querySelectorAll(".mode-btn[data-mode]").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
+    document.querySelectorAll(".mode-btn[data-mode]").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode, "topbar")));
 
     document.getElementById("tour-play")?.addEventListener("click", () => { if (state.tourPlaying) pauseTour(); else startTour(); });
     document.getElementById("tour-prev")?.addEventListener("click", () => { pauseTour(); tourGoTo((state.tourIdx < 0 ? 0 : state.tourIdx) - 1); });
