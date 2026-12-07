@@ -451,8 +451,9 @@ if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) document.write
 // 照片：photos.js（_tools/photo_match.py 產生）→ 店家卡片、地圖小卡、日記景點／餐點的縮圖；點了放大，可左右切換（手機可滑）
 window.PhotoUI = (function () {
   var GAL = {};
-  // 後台模式（打叉刪照片）：只在本機（localhost／127.0.0.1）而且網址有 ?admin=1 才開；朋友看的網站不會載入 admin.js
-  var ADMIN = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && /[?&]admin=1(&|$)/.test(location.search);
+  // 後台模式（打叉刪照片）：網址有 ?admin=1 才載入 admin.js（2026-12-06 起正式網站也可以，方便手機用）。
+  // 後台只把「要刪哪些」記在這台瀏覽器、產生文字貼給 Claude 套用，不會直接改網站；一般網址不會載入
+  var ADMIN = /[?&]admin=1(&|$)/.test(location.search);
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];

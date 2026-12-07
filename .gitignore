@@ -26,9 +26,6 @@ photos/
 photos_web/
 photos.js
 
-# 後台模式（打叉刪照片，只在本機 ?admin=1 用）
-admin.js
-
 # 測試的暫存結果
 tests/last_result.json
 
@@ -41,3 +38,6 @@ Thumbs.db
 
 # 根目錄的 md 都是私人草稿或交接文件（行銷草稿、檢查報告…），不上傳
 /*.md
+
+# SEO 靜態頁本機輸出（發布前不要上傳）
+/_seo_out/
