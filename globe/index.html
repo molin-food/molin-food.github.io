@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google Analytics 4（只在正式網址記錄，本機預覽不算） -->
+<script>
+  if (location.hostname === 'molin-food.github.io') {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MNK5Z192BJ';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MNK5Z192BJ');
+  }
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>美食地圖｜墨林的 3D 世界美食與旅遊導覽</title>
+<meta name="description" content="墨林的 3D 互動地球儀美食地圖與世界旅遊日記：收錄超過 3,600 家日本、台灣、歐美餐廳實吃評分、詳細遊記路線、三合一旅遊搜尋助手與 2027 南美五國大滿貫行程導覽。">
+<link rel="canonical" href="https://molin-food.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="美食地圖｜墨林的 3D 世界美食與旅遊導覽">
+<meta property="og:description" content="轉動 3D 地球儀，切換各國文化畫冊質感底圖！整合美食食評、旅遊日記時間軸與智慧搜尋行程助手。">
+<meta property="og:url" content="https://molin-food.github.io/globe/">
+<meta property="og:image" content="https://molin-food.github.io/assets/mumu/mumu_01_front_sticker_256.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="../assets/mumu/mumu_01_front_sticker_256.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@5.8.0/dist/maplibre-gl.css" rel="stylesheet">
+<link rel="stylesheet" href="../atlas/styles.css">
+</head>
+<body data-theme="parchment">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- 全螢幕 3D 地球儀與向量地圖畫布 -->
+  <div id="map-stage">
+    <div id="map"></div>
+  </div>
+
+  <!-- 頂端探險標題列與模式切換膠囊 -->
+  <header class="topbar gilded-box">
+    <div class="brand-wrap">
+      <button id="seal-home-btn" class="seal-badge" type="button" title="回到全球 3D 地球儀" aria-label="回到全球 3D 地球儀">🧭</button>
+      <div class="brand-text">
+        <div class="brand-title-row">
+          <h1 id="brand-title" class="brand-title">墨林的美食與世界導覽圖鑑</h1>
+          <span id="theme-badge" class="theme-pill">🗺️ 復古羊皮紙</span>
+        </div>
+        <p id="brand-subtitle" class="brand-sub">拖曳旋轉 3D 地球儀，點擊任一洲域或下方傳送門立即放大導覽</p>
+      </div>
+    </div>
+
+    <nav class="mode-pills" aria-label="切換瀏覽模式">
+      <button class="mode-btn active" type="button" data-mode="all">✨ 全部</button>
+      <button class="mode-btn" type="button" data-mode="food">🍜 美食</button>
+      <button class="mode-btn" type="button" data-mode="diary">🧳 旅遊日記</button>
+      <button class="mode-btn" type="button" data-mode="planner">🧭 搜尋助手</button>
+      <button class="mode-btn" type="button" data-mode="pure">👁️ 純賞地圖</button>
+      <a class="mode-btn" href="../" title="回到平面版美食地圖主站" style="text-decoration:none;">🗺️ 平面主站</a>
+    </nav>
+  </header>
+
+  <!-- 旅程／行程天數時間軸 -->
+  <div id="timeline-strip" class="timeline-strip gilded-box" aria-label="行程時間軸"></div>
+
+  <!-- 浮動導覽側邊欄（手機自動切換為 Bottom Sheet） -->
+  <aside id="side-panel" class="side-panel gilded-box">
+    <div id="sheet-toggle" class="sheet-handle-bar" title="展開或收合面板">
+      <span class="sheet-pill"></span>
+    </div>
+    <div class="panel-header">
+      <h2 id="panel-heading" class="panel-heading">🌍 世界美食導覽</h2>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span id="panel-count" class="panel-count"></span>
+        <button id="sheet-collapse-btn" class="btn-secondary" type="button" style="display:none;padding:3px 9px;font-size:11px;">收合</button>
+      </div>
+    </div>
+
+    <nav class="rank-bar" aria-label="各縣市排行榜">
+      <details class="rank-nav">
+        <summary class="rank-summary">
+          <span class="rank-summary-title">🏆 排行榜<small>各縣市 4.5★ 餐廳</small></span>
+          <span class="rank-arrow" aria-hidden="true">▾</span>
+        </summary>
+        <div class="rank-links" id="county-links">
+          <!-- SLOT:RANKING_NAV_START -->
+          <a href="../ranking/taipei.html">台北市</a>
+          <a href="../ranking/new-taipei.html">新北市</a>
+          <a href="../ranking/keelung.html">基隆</a>
+          <a href="../ranking/taoyuan.html">桃園</a>
+          <a href="../ranking/hsinchu.html">新竹</a>
+          <a href="../ranking/miaoli.html">苗栗</a>
+          <a href="../ranking/taichung.html">台中</a>
+          <a href="../ranking/changhua.html">彰化</a>
+          <a href="../ranking/nantou.html">南投</a>
+          <a href="../ranking/yunlin.html">雲林</a>
+          <a href="../ranking/chiayi.html">嘉義</a>
+          <a href="../ranking/tainan.html">台南</a>
+          <a href="../ranking/kaohsiung.html">高雄</a>
+          <a href="../ranking/yilan.html">宜蘭</a>
+          <a href="../ranking/hualien.html">花蓮</a>
+          <a href="../ranking/taitung.html">台東</a>
+          <a href="../ranking/kinmen.html">金門</a>
+          <a href="../ranking/">全部縣市 →</a>
+          <!-- SLOT:RANKING_NAV_END -->
+        </div>
+      </details>
+    </nav>
+
+    <div id="panel-body" class="panel-body"></div>
+
+    <!-- SLOT:FOOTER_CTA_START -->
+    <!-- SLOT:FOOTER_CTA_END -->
+  </aside>
+
+  <!-- 自動導覽播放列 -->
+  <div id="tour-bar" class="tour-bar gilded-box" aria-label="自動導覽控制">
+    <button id="tour-prev" class="btn-secondary" type="button" title="上一站" style="padding:4px 9px;">◀</button>
+    <button id="tour-play" class="btn-primary" type="button" style="padding:5px 12px;font-size:12px;">▶ 自動導覽</button>
+    <button id="tour-next" class="btn-secondary" type="button" title="下一站" style="padding:4px 9px;">▶</button>
+    <button id="tour-speed" class="btn-secondary" type="button" title="播放速度" style="padding:4px 8px;">1x</button>
+    <div class="tour-progress-wrap"><div id="tour-progress-fill" class="tour-progress-fill"></div></div>
+    <span id="tour-counter" style="font-size:11.5px;font-weight:700;white-space:nowrap;">0 / 0</span>
+  </div>
+
+  <!-- 底部快速傳送門 -->
+  <nav id="portal-dock" class="portal-dock gilded-box" aria-label="快速傳送門"></nav>
+
+  <!-- 純賞地圖模式恢復鈕 -->
+  <button id="restore-ui-btn" class="btn-primary" type="button">📖 顯示導覽面板</button>
+
+  <!-- 從搜尋助手／遊記跳看食評後的返回列 -->
+  <button id="back-bar" class="backbar" type="button">← 回到搜尋助手</button>
+
+  <!-- 照片放大燈箱（完整相容 admin.js ?admin=1 後台刪照） -->
+  <div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="照片">
+    <button type="button" class="lb-x" aria-label="關閉">×</button>
+    <button type="button" class="lb-prev" aria-label="上一張">‹</button>
+    <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <button type="button" class="lb-next" aria-label="下一張">›</button>
+  </div>
+
+  <!-- 輕量提示 Toast -->
+  <div id="atlas-toast" class="atlas-toast" role="status" aria-live="polite"></div>
+
+  <!-- 地圖引擎與主題畫冊主程式（defer 立即啟動 3D 地球，資料庫於背景非同步載入） -->
+  <script>window.ATLAS_BASE = "../";</script>
+  <script defer src="https://unpkg.com/maplibre-gl@5.8.0/dist/maplibre-gl.js"></script>
+  <script defer src="../atlas/themes.js"></script>
+  <script defer src="../atlas/app.js"></script>
+</body>
+</html>
