@@ -306,6 +306,40 @@
     .cta-text { font-size: .86rem; color: var(--ink); }
     .cta-btn { width: 100%; min-height: 44px; font-size: .9rem; }
   }
+  .rank-bar { flex: none; padding: 0 20px 10px; }
+  .rank-nav {
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--panel); overflow: hidden;
+  }
+  .rank-summary {
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    min-height: 40px; padding: 8px 12px; cursor: pointer; user-select: none;
+    font-size: .9rem; font-weight: 700; color: var(--ink);
+  }
+  .rank-summary::-webkit-details-marker { display: none; }
+  .rank-summary:hover { background: var(--accent-soft); }
+  .rank-summary-title { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .rank-summary-title small { font-size: .78rem; font-weight: 400; color: var(--muted); }
+  .rank-arrow { flex: none; color: var(--accent); font-size: .9rem; transition: transform .15s; }
+  .rank-nav[open] .rank-arrow { transform: rotate(180deg); }
+  .rank-links {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px 12px;
+    border-top: 1px dashed var(--line); max-height: 180px; overflow-y: auto;
+    font-size: .82rem; color: var(--muted);
+  }
+  .rank-links a {
+    display: inline-flex; align-items: center; padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font-size: .82rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .rank-links a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  @media (max-width: 820px) {
+    .rank-links { max-height: none; overflow: visible; }
+  }
+  @media (max-width: 540px) {
+    .rank-summary { min-height: 44px; padding: 10px 12px; }
+  }
 </style>
 </head>
 <body>
@@ -320,6 +354,19 @@
       </div>
       <p id="count"></p>
     </header>
+    <!-- SLOT:RANKING_NAV_START -->
+    <nav class="rank-bar" aria-label="各縣市排行榜">
+      <details class="rank-nav">
+        <summary class="rank-summary">
+          <span class="rank-summary-title">🏆 排行榜<small>各縣市 4.5★ 餐廳</small></span>
+          <span class="rank-arrow" aria-hidden="true">▾</span>
+        </summary>
+        <div class="rank-links" id="county-links">
+          {{COUNTY_LINKS}}
+        </div>
+      </details>
+    </nav>
+    <!-- SLOT:RANKING_NAV_END -->
     <div class="controls">
       <input class="search" id="search" type="search" placeholder="搜尋店名、品項或評論…" aria-label="搜尋">
       <div class="chips" id="chips" role="group" aria-label="料理大類"></div>
