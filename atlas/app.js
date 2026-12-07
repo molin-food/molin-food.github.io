@@ -1526,11 +1526,20 @@
   /* ==========================================================================
    * 視圖 A1/A2：全球總覽 & 區域整合視角
    * ========================================================================== */
+  function storyCtaHtml(rg) {
+    if (!rg || !rg.storyUrl) return "";
+    return `<a class="btn-primary" href="${esc(rg.storyUrl)}" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-bottom:10px;text-decoration:none;background:linear-gradient(135deg,#c04d29,#963719);color:#fffdf8;">${esc(rg.storyLabel || `🗺️ 開啟${rg.name}手繪互動地圖 ↗`)}</a>`;
+  }
+
   function renderGlobalAllView(body, st) {
     const mumu = MUMU_STICKERS.front;
+    const storyLinksHtml = REGIONS.filter(r => r.storyUrl).map(storyCtaHtml).join("");
     const regionCards = REGIONS.filter(r => r.id !== "global").map(r => {
       const rs = DB.regionStats[r.id] || { restaurants: 0, spots: 0, richTrips: 0 };
       const mk = MUMU_STICKERS[r.mumu] || mumu;
+      const storyMiniHtml = r.storyUrl
+        ? `<div style="margin-top:4px;"><a href="${esc(r.storyUrl)}" class="theme-pill" style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;text-decoration:none;background:#c04d29;color:#fffdf8;border-color:transparent;">${esc(r.storyLabel || "🗺️ 手繪互動地圖 ↗")}</a></div>`
+        : "";
       return `
         <div class="atlas-card" data-jump-region="${esc(r.id)}">
           <div class="card-row" style="align-items:center;">
@@ -1541,6 +1550,7 @@
                 <span class="theme-pill" style="font-size:10.5px;">${esc(r.badge)}</span>
               </div>
               <div class="card-meta">${rs.restaurants} 家餐廳 · ${rs.spots} 個景點 · ${rs.richTrips} 篇遊記</div>
+              ${storyMiniHtml}
             </div>
           </div>
         </div>
@@ -1567,6 +1577,7 @@
         <button id="btn-go-sa" class="btn-primary" type="button" style="flex:1;">🌎 體驗南美 360° 預覽</button>
         <button id="btn-go-planner" class="btn-secondary" type="button">🧭 開啟搜尋助手</button>
       </div>
+      ${storyLinksHtml}
 
       <div class="section-label"><span>📍 點擊任一區域切換地圖風格</span></div>
       ${regionCards}
@@ -1575,7 +1586,10 @@
     body.querySelector("#btn-go-sa")?.addEventListener("click", () => selectRegion("south-america"));
     body.querySelector("#btn-go-planner")?.addEventListener("click", () => setMode("planner"));
     body.querySelectorAll("[data-jump-region]").forEach(el => {
-      el.addEventListener("click", () => selectRegion(el.dataset.jumpRegion));
+      el.addEventListener("click", ev => {
+        if (ev.target.closest("a")) return;
+        selectRegion(el.dataset.jumpRegion);
+      });
     });
   }
 
@@ -1690,7 +1704,7 @@
         <div class="stat-tile"><strong>${st.richTrips}</strong><span>完整遊記</span></div>
         <div class="stat-tile"><strong>${st.spots}</strong><span>足跡景點</span></div>
       </div>
-      ${rg.storyUrl ? `<a class="btn-secondary" href="${esc(rg.storyUrl)}" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-bottom:10px;text-decoration:none;">${esc(rg.storyLabel || "🗺️ 開啟大洲手繪互動地圖 ↗")}</a>` : ""}
+      ${storyCtaHtml(rg)}
       ${buildExplorerStep2Html(rg.id)}
       ${featuredTrip ? `<button id="btn-launch-featured" class="btn-primary" type="button" style="width:100%;margin-bottom:10px;">▶ 啟動《${esc(featuredTrip.title)}》路線導覽</button>` : ""}
       <div class="section-label">
@@ -2184,6 +2198,7 @@
 
     body.innerHTML = `
       ${loadingBannerHtml()}
+      ${storyCtaHtml(rg)}
       ${twChipsHtml}
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
         <span style="font-size:11.5px;color:var(--muted);">點擊任一旅程進入時間軸與路線導覽</span>
