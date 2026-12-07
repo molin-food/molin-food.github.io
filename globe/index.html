@@ -9,7 +9,7 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MNK5Z192BJ';
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    window.gtag = function(){dataLayer.push(arguments);};
     gtag('js', new Date());
     gtag('config', 'G-MNK5Z192BJ');
   }
@@ -154,6 +154,7 @@
   <!-- 地圖引擎與主題畫冊主程式（defer 立即啟動 3D 地球，資料庫於背景非同步載入） -->
   <script>window.ATLAS_BASE = "../";</script>
   <script defer src="https://unpkg.com/maplibre-gl@5.8.0/dist/maplibre-gl.js"></script>
+  <script defer src="../analytics.js"></script>
   <script defer src="../atlas/themes.js"></script>
   <script defer src="../atlas/app.js"></script>
 </body>

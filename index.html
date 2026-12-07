@@ -9,7 +9,7 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MNK5Z192BJ';
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    window.gtag = function(){dataLayer.push(arguments);};
     gtag('js', new Date());
     gtag('config', 'G-MNK5Z192BJ');
   }
@@ -469,6 +469,7 @@ if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]public
 if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) document.write('<script src="photos.js"><\/script>');
 </script>
 <script>if (!window.PHOTOS) document.write('<script src="photos.public.js"><\/script>');</script>
+<script src="analytics.js"></script>
 <script>
 // 照片：photos.js（_tools/photo_match.py 產生）→ 店家卡片、地圖小卡、日記景點／餐點的縮圖；點了放大，可左右切換（手機可滑）
 window.PhotoUI = (function () {
@@ -570,6 +571,10 @@ window.PhotoUI = (function () {
 (function () {
   var CATS = window.CATEGORIES || {};
   var GROUP_EMOJI = window.GROUP_EMOJI || {};
+  var ASSISTANT_LABELS = { plan: "排行程", spots: "景點推薦", food: "美食推薦" };
+  function gaTrack(name, params) {
+    if (window.MolinGA && typeof window.MolinGA.track === "function") window.MolinGA.track(name, params);
+  }
   var PAGE = 60;
   var DATA = (window.RESTAURANTS || []).slice().sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
   var state = { group: "全部", cat: "全部", area: "全部", q: "", openId: null, limit: PAGE };
@@ -1155,7 +1160,15 @@ window.PhotoUI = (function () {
       var g = e.target.closest("[data-go]"); if (!g) return;
       e.preventDefault(); goStep(+g.getAttribute("data-go"));
     });
-    document.querySelector(".psub").addEventListener("click", function (e) { var b = e.target.closest("[data-ps]"); if (b) setPage(b.getAttribute("data-ps")); });
+    document.querySelector(".psub").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ps]");
+      if (!b) return;
+      var nextPg = b.getAttribute("data-ps");
+      if (nextPg !== planState.page) {
+        gaTrack("assistant_tab_switch", { aida_stage: "interest", assistant_mode: nextPg, assistant_label: ASSISTANT_LABELS[nextPg] || nextPg });
+      }
+      setPage(nextPg);
+    });
     document.getElementById("pf-cities").addEventListener("click", function () { setTimeout(destSummary, 0); });
     document.getElementById("pf-who").innerHTML = chipsHtml(PF_WHO); document.getElementById("pf-pace").innerHTML = chipsHtml(PF_PACE);
     document.getElementById("pf-themes").innerHTML = chipsHtml(PF_THEMES); document.getElementById("pf-likes").innerHTML = chipsHtml(PF_LIKES);
@@ -1175,8 +1188,14 @@ window.PhotoUI = (function () {
       ["台南美食 2 天", { cities: ["台南"], days: 2, people: 4, who: "長輩", stars: 4, night: false }]];
     var ex = document.getElementById("pex");
     ex.innerHTML = '<span class="p-tag" style="align-self:center">範例：</span>' + EX.map(function (x, i) { return '<button class="chip" type="button" data-i="' + i + '">' + esc(x[0]) + "</button>"; }).join("");
-    ex.addEventListener("click", function (e) { var b = e.target.closest(".chip[data-i]"); if (b) { fillForm(EX[+b.getAttribute("data-i")][1]); goStep(3, true); runPlanner(); } });
-    document.getElementById("pgo").addEventListener("click", function () { runPlanner(); });
+    ex.addEventListener("click", function (e) {
+      var b = e.target.closest(".chip[data-i]");
+      if (b) {
+        var exItem = EX[+b.getAttribute("data-i")];
+        fillForm(exItem[1]); goStep(3, true); runPlanner("example", exItem[0]);
+      }
+    });
+    document.getElementById("pgo").addEventListener("click", function () { runPlanner("submit"); });
     document.getElementById("pclear").addEventListener("click", function () { fillForm({}); setChips("pf-groups", []); goStep(1); document.getElementById("pout").innerHTML = ""; planState.res = null; PAGE_OUT[planState.page] = null; drawPlanMarkers(false); });
     setPage("plan");
   }
@@ -1264,11 +1283,28 @@ window.PhotoUI = (function () {
     return nm + (it.rating ? " ★" + (it.est ? "約" : "") + it.rating.toFixed(1) : "") + (mx.length ? ' <span class="p-tag">（' + esc(mx.join("｜")) + "）</span>" : "") +
       (it.replaced ? ' <span class="p-rep">［原本的 ' + esc(it.replaced) + " 低於門檻，換成這家］</span>" : "");
   }
-  function runPlanner() {
+  function runPlanner(source, exampleLabel) {
     var f = formVals(), out = document.getElementById("pout"), pg = planState.page || "plan";
     if (!f.cities.length && !f.note && (pg !== "plan" || (!f.days && !f.start))) { out.innerHTML = '<p class="empty">請至少選一個目的地，或在補充說明寫一句話。</p>'; return; }
     var res = pg === "spots" ? window.Planner.searchSpotsForm(f) : pg === "food" ? window.Planner.searchShopsForm(f) : window.Planner.runForm(f);
     if (res.intent === "need") { out.innerHTML = '<p class="empty">' + esc(res.text) + "</p>"; return; }
+    var reqObj = res.intent === "plan" ? (res.plan && res.plan.req) : res.req;
+    var cities = (reqObj && reqObj.cities && reqObj.cities.length) ? reqObj.cities : f.cities;
+    var dest = cities && cities.length ? cities.join("、") : (f.note ? "(free_text)" : "(unspecified)");
+    var resCount = res.intent === "plan" ? ((res.plan && res.plan.days) ? res.plan.days.length : 0)
+      : res.intent === "spots" ? ((res.spots || []).length)
+      : res.intent === "shops" ? (res.total != null ? res.total : (res.shops || []).length)
+      : ((res.results && res.results.shops ? res.results.shops.length : 0) + (res.results && res.results.spots ? res.results.spots.length : 0));
+    gaTrack("assistant_use", {
+      aida_stage: "action",
+      assistant_mode: pg,
+      assistant_label: ASSISTANT_LABELS[pg] || pg,
+      trigger_source: source || "submit",
+      example_label: exampleLabel || undefined,
+      destination: dest,
+      result_count: resCount,
+      has_results: resCount > 0
+    });
     planState.res = res;
     if (res.intent === "plan") {
       var plan = res.plan, h = "";
@@ -1354,7 +1390,15 @@ window.PhotoUI = (function () {
   }
   document.getElementById("planner").addEventListener("click", function (e) {
     var c = e.target.closest(".p-copy");
-    if (c && planState.res) { try { navigator.clipboard.writeText(planState.res.text); c.textContent = "已複製"; } catch (x) { c.textContent = "請手動選取文字複製"; } return; }
+    if (c && planState.res) {
+      gaTrack("assistant_copy_plan", {
+        aida_stage: "action",
+        assistant_mode: "plan",
+        days: planState.res.plan && planState.res.plan.days ? planState.res.plan.days.length : 0
+      });
+      try { navigator.clipboard.writeText(planState.res.text); c.textContent = "已複製"; } catch (x) { c.textContent = "請手動選取文字複製"; }
+      return;
+    }
     var sp = e.target.closest(".p-spot");
     if (sp && sp.getAttribute("data-lat")) map.setView([+sp.getAttribute("data-lat"), +sp.getAttribute("data-lng")], Math.max(map.getZoom(), 14));
   });
@@ -1419,7 +1463,15 @@ window.PhotoUI = (function () {
   document.querySelector(".modes").addEventListener("click", function (e) {
     var b = e.target.closest(".mode"); if (!b) return;
     var m = b.getAttribute("data-mode"), g = b.getAttribute("data-group");
-    if (m !== mode || (m === "diary" && g !== dstate.group)) setMode(m, g);
+    if (m !== mode || (m === "diary" && g !== dstate.group)) {
+      gaTrack("main_mode_switch", {
+        aida_stage: "interest",
+        from_mode: mode === "diary" ? (dstate.group === "台灣" ? "diary_tw" : "diary_abroad") : mode,
+        to_mode: m === "diary" ? (g === "台灣" ? "diary_tw" : "diary_abroad") : m,
+        mode_label: (b.textContent || "").trim()
+      });
+      setMode(m, g);
+    }
   });
   document.getElementById("diary").addEventListener("click", function (e) {
     if (e.target.closest(".to-shop, .d-more")) return;   // 交給下面的 document 處理／讓 <details> 自己展開

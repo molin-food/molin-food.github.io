@@ -9,7 +9,7 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MNK5Z192BJ';
     document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    window.gtag = function(){dataLayer.push(arguments);};
     gtag('js', new Date());
     gtag('config', 'G-MNK5Z192BJ');
   }
@@ -28,6 +28,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/templates/pages.css">
+<script defer src="/analytics.js"></script>
 </head>
 <body>
 <header class="site-header">
