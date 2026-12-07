@@ -25,6 +25,9 @@ photos/
 # 上線用的 960 px 版（make_public_photos.py 產生），同樣只用清單 git add -f 加
 photos_web/
 photos.js
+# 完整版資料（含 3.5★ 以下的評語；build.py／build_diary.py 輸出）。上線的 data.js／diary.js 是 seo_build.py 產生的遮蔽版
+data.full.js
+diary.full.js
 
 # 測試的暫存結果
 tests/last_result.json
