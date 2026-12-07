@@ -91,13 +91,15 @@
       flag: "🇺🇸",
       theme: "north-america",
       badge: "🏙️ 現代都會摩登",
-      subtitle: "美西國家公園、美東都會、加拿大東岸公路之旅",
+      subtitle: "2023 美加東、2023 美西國家公園與 2025 美東都會三趟旅程導覽",
       center: [-98.5, 39.2],
       zoom: 3.15,
       pitch: 24,
       bearing: 0,
       mumu: "boss",
-      medallionLngLat: [-99.0, 40.5]
+      medallionLngLat: [-99.0, 40.5],
+      storyUrl: BASE + "atlas/north-america/",
+      storyLabel: "🗺️ 開啟北美手繪互動地圖 ↗"
     },
     {
       id: "south-america",

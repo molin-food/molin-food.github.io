@@ -1,0 +1,70 @@
+/* ============================================================================
+ * 北美洲主題皮膚：復古美國國家公園海報 × 經典美式公路地圖
+ * (atlas/north-america/theme.css)
+ * ============================================================================ */
+
+:root {
+  --story-bg: #efe4ce;
+  --story-card: #fbf6eb;
+  --story-tint: #f3e6cb;
+  --story-ink: #241910;
+  --story-ink-sub: #544230;
+  --story-ink-muted: #76624d;
+  --story-accent: #c04d29;
+  --story-accent-2: #24527a;
+  --story-forest: #2b6b4f;
+  --story-gold: #c89a46;
+  --story-gold-bright: #eab851;
+  --story-border: #cbb387;
+  --story-frame: #5a3b1f;
+  --story-font-serif: "Playfair Display", "Noto Serif TC", Georgia, serif;
+  --story-font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --trip-1: #24527a;
+  --trip-2: #c04d29;
+  --trip-3: #2b6b4f;
+}
+
+body {
+  background-color: var(--story-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 250, 236, 0.78), rgba(224, 203, 165, 0.45)),
+    repeating-linear-gradient(0deg, rgba(120, 88, 50, 0.025) 0px, rgba(120, 88, 50, 0.025) 1px, transparent 1px, transparent 4px);
+}
+
+.brand-seal {
+  background: linear-gradient(155deg, #24527a 0%, #193b59 55%, #c04d29 140%);
+  border: 2px solid #eed295;
+}
+
+.highway-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f4e6c7, #ebd4a4);
+  border: 1px solid #b58d42;
+  color: #5a3b1f;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.map-stage {
+  background: #88a6b2;
+  box-shadow: inset 0 0 24px rgba(34, 24, 15, 0.18);
+}
+
+.map-pin.city .pin-core {
+  font-family: "Cinzel", Georgia, serif;
+  letter-spacing: -0.2px;
+}
+
+.dual-visit-bar {
+  background: linear-gradient(135deg, #f7ecd4, #ebdcb8);
+  border: 1.5px solid #c89a46;
+}
+
+.mumu-mood-card {
+  border-color: #cca252;
+  background: linear-gradient(135deg, #fffdf7 0%, #f7ead0 100%);
+}

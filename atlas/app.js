@@ -435,6 +435,23 @@
     state.dataLoaded = true;
     indexAllData();
     renderMedallions();
+
+    const dl = state.pendingDeepLink;
+    state.pendingDeepLink = null;
+    if (dl && dl.shop) {
+      const targetShop = DB.shopById[dl.shop] || findShopByName(dl.shop);
+      if (targetShop) {
+        selectRestaurant(targetShop);
+        return;
+      }
+    } else if (dl && dl.trip) {
+      const targetTrip = DB.trips.find(t => t.id === dl.trip);
+      if (targetTrip) {
+        openTrip(targetTrip, targetTrip.days && targetTrip.days.length ? targetTrip.days[0].n : -1);
+        return;
+      }
+    }
+
     renderPanel();
     refreshMapData();
 
@@ -772,21 +789,22 @@
       return;
     }
     const styleData = await loadMapStyle();
-    const reg = REGION_BY_ID.global;
+    const reg = REGION_BY_ID[state.region] || REGION_BY_ID.global;
     try {
       map = new maplibregl.Map({
         container: "map",
         style: styleData,
-        center: isMobile() ? [115, 2] : reg.center,
-        zoom: isMobile() ? 1.12 : reg.zoom,
+        center: reg.id === "global" && isMobile() ? [115, 2] : reg.center,
+        zoom: reg.id === "global" && isMobile() ? 1.12 : reg.zoom,
         pitch: reg.pitch,
+        bearing: reg.bearing || 0,
         maxPitch: 64,
         maxTileCacheSize: 120,
         antialias: true
       });
       if (isMobile()) {
         map.once("style.load", () => {
-          map.setPadding({ top: 102, bottom: 260, left: 0, right: 0 });
+          map.setPadding(reg.id === "global" ? { top: 102, bottom: 260, left: 0, right: 0 } : getMapPadding());
         });
       }
     } catch (_) {
@@ -826,7 +844,16 @@
       CFG.applyMapTheme(map, REGION_BY_ID[state.region].theme);
       refreshMapData();
       renderMedallions();
-      startGentleSpin();
+      if (state.selectedShopId && DB.shopById[state.selectedShopId]) {
+        const s = DB.shopById[state.selectedShopId];
+        if (s._hasCoord) {
+          map.flyTo({ center: [s.lng, s.lat], zoom: 15.8, pitch: 46, bearing: 12, padding: getMapPadding(), duration: 950 });
+          const stars = s.rating ? `★${Number(s.rating).toFixed(1)}` : "";
+          showMumu(s.lng, s.lat, CFG.pickMumuForRestaurant(s, state.region), `${s.name} ${stars}`);
+        }
+      } else if (state.region === "global") {
+        startGentleSpin();
+      }
     });
   }
 
@@ -1663,6 +1690,7 @@
         <div class="stat-tile"><strong>${st.richTrips}</strong><span>完整遊記</span></div>
         <div class="stat-tile"><strong>${st.spots}</strong><span>足跡景點</span></div>
       </div>
+      ${rg.storyUrl ? `<a class="btn-secondary" href="${esc(rg.storyUrl)}" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-bottom:10px;text-decoration:none;">${esc(rg.storyLabel || "🗺️ 開啟大洲手繪互動地圖 ↗")}</a>` : ""}
       ${buildExplorerStep2Html(rg.id)}
       ${featuredTrip ? `<button id="btn-launch-featured" class="btn-primary" type="button" style="width:100%;margin-bottom:10px;">▶ 啟動《${esc(featuredTrip.title)}》路線導覽</button>` : ""}
       <div class="section-label">
@@ -3159,8 +3187,25 @@
     initSlotGuards();
     bindGlobalControls();
     initHoverCard();
+
+    try {
+      const qs = new URLSearchParams(location.search);
+      const qRegion = qs.get("region");
+      const qShop = qs.get("shop");
+      const qTrip = qs.get("trip");
+      if (qRegion && REGION_BY_ID[qRegion]) {
+        state.region = qRegion;
+        state.spinActive = qRegion === "global";
+        const step1Match = DEST_G.find(g => g.name === REGION_BY_ID[qRegion].name || (qRegion === "north-america" && g.name === "北美洲"));
+        if (step1Match) state.assistantForm.groups = [step1Match.name];
+      }
+      if (qShop || qTrip) {
+        state.pendingDeepLink = { shop: qShop || "", trip: qTrip || "" };
+      }
+    } catch (_) {}
+
     renderPortalDock();
-    applyThemeVisuals("global");
+    applyThemeVisuals(state.region);
     renderPanel();
     initMap();
     loadAllDataScripts();
