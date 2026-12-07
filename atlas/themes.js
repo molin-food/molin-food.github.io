@@ -7,23 +7,25 @@
 (function () {
   "use strict";
 
+  const BASE = typeof window.ATLAS_BASE === "string" ? window.ATLAS_BASE : "./";
+
   const MUMU_STICKERS = {
-    front:     { src: "./assets/mumu/mumu_01_front_sticker_256.png",     label: "探險家姆姆", quote: "準備出發囉！轉動地球找靈感～" },
-    lying:     { src: "./assets/mumu/mumu_02_lying_sticker_256.png",     label: "悠閒躺躺姆", quote: "慢旅步調最舒服，先躺平再逛！" },
-    hippo:     { src: "./assets/mumu/mumu_03_hippo_sticker_256.png",     label: "河馬探險姆", quote: "非洲大草原與野生動物我來了！" },
-    arab:      { src: "./assets/mumu/mumu_04_arab_sticker_256.png",      label: "沙漠旅人姆", quote: "荒漠與鹽沼陽光刺眼，記得防曬！" },
-    santa:     { src: "./assets/mumu/mumu_05_santa_sticker_256.png",     label: "冬日節慶姆", quote: "浪漫氣氛拉滿，逛街喝熱飲最適合！" },
-    darkface:  { src: "./assets/mumu/mumu_06_darkface_sticker_256.png",  label: "眼神死姆姆", quote: "這家口味跟我不太合拍…參考看看就好" },
-    battle:    { src: "./assets/mumu/mumu_07_battle_sticker_256.png",    label: "熱血出發姆", quote: "這趟挑戰行程太猛啦，全速前進！" },
-    arthur:    { src: "./assets/mumu/mumu_08_arthur_sticker_256.png",    label: "亞瑟騎士姆", quote: "穿梭歐洲古城與文藝復興殿堂！" },
-    ninja:     { src: "./assets/mumu/mumu_09_ninja_sticker_256.png",     label: "和風忍者姆", quote: "潛行日本巷弄與古剎神社中～" },
-    scarf:     { src: "./assets/mumu/mumu_10_scarf_sticker_256.png",     label: "圍巾保暖姆", quote: "高海拔／冷風警報，圍巾圍緊一點！" },
-    notbad:    { src: "./assets/mumu/mumu_11_notbad_sticker_256.png",    label: "覺得不錯姆", quote: "水準在線！這家可以收進口袋名單" },
-    verygood:  { src: "./assets/mumu/mumu_12_verygood_sticker_256.png",  label: "覺得很好姆", quote: "大推！這趟吃下來很滿意！" },
-    excellent: { src: "./assets/mumu/mumu_13_excellent_sticker_256.png", label: "覺得優秀姆", quote: "滿分級神店！一定要再回訪！" },
-    warrior:   { src: "./assets/mumu/mumu_14_warrior_sticker_256.png",   label: "安地斯戰士姆", quote: "翻山越嶺也要看這片世界級奇景！" },
-    peek:      { src: "./assets/mumu/mumu_15_peek_sticker_256.png",      label: "偷看探頭姆", quote: "巷口好像飄來熟悉的香味…" },
-    boss:      { src: "./assets/mumu/mumu_16_boss_sticker_256.png",      label: "墨鏡大爺姆", quote: "今天氣場全開，直接進場享受！" }
+    front:     { src: BASE + "assets/mumu/mumu_01_front_sticker_256.png",     label: "探險家姆姆", quote: "準備出發囉！轉動地球找靈感～" },
+    lying:     { src: BASE + "assets/mumu/mumu_02_lying_sticker_256.png",     label: "悠閒躺躺姆", quote: "慢旅步調最舒服，先躺平再逛！" },
+    hippo:     { src: BASE + "assets/mumu/mumu_03_hippo_sticker_256.png",     label: "河馬探險姆", quote: "非洲大草原與野生動物我來了！" },
+    arab:      { src: BASE + "assets/mumu/mumu_04_arab_sticker_256.png",      label: "沙漠旅人姆", quote: "荒漠與鹽沼陽光刺眼，記得防曬！" },
+    santa:     { src: BASE + "assets/mumu/mumu_05_santa_sticker_256.png",     label: "冬日節慶姆", quote: "浪漫氣氛拉滿，逛街喝熱飲最適合！" },
+    darkface:  { src: BASE + "assets/mumu/mumu_06_darkface_sticker_256.png",  label: "眼神死姆姆", quote: "這家口味跟我不太合拍…參考看看就好" },
+    battle:    { src: BASE + "assets/mumu/mumu_07_battle_sticker_256.png",    label: "熱血出發姆", quote: "這趟挑戰行程太猛啦，全速前進！" },
+    arthur:    { src: BASE + "assets/mumu/mumu_08_arthur_sticker_256.png",    label: "亞瑟騎士姆", quote: "穿梭歐洲古城與文藝復興殿堂！" },
+    ninja:     { src: BASE + "assets/mumu/mumu_09_ninja_sticker_256.png",     label: "和風忍者姆", quote: "潛行日本巷弄與古剎神社中～" },
+    scarf:     { src: BASE + "assets/mumu/mumu_10_scarf_sticker_256.png",     label: "圍巾保暖姆", quote: "高海拔／冷風警報，圍巾圍緊一點！" },
+    notbad:    { src: BASE + "assets/mumu/mumu_11_notbad_sticker_256.png",    label: "覺得不錯姆", quote: "水準在線！這家可以收進口袋名單" },
+    verygood:  { src: BASE + "assets/mumu/mumu_12_verygood_sticker_256.png",  label: "覺得很好姆", quote: "大推！這趟吃下來很滿意！" },
+    excellent: { src: BASE + "assets/mumu/mumu_13_excellent_sticker_256.png", label: "覺得優秀姆", quote: "滿分級神店！一定要再回訪！" },
+    warrior:   { src: BASE + "assets/mumu/mumu_14_warrior_sticker_256.png",   label: "安地斯戰士姆", quote: "翻山越嶺也要看這片世界級奇景！" },
+    peek:      { src: BASE + "assets/mumu/mumu_15_peek_sticker_256.png",      label: "偷看探頭姆", quote: "巷口好像飄來熟悉的香味…" },
+    boss:      { src: BASE + "assets/mumu/mumu_16_boss_sticker_256.png",      label: "墨鏡大爺姆", quote: "今天氣場全開，直接進場享受！" }
   };
 
   const REGIONS = [

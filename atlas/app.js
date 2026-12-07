@@ -9,6 +9,7 @@
   "use strict";
 
   const CFG = window.ATLAS_CONFIG || window.PROTO_CONFIG;
+  const BASE = typeof window.ATLAS_BASE === "string" ? window.ATLAS_BASE : "./";
   const REGIONS = CFG.REGIONS;
   const REGION_BY_ID = CFG.REGION_BY_ID;
   const MUMU_STICKERS = CFG.MUMU_STICKERS;
@@ -175,7 +176,7 @@
   function resolvePhoto(path) {
     if (!path) return "";
     if (/^(https?:)?\/\//i.test(path) || path.startsWith("./") || path.startsWith("../")) return path;
-    return "./" + path.replace(/^\/+/, "");
+    return BASE + path.replace(/^\/+/, "");
   }
 
   function isMobile() {
@@ -400,7 +401,7 @@
       return cur && lb && !lb.hidden ? { p: cur.list[idx], title: cur.title, i: idx, n: cur.list.length } : null;
     }
 
-    return { list, shop, strip, thumb, open, reg, item, current, admin: ADMIN_ENABLED };
+    return { list, shop, strip, thumb, open, reg, item, current, resolve: resolvePhoto, admin: ADMIN_ENABLED };
   })();
   window.PhotoUI = PhotoUI;
 
@@ -421,14 +422,14 @@
   async function loadAllDataScripts() {
     const core = ["data.js", "diary.js", "metro.js", "hours.js", "meal_overrides.js", "planner.js"];
     try {
-      await Promise.all(core.map(loadScript));
+      await Promise.all(core.map(f => loadScript(BASE + f)));
     } catch (_) {}
 
     if (IS_LOCAL) {
-      try { await loadScript("photos.js"); } catch (_) {}
+      try { await loadScript(BASE + "photos.js"); } catch (_) {}
     }
     if (!window.PHOTOS) {
-      try { await loadScript("photos.public.js"); } catch (_) {}
+      try { await loadScript(BASE + "photos.public.js"); } catch (_) {}
     }
 
     state.dataLoaded = true;
@@ -438,7 +439,20 @@
     refreshMapData();
 
     if (ADMIN_ENABLED) {
-      loadScript("admin.js").catch(() => {
+      loadScript(BASE + "admin.js").then(() => {
+        if (BASE !== "./") {
+          const ov = document.getElementById("adm-o");
+          if (ov) {
+            const fixAdminImgs = () => {
+              ov.querySelectorAll('img[src^="photos/"], img[src^="photos_web/"]').forEach(im => {
+                im.setAttribute("src", resolvePhoto(im.getAttribute("src")));
+              });
+            };
+            new MutationObserver(fixAdminImgs).observe(ov, { childList: true, subtree: true });
+            fixAdminImgs();
+          }
+        }
+      }).catch(() => {
         showToast("本分支尚未包含 admin.js（正式網站上傳後即可使用 ?admin=1 後台）");
       });
     }
@@ -3081,7 +3095,7 @@
     document.getElementById("seal-home-btn")?.addEventListener("click", () => selectRegion("global"));
     document.getElementById("restore-ui-btn")?.addEventListener("click", () => setMode(state.prevMode || "all"));
 
-    document.querySelectorAll(".mode-btn").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
+    document.querySelectorAll(".mode-btn[data-mode]").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
 
     document.getElementById("tour-play")?.addEventListener("click", () => { if (state.tourPlaying) pauseTour(); else startTour(); });
     document.getElementById("tour-prev")?.addEventListener("click", () => { pauseTour(); tourGoTo((state.tourIdx < 0 ? 0 : state.tourIdx) - 1); });
