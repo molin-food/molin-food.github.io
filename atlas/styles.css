@@ -621,7 +621,8 @@ body.pure-mode .tour-bar {
 /* ============================================================================
  * PR #4 頁尾社群與候補名單 CTA (SLOT:FOOTER_CTA)
  * ============================================================================ */
-.cta-footer {
+.cta-footer,
+.footer-cta {
   flex: none;
   padding: 7px 14px 9px;
   border-top: 1px solid var(--line);
@@ -631,14 +632,16 @@ body.pure-mode .tour-bar {
   gap: 5px;
 }
 
-.cta-row {
+.cta-row,
+.cta-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.cta-text {
+.cta-text,
+.cta-copy {
   margin: 0;
   font-size: 11px;
   color: var(--muted);
@@ -2159,7 +2162,8 @@ body.is-admin #adm {
 
   .side-panel.sheet-collapsed .panel-body,
   .side-panel.sheet-collapsed .rank-bar,
-  .side-panel.sheet-collapsed .cta-footer {
+  .side-panel.sheet-collapsed .cta-footer,
+  .side-panel.sheet-collapsed .footer-cta {
     display: none;
   }
 

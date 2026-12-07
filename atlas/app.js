@@ -1642,7 +1642,7 @@
             <div style="flex:1;min-width:0;">
               <div class="card-title"><span>${esc(r.name)}</span><span class="star-badge">${esc(shopStar(r))}</span></div>
               <div class="card-meta">${esc(r.category || groupOf(r))} ${r.cost ? "· " + esc(r.cost) : ""}</div>
-              <div class="card-snippet">${esc(r.summary || (r.info && r.info[0]) || "點擊查看食評與姆姆推薦")}</div>
+              <div class="card-snippet">${esc(r.low ? "3.5★ 以下不公開詳細評語" : (r.summary || (r.info && r.info[0]) || "點擊查看食評與姆姆推薦"))}</div>
             </div>
           </div>
         </div>
@@ -1842,10 +1842,14 @@
     const photoStrip = PhotoUI.strip("shop:" + r.id, photos, r.name);
     const notes = (r.info || []).map(n => `<p class="note">${esc(n)}</p>`).join("");
     let items = (r.visits || []).map(visitHtml).join("");
-    const sb = !items && !r.summary && r.sib ? DB.shopById[r.sib] : null;
-    if (sb) {
-      items = `<p class="note">這家分店沒有寫食評，以下是同品牌「${esc(sb.name)}」的食評：</p>` +
-        (sb.summary ? `<p class="line">${esc(sb.summary)}</p>` : "") + (sb.visits || []).map(visitHtml).join("");
+    if (r.low) {
+      items = `<p class="note">3.5★ 以下的店不公開詳細評語。</p>`;
+    } else {
+      const sb = !items && !r.summary && r.sib ? DB.shopById[r.sib] : null;
+      if (sb && !sb.low) {
+        items = `<p class="note">這家分店沒有寫食評，以下是同品牌「${esc(sb.name)}」的食評：</p>` +
+          (sb.summary ? `<p class="line">${esc(sb.summary)}</p>` : "") + (sb.visits || []).map(visitHtml).join("");
+      }
     }
     return `
       <div class="detail">
@@ -1900,7 +1904,7 @@
               <div class="card-meta">${meta}</div>
             </div>
           </div>
-          ${r.summary ? `<p class="card-snippet">${esc(r.summary)}</p>` : ""}
+          ${r.summary ? `<p class="card-snippet">${esc(r.summary)}</p>` : (r.low && !isOpen ? `<p class="card-snippet" style="opacity:.72">3.5★ 以下不公開詳細評語</p>` : "")}
           ${isOpen ? renderShopDetailInner(r) : ""}
         </article>
       `;
@@ -2328,6 +2332,7 @@
                     <span>${typeof b.rating === "number" ? `<b class="star-badge">★ ${b.rating.toFixed(1)}</b>` : ""}${b.price ? " · " + esc(b.price) : ""}</span>
                   </div>
                   ${(b.lines || []).map(l => `<p class="line">${flagHtml(l)}</p>`).join("")}
+                  ${b.low ? `<p class="line" style="opacity:.7">（3.5★ 以下不公開詳細評語）</p>` : ""}
                   ${sr ? PhotoUI.strip(`meal:${sr.id}:${d.date}`, dayPhotos, sr.name) : ""}
                   ${det}
                 </div>
@@ -3026,14 +3031,14 @@
           const t = typeof l === "string" ? l : (l && (l.text || l.name)) || "";
           if (t) txt.push(t);
         }));
-        const verdict = txt.find(t => /^總評/.test(t)) || r.summary || txt[0] || "";
+        const verdict = r.low ? "3.5★ 以下的店不公開詳細評語。" : (txt.find(t => /^總評/.test(t)) || r.summary || txt[0] || "");
         const hrs = formatHours(r.id, false);
         return `<h4>🍴 ${flagHtml(r.name)}</h4>` +
           `<div class="m">${esc([r.rating ? "★" + r.rating.toFixed(1) : "", r.category || groupOf(r), r.cost].filter(Boolean).join("｜"))}</div>` +
           `<div class="m">${esc(P.day)}・${esc(P.sec)}</div>` +
           (hrs ? `<div>🕒 ${esc(hrs)}</div>` : "") +
           (verdict ? `<div class="q">${esc(clip(verdict, 110))}</div>` : "") +
-          `<div class="hint">點一下看完整食評</div>`;
+          `<div class="hint">${r.low ? "點一下查看店家資訊" : "點一下看完整食評"}</div>`;
       }
       const sp = DB.spotById[el.getAttribute("data-sid")] || it;
       const hrs = formatHours(sp && sp.id, true);
