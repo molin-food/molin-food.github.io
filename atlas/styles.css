@@ -2061,9 +2061,9 @@ body.pure-mode #restore-ui-btn {
   right: 12px;
 }
 
-/* ?admin=1 後台工具浮動鈕避讓底部傳送門 */
+/* ?admin=1 後台工具浮動鈕避讓底部傳送門與地圖版權列 */
 body.is-admin #adm {
-  bottom: 72px !important;
+  bottom: 122px !important;
   right: 14px;
   left: auto !important;
 }
@@ -2237,6 +2237,11 @@ body.is-admin #adm {
 
   .maplibregl-ctrl-bottom-right {
     display: none;
+  }
+
+  body.is-admin #adm {
+    bottom: 64px !important;
+    right: 10px;
   }
 
   body.no-webgl #map-stage {
