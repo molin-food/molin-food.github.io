@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Allow: /templates/*.css
+Allow: /templates/*.js
+Disallow: /templates/*.html
 Disallow: /tests/
 
 Sitemap: https://molin-food.github.io/sitemap.xml
