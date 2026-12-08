@@ -250,7 +250,7 @@
   }
 
   function currentLandmarkScale() {
-    return Math.max(0.56, 1 / Math.pow(state.camera.scale, 0.45));
+    return Math.max(0.50, 1 / Math.pow(state.camera.scale, 0.50));
   }
 
   function landmarkMatchesStop(lm, stopId) {
@@ -289,6 +289,7 @@
   function renderLandmarks() {
     if (!landmarksLayer) return;
     const ns = "http://www.w3.org/2000/svg";
+    const xlinkNs = "http://www.w3.org/1999/xlink";
     landmarksLayer.innerHTML = "";
     landmarkElMap.clear();
 
@@ -305,7 +306,30 @@
       }
       const art = document.createElementNS(ns, "g");
       art.setAttribute("class", "landmark-art");
-      art.innerHTML = lm.svg || "";
+      if (lm.img) {
+        const w = lm.w || 96;
+        const h = lm.h || 72;
+        const img = document.createElementNS(ns, "image");
+        img.setAttribute("width", String(w));
+        img.setAttribute("height", String(h));
+        img.setAttribute("x", String((-w / 2).toFixed(1)));
+        img.setAttribute("y", String((-h / 2).toFixed(1)));
+        img.setAttribute("preserveAspectRatio", "xMidYMid meet");
+        img.setAttribute("href", lm.img);
+        img.setAttributeNS(xlinkNs, "xlink:href", lm.img);
+        art.appendChild(img);
+        if (lm.caption) {
+          const cap = document.createElementNS(ns, "text");
+          cap.setAttribute("class", "landmark-caption");
+          cap.setAttribute("x", "0");
+          cap.setAttribute("y", String((h / 2 + 12).toFixed(1)));
+          cap.setAttribute("text-anchor", "middle");
+          cap.textContent = lm.caption;
+          art.appendChild(cap);
+        }
+      } else {
+        art.innerHTML = lm.svg || "";
+      }
       g.appendChild(art);
 
       g.addEventListener("click", ev => {

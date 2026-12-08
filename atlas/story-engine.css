@@ -478,16 +478,36 @@ body.pure-mode .mobile-overview-bar {
 }
 
 .map-landmark .landmark-art {
-  filter: drop-shadow(0 2px 3px rgba(34, 24, 15, 0.32));
+  filter: drop-shadow(0 2px 4px rgba(42, 28, 14, 0.22));
   transition: transform 0.22s ease;
 }
 
+.landmark-caption {
+  font-family: "Playfair Display", "Noto Serif TC", Georgia, serif;
+  font-style: italic;
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: #2c1d0f;
+  paint-order: stroke;
+  stroke: rgba(248, 241, 224, 0.9);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+body.pure-mode .landmark-caption,
+.map-landmark.active .landmark-caption {
+  opacity: 0.92;
+}
+
 .map-landmark:hover .landmark-art {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
 .map-landmark.dimmed {
-  opacity: 0.24;
+  opacity: 0.26;
 }
 
 .map-landmark.active {
@@ -495,7 +515,7 @@ body.pure-mode .mobile-overview-bar {
 }
 
 .map-landmark.active .landmark-art {
-  transform: scale(1.07);
+  transform: scale(1.05);
 }
 
 .route-leg {
