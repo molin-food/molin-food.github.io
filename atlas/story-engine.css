@@ -455,6 +455,7 @@ body.pure-mode .mobile-overview-bar {
 }
 
 .route-svg,
+.landmarks-svg,
 .traveler-svg {
   position: absolute;
   inset: 0;
@@ -464,7 +465,38 @@ body.pure-mode .mobile-overview-bar {
 }
 
 .route-svg { z-index: 12; }
+.landmarks-svg {
+  z-index: 16;
+  overflow: visible;
+}
 .traveler-svg { z-index: 34; }
+
+.map-landmark {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.map-landmark .landmark-art {
+  filter: drop-shadow(0 2px 3px rgba(34, 24, 15, 0.32));
+  transition: transform 0.22s ease;
+}
+
+.map-landmark:hover .landmark-art {
+  transform: scale(1.08);
+}
+
+.map-landmark.dimmed {
+  opacity: 0.24;
+}
+
+.map-landmark.active {
+  filter: url(#glowGold);
+}
+
+.map-landmark.active .landmark-art {
+  transform: scale(1.07);
+}
 
 .route-leg {
   fill: none;

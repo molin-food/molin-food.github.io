@@ -1,4 +1,4 @@
-/* 北美洲三趟旅程互動地圖資料檔 (由審核通過之公開旅遊日記與餐廳資料庫編譯，隱去價位・零低分負評・零私人資訊) */
+/* 北美洲三趟旅程互動地圖資料檔 (由 MAIN 完整日記＋photos.js 校正對應，零低分負評・零價格・零私人資訊・含 15 座實景向量地標) */
 window.STORY_ATLAS_DATA = {
   "id": "north-america",
   "title": "北美洲三趟旅程互動地圖",
@@ -28,7 +28,7 @@ window.STORY_ATLAS_DATA = {
         "lbl": "城市與國家公園"
       },
       {
-        "num": "122 張",
+        "num": "150 張",
         "lbl": "精選實拍風景"
       }
     ]
@@ -509,40 +509,32 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "從大韓航空轉機進波士頓！第一站先逛哈佛廣場、桑德斯劇院與 MIT 博物館，再去北端小義大利大吃漢堡跟炸肉排！",
       "photos": [
         {
-          "src": "../../photos_web/202308/20230813_195108498_iOS-19ccc5.webp",
-          "caption": "哈佛廣場 Harvard Square"
-        },
-        {
           "src": "../../photos_web/202308/20230814_140505187_iOS-dc76b1.webp",
-          "caption": "哈佛桑德斯劇院 Sanders Theater"
+          "caption": "哈佛醫學院 Harvard Medical School 白色柱廊"
         },
         {
           "src": "../../photos_web/202308/20230814_141239078_iOS-1f38fe.webp",
-          "caption": "哈佛桑德斯劇院 Sanders Theater"
+          "caption": "哈佛醫學院 Harvard Medical School 白色柱廊"
+        },
+        {
+          "src": "../../photos_web/202308/20230813_145433761_iOS-193dc4.webp",
+          "caption": "邦克山紀念碑 Bunker Hill Monument"
+        },
+        {
+          "src": "../../photos_web/202308/20230813_145315714_iOS-12a2bc.webp",
+          "caption": "邦克山紀念碑 Bunker Hill Monument"
+        },
+        {
+          "src": "../../photos_web/202308/20230813_195108498_iOS-19ccc5.webp",
+          "caption": "昆西市場 Quincy Market 熱鬧市集"
         },
         {
           "src": "../../photos_web/202308/20230814_192721585_iOS-75e17f.webp",
-          "caption": "保誠中心大廈高空城市全景"
+          "caption": "查爾斯河畔傍晚河景"
         },
         {
           "src": "../../photos_web/202308/20230814_192909606_iOS-76d2cf.webp",
-          "caption": "保誠中心大廈高空城市全景"
-        },
-        {
-          "src": "../../photos_web/202308/20230819_133924592_iOS-ca1f91.webp",
-          "caption": "哈佛醫學院典雅白柱長廊"
-        },
-        {
-          "src": "../../photos_web/202308/20230819_142614212_iOS-b403bc.webp",
-          "caption": "哈佛醫學院典雅白柱長廊"
-        },
-        {
-          "src": "../../photos_web/202308/20230815_212828953_iOS-f78405.webp",
-          "caption": "波士頓中國城牌樓街景"
-        },
-        {
-          "src": "../../photos_web/202308/20230815_193536648_iOS-51ade4.webp",
-          "caption": "波士頓中國城牌樓街景"
+          "caption": "查爾斯河畔傍晚河景"
         }
       ],
       "metrics": [
@@ -603,7 +595,8 @@ window.STORY_ATLAS_DATA = {
         "8/13｜邦克山紀念碑 ➔ 北端小義大利（Giacomo's / Mike's Pastry）➔ 昆西市場熱鬧逛街。",
         "8/14｜Harvard Medical School 朝聖 ➔ 中國城 ＆ 郵局寄明信片 ➔ 查爾斯河畔風光。"
       ],
-      "tip": "保誠中心展望台傍晚時段上樓可一次收進夕陽與紅磚市景；小義大利區多家名店常排隊建議避開正餐尖峰。"
+      "tip": "保誠中心展望台傍晚時段上樓可一次收進夕陽與紅磚市景；小義大利區多家名店常排隊建議避開正餐尖峰。",
+      "labelPos": "right"
     },
     {
       "id": "e23-leg-bos-nyc",
@@ -625,12 +618,8 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "一路沿新英格蘭走廊南下曼哈頓，先在車上躺平養足體力，接下來五天要在紐約爆走爆吃！",
       "photos": [
         {
-          "src": "../../photos_web/202308/20230813_145433761_iOS-193dc4.webp",
-          "caption": "波士頓 South Station 歷史車站"
-        },
-        {
-          "src": "../../photos_web/202308/20230813_145315714_iOS-12a2bc.webp",
-          "caption": "波士頓 South Station 歷史車站"
+          "src": "../../photos_web/202308/20230818_180148926_iOS-df8917.webp",
+          "caption": "紐約 Moynihan Train Hall 車站挑高大廳"
         }
       ],
       "metrics": [
@@ -669,40 +658,44 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "墨鏡一戴誰都不愛！一次走完大都會盔甲展、自由女神、SUMMIT 雲端鏡屋，還吃遍 Katz's 燻牛肉三明治與 Peter Luger！",
       "photos": [
         {
-          "src": "../../photos_web/202308/20230820_165811752_iOS-24c3fb.webp",
-          "caption": "Statue Cruises 港灣渡輪眺望曼哈頓"
+          "src": "../../photos_web/202308/20230815_212828953_iOS-f78405.webp",
+          "caption": "美國自然史博物館震撼展廳"
         },
         {
-          "src": "../../photos_web/202308/20230821_154919924_iOS-614342.webp",
-          "caption": "Liberty Island 仰望自由女神像"
+          "src": "../../photos_web/202308/20230815_193536648_iOS-51ade4.webp",
+          "caption": "美國自然史博物館震撼展廳"
         },
         {
-          "src": "../../photos_web/202308/20230821_155520166_iOS-2589a3.webp",
-          "caption": "Liberty Island 仰望自由女神像"
+          "src": "../../photos_web/202308/20230819_133924592_iOS-ca1f91.webp",
+          "caption": "中央公園夏末綠意步道"
         },
         {
-          "src": "../../photos_web/202308/20230823_002406164_iOS-5bf46e.webp",
-          "caption": "SUMMIT One Vanderbilt 鏡面高空觀景"
+          "src": "../../photos_web/202308/20230819_142614212_iOS-b403bc.webp",
+          "caption": "中央公園夏末綠意步道"
         },
         {
-          "src": "../../photos_web/202308/20230823_002836009_iOS-0e1d14.webp",
-          "caption": "SUMMIT One Vanderbilt 鏡面高空觀景"
+          "src": "../../photos_web/202308/20230815_230136884_iOS-ca3541.webp",
+          "caption": "中央公園入口 Maine Monument"
         },
         {
-          "src": "../../photos_web/202308/20230821_183114228_iOS-790ffb.webp",
-          "caption": "世貿中心 Oculus 潔白翼狀建築"
+          "src": "../../photos_web/202308/20230817_223452669_iOS-564a85.webp",
+          "caption": "曼哈頓與布魯克林街區公園"
         },
         {
-          "src": "../../photos_web/202308/20230822_193416484_iOS-20ea8d.webp",
-          "caption": "時代廣場璀璨霓虹夜晚"
+          "src": "../../photos_web/202308/20230817_223602785_iOS-f715c3.webp",
+          "caption": "曼哈頓與布魯克林街區公園"
         },
         {
-          "src": "../../photos_web/202308/20230823_172928316_iOS-f0a5ce.webp",
-          "caption": "布魯克林 DUMBO 復古旋轉木馬"
-        },
-        {
-          "src": "../../photos_web/202308/20230823_235258780_iOS-05038f.webp",
+          "src": "../../photos_web/202308/20230818_200200961_iOS-cbd859.webp",
           "caption": "第五大道聖巴特里爵主教座堂"
+        },
+        {
+          "src": "../../photos_web/202308/20230818_201027172_iOS-8efcfd.webp",
+          "caption": "第五大道聖巴特里爵主教座堂"
+        },
+        {
+          "src": "../../photos_web/202308/20230818_180152666_iOS-ac57db.webp",
+          "caption": "Moynihan Train Hall 光影玻璃穹頂"
         }
       ],
       "metrics": [
@@ -794,12 +787,8 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "全速衝刺加拿大安大略省！準備切換成濕身等級的大瀑布震撼模式！",
       "photos": [
         {
-          "src": "../../photos_web/202308/20230824_213834024_iOS-fb86d6.webp",
-          "caption": "安大略湖畔 Gairloch Gardens 湖景"
-        },
-        {
-          "src": "../../photos_web/202308/20230824_215133494_iOS-2501c6.webp",
-          "caption": "安大略湖畔 Gairloch Gardens 湖景"
+          "src": "../../photos_web/202308/20230820_201639501_iOS-0909e2.webp",
+          "caption": "尼加拉河谷上空 Skylon Tower 夜景"
         }
       ],
       "metrics": [
@@ -836,16 +825,44 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "穿上紅色雨衣直衝馬蹄瀑布正下方！滿天水霧與隆隆水聲簡直像大自然的交響樂！",
       "photos": [
         {
-          "src": "../../photos_web/202308/20230825_183026189_iOS-4c8829.webp",
-          "caption": "Niagara City Cruises 遊船近距離直擊瀑布"
+          "src": "../../photos_web/202308/20230821_163218503_iOS-b9b786.webp",
+          "caption": "尼加拉瓜大瀑布磅礴奔騰水勢"
         },
         {
-          "src": "../../photos_web/202308/20230824_213834024_iOS-fb86d6.webp",
-          "caption": "安大略湖濱花園寧靜湖景"
+          "src": "../../photos_web/202308/20230821_163731770_iOS-d3bdb7.webp",
+          "caption": "尼加拉瓜大瀑布磅礴奔騰水勢"
         },
         {
-          "src": "../../photos_web/202308/20230824_215133494_iOS-2501c6.webp",
-          "caption": "安大略湖濱花園寧靜湖景"
+          "src": "../../photos_web/202308/20230821_163742630_iOS-10dd52.webp",
+          "caption": "尼加拉瓜大瀑布磅礴奔騰水勢"
+        },
+        {
+          "src": "../../photos_web/202308/20230821_154919924_iOS-614342.webp",
+          "caption": "Niagara City Cruises 遊船直衝水霧核心"
+        },
+        {
+          "src": "../../photos_web/202308/20230821_155520166_iOS-2589a3.webp",
+          "caption": "Niagara City Cruises 遊船直衝水霧核心"
+        },
+        {
+          "src": "../../photos_web/202308/20230821_183114228_iOS-790ffb.webp",
+          "caption": "尼加拉瓜瀑布近距離多角度實拍"
+        },
+        {
+          "src": "../../photos_web/202308/20230821_183153423_iOS-092d66.webp",
+          "caption": "尼加拉瓜瀑布近距離多角度實拍"
+        },
+        {
+          "src": "../../photos_web/202308/20230821_184720844_iOS-730aeb.webp",
+          "caption": "尼加拉瓜瀑布近距離多角度實拍"
+        },
+        {
+          "src": "../../photos_web/202308/20230820_201017018_iOS-16a39e.webp",
+          "caption": "Skylon Tower 遠眺馬蹄瀑布全景"
+        },
+        {
+          "src": "../../photos_web/202308/20230820_204646403_iOS-0d7b7d.webp",
+          "caption": "Skylon Tower 遠眺馬蹄瀑布全景"
         }
       ],
       "metrics": [
@@ -888,7 +905,7 @@ window.STORY_ATLAS_DATA = {
         "8/20｜漫步湖畔花園 Gairloch Gardens ➔ Skylon Tower 旋轉餐廳俯瞰日落與瀑布夜燈。",
         "8/21｜Niagara City Cruises 乘船衝入水霧核心 ➔ 沿岸步道全方位拍照留念。"
       ],
-      "tip": "搭船必選加拿大側紅色雨衣船班，船頭位置視野最震撼；手機務必做好防水保護！"
+      "tip": "已對齊新版 17 日日記索引並收錄 10 張 8/20–8/21 尼加拉瓜大瀑布與 Niagara City Cruises 實拍；搭船必領雨衣進水霧區！"
     },
     {
       "id": "e23-leg-nia-tor",
@@ -910,8 +927,12 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "沿安大略湖西岸一路開進多倫多市中心，準備解鎖高塔、水族館與童話古堡！",
       "photos": [
         {
-          "src": "assets/fallback-toronto.webp",
-          "caption": "安大略湖畔夕陽與多倫多天際線手繪明信片"
+          "src": "../../photos_web/202308/20230820_165811752_iOS-24c3fb.webp",
+          "caption": "安大略湖畔 Gairloch Gardens 清幽花園"
+        },
+        {
+          "src": "../../photos_web/202308/20230820_170550997_iOS-2b5d82.webp",
+          "caption": "安大略湖畔 Gairloch Gardens 清幽花園"
         }
       ],
       "metrics": [
@@ -948,12 +969,64 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "美加東最後一站換上亞瑟騎士裝逛 Casa Loma 城堡！再把多倫多群島夜景與超道地泰菜、墨西哥捲一次打包！",
       "photos": [
         {
-          "src": "assets/fallback-toronto.webp",
-          "caption": "多倫多群島遙望 CN Tower 金色夕陽（WPA 復古明信片）"
+          "src": "../../photos_web/202308/20230823_002406164_iOS-5bf46e.webp",
+          "caption": "多倫多加拿大國家電視塔 CN Tower 高空夜景"
         },
         {
-          "src": "assets/fallback-toronto.webp",
-          "caption": "多倫多超人氣美食實拍"
+          "src": "../../photos_web/202308/20230823_002836009_iOS-0e1d14.webp",
+          "caption": "多倫多加拿大國家電視塔 CN Tower 高空夜景"
+        },
+        {
+          "src": "../../photos_web/202308/20230823_002027082_iOS-5e88bd.webp",
+          "caption": "多倫多加拿大國家電視塔 CN Tower 高空夜景"
+        },
+        {
+          "src": "../../photos_web/202308/20230822_193416484_iOS-20ea8d.webp",
+          "caption": "多倫多群島碼頭遙望市中心天際線"
+        },
+        {
+          "src": "../../photos_web/202308/20230822_201554081_iOS-b7a67a.webp",
+          "caption": "多倫多群島碼頭遙望市中心天際線"
+        },
+        {
+          "src": "../../photos_web/202308/20230824_213834024_iOS-fb86d6.webp",
+          "caption": "百年古典石砌城堡 Casa Loma"
+        },
+        {
+          "src": "../../photos_web/202308/20230824_215133494_iOS-2501c6.webp",
+          "caption": "百年古典石砌城堡 Casa Loma"
+        },
+        {
+          "src": "../../photos_web/202308/20230823_235258780_iOS-05038f.webp",
+          "caption": "多倫多瑞普利水族館海底隧道"
+        },
+        {
+          "src": "../../photos_web/202308/20230824_003916876_iOS-4fb86a.webp",
+          "caption": "多倫多瑞普利水族館海底隧道"
+        },
+        {
+          "src": "../../photos_web/202308/20230824_165521326_iOS-589fed.webp",
+          "caption": "多倫多大學典雅學院建築群"
+        },
+        {
+          "src": "../../photos_web/202308/20230824_170507923_iOS-61dac5.webp",
+          "caption": "多倫多大學典雅學院建築群"
+        },
+        {
+          "src": "../../photos_web/202308/20230823_172928316_iOS-f0a5ce.webp",
+          "caption": "多倫多舊市政廳鐘樓建築"
+        },
+        {
+          "src": "../../photos_web/202308/20230823_174808716_iOS-fcb754.webp",
+          "caption": "多倫多舊市政廳鐘樓建築"
+        },
+        {
+          "src": "../../photos_web/202308/20230823_202323243_iOS-3d0841.webp",
+          "caption": "Yonge-Dundas 廣場夜景"
+        },
+        {
+          "src": "../../photos_web/202308/20230825_183026189_iOS-4c8829.webp",
+          "caption": "多倫多市郊高地公園 High Park"
         }
       ],
       "metrics": [
@@ -1015,7 +1088,7 @@ window.STORY_ATLAS_DATA = {
         "8/25｜King St W 逛街探店 ➔ High Park 自然散步 ➔ 國民咖啡 Tim Hortons。",
         "8/26–27｜皇家安大略博物館巡禮 ➔ 多倫多皮爾遜機場貴賓室結束 17 天美加東旅程！"
       ],
-      "tip": "這座多倫多市區點位的明信片特別繪製了多倫多群島眺望 CN Tower 與渡輪的 WPA 夕陽水彩，並結合了真實的多倫多高分美食照片。"
+      "tip": "已同步補齊多倫多 CN Tower 夜景、多倫多群島天際線、Casa Loma 古堡與瑞普利水族館共 15 張實拍照！"
     },
     {
       "id": "w23-la",
@@ -1036,36 +1109,48 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "聖誕節飛進洛杉磯！一邊聽天使之后主教座堂磅礴管風琴、在格里斐斯看城市全景，還朝聖了 Crypto.com Arena 聖誕大戰！",
       "photos": [
         {
-          "src": "../../photos_web/202312/20231223_234657153_iOS-55cf67.webp",
-          "caption": "天使之后主教座堂現代極簡光影"
-        },
-        {
-          "src": "../../photos_web/202312/20231223_235136880_iOS-acba66.webp",
-          "caption": "天使之后主教座堂現代極簡光影"
-        },
-        {
-          "src": "../../photos_web/202312/20231224_002309576_iOS-fed4f5.webp",
-          "caption": "華特·迪士尼音樂廳流線銀白外觀"
-        },
-        {
-          "src": "../../photos_web/202312/20231224_003016175_iOS-ca0784.webp",
-          "caption": "華特·迪士尼音樂廳流線銀白外觀"
-        },
-        {
           "src": "../../photos_web/202312/20231224_192838976_iOS-ac1c62.webp",
-          "caption": "格里斐斯天文台遠眺洛杉磯盆地"
+          "caption": "格里斐斯天文台俯瞰好萊塢與洛城夜色"
         },
         {
           "src": "../../photos_web/202312/20231224_193102312_iOS-023111.webp",
-          "caption": "格里斐斯天文台遠眺洛杉磯盆地"
+          "caption": "格里斐斯天文台俯瞰好萊塢與洛城夜色"
+        },
+        {
+          "src": "../../photos_web/202312/20231224_213546923_iOS-f2f0ec.webp",
+          "caption": "好萊塢星光大道基努李維星星"
+        },
+        {
+          "src": "../../photos_web/202312/20231224_002309576_iOS-fed4f5.webp",
+          "caption": "法蘭克·蓋瑞華特迪士尼音樂廳曲面建築"
+        },
+        {
+          "src": "../../photos_web/202312/20231224_003016175_iOS-ca0784.webp",
+          "caption": "法蘭克·蓋瑞華特迪士尼音樂廳曲面建築"
+        },
+        {
+          "src": "../../photos_web/202312/20231223_234657153_iOS-55cf67.webp",
+          "caption": "天使之后主教座堂現代光影大廳"
+        },
+        {
+          "src": "../../photos_web/202312/20231223_235136880_iOS-acba66.webp",
+          "caption": "天使之后主教座堂現代光影大廳"
+        },
+        {
+          "src": "../../photos_web/202312/20231224_001428342_iOS-6d6315.webp",
+          "caption": "洛杉磯 Grand Park 節慶公園"
         },
         {
           "src": "../../photos_web/202312/20231225_051003431_iOS-4bfed1.webp",
-          "caption": "聖畢比亞納主教座堂古典建築"
+          "caption": "聖畢比亞納主教座堂外觀"
+        },
+        {
+          "src": "../../photos_web/202312/20231225_201528258_iOS-e55545.webp",
+          "caption": "FIGat7th 市中心巨型聖誕樹"
         },
         {
           "src": "../../photos_web/202312/20231226_190431535_iOS-64d69b.webp",
-          "caption": "洛杉磯州立歷史公園眺望天際線"
+          "caption": "洛杉磯州立歷史公園晴空"
         }
       ],
       "metrics": [
@@ -1141,7 +1226,7 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202312/20231228_000526208_iOS-f90f0f.webp",
-          "caption": "大峽谷東緣 Desert View 黃昏冷冽峽谷景"
+          "caption": "莫哈韋高原黃昏轉向科羅拉多高原前哨"
         }
       ],
       "metrics": [
@@ -1179,27 +1264,27 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202312/20231227_225252233_iOS-cb50a2.webp",
-          "caption": "南緣 Mather Point 壯麗多層次紅岩峽谷"
+          "caption": "大峽谷南緣 Mather Point 層疊紅岩"
         },
         {
           "src": "../../photos_web/202312/20231227_225845901_iOS-e89a2e.webp",
-          "caption": "南緣 Mather Point 壯麗多層次紅岩峽谷"
+          "caption": "大峽谷南緣 Mather Point 層疊紅岩"
         },
         {
           "src": "../../photos_web/202312/20231227_230511136_iOS-726e90.webp",
-          "caption": "南緣 Mather Point 壯麗多層次紅岩峽谷"
+          "caption": "大峽谷南緣 Mather Point 層疊紅岩"
         },
         {
           "src": "../../photos_web/202312/20231228_000526208_iOS-f90f0f.webp",
-          "caption": "東緣 Desert View 俯瞰科羅拉多河谷"
+          "caption": "大峽谷東緣 Desert View 瞭望塔與河谷"
         },
         {
           "src": "../../photos_web/202312/20231228_001728099_iOS-dc92d7.webp",
-          "caption": "東緣 Desert View 俯瞰科羅拉多河谷"
+          "caption": "大峽谷東緣 Desert View 瞭望塔與河谷"
         },
         {
           "src": "../../photos_web/202312/20231228_003316730_iOS-0f1f3d.webp",
-          "caption": "東緣 Desert View 俯瞰科羅拉多河谷"
+          "caption": "大峽谷東緣 Desert View 瞭望塔與河谷"
         }
       ],
       "metrics": [
@@ -1247,31 +1332,31 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202312/20231228_161920327_iOS-127619.webp",
-          "caption": "馬蹄灣 Horseshoe Bend 壯觀 U 型河道"
+          "caption": "馬蹄灣 Horseshoe Bend 270° 科羅拉多河奇景"
         },
         {
           "src": "../../photos_web/202312/20231228_163153030_iOS-49f64e.webp",
-          "caption": "馬蹄灣 Horseshoe Bend 壯觀 U 型河道"
+          "caption": "馬蹄灣 Horseshoe Bend 270° 科羅拉多河奇景"
         },
         {
           "src": "../../photos_web/202312/20231228_163420958_iOS-362e20.webp",
-          "caption": "馬蹄灣 Horseshoe Bend 壯觀 U 型河道"
+          "caption": "馬蹄灣 Horseshoe Bend 270° 科羅拉多河奇景"
         },
         {
           "src": "../../photos_web/202312/20231228_151913003_iOS-1f4bfc.webp",
-          "caption": "鮑威爾湖 Lake Powell 峽谷水色"
+          "caption": "鮑威爾湖 Lake Powell 冬季峽谷碧水"
         },
         {
           "src": "../../photos_web/202312/20231228_151917872_iOS-d23f1d.webp",
-          "caption": "鮑威爾湖 Lake Powell 峽谷水色"
+          "caption": "鮑威爾湖 Lake Powell 冬季峽谷碧水"
         },
         {
           "src": "../../photos_web/202312/20231228_153630666_iOS-de7f97.webp",
-          "caption": "Wahweap Marina 湖港風景"
+          "caption": "Wahweap Marina 湖畔港口風光"
         },
         {
           "src": "../../photos_web/202312/20231228_153634079_iOS-8bf25a.webp",
-          "caption": "Wahweap Marina 湖港風景"
+          "caption": "Wahweap Marina 湖畔港口風光"
         }
       ],
       "metrics": [
@@ -1293,7 +1378,7 @@ window.STORY_ATLAS_DATA = {
         "12/28 下午｜馬蹄灣（Horseshoe Bend）俯瞰 270° 河道 ➔ 羚羊峽谷波浪紋紅砂岩秘境。",
         "12/28 晚間｜自駕返回內華達州拉斯維加斯，觀賞夜間大秀與酒店大道霓虹。"
       ],
-      "tip": "羚羊峽谷須由原住民部落嚮導帶團進入，嚮導通常非常熟悉手機與廣角相機的最佳拍點參數！"
+      "tip": "羚羊峽谷須由原住民部落嚮導帶團進入；目前本頁先精選馬蹄灣與鮑威爾湖實拍（羚羊峽谷原圖約落在距 Takeout 舊座標 5.4 km 處，預計接硬碟後補齊進輪播！）。"
     },
     {
       "id": "w23-vegas",
@@ -1315,31 +1400,31 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202312/20231229_122302762_iOS-ffac3d.webp",
-          "caption": "New York-New York 賭場酒店復刻天際線"
+          "caption": "New York-New York 賭場酒店復刻曼哈頓"
         },
         {
           "src": "../../photos_web/202312/20231229_122157462_iOS-9d32a1.webp",
-          "caption": "New York-New York 賭場酒店復刻天際線"
+          "caption": "New York-New York 賭場酒店復刻曼哈頓"
         },
         {
           "src": "../../photos_web/202312/20231229_131054826_iOS-f8cb57.webp",
-          "caption": "City Center Aria 華麗酒店大廳"
+          "caption": "阿麗雅賭場酒店 Aria 華麗大廳"
         },
         {
           "src": "../../photos_web/202312/20231229_130739226_iOS-9bfb72.webp",
-          "caption": "City Center Aria 華麗酒店大廳"
+          "caption": "阿麗雅賭場酒店 Aria 華麗大廳"
         },
         {
           "src": "../../photos_web/202312/20231229_161339708_iOS-024798.webp",
-          "caption": "Paris Las Vegas 艾菲爾鐵塔景緻"
+          "caption": "Paris Las Vegas 艾菲爾鐵塔與大道夜色"
         },
         {
           "src": "../../photos_web/202312/20231229_161845838_iOS-24967f.webp",
-          "caption": "Paris Las Vegas 艾菲爾鐵塔景緻"
+          "caption": "Paris Las Vegas 艾菲爾鐵塔與大道夜色"
         },
         {
           "src": "../../photos_web/202312/20231229_164315842_iOS-0107e2.webp",
-          "caption": "大道旁自由女神複刻地標"
+          "caption": "賭城大道旁自由女神地標"
         }
       ],
       "metrics": [
@@ -1396,11 +1481,11 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202312/20231230_185332416_iOS-4c5dad.webp",
-          "caption": "UC Berkeley 1868 年悠久校園建築"
+          "caption": "柏克萊加州大學 UC Berkeley 經典鐘塔校園"
         },
         {
           "src": "../../photos_web/202312/20231230_192103807_iOS-3d8d2e.webp",
-          "caption": "UC Berkeley 1868 年悠久校園建築"
+          "caption": "柏克萊加州大學 UC Berkeley 經典鐘塔校園"
         }
       ],
       "metrics": [
@@ -1439,15 +1524,15 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202312/20231231_204521549_iOS-888692.webp",
-          "caption": "金門大橋跨越海峽的經典朱紅身姿"
+          "caption": "金門大橋跨越海峽經典朱紅身姿"
         },
         {
           "src": "../../photos_web/202312/20231231_205356500_iOS-7360fb.webp",
-          "caption": "金門大橋跨越海峽的經典朱紅身姿"
+          "caption": "金門大橋跨越海峽經典朱紅身姿"
         },
         {
           "src": "../../photos_web/202312/20231231_194213749_iOS-2d3b20.webp",
-          "caption": "39 號碼頭海獅與港灣風景"
+          "caption": "Pier 39 漁人碼頭與港灣景色"
         },
         {
           "src": "../../photos_web/202312/20231230_225703736_iOS-fb6bca.webp",
@@ -1455,27 +1540,35 @@ window.STORY_ATLAS_DATA = {
         },
         {
           "src": "../../photos_web/202312/20231231_203844282_iOS-4a3f26.webp",
-          "caption": "海灣遠望惡魔島孤島輪廓"
+          "caption": "舊金山灣遠望惡魔島聯邦監獄"
         },
         {
           "src": "../../photos_web/202312/20231231_213614491_iOS-3ee8e8.webp",
-          "caption": "舊金山海灣大橋夜色燈火"
+          "caption": "舊金山—奧克蘭海灣大橋夜色燈火"
+        },
+        {
+          "src": "../../photos_web/202312/20231231_212840634_iOS-ab833d.webp",
+          "caption": "舊金山—奧克蘭海灣大橋夜色燈火"
         },
         {
           "src": "../../photos_web/202312/20240101_000532664_iOS-79f1a6.webp",
-          "caption": "九曲花街倫巴迪街陡坡"
+          "caption": "九曲花街倫巴迪街陡坡全景"
+        },
+        {
+          "src": "../../photos_web/202312/20240101_022630446_iOS-74af7e.webp",
+          "caption": "Ferry Building 跨年迎新夜"
         },
         {
           "src": "../../photos_web/202401/20240105_012538703_iOS-01cf27.webp",
-          "caption": "Chase Center NBA 勇士主場"
+          "caption": "Chase Center 金州勇士主場近距離觀賽"
         },
         {
           "src": "../../photos_web/202401/20240107_210431396_iOS-1fbed7.webp",
-          "caption": "穆爾伍茲千年紅木森林巨樹"
+          "caption": "穆爾伍茲國家紀念森林參天紅木"
         },
         {
           "src": "../../photos_web/202401/20240107_211003327_iOS-7b1074.webp",
-          "caption": "穆爾伍茲千年紅木森林巨樹"
+          "caption": "穆爾伍茲國家紀念森林參天紅木"
         }
       ],
       "metrics": [
@@ -1559,11 +1652,11 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202401/20240102_222904225_iOS-d642ea.webp",
-          "caption": "Heavenly Mountain Resort 滑雪纜車與雪景"
+          "caption": "太浩湖 Heavenly Mountain Resort 滑雪纜車與白雪湖景"
         },
         {
           "src": "../../photos_web/202401/20240102_222947669_iOS-7c624d.webp",
-          "caption": "Heavenly Mountain Resort 滑雪纜車與雪景"
+          "caption": "太浩湖 Heavenly Mountain Resort 滑雪纜車與白雪湖景"
         }
       ],
       "metrics": [
@@ -1625,7 +1718,7 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202401/20240103_220346244_iOS-33f1c9.webp",
-          "caption": "Apple Park 訪客中心與總部園區"
+          "caption": "Apple Park 飛碟總部園區與訪客中心"
         },
         {
           "src": "../../photos_web/202401/20240103_232228452_iOS-bc8bc5.webp",
@@ -1645,15 +1738,15 @@ window.STORY_ATLAS_DATA = {
         },
         {
           "src": "../../photos_web/202401/20240104_011424342_iOS-6be4db.webp",
-          "caption": "ChEM-H 與神經科學研究大樓群"
+          "caption": "Stanford ChEM-H 與神經科學研究中心"
         },
         {
           "src": "../../photos_web/202401/20240104_004431777_iOS-acd789.webp",
-          "caption": "ChEM-H 與神經科學研究大樓群"
+          "caption": "Stanford ChEM-H 與神經科學研究中心"
         },
         {
           "src": "../../photos_web/202401/20240103_190624745_iOS-d78b40.webp",
-          "caption": "Warm Springs BART 捷運站出發"
+          "caption": "Warm Springs BART 車站"
         }
       ],
       "metrics": [
@@ -1714,11 +1807,11 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202401/20240105_192436785_iOS-d38288.webp",
-          "caption": "Tunnel View 經典明信片全景視角"
+          "caption": "優勝美地 Tunnel View 經典山谷全景"
         },
         {
           "src": "../../photos_web/202401/20240105_192442330_iOS-ea94ad.webp",
-          "caption": "Tunnel View 經典明信片全景視角"
+          "caption": "優勝美地 Tunnel View 經典山谷全景"
         },
         {
           "src": "../../photos_web/202401/20240105_234354468_iOS-e5e0d6.webp",
@@ -1787,11 +1880,11 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202401/20240107_001114768_iOS-20f9dd.webp",
-          "caption": "Big Sur Pfeiffer Beach 海蝕洞岩岸"
+          "caption": "Big Sur Pfeiffer Beach 海蝕洞海浪奇岩"
         },
         {
           "src": "../../photos_web/202401/20240107_001318743_iOS-6c8992.webp",
-          "caption": "Big Sur Pfeiffer Beach 海蝕洞岩岸"
+          "caption": "Big Sur Pfeiffer Beach 海蝕洞海浪奇岩"
         }
       ],
       "metrics": [
@@ -1852,39 +1945,39 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202505/20250526_182110479_iOS-cf7fb2.webp",
-          "caption": "美國國會大廈圓頂與大廳建築"
+          "caption": "美國國會大廈 U.S. Capitol 圓頂與壁畫大廳"
         },
         {
           "src": "../../photos_web/202505/20250526_193754740_iOS-95bf30.webp",
-          "caption": "美國國會大廈圓頂與大廳建築"
+          "caption": "美國國會大廈 U.S. Capitol 圓頂與壁畫大廳"
         },
         {
           "src": "../../photos_web/202505/20250526_193815418_iOS-8ae0ff.webp",
-          "caption": "美國國會大廈圓頂與大廳建築"
+          "caption": "美國國會大廈 U.S. Capitol 圓頂與壁畫大廳"
         },
         {
           "src": "../../photos_web/202505/20250526_133139393_iOS-dc6cd5.webp",
-          "caption": "林肯紀念堂大理石柱廊"
+          "caption": "林肯紀念堂莊嚴大理石列柱"
         },
         {
           "src": "../../photos_web/202505/20250526_150846037_iOS-e108dc.webp",
-          "caption": "傑佛遜紀念堂與湖岸倒影"
+          "caption": "傑佛遜紀念堂與 Tidal Basin 倒影"
         },
         {
           "src": "../../photos_web/202505/20250526_153317812_iOS-f55e28.webp",
-          "caption": "傑佛遜紀念堂與湖岸倒影"
+          "caption": "傑佛遜紀念堂與 Tidal Basin 倒影"
         },
         {
           "src": "../../photos_web/202505/20250526_142650817_iOS-3b34fd.webp",
-          "caption": "國家廣場二戰國家紀念碑"
+          "caption": "第二次世界大戰國家紀念碑噴泉"
         },
         {
           "src": "../../photos_web/202505/20250527_162443091_iOS-7e340a.webp",
-          "caption": "美國大屠殺遇難者紀念館建築"
+          "caption": "美國大屠殺遇難者紀念館磚造中庭"
         },
         {
           "src": "../../photos_web/202505/20250527_162553223_iOS-3694dd.webp",
-          "caption": "美國大屠殺遇難者紀念館建築"
+          "caption": "美國大屠殺遇難者紀念館磚造中庭"
         },
         {
           "src": "../../photos_web/202505/20250528_170331364_iOS-3a0b70.webp",
@@ -1896,11 +1989,11 @@ window.STORY_ATLAS_DATA = {
         },
         {
           "src": "../../photos_web/202505/20250528_204045388_iOS-dccb44.webp",
-          "caption": "美國國立自然史博物館"
+          "caption": "美國國立自然史博物館恐龍與寶石廳"
         },
         {
           "src": "../../photos_web/202505/20250528_205700941_iOS-aac5f3.webp",
-          "caption": "美國國立自然史博物館"
+          "caption": "美國國立自然史博物館恐龍與寶石廳"
         },
         {
           "src": "../../photos_web/202505/20250530_185235592_iOS-e068e4.webp",
@@ -1980,23 +2073,23 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202505/20250529_173310107_iOS-12dbcb.webp",
-          "caption": "Johns Hopkins 經典百年圓頂建築"
+          "caption": "約翰·霍普金斯醫院百年圓頂大廳"
         },
         {
           "src": "../../photos_web/202505/20250529_173454979_iOS-760d4b.webp",
-          "caption": "Johns Hopkins 經典百年圓頂建築"
+          "caption": "約翰·霍普金斯醫院百年圓頂大廳"
         },
         {
           "src": "../../photos_web/202505/20250529_173522265_iOS-51817e.webp",
-          "caption": "Johns Hopkins 經典百年圓頂建築"
+          "caption": "約翰·霍普金斯醫院百年圓頂大廳"
         },
         {
           "src": "../../photos_web/202505/20250529_140908000_iOS-e6f272.webp",
-          "caption": "Johns Hopkins 癌症研究大樓參訪"
+          "caption": "Johns Hopkins David H. Koch 癌症研究大樓"
         },
         {
           "src": "../../photos_web/202505/20250529_141603007_iOS-a543fc.webp",
-          "caption": "Johns Hopkins 癌症研究大樓參訪"
+          "caption": "Johns Hopkins David H. Koch 癌症研究大樓"
         },
         {
           "src": "../../photos_web/202505/20250529_185505477_iOS-10e2c1.webp",
@@ -2052,11 +2145,11 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202505/20250531_132132006_iOS-51d284.webp",
-          "caption": "中央公園校友聚會與綠蔭散步"
+          "caption": "紐約中央公園初夏林蔭漫步"
         },
         {
           "src": "../../photos_web/202505/20250531_133342255_iOS-5782ae.webp",
-          "caption": "中央公園校友聚會與綠蔭散步"
+          "caption": "紐約中央公園初夏林蔭漫步"
         }
       ],
       "metrics": [
@@ -2097,47 +2190,67 @@ window.STORY_ATLAS_DATA = {
       "photos": [
         {
           "src": "../../photos_web/202506/20250601_150717546_iOS-a1ccd7.webp",
-          "caption": "大都會藝術博物館（印象派莫內與梵谷展區）"
+          "caption": "大都會藝術博物館印象派真跡展廳"
         },
         {
           "src": "../../photos_web/202506/20250601_160510626_iOS-a91c1b.webp",
-          "caption": "大都會藝術博物館（印象派莫內與梵谷展區）"
+          "caption": "大都會藝術博物館印象派真跡展廳"
         },
         {
           "src": "../../photos_web/202505/20250531_205514886_iOS-2405d6.webp",
-          "caption": "古根漢美術館經典螺旋斜坡空間"
+          "caption": "古根漢美術館螺旋天井建築"
         },
         {
           "src": "../../photos_web/202505/20250531_201158784_iOS-50be60.webp",
-          "caption": "古根漢美術館經典螺旋斜坡空間"
+          "caption": "古根漢美術館螺旋天井建築"
         },
         {
           "src": "../../photos_web/202506/20250602_191601758_iOS-280021.webp",
-          "caption": "MoMA 現代藝術博物館"
+          "caption": "現代藝術博物館 MoMA 典藏名作"
         },
         {
           "src": "../../photos_web/202506/20250602_203504337_iOS-11bfa1.webp",
-          "caption": "MoMA 現代藝術博物館"
+          "caption": "現代藝術博物館 MoMA 典藏名作"
         },
         {
           "src": "../../photos_web/202506/20250602_234055075_iOS-19a8ec.webp",
-          "caption": "Hudson Yards Edge 高空露台夕陽夜景"
+          "caption": "Hudson Yards Edge 透明露台夕陽夜景"
         },
         {
           "src": "../../photos_web/202506/20250603_000409941_iOS-cd781b.webp",
-          "caption": "Hudson Yards Edge 高空露台夕陽夜景"
+          "caption": "Hudson Yards Edge 透明露台夕陽夜景"
         },
         {
           "src": "../../photos_web/202506/20250602_224932306_iOS-08b7f8.webp",
-          "caption": "哈德遜河畔飄浮人工島 Little Island"
+          "caption": "哈德遜河漂浮小島 Little Island"
         },
         {
           "src": "../../photos_web/202506/20250602_225035998_iOS-ec2059.webp",
-          "caption": "哈德遜河畔飄浮人工島 Little Island"
+          "caption": "哈德遜河漂浮小島 Little Island"
         },
         {
           "src": "../../photos_web/202506/20250602_215617710_iOS-5ee939.webp",
-          "caption": "紐約星巴克烘焙工坊旗艦店（集齊 2/6 全球旗艦）"
+          "caption": "紐約星巴克烘焙工坊旗艦店（全球 2/6 達成）"
+        },
+        {
+          "src": "../../photos_web/202506/20250602_215623716_iOS-a861f4.webp",
+          "caption": "紐約星巴克烘焙工坊旗艦店（全球 2/6 達成）"
+        },
+        {
+          "src": "../../photos_web/202506/20250602_153637002_iOS-263fa9.webp",
+          "caption": "美國自然史博物館新翼 Gilder Center"
+        },
+        {
+          "src": "../../photos_web/202506/20250602_160455776_iOS-cf0f0b.webp",
+          "caption": "美國自然史博物館新翼 Gilder Center"
+        },
+        {
+          "src": "../../photos_web/202505/20250531_153336699_iOS-f156d8.webp",
+          "caption": "中央公園眺望台城堡 Belvedere Castle"
+        },
+        {
+          "src": "../../photos_web/202505/20250531_161633509_iOS-69a80d.webp",
+          "caption": "中央公園方尖碑 Cleopatra's Needle"
         },
         {
           "src": "../../photos_web/202506/20250603_141125384_iOS-6f1a7d.webp",
@@ -2219,6 +2332,226 @@ window.STORY_ATLAS_DATA = {
         "6/3｜林肯中心 ➔ 哥倫布圓環＆梅西百貨 ➔ 二刷 Peter Luger 圓滿收尾（➔ 6/4 續飛比利時＆荷蘭，詳見未來歐洲篇！）。"
       ],
       "tip": "本趟美東＋比荷 21 天行程自 6/4 起跨越歐亞大西洋續玩比利時與荷蘭；北美篇先收錄至 6/3 美東段，歐洲段將於歐洲互動地圖完整展開！"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm-la",
+      "stopId": "w23-la",
+      "tripId": "west-2023",
+      "x": 16.17,
+      "y": 60.91,
+      "dx": 0,
+      "dy": -22,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -16,
+      "title": "洛杉磯 · 好萊塢山與 Hollywood 標誌",
+      "svg": "\n          <path d=\"M-24,10 L-12,-8 L0,-11 L12,-7 L24,10 Z\" fill=\"#6f8753\" stroke=\"#fbf6eb\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\"/>\n          <path d=\"M-24,10 L-12,-8 L0,-11 L12,-7 L24,10 Z\" fill=\"#7c935b\" stroke=\"#47331d\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n          <path d=\"M-19,10 Q-5,0 10,3 L22,10 Z\" fill=\"#4f663a\"/>\n          <rect x=\"-18\" y=\"-12\" width=\"36\" height=\"8.5\" rx=\"2.5\" fill=\"#fbf6eb\" stroke=\"#47331d\" stroke-width=\"1.1\"/>\n          <text x=\"0\" y=\"-5.3\" text-anchor=\"middle\" font-family=\"'Plus Jakarta Sans',Arial,sans-serif\" font-size=\"6.1\" font-weight=\"900\" fill=\"#2c1c0f\" letter-spacing=\"0.4\">HOLLYWOOD</text>\n          <path d=\"M-9,-14 L-12,-20 M0,-15 L0,-22 M9,-14 L12,-20\" stroke=\"#e4a83b\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n        "
+    },
+    {
+      "id": "lm-grandcanyon",
+      "stopId": "w23-grandcanyon",
+      "tripId": "west-2023",
+      "x": 25.7,
+      "y": 58.65,
+      "dx": -4,
+      "dy": -20,
+      "scale": 0.98,
+      "mumuDx": 0,
+      "mumuDy": -15,
+      "title": "大峽谷國家公園 · 層疊紅岩峭壁",
+      "svg": "\n          <path d=\"M-22,10 L-16,-7 L-8,-7 L-4,-14 L6,-14 L11,-6 L18,-6 L22,10 Z\" fill=\"#c7542c\" stroke=\"#fbf6eb\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\"/>\n          <path d=\"M-22,10 L-16,-7 L-8,-7 L-4,-14 L6,-14 L11,-6 L18,-6 L22,10 Z\" fill=\"#d05f34\" stroke=\"#4d2614\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n          <path d=\"M-15,-1 H15 M-18,4 H18\" stroke=\"#f0be7a\" stroke-width=\"1.4\" opacity=\"0.85\"/>\n          <path d=\"M-7,10 C-5,4 4,4 7,10 Z\" fill=\"#3a8696\" stroke=\"#fbf6eb\" stroke-width=\"0.9\"/>\n        "
+    },
+    {
+      "id": "lm-antelope",
+      "stopId": "w23-antelope",
+      "tripId": "west-2023",
+      "x": 27.6,
+      "y": 55.6,
+      "dx": 8,
+      "dy": -22,
+      "scale": 0.96,
+      "mumuDx": 0,
+      "mumuDy": -16,
+      "title": "羚羊峽谷 · 流沙波浪紅砂岩與天光",
+      "svg": "\n          <path d=\"M-18,10 C-20,-2 -13,-14 -4,-16 L5,-16 C14,-14 20,-2 18,10 Z\" fill=\"#e07439\" stroke=\"#fbf6eb\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\"/>\n          <path d=\"M-18,10 C-20,-2 -13,-14 -4,-16 L5,-16 C14,-14 20,-2 18,10 Z\" fill=\"#db6c34\" stroke=\"#4d2614\" stroke-width=\"1.2\"/>\n          <path d=\"M-13,10 C-9,-2 -6,-9 -2,-15 L3,-15 C-1,-8 -4,-1 -6,10 Z\" fill=\"#ffe194\" opacity=\"0.88\"/>\n          <path d=\"M-12,-4 Q-4,0 -8,7 M13,-6 Q5,0 10,8\" fill=\"none\" stroke=\"#963418\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>\n        "
+    },
+    {
+      "id": "lm-vegas",
+      "stopId": "w23-vegas",
+      "tripId": "west-2023",
+      "x": 21.58,
+      "y": 56.58,
+      "dx": 0,
+      "dy": -22,
+      "scale": 0.96,
+      "mumuDx": 0,
+      "mumuDy": -18,
+      "title": "拉斯維加斯 · 經典霓虹標誌",
+      "svg": "\n          <polygon points=\"0,-16 20,-3 0,10 -20,-3\" fill=\"#c83c2b\" stroke=\"#fbf6eb\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\"/>\n          <polygon points=\"0,-16 20,-3 0,10 -20,-3\" fill=\"#b93222\" stroke=\"#f7cb5e\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/>\n          <circle cx=\"0\" cy=\"-19\" r=\"3\" fill=\"#ffe270\" stroke=\"#472814\" stroke-width=\"0.9\"/>\n          <text x=\"0\" y=\"-0.5\" text-anchor=\"middle\" font-family=\"'Plus Jakarta Sans',Arial,sans-serif\" font-size=\"6.4\" font-weight=\"900\" fill=\"#fff7da\" letter-spacing=\"0.4\">VEGAS</text>\n        "
+    },
+    {
+      "id": "lm-sf",
+      "stopId": "w23-sf",
+      "tripId": "west-2023",
+      "x": 11.8,
+      "y": 47.2,
+      "dx": -4,
+      "dy": -24,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -17,
+      "title": "舊金山 · 金門大橋",
+      "svg": "\n          <g stroke=\"#fbf6eb\" stroke-width=\"3.6\" paint-order=\"stroke\" stroke-linecap=\"round\">\n            <path d=\"M-23,4 H23\" stroke=\"#b93a23\" stroke-width=\"2.8\"/>\n            <rect x=\"-12.5\" y=\"-17\" width=\"3.5\" height=\"27\" fill=\"#b93a23\"/>\n            <rect x=\"9\" y=\"-17\" width=\"3.5\" height=\"27\" fill=\"#b93a23\"/>\n          </g>\n          <path d=\"M-23,-1 Q-16,-5 -10.8,-16 Q0,3 10.8,-16 Q16,-5 23,-1\" fill=\"none\" stroke=\"#b93a23\" stroke-width=\"1.4\"/>\n          <path d=\"M-5,-4 V4 M0,0 V4 M5,-4 V4\" stroke=\"#b93a23\" stroke-width=\"0.9\"/>\n          <path d=\"M-21,9 Q-10,6 0,9 Q10,12 21,9\" fill=\"none\" stroke=\"#3c738c\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n        "
+    },
+    {
+      "id": "lm-tahoe",
+      "stopId": "w23-tahoe",
+      "tripId": "west-2023",
+      "x": 16.0,
+      "y": 45.8,
+      "dx": 2,
+      "dy": -24,
+      "scale": 0.96,
+      "mumuDx": 0,
+      "mumuDy": -18,
+      "title": "太浩湖 · 內華達山脈雪峰與湖泊纜車",
+      "svg": "\n          <path d=\"M-22,7 L-8,-14 L-1,-4 L9,-17 L22,7 Z\" fill=\"#4f6c78\" stroke=\"#fbf6eb\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\"/>\n          <path d=\"M-22,7 L-8,-14 L-1,-4 L9,-17 L22,7 Z\" fill=\"#587584\" stroke=\"#2c3e48\" stroke-width=\"1.1\"/>\n          <polygon points=\"-8,-14 -12,-7 -5,-9\" fill=\"#ffffff\"/>\n          <polygon points=\"9,-17 4,-9 9,-11 13,-9\" fill=\"#ffffff\"/>\n          <ellipse cx=\"0\" cy=\"8\" rx=\"20\" ry=\"4\" fill=\"#3b7e9c\" stroke=\"#fbf6eb\" stroke-width=\"1.2\"/>\n          <line x1=\"-17\" y1=\"-13\" x2=\"17\" y2=\"-6\" stroke=\"#2b1b0e\" stroke-width=\"1.1\"/>\n          <rect x=\"0\" y=\"-8.5\" width=\"7\" height=\"5.5\" rx=\"1\" fill=\"#c04d29\" stroke=\"#2b1b0e\" stroke-width=\"0.8\"/>\n        "
+    },
+    {
+      "id": "lm-silicon",
+      "stopId": "w23-silicon",
+      "tripId": "west-2023",
+      "x": 13.25,
+      "y": 49.55,
+      "dx": 6,
+      "dy": -18,
+      "scale": 0.88,
+      "mumuDx": 0,
+      "mumuDy": -20,
+      "title": "矽谷 · 史丹佛胡佛塔與紅瓦拱廊",
+      "svg": "\n          <path d=\"M-12,10 V0 H-6 V-14 L0,-21 L6,-14 V0 H12 V10 Z\" fill=\"#e7d4ab\" stroke=\"#fbf6eb\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\"/>\n          <rect x=\"-12\" y=\"1\" width=\"24\" height=\"9\" fill=\"#e5d0a3\" stroke=\"#5a3b1f\" stroke-width=\"1.1\"/>\n          <rect x=\"-5.5\" y=\"-14\" width=\"11\" height=\"24\" fill=\"#eedcb3\" stroke=\"#5a3b1f\" stroke-width=\"1.1\"/>\n          <path d=\"M-7,-14 L0,-21 L7,-14 Z\" fill=\"#b93d24\" stroke=\"#5a3b1f\" stroke-width=\"1\"/>\n          <line x1=\"0\" y1=\"-21\" x2=\"0\" y2=\"-25\" stroke=\"#5a3b1f\" stroke-width=\"1.2\"/>\n          <path d=\"M-13,1 L0,-3 L13,1 Z\" fill=\"#b93d24\"/>\n        "
+    },
+    {
+      "id": "lm-yosemite",
+      "stopId": "w23-yosemite",
+      "tripId": "west-2023",
+      "x": 16.45,
+      "y": 49.7,
+      "dx": 24,
+      "dy": -20,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -18,
+      "title": "優勝美地國家公園 · 半圓丘與瀑布",
+      "svg": "\n          <path d=\"M-21,10 L-16,-6 C-12,-14 -4,-16 0,-16 L1,-3 L12,-11 L21,10 Z\" fill=\"#8b9496\" stroke=\"#fbf6eb\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\"/>\n          <path d=\"M-21,10 L-16,-6 C-12,-14 -4,-16 0,-16 L1,10 Z\" fill=\"#9ea6a8\" stroke=\"#3c4648\" stroke-width=\"1.1\"/>\n          <path d=\"M1,-3 L12,-11 L21,10 L1,10 Z\" fill=\"#6f7b7d\" stroke=\"#3c4648\" stroke-width=\"1.1\"/>\n          <path d=\"M11,-7 L11,10 M13,-5 L13,10\" stroke=\"#e4f6fb\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>\n          <polygon points=\"-14,10 -9,0 -4,10\" fill=\"#2b6b4f\"/>\n          <polygon points=\"-8,10 -3,2 2,10\" fill=\"#21543d\"/>\n        "
+    },
+    {
+      "id": "lm-bigsur",
+      "stopId": "w23-bigsur",
+      "tripId": "west-2023",
+      "x": 12.2,
+      "y": 52.85,
+      "dx": -15,
+      "dy": -14,
+      "scale": 0.94,
+      "mumuDx": 0,
+      "mumuDy": -15,
+      "title": "加州一號公路 · Big Sur 拱橋與海岸礁岩",
+      "svg": "\n          <path d=\"M-21,8 V-4 H21 V8 L13,8 C10,-3 -10,-3 -13,8 Z\" fill=\"#decb9f\" stroke=\"#fbf6eb\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\"/>\n          <path d=\"M-21,8 V-4 H21 V8 L13,8 C10,-3 -10,-3 -13,8 Z\" fill=\"#e5d4ab\" stroke=\"#5a3b1f\" stroke-width=\"1.1\"/>\n          <path d=\"M-22,10 Q-11,7 0,10 Q11,13 22,10\" fill=\"none\" stroke=\"#2d6e87\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n        "
+    },
+    {
+      "id": "lm-boston",
+      "stopId": "e23-boston",
+      "tripId": "east-2023",
+      "x": 83.02,
+      "y": 36.42,
+      "dx": 8,
+      "dy": -22,
+      "scale": 0.96,
+      "mumuDx": 0,
+      "mumuDy": -20,
+      "title": "波士頓 · 哈佛紅磚鐘塔建築群",
+      "svg": "\n          <path d=\"M-19,10 V-2 H-5 V-11 L0,-20 L5,-11 V-2 H19 V10 Z\" fill=\"#a8412b\" stroke=\"#fbf6eb\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\"/>\n          <rect x=\"-19\" y=\"-2\" width=\"38\" height=\"12\" fill=\"#ad452e\" stroke=\"#4d2216\" stroke-width=\"1.1\"/>\n          <polygon points=\"-21,-2 0,-9 21,-2\" fill=\"#465969\" stroke=\"#2c353d\" stroke-width=\"0.9\"/>\n          <rect x=\"-4.5\" y=\"-12\" width=\"9\" height=\"8\" fill=\"#fbf5e6\" stroke=\"#4d2216\" stroke-width=\"1\"/>\n          <polygon points=\"-5.5,-12 0,-21 5.5,-12\" fill=\"#354856\" stroke=\"#2c353d\" stroke-width=\"0.9\"/>\n          <circle cx=\"0\" cy=\"-8\" r=\"2\" fill=\"#2c1d0f\"/>\n        "
+    },
+    {
+      "id": "lm-nyc",
+      "stopId": "e23-nyc",
+      "stopIds": [
+        "e23-nyc",
+        "e25-nyc"
+      ],
+      "tripId": "east-2023",
+      "tripIds": [
+        "east-2023",
+        "east-2025"
+      ],
+      "x": 80.05,
+      "y": 42.85,
+      "dx": 2,
+      "dy": -26,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -24,
+      "title": "紐約 · 自由女神像與曼哈頓天際線",
+      "svg": "\n          <path d=\"M-19,11 V-1 H-13 V-9 H-8 V11 Z M8,11 V-7 H13 V-13 L16,-19 L19,-13 V11 Z\" fill=\"#2c536e\" opacity=\"0.72\" stroke=\"#fbf6eb\" stroke-width=\"2.6\" paint-order=\"stroke\"/>\n          <g stroke=\"#fbf6eb\" stroke-width=\"3\" paint-order=\"stroke\" stroke-linejoin=\"round\">\n            <rect x=\"-7\" y=\"4\" width=\"14\" height=\"8\" fill=\"#7a6c5a\"/>\n            <path d=\"M-5,4 L-3,-10 L3,-10 L5,4 Z\" fill=\"#4fa48d\"/>\n            <circle cx=\"0\" cy=\"-13\" r=\"3\" fill=\"#4fa48d\"/>\n            <path d=\"M-2,-9 L-9,-21\" stroke=\"#4fa48d\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n          </g>\n          <rect x=\"-7\" y=\"4\" width=\"14\" height=\"8\" fill=\"#7a6c5a\" stroke=\"#433424\" stroke-width=\"1\"/>\n          <path d=\"M-5,4 L-3,-10 L3,-10 L5,4 Z\" fill=\"#4fa48d\" stroke=\"#2a574b\" stroke-width=\"1\"/>\n          <circle cx=\"0\" cy=\"-13\" r=\"2.8\" fill=\"#4fa48d\"/>\n          <path d=\"M-4,-15 L-2,-18 L0,-19 L2,-18 L4,-15\" fill=\"none\" stroke=\"#4fa48d\" stroke-width=\"1.2\"/>\n          <path d=\"M-2,-9 L-9,-20\" stroke=\"#4fa48d\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n          <circle cx=\"-10\" cy=\"-22\" r=\"2.8\" fill=\"#ffd25a\" stroke=\"#b95617\" stroke-width=\"0.9\"/>\n        "
+    },
+    {
+      "id": "lm-niagara",
+      "stopId": "e23-niagara",
+      "tripId": "east-2023",
+      "x": 73.15,
+      "y": 39.45,
+      "dx": 2,
+      "dy": -20,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -16,
+      "title": "尼加拉瓜大瀑布 · 馬蹄瀑布奇觀",
+      "svg": "\n          <path d=\"M-21,-5 C-11,-17 11,-17 21,-5\" fill=\"none\" stroke=\"#fbf6eb\" stroke-width=\"4.2\" stroke-linecap=\"round\"/>\n          <path d=\"M-20,-5 C-10,-16 10,-16 20,-5\" fill=\"none\" stroke=\"#e48a46\" stroke-width=\"1.7\" opacity=\"0.88\" stroke-linecap=\"round\"/>\n          <path d=\"M-18,-3 C-9,-13 9,-13 18,-3\" fill=\"none\" stroke=\"#4ca7b8\" stroke-width=\"1.5\" opacity=\"0.88\" stroke-linecap=\"round\"/>\n          <path d=\"M-21,9 V-1 C-12,-6 12,-6 21,-1 V9 Z\" fill=\"#2d6653\" stroke=\"#fbf6eb\" stroke-width=\"3\" paint-order=\"stroke\"/>\n          <path d=\"M-15,-2 C-5,-5 7,-4 15,0 L13,10 C4,8 -6,8 -15,10 Z\" fill=\"#77c3cf\" stroke=\"#366c7a\" stroke-width=\"1\"/>\n          <path d=\"M-10,-1 V8 M-3,-2 V8 M4,-2 V8 M10,0 V8\" stroke=\"#eefbff\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n          <ellipse cx=\"0\" cy=\"10\" rx=\"18\" ry=\"4\" fill=\"#ffffff\" stroke=\"#8ec2cc\" stroke-width=\"0.9\"/>\n        "
+    },
+    {
+      "id": "lm-toronto",
+      "stopId": "e23-toronto",
+      "tripId": "east-2023",
+      "x": 70.35,
+      "y": 34.8,
+      "dx": 0,
+      "dy": -22,
+      "scale": 1.02,
+      "mumuDx": 0,
+      "mumuDy": -23,
+      "title": "多倫多 · CN Tower 加拿大國家電視塔",
+      "svg": "\n          <g stroke=\"#fbf6eb\" stroke-width=\"3.2\" paint-order=\"stroke\" stroke-linejoin=\"round\">\n            <polygon points=\"-6,10 -2,-14 0,-26 2,-14 6,10\" fill=\"#29485f\"/>\n            <ellipse cx=\"0\" cy=\"-10\" rx=\"10\" ry=\"3.4\" fill=\"#29485f\"/>\n          </g>\n          <polygon points=\"-6,10 -2,-14 0,-26 2,-14 6,10\" fill=\"#32556e\" stroke=\"#1b2d3b\" stroke-width=\"1\"/>\n          <ellipse cx=\"0\" cy=\"-10\" rx=\"10\" ry=\"3.4\" fill=\"#32556e\" stroke=\"#1b2d3b\" stroke-width=\"1\"/>\n          <rect x=\"-8\" y=\"-11\" width=\"16\" height=\"2\" rx=\"1\" fill=\"#f7ca62\"/>\n          <line x1=\"0\" y1=\"-26\" x2=\"0\" y2=\"-16\" stroke=\"#c04029\" stroke-width=\"1.4\"/>\n          <path d=\"M-14,10 C-11,4 -7,4 -4,10 Z\" fill=\"#4f6d82\" stroke=\"#1b2d3b\" stroke-width=\"0.9\"/>\n        "
+    },
+    {
+      "id": "lm-baltimore",
+      "stopId": "e25-baltimore",
+      "tripId": "east-2025",
+      "x": 77.55,
+      "y": 47.45,
+      "dx": -14,
+      "dy": -16,
+      "scale": 0.88,
+      "mumuDx": 0,
+      "mumuDy": -18,
+      "title": "巴爾的摩 · 約翰·霍普金斯醫院百年圓頂",
+      "svg": "\n          <path d=\"M-16,10 V1 H-8 V-7 C-8,-14 8,-14 8,-7 V1 H16 V10 Z\" fill=\"#b44c32\" stroke=\"#fbf6eb\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\"/>\n          <rect x=\"-16\" y=\"1\" width=\"32\" height=\"9\" fill=\"#b94e34\" stroke=\"#4f2216\" stroke-width=\"1\"/>\n          <path d=\"M-7,1 V-6 C-7,-12 7,-12 7,-6 V1 Z\" fill=\"#efe3c8\" stroke=\"#4f2216\" stroke-width=\"1\"/>\n          <line x1=\"0\" y1=\"-11\" x2=\"0\" y2=\"-18\" stroke=\"#c89a46\" stroke-width=\"1.5\"/>\n          <circle cx=\"0\" cy=\"-19\" r=\"2\" fill=\"#e8b851\"/>\n        "
+    },
+    {
+      "id": "lm-dc",
+      "stopId": "e25-dc",
+      "tripId": "east-2025",
+      "x": 75.6,
+      "y": 49.85,
+      "dx": -4,
+      "dy": -24,
+      "scale": 0.98,
+      "mumuDx": 0,
+      "mumuDy": -21,
+      "title": "華盛頓 D.C. · 美國國會大廈圓頂",
+      "svg": "\n          <path d=\"M-21,10 V2 H-10 V-5 C-10,-15 10,-15 10,-5 V2 H21 V10 Z\" fill=\"#f5ecd6\" stroke=\"#fbf6eb\" stroke-width=\"3.4\" paint-order=\"stroke\" stroke-linejoin=\"round\"/>\n          <rect x=\"-21\" y=\"2\" width=\"42\" height=\"8\" fill=\"#f5ecd6\" stroke=\"#5a3b1f\" stroke-width=\"1.1\"/>\n          <path d=\"M-9,2 V-5 C-9,-14 9,-14 9,-5 V2 Z\" fill=\"#fbf4e2\" stroke=\"#5a3b1f\" stroke-width=\"1.1\"/>\n          <path d=\"M-6,-2 V2 M0,-2 V2 M6,-2 V2 M-15,3 V9 M-9,3 V9 M9,3 V9 M15,3 V9\" stroke=\"#967752\" stroke-width=\"1\"/>\n          <line x1=\"0\" y1=\"-12\" x2=\"0\" y2=\"-20\" stroke=\"#5a3b1f\" stroke-width=\"1.3\"/>\n          <circle cx=\"0\" cy=\"-21\" r=\"2.2\" fill=\"#eab851\"/>\n        "
     }
   ]
 };

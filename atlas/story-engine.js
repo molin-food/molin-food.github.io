@@ -17,6 +17,7 @@
   const TRIP_BY_ID = Object.fromEntries(TRIPS.map(t => [t.id, t]));
   const STOPS = CFG.stops || [];
   const ROUTES = CFG.routes || [];
+  const LANDMARKS = Array.isArray(CFG.landmarks) ? CFG.landmarks : [];
   const MUMU_SPRITES = CFG.mumuSprites || {};
   const MUMU_META = CFG.mumuPoseMeta || [];
   const VB_W = (CFG.viewBox && CFG.viewBox.w) || 1440;
@@ -44,6 +45,7 @@
   const mapCanvas = document.getElementById("mapCanvas");
   const mapBaseImg = document.getElementById("mapBaseImg");
   const routeLinesLayer = document.getElementById("routeLinesLayer");
+  const landmarksLayer = document.getElementById("landmarksLayer");
   const travelerMarker = document.getElementById("travelerMarker");
   const mapTooltip = document.getElementById("mapTooltip");
   const desktopPanel = document.getElementById("desktopPanel");
@@ -84,6 +86,7 @@
 
   const pinMap = new Map();
   const svgPathMap = new Map();
+  const landmarkElMap = new Map();
   const phaseBtnMap = [];
 
   const isMobileView = () => window.matchMedia("(max-width: 959px)").matches;
@@ -146,6 +149,7 @@
     mapCanvas.style.setProperty("--pin-inv-scale", invPin.toFixed(3));
     mapStage.classList.toggle("is-zoomed", state.camera.scale > 1.02);
     mapStage.classList.toggle("is-overview", state.camera.scale <= 1.25);
+    updateLandmarkTransforms();
   }
 
   function zoomBy(factor) {
@@ -167,7 +171,7 @@
 
     mapStage.addEventListener("pointerdown", e => {
       if (state.camera.scale <= 1.02) return;
-      if (e.target.closest(".map-pin, .map-zoom-ctrls")) return;
+      if (e.target.closest(".map-pin, .map-landmark, .map-zoom-ctrls")) return;
       dragging = true;
       startX = e.clientX;
       startY = e.clientY;
@@ -245,6 +249,83 @@
     });
   }
 
+  function currentLandmarkScale() {
+    return Math.max(0.56, 1 / Math.pow(state.camera.scale, 0.45));
+  }
+
+  function landmarkMatchesStop(lm, stopId) {
+    if (!lm || !stopId) return false;
+    return lm.stopId === stopId || (Array.isArray(lm.stopIds) && lm.stopIds.includes(stopId));
+  }
+
+  function landmarkMatchesTrip(lm, tripId) {
+    if (!tripId || tripId === "all") return true;
+    if (Array.isArray(lm.tripIds)) return lm.tripIds.includes(tripId);
+    return lm.tripId === tripId;
+  }
+
+  function resolveLandmarkStop(lm) {
+    if (Array.isArray(lm.stopIds) && lm.stopIds.length) {
+      if (state.tripFilter !== "all") {
+        const matchTrip = lm.stopIds.map(id => STOPS.find(s => s.id === id)).find(s => s && s.tripId === state.tripFilter);
+        if (matchTrip) return matchTrip;
+      }
+      if (state.selectedId && lm.stopIds.includes(state.selectedId)) {
+        const cur = STOPS.find(s => s.id === state.selectedId);
+        if (cur) return cur;
+      }
+    }
+    return STOPS.find(s => s.id === lm.stopId) || null;
+  }
+
+  function updateLandmarkTransforms() {
+    const lmBaseScale = currentLandmarkScale();
+    landmarkElMap.forEach(({ g, lm, px, py }) => {
+      const s = lmBaseScale * (lm.scale || 1);
+      g.setAttribute("transform", `translate(${px.toFixed(1)}, ${py.toFixed(1)}) scale(${s.toFixed(3)})`);
+    });
+  }
+
+  function renderLandmarks() {
+    if (!landmarksLayer) return;
+    const ns = "http://www.w3.org/2000/svg";
+    landmarksLayer.innerHTML = "";
+    landmarkElMap.clear();
+
+    LANDMARKS.forEach(lm => {
+      const px = (lm.x / 100) * VB_W + (lm.dx || 0);
+      const py = (lm.y / 100) * VB_H + (lm.dy || 0);
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "map-landmark");
+      g.setAttribute("data-lm-id", lm.id);
+      if (lm.title) {
+        const t = document.createElementNS(ns, "title");
+        t.textContent = lm.title;
+        g.appendChild(t);
+      }
+      const art = document.createElementNS(ns, "g");
+      art.setAttribute("class", "landmark-art");
+      art.innerHTML = lm.svg || "";
+      g.appendChild(art);
+
+      g.addEventListener("click", ev => {
+        ev.stopPropagation();
+        stopAutoTour();
+        const target = resolveLandmarkStop(lm);
+        if (target) selectStop(target.id, true);
+      });
+      g.addEventListener("mouseenter", () => {
+        const target = resolveLandmarkStop(lm);
+        if (target) showTooltip(target);
+      });
+      g.addEventListener("mouseleave", hideTooltip);
+
+      landmarksLayer.appendChild(g);
+      landmarkElMap.set(lm.id, { g, lm, px, py });
+    });
+    updateLandmarkTransforms();
+  }
+
   function renderPins() {
     pinMap.forEach(el => el.remove());
     pinMap.clear();
@@ -286,6 +367,9 @@
     const showSet = new Set(visibleStops().map(s => s.id));
     pinMap.forEach((el, id) => {
       el.classList.toggle("hidden-pin", !showSet.has(id));
+    });
+    landmarkElMap.forEach(({ g, lm }) => {
+      g.classList.toggle("dimmed", !landmarkMatchesTrip(lm, state.tripFilter));
     });
   }
 
@@ -397,9 +481,23 @@
       travelerMarker.style.display = "none";
       return;
     }
-    const cx = clamp((stop.x / 100) * VB_W, 44, VB_W - 44);
-    const cy = clamp((stop.y / 100) * VB_H, 76, VB_H - 36);
-    const { shadow, mumuWrap } = mountTravelerSprite(poseKey, -10, 16, -78);
+    const lm = LANDMARKS.find(l => landmarkMatchesStop(l, stop.id));
+    const getStandXY = () => {
+      if (lm) {
+        const eff = currentLandmarkScale() * (lm.scale || 1);
+        const anchorX = ((typeof lm.x === "number" ? lm.x : stop.x) / 100) * VB_W + (lm.dx || 0);
+        const anchorY = ((typeof lm.y === "number" ? lm.y : stop.y) / 100) * VB_H + (lm.dy || 0);
+        return {
+          cx: clamp(anchorX + (lm.mumuDx || 0) * eff, 44, VB_W - 44),
+          cy: clamp(anchorY + (typeof lm.mumuDy === "number" ? lm.mumuDy : -16) * eff, 76, VB_H - 36)
+        };
+      }
+      return {
+        cx: clamp((stop.x / 100) * VB_W, 44, VB_W - 44),
+        cy: clamp((stop.y / 100) * VB_H, 76, VB_H - 36)
+      };
+    };
+    const { shadow, mumuWrap } = mountTravelerSprite(poseKey, lm ? -6 : -10, lm ? 15 : 16, lm ? -72 : -78);
 
     function step(ts) {
       let hop = -Math.abs(Math.sin(ts / 210)) * 7.5;
@@ -416,6 +514,7 @@
         sScale = 1 - Math.abs(Math.sin(ts / 180)) * 0.14;
       }
 
+      const { cx, cy } = getStandXY();
       const cScale = mumuScaleComp();
       travelerMarker.setAttribute("transform", `translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${cScale.toFixed(3)})`);
       mumuWrap.setAttribute("transform", `translate(0,${hop.toFixed(1)}) rotate(${rock.toFixed(1)})`);
@@ -683,7 +782,9 @@
           ${s.foods.map((f, fi) => {
             const pose = mumuForRating(f.rating);
             const starTxt = f.rating ? `★${Number(f.rating).toFixed(1)}` : "推薦";
-            const globeHref = f.shopId ? `${CFG.globeBase || "../../globe/"}?region=${encodeURIComponent(CFG.id)}&shop=${encodeURIComponent(f.shopId)}` : "";
+            const globeHref = f.shopId
+              ? `${CFG.globeBase || "../../globe/"}?region=${encodeURIComponent(CFG.id)}&shop=${encodeURIComponent(f.shopId)}&fromStory=${encodeURIComponent(CFG.id)}&fromTrip=${encodeURIComponent(state.tripFilter)}&fromStop=${encodeURIComponent(s.id)}`
+              : "";
             return `
               <div class="food-item">
                 <img class="food-mumu" src="${esc(MUMU_SPRITES[pose] || "")}" alt="姆姆推薦" />
@@ -910,6 +1011,7 @@
   function renderOverview() {
     state.selectedId = null;
     pinMap.forEach(el => el.classList.remove("selected"));
+    landmarkElMap.forEach(({ g }) => g.classList.remove("active"));
     updateRoutesAndTimeline(null);
     const seq = tourSequenceStops();
     tourFill.style.width = "0%";
@@ -952,6 +1054,7 @@
     }
 
     pinMap.forEach((el, k) => el.classList.toggle("selected", k === id));
+    landmarkElMap.forEach(({ g, lm }) => g.classList.toggle("active", landmarkMatchesStop(lm, id)));
     updateRoutesAndTimeline(s);
 
     tourFill.style.width = (((idx + 1) / Math.max(1, activeSeq.length)) * 100).toFixed(1) + "%";
@@ -1150,11 +1253,14 @@
   function boot() {
     if (mapBaseImg && CFG.baseMap) mapBaseImg.src = CFG.baseMap;
     const svgRouteEl = document.getElementById("routeSvg");
+    const svgLmEl = document.getElementById("landmarksSvg");
     const svgTravEl = document.getElementById("travelerSvg");
     if (svgRouteEl) svgRouteEl.setAttribute("viewBox", `0 0 ${VB_W} ${VB_H}`);
+    if (svgLmEl) svgLmEl.setAttribute("viewBox", `0 0 ${VB_W} ${VB_H}`);
     if (svgTravEl) svgTravEl.setAttribute("viewBox", `0 0 ${VB_W} ${VB_H}`);
 
     initSvgRoutes();
+    renderLandmarks();
     renderFiltersAndLegend();
     renderTimeline();
     renderPins();

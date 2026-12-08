@@ -98,7 +98,8 @@
     tourTimer: null,
     travelerRaf: null,
     geoCache: {},
-    backTo: null
+    backTo: null,
+    storyReturn: null
   };
 
   const SPEED_OPTIONS = [
@@ -1364,9 +1365,23 @@
     });
   }
 
+  function syncBackBar() {
+    const btn = document.getElementById("back-bar");
+    if (!btn) return;
+    if (state.backTo) {
+      btn.textContent = state.backTo.mode === "diary" ? "← 回到旅遊日記" : "← 回到搜尋助手";
+      btn.classList.add("on");
+    } else if (state.storyReturn) {
+      btn.textContent = `${state.storyReturn.label}（原站點）`;
+      btn.classList.add("on");
+    } else {
+      btn.classList.remove("on");
+    }
+  }
+
   function clearBackBar() {
     state.backTo = null;
-    document.getElementById("back-bar")?.classList.remove("on");
+    syncBackBar();
   }
 
   function restoreFromBackBar() {
@@ -1410,11 +1425,7 @@
         center: map && !state.webglFailed ? map.getCenter() : null,
         zoom: map && !state.webglFailed ? map.getZoom() : null
       };
-      const btn = document.getElementById("back-bar");
-      if (btn) {
-        btn.textContent = state.mode === "diary" ? "← 回到旅遊日記" : "← 回到搜尋助手";
-        btn.classList.add("on");
-      }
+      syncBackBar();
       try { history.pushState({ fromAtlasSubView: 1 }, ""); } catch (_) {}
     }
     if (shop._region && REGION_BY_ID[shop._region] && state.region !== shop._region) {
@@ -2010,6 +2021,7 @@
 
     body.innerHTML = `
       ${loadingBannerHtml()}
+      ${state.storyReturn ? `<a class="btn-primary" href="${esc(state.storyReturn.url)}" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-bottom:10px;text-decoration:none;background:linear-gradient(135deg,#c04d29,#963719);color:#fffdf8;">${esc(state.storyReturn.label)}（原站點）</a>` : ""}
       <input id="food-search-inp" class="search-input" type="search" placeholder="搜尋店名、品項、分類或評論關鍵字…" value="${esc(state.foodSearch)}" aria-label="搜尋餐廳" />
       ${step1QuickJump}
       <div class="chip-row" aria-label="評分篩選">
@@ -3192,8 +3204,12 @@
     });
 
     document.getElementById("back-bar")?.addEventListener("click", () => {
-      restoreFromBackBar();
-      try { if (history.state && history.state.fromAtlasSubView) history.replaceState(null, ""); } catch (_) {}
+      if (state.backTo) {
+        restoreFromBackBar();
+        try { if (history.state && history.state.fromAtlasSubView) history.replaceState(null, ""); } catch (_) {}
+      } else if (state.storyReturn) {
+        location.href = state.storyReturn.url;
+      }
     });
     window.addEventListener("popstate", () => { if (state.backTo) restoreFromBackBar(); });
   }
@@ -3208,6 +3224,9 @@
       const qRegion = qs.get("region");
       const qShop = qs.get("shop");
       const qTrip = qs.get("trip");
+      const qFromStory = qs.get("fromStory");
+      const qFromTrip = qs.get("fromTrip");
+      const qFromStop = qs.get("fromStop");
       if (qRegion && REGION_BY_ID[qRegion]) {
         state.region = qRegion;
         state.spinActive = qRegion === "global";
@@ -3216,6 +3235,21 @@
       }
       if (qShop || qTrip) {
         state.pendingDeepLink = { shop: qShop || "", trip: qTrip || "" };
+      }
+      const rgStory = qFromStory && REGION_BY_ID[qFromStory];
+      if (rgStory && rgStory.storyUrl) {
+        const hashParts = [];
+        if (qFromTrip && qFromTrip !== "all" && /^[a-z0-9-]+$/i.test(qFromTrip)) {
+          hashParts.push("trip=" + encodeURIComponent(qFromTrip));
+        }
+        if (qFromStop && /^[a-z0-9-]+$/i.test(qFromStop)) {
+          hashParts.push("stop=" + encodeURIComponent(qFromStop));
+        }
+        state.storyReturn = {
+          url: rgStory.storyUrl + (hashParts.length ? "#" + hashParts.join("&") : ""),
+          label: `← 回到${rgStory.name}互動地圖`
+        };
+        syncBackBar();
       }
     } catch (_) {}
 
