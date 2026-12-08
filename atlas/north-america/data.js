@@ -1,4 +1,4 @@
-/* 北美洲三趟旅程互動地圖資料檔 (含 15 座手繪水彩×鋼筆淡彩實景地標・150 張實拍・零低分負評・零價格・零私人資訊) */
+/* 北美洲三趟旅程互動地圖資料檔 (紐約現代都會雜誌亮白底圖・15 座手繪水彩實景地標・150 張實拍・零低分負評・零價格・零私人資訊) */
 window.STORY_ATLAS_DATA = {
   "id": "north-america",
   "title": "北美洲三趟旅程互動地圖",
@@ -10,9 +10,9 @@ window.STORY_ATLAS_DATA = {
   },
   "baseMap": "assets/north-america-map.webp",
   "overview": {
-    "badgesHtml": "<span class=\"pill pill-date\">🗓 2023/8 · 2023/12 · 2025/5</span><span class=\"pill pill-trip\" style=\"background:#24527a;\">🍁 2023 美加東 17日</span><span class=\"pill pill-trip\" style=\"background:#c04d29;\">🏜️ 2023 美西 17日</span><span class=\"pill pill-trip\" style=\"background:#2b6b4f;\">🏛️ 2025 美東 10日</span>",
+    "badgesHtml": "<span class=\"pill pill-date\">🗓 2023/8 · 2023/12 · 2025/5</span><span class=\"pill pill-trip\" style=\"background:#1E4E79;\">🍁 2023 美加東 17日</span><span class=\"pill pill-trip\" style=\"background:#D94E34;\">🏜️ 2023 美西 17日</span><span class=\"pill pill-trip\" style=\"background:#1F6E58;\">🏛️ 2025 美東 10日</span>",
     "title": "橫跨東西岸的三趟北美大冒險（44 天精華足跡）",
-    "desc": "將 2023 美加東、2023 美西寒假國家公園與 2025 美東都會藝文濃縮在同一幅 WPA 復古國家公園公路畫冊！點選單趟路線自動放大聚焦東西岸，展開精選實拍照與 3.5★ 以上口碑美食。",
+    "desc": "以現代紐約都會雜誌版面串聯 2023 美加東、2023 美西寒假國家公園與 2025 美東都會藝文！點選單趟路線自動放大聚焦東西岸，展開精選實拍照與 3.5★ 以上口碑美食。",
     "tourBtnLabel": "▶ 開啟 22 站全覽路線導覽",
     "kpis": [
       {
@@ -39,7 +39,7 @@ window.STORY_ATLAS_DATA = {
       "name": "2023 美加東經典（17 天）",
       "shortName": "2023 美加東",
       "flag": "🇺🇸🇨🇦",
-      "color": "#24527a",
+      "color": "#1E4E79",
       "dates": "2023/08/11 – 08/27",
       "daysCount": 17,
       "countrySummary": "🇺🇸 美國・🇨🇦 加拿大",
@@ -59,7 +59,7 @@ window.STORY_ATLAS_DATA = {
       "name": "2023 美西寒假公路（17 天）",
       "shortName": "2023 美西",
       "flag": "🇺🇸",
-      "color": "#c04d29",
+      "color": "#D94E34",
       "dates": "2023/12/23 – 2024/01/08",
       "daysCount": 17,
       "countrySummary": "🇺🇸 美國西部三州",
@@ -79,7 +79,7 @@ window.STORY_ATLAS_DATA = {
       "name": "2025 美東都會藝文（10 天）",
       "shortName": "2025 美東",
       "flag": "🇺🇸",
-      "color": "#2b6b4f",
+      "color": "#1F6E58",
       "dates": "2025/05/25 – 06/03",
       "daysCount": 10,
       "countrySummary": "🇺🇸 美國東岸（接續比荷段）",
