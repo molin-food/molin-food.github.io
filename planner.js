@@ -723,6 +723,9 @@
       if (typeof s.lat !== "number" || s.nopin) return;
       var t = tripOf[s.trip]; if (!t) return;
       var lines = []; s.visits.forEach(function (v) { lines = lines.concat(v.lines || []); });
+      var my = s.my && typeof s.my.star === "number" ? s.my : null;      // 我在評分預測頁面給的景點評分（2026-12-10）
+      if (my && my.star <= 2) return;      // 自己評 2★ 以下的不推薦
+      if (my && my.note) lines = lines.concat([my.note]);
       var txt = lines.join(" ");
       if (TRIVIAL.test(s.name) || NOT_PLACE.test(s.name) || ERRAND.test(txt)) return;
       var nod = !!(s.noDiary || s.unvisited || !txt.trim());      // 沒日記的景點：只有名稱和座標
@@ -737,6 +740,11 @@
       var sf = 0; s.visits.forEach(function (x) { sf = Math.max(sf, seasonFactor(x.date, ref, req.themes, hasTheme)); });
       var score = spotScore(lines, s.name, req.themes) * (1 + 0.15 * Math.min(3, s.visits.length - 1));
       if (s.unvisited) { score = 0.7 + Math.max(0, (s.rating || 4) - 3.5) * 0.6 + Math.min(1, Math.log10(Math.max(10, s.reviews || 10)) / 5); sf = Math.max(sf, 0.9); }      // 資料庫的景點（沒去過）：用 Google 評分和評論數；比我去過的景點略低
+      if (my) {      // 明確評分比心得文字準：5★ ×1.75、4★ ×1.25、3★ ×0.75；季節、同行對得上再加分
+        score *= Math.max(0.15, 1 + (my.star - 3.5) * 0.5);
+        if (my.season && my.season.length && my.season.indexOf("全年") < 0 && ref) score *= my.season.indexOf("冬冬春春春夏夏夏秋秋秋冬".charAt(ref.getMonth())) >= 0 ? 1.3 : 0.6;
+        if (my.who && my.who.length && req.who) { var wk = req.who === "朋友／家人" ? ["朋友", "家人"] : [req.who]; if (wk.some(function (w) { return my.who.indexOf(w) >= 0; })) score *= 1.25; }
+      }
       var ty = typeTags(s.name, txt), nature = req.themes.indexOf("nature") >= 0 || req.themes.indexOf("train") >= 0;
       if (nod) {
         if (UNI.test(s.name)) score *= 0.4;
