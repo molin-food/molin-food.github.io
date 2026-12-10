@@ -430,10 +430,10 @@
       <div id="pout"></div>
     </div>
     <!-- SLOT:FOOTER_CTA_START -->
-    <footer class="cta-footer" aria-label="追蹤與候補名單" style="display:none">
-      <div class="cta-row" style="display:none">
+    <footer class="cta-footer" aria-label="追蹤與候補名單">
+      <div class="cta-row">
         <p class="cta-text">想看更多不踩雷的店？追蹤我的 IG</p>
-        <a class="cta-btn cta-ig" href="" target="_blank" rel="noopener noreferrer">📸 追蹤 IG</a>
+        <a class="cta-btn cta-ig" href="https://www.instagram.com/medmj_foodiary/" target="_blank" rel="noopener noreferrer">📸 追蹤 IG</a>
       </div>
       <div class="cta-row" style="display:none">
         <p class="cta-text">踩雷紀錄與後續更新，登記候補</p>
@@ -603,7 +603,7 @@ window.PhotoUI = (function () {
   }
   function visitHtml(v) {
     var h = '<section class="visit"><h3>' + esc(fmtDate(v.date)) + (v.meta ? '<span> · ' + esc(v.meta) + "</span>" : "") +
-      (v.cost ? '<span> · <b class="cost">' + esc(v.cost) + "</b></span>" : "") + "</h3>";
+      (v.cost ? '<span> · <b class="cost">' + esc(v.cost) + "</b></span>" : "") + (v.revisit ? '<span> · 再訪：' + esc(v.revisit) + "</span>" : "") + "</h3>";
     (v.lines || []).forEach(function (l) {
       if (l.t === "dish") {
         h += '<div class="dish"><span>' + esc(l.name) + (l.price ? ' <i>' + esc(l.price) + "</i>" : "") + "</span><span>" +
@@ -701,7 +701,7 @@ window.PhotoUI = (function () {
       ? '<button class="more" id="more">顯示更多（還有 ' + (rows.length - state.limit) + " 家）</button>" : "";
     el.innerHTML = rows.slice(0, state.limit).map(function (r) {
       var nv = (r.visits || []).length;
-      var meta = [r.category, r.region, fmtDate(r.visitDate), nv > 1 ? "造訪 " + nv + " 次" : "", r.cost || "",
+      var meta = [r.category, r.region, fmtDate(r.visitDate), nv > 1 ? "造訪 " + nv + " 次" : "", r.cost || "", r.revisit ? "再訪：" + r.revisit : "",
         r.closed ? "已歇業" : "", typeof r.lat !== "number" ? "尚未定位" : ""].filter(Boolean).map(esc).join(" · ");
       var notes = (r.info || []).map(function (n) { return '<p class="note">' + esc(n) + "</p>"; }).join("");
       var items = (r.visits || []).map(visitHtml).join("");
@@ -732,7 +732,7 @@ window.PhotoUI = (function () {
       var dishes = latest ? (latest.lines || []).filter(function (l) { return l.t === "dish"; }).slice(0, 3) : [];
       m.bindPopup('<div class="pop-name">' + emojiOf(r) + " " + esc(r.name) + "</div>" +
         '<div class="pop-meta"><span class="pop-rating">' + esc(shopStar(r)) + "</span> · " + esc(r.category) +
-        (latest ? " · " + esc(fmtDate(latest.date)) : "") + (r.cost ? " · " + esc(r.cost) : "") + (r.closed ? " · 已歇業" : "") + "</div>" +
+        (latest ? " · " + esc(fmtDate(latest.date)) : "") + (r.cost ? " · " + esc(r.cost) : "") + (r.revisit ? " · 再訪：" + esc(r.revisit) : "") + (r.closed ? " · 已歇業" : "") + "</div>" +
         PhotoUI.strip("shop:" + r.id, PhotoUI.shop(r), r.name, { max: 4, cls: "pop-photos" }) +
         (r.summary ? '<p class="pop-sum">' + esc(r.summary) + "</p>" : "") +
         dishes.map(function (l) {
