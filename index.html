@@ -62,6 +62,18 @@
   .near-dist { color: var(--accent); font-weight: 600; }
   .near-open { color: #2e7d32; }
   .near-unk { color: var(--muted); }
+  .gapline { margin-top: 2px; }
+  .gap { font-weight: 600; padding: 0 6px; border-radius: 999px; font-size: .78rem; }
+  .gap.up { background: #e8f5e9; color: #2e7d32; }
+  .gap.down { background: #fff3e0; color: #b45309; }
+  .gap-g { color: var(--muted); }
+  @media (prefers-color-scheme: dark) { .gap.up { background: #1e3a24; color: #8fd19e; } .gap.down { background: #3a2a14; color: #f5b971; } }
+  .drawbox { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--accent); border-radius: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .drawbox .dname { font-weight: 700; font-size: 1.05rem; flex: 1 1 auto; min-width: 0; }
+  .drawbox .dname small { display: block; font-weight: 400; font-size: .78rem; color: var(--muted); }
+  .drawbox.rolling .dname { opacity: .7; }
+  .drawbox button { font: inherit; font-size: .85rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--accent); background: none; color: var(--accent); cursor: pointer; }
+  .drawbox button.go { background: var(--accent); color: #fff; }
   .pop-my, .hc-my { margin: 4px 0; font-size: .86rem; } .pop-my b, .hc-my b { color: var(--accent); }
   .my-tags { color: var(--muted); font-size: .78rem; margin-top: 2px; }
   .me-dot { width: 16px; height: 16px; border-radius: 50%; background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(26,115,232,.35); }
@@ -396,7 +408,8 @@
     <!-- SLOT:RANKING_NAV_END -->
     <div class="controls">
       <input class="search" id="search" type="search" placeholder="搜尋店名、品項或評論…" aria-label="搜尋">
-      <div class="nearbar"><button class="chip near" id="nearBtn" aria-pressed="false">📍 附近・現在有開・4★以上</button><span id="nearMsg"></span></div>
+      <div class="nearbar"><button class="chip near" id="nearBtn" aria-pressed="false">📍 附近・現在有開・4★以上</button><button class="chip near" id="drawBtn" type="button">🎲 今天吃什麼</button><span id="nearMsg"></span></div>
+      <div class="drawbox" id="drawBox" hidden aria-live="polite"></div>
       <div class="chips" id="chips" role="group" aria-label="料理大類"></div>
       <div class="chips cats" id="cats" role="group" aria-label="細分類"></div>
       <div class="chips areas" id="areas" role="group" aria-label="地區篩選"></div>
@@ -698,6 +711,24 @@ window.PhotoUI = (function () {
     state.nearKm = km;
     return rows;
   }
+  // ---- 我的評分 vs Google 評分 ----
+  // hours.js 的 HOURS.g = {店id: [Google 星等, 評論數]}（fetch_hours_google.py 每月免費額度慢慢補）。
+  // 評論數 ≥ 20 才比；扣掉基準差後差 ≥ 0.5 顯示標籤：我給得比 Google 高＝💎 私房、低＝🤔 名氣大於實力（只是我的口味）。
+  function gInfo(r) {
+    var e = window.HOURS && HOURS.g && HOURS.g[r.id];
+    if (!e) return null;
+    // 我的尺度和 Google 不同：減掉基準差 HOURS.go（build_hours.py 算的中位數；資料未滿 30 家時沒有 go → 不貼標籤）
+    var go = HOURS.go, mine = shopScore(r);
+    var d = typeof go === "number" && mine && (e[1] || 0) >= 20 ? Math.round((mine - e[0] - go) * 10) / 10 : 0;
+    return { g: e[0], n: e[1] || 0, d: d };
+  }
+  function gapHtml(r, short) {
+    var x = gInfo(r); if (!x) return "";
+    var g = "Google ★" + x.g.toFixed(1) + (short ? "" : "（" + x.n.toLocaleString() + " 則）");
+    if (x.d >= 0.5) return '<span class="gap up" title="扣掉我平常和 Google 的差距後，我給的分數還比 Google 高 ' + x.d.toFixed(1) + '">💎 私房 +' + x.d.toFixed(1) + "</span> " + esc(g);
+    if (x.d <= -0.5) return '<span class="gap down" title="扣掉我平常和 Google 的差距後，我給的分數比 Google 低 ' + (-x.d).toFixed(1) + '">🤔 比 Google 低 ' + (-x.d).toFixed(1) + "</span> " + esc(g);
+    return '<span class="gap-g">' + esc(g) + "</span>";
+  }
   function nearMeta(r) {
     if (!state.near || r._km == null) return "";
     var d = r._km < 1 ? Math.round(r._km * 1000 / 10) * 10 + " m" : r._km.toFixed(1) + " km";
@@ -714,7 +745,8 @@ window.PhotoUI = (function () {
       if (state.cat !== "全部" && r.category !== state.cat) return false;
       if (state.area !== "全部" && r.area !== state.area) return false;
       if (!q) return true;
-      var hay = [r.name, r.category, groupOf(r), r.region, r.summary, r.address, r.cost || ""].concat(r.info || []);
+      var gx = gInfo(r);
+      var hay = [r.name, r.category, groupOf(r), r.region, r.summary, r.address, r.cost || "", gx && gx.d >= 0.5 ? "私房" : "", gx && gx.d <= -0.5 ? "比google低" : ""].concat(r.info || []);
       (r.visits || []).forEach(function (v) {
         if (v.cost) hay.push(v.cost);
         (v.lines || []).forEach(function (l) { if (l.t === "dish") hay.push(l.name); });
@@ -779,7 +811,7 @@ window.PhotoUI = (function () {
         : '<div class="card-emoji">' + emojiOf(r) + "</div>";
       return '<article class="card' + (state.openId === r.id ? " open" : "") + '" data-id="' + esc(r.id) + '">' +
         '<div class="card-head">' + head +
-        '<div class="card-title"><h2>' + esc(r.name) + '</h2><div class="meta">' + nearMeta(r) + meta + "</div></div>" +
+        '<div class="card-title"><h2>' + esc(r.name) + '</h2><div class="meta">' + nearMeta(r) + meta + "</div>" + (gapHtml(r, true) ? '<div class="meta gapline">' + gapHtml(r, true) + "</div>" : "") + "</div>" +
         '<div class="rating">' + esc(shopStar(r)) + "</div></div>" +
         (r.summary ? '<p class="summary">' + esc(r.summary) + "</p>" : "") +
         '<div class="detail">' + photos + notes + items +
@@ -799,6 +831,7 @@ window.PhotoUI = (function () {
       m.bindPopup('<div class="pop-name">' + emojiOf(r) + " " + esc(r.name) + "</div>" +
         '<div class="pop-meta"><span class="pop-rating">' + esc(shopStar(r)) + "</span> · " + esc(r.category) +
         (latest ? " · " + esc(fmtDate(latest.date)) : "") + (r.cost ? " · " + esc(r.cost) : "") + (r.revisit ? " · 再訪：" + esc(r.revisit) : "") + (r.closed ? " · 已歇業" : "") + "</div>" +
+        (gapHtml(r) ? '<div class="pop-meta">' + gapHtml(r) + "</div>" : "") +
         PhotoUI.strip("shop:" + r.id, PhotoUI.shop(r), r.name, { max: 4, cls: "pop-photos" }) +
         (r.summary ? '<p class="pop-sum">' + esc(r.summary) + "</p>" : "") +
         dishes.map(function (l) {
@@ -886,6 +919,68 @@ window.PhotoUI = (function () {
   });
   // 測試用：網址加 #near=25.0418,121.5440 直接用這個位置
   (function () { var m = /near=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(location.hash); if (m) setTimeout(function () { nearOn(+m[1], +m[2]); }, 0); })();
+
+  // ---- 🎲 今天吃什麼：從「目前顯示的店」抽一家 ----
+  // 範圍＝目前的篩選（大類／細分類／地區／搜尋／附近）；完全沒篩選時只抽台灣的店。
+  // 只抽沒歇業、3.5★ 以上（沒星等也沒區間的不抽）；分數越高越容易抽到（權重 (★−3)²）；最近抽過的 8 家先不重複。
+  var drawRecent = [], FOREIGN_AREA = /^(北美|日本|歐洲|東南亞|韓國|港澳|海外)$/;
+  function drawPool() {
+    var noFilter = !state.near && state.group === "全部" && state.cat === "全部" && state.area === "全部" && !state.q.trim();
+    return current.filter(function (r) {
+      return !r.closed && !r.low && shopScore(r) >= 3.5 && (!noFilter || (r.area && !r.region && !FOREIGN_AREA.test(r.area)));
+    });
+  }
+  function shortName(n) {   // Google 清單匯入的長店名（「百壽爺日式拉麵專門店/新北拉麵/…」）只留第一段
+    n = String(n || ""); var m = n.length > 18 ? n.split(/\s*[\/｜|]\s*|\s+-\s+/)[0] : n;
+    return m || n;
+  }
+  function drawOne(pool) {
+    var fresh = pool.filter(function (r) { return drawRecent.indexOf(r.id) < 0; });
+    if (!fresh.length) { drawRecent = []; fresh = pool; }
+    var tot = 0, w = fresh.map(function (r) { var s = Math.min(5, shopScore(r)) - 3; tot += s * s; return s * s; });
+    var x = Math.random() * tot;
+    for (var i = 0; i < fresh.length; i++) { x -= w[i]; if (x <= 0) return fresh[i]; }
+    return fresh[fresh.length - 1];
+  }
+  function drawLabel(r) {
+    return esc(shortName(r.name)) + "<small>" + [shopStar(r), r.category, r.region || r.area, r.cost || "", state.near && r._km != null ? r._km.toFixed(1) + " km" : ""]
+      .filter(Boolean).map(esc).join(" · ") + "</small>";
+  }
+  function drawRun() {
+    var box = document.getElementById("drawBox"), pool = drawPool();
+    box.hidden = false;
+    if (!pool.length) { box.className = "drawbox"; box.innerHTML = '<div class="dname">這個範圍沒有 3.5★ 以上、還有營業的店<small>換個分類或地區再抽</small></div>'; return; }
+    var pick = drawOne(pool);
+    drawRecent.push(pick.id); if (drawRecent.length > 8) drawRecent.shift();
+    var scope = pool.length + " 家";
+    function done() {
+      box.className = "drawbox";
+      box.innerHTML = '<div class="dname">🎉 ' + drawLabel(pick) + '</div><button type="button" class="go" data-d="go">看這家</button><button type="button" data-d="again">再抽一次</button><button type="button" data-d="x" aria-label="關閉">×</button>';
+      box.setAttribute("data-id", pick.id);
+      gaTrack("draw_click", { pool: pool.length });
+    }
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || pool.length < 2) return done();
+    box.className = "drawbox rolling";
+    var n = 0, steps = 14;
+    (function spin() {
+      var r = pool[Math.floor(Math.random() * pool.length)];
+      box.innerHTML = '<div class="dname">🎲 ' + esc(shortName(r.name)) + "<small>從目前顯示的 " + scope + "裡抽（先選分類、地區或「附近」可以縮小範圍）</small></div>";
+      if (++n < steps) setTimeout(spin, 40 + n * 9); else done();
+    })();
+  }
+  document.getElementById("drawBtn").addEventListener("click", drawRun);
+  document.getElementById("drawBox").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var box = this, d = b.getAttribute("data-d");
+    if (d === "again") drawRun();
+    else if (d === "x") { box.hidden = true; }
+    else if (d === "go") {
+      var id = box.getAttribute("data-id"); state.openId = null; openCard(id, true);
+      var card = document.querySelector('.card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
   document.getElementById("chips").addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b) return; nearOff();
     state.group = b.getAttribute("data-group"); state.cat = "全部"; state.area = "全部"; state.limit = PAGE; render(true);
@@ -1066,7 +1161,7 @@ window.PhotoUI = (function () {
     if (my.best && my.best.length) tags.push(my.best.join("、"));
     if (my.who && my.who.length) tags.push("適合" + my.who.join("、"));
     if (my.stay) tags.push("停留 " + my.stay);
-    if (my.ticket) tags.push("門票 " + my.ticket);
+    if (my.ticket) tags.push(/^[^\d¥$€£₩฿]*(票|費)/.test(my.ticket) ? my.ticket : "門票 " + my.ticket);
     if (my.revisit) tags.push("再訪：" + my.revisit);
     return '<div class="' + cls + '-my"><b>我的評分 ★ ' + my.star.toFixed(1) + "</b>" + (my.note ? "　" + esc(my.note) : my.low ? "　（3.5★ 以下不公開評語）" : "") +
       (tags.length ? '<div class="my-tags">' + esc(tags.join("・")) + "</div>" : "") + "</div>";
