@@ -479,11 +479,12 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="data.js"></script>
-<script src="diary.js"></script>
 <script>
+// diary.js（旅遊日記，壓縮後約 1 MB）延後載入：切到旅遊／行程助手才讀，首頁閒置時先預載（needDiary）
+window.DIARY_SRC = "diary.js";
 // data.js／diary.js 是公開版（3.5★ 以下的評語已遮蔽）。本機（localhost）改讀完整版 data.full.js／diary.full.js（不上傳；網址加 ?public=1 可看公開版）
 if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]public=1/.test(location.search))
-  document.write('<script src="data.full.js"><\/script><script src="diary.full.js"><\/script>');
+  { document.write('<script src="data.full.js"><\/script>'); window.DIARY_SRC = "diary.full.js"; }
 </script>
 <script src="metro.js"></script>
 <script src="hours.js"></script>
@@ -1009,6 +1010,18 @@ window.PhotoUI = (function () {
 
   // ================= 旅遊日記 =================
   var DI = window.DIARY || { trips: [], spots: [] };
+  var diaryQ = null;
+  function needDiary(cb) {
+    if (window.DIARY) { if (DI !== window.DIARY) { DI = window.DIARY; SPOT_BY = null; } cb(); return; }
+    if (!diaryQ) {
+      diaryQ = [];
+      var sc = document.createElement("script"); sc.src = window.DIARY_SRC || "diary.js";
+      sc.onload = function () { var q = diaryQ; diaryQ = null; needDiary(function () { q.forEach(function (f) { f(); }); }); };
+      sc.onerror = function () { diaryQ = null; sc.remove(); document.getElementById("count").textContent = "旅遊資料載入失敗，請重新整理再試一次"; };
+      document.head.appendChild(sc);
+    }
+    diaryQ.push(cb);
+  }
   var OV = -1;   // 總覽分頁（花費總表＋整趟景點）；Day 0（出發日）是一般的一天
   var dstate = { trip: null, day: 1, group: "國外", region: "全部" };   // group：國外旅遊日記／台灣旅遊日記（分開顯示）；region：台灣旅行的區域篩選
   var REGIONS = ["北部", "東北岸・宜蘭", "山區", "東部", "中部", "南部", "離島"];
@@ -1298,6 +1311,11 @@ window.PhotoUI = (function () {
   }
 
   function setMode(m, g) {
+    if ((m === "diary" || m === "plan") && DI !== window.DIARY) {      // 旅遊資料還沒載入：先載入再切換
+      mode = m; document.getElementById("count").textContent = "載入旅遊資料中…";
+      needDiary(function () { if (mode === m) setMode(m, g); });
+      return;
+    }
     mode = m;
     if (m === "diary" && g && g !== dstate.group) { dstate.group = g; dstate.trip = null; dstate.day = 1; }   // 換到另一個日記分類：回到旅行列表
     if (window.Mumu) Mumu.mode(m, dstate.group);
@@ -1740,6 +1758,7 @@ window.PhotoUI = (function () {
 
   render(true);
   setTimeout(function () { map.invalidateSize(); }, 100);
+  window.addEventListener("load", function () { setTimeout(function () { needDiary(function () {}); }, 2500); });   // 首頁顯示完再預載旅遊資料
 })();
 </script>
 </body>

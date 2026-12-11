@@ -31,8 +31,43 @@
   ];
   var HIDE_KEY = "mumu_hidden_v1";
 
+  // 跟網站資料有關的小知識（點姆姆時和 TIPS 輪流講）；第一次點才算，避免拖慢開站
+  var FACTS = null;
+  function facts() {
+    var R = window.RESTAURANTS || [], out = [];
+    if (!FACTS) {
+      FACTS = [];
+      var top = R.filter(function (r) { return (r.rating || 0) >= 4.5; }).length;
+      if (R.length) FACTS.push("這裡記錄了 " + R.length.toLocaleString() + " 家店，其中 " + top + " 家是 4.5★ 以上的神店！");
+      var best = null;
+      R.forEach(function (r) { var n = (r.visits || []).length; if (!r.low && !r.closed && n > 1 && (!best || n > best.n)) best = { r: r, n: n }; });
+      if (best) FACTS.push("回訪最多次的是「" + best.r.name + "」：去了 " + best.n + " 次！");
+      var g = {};
+      R.forEach(function (r) { if (r.group && !/旅遊$/.test(r.group)) g[r.group] = (g[r.group] || 0) + 1; });
+      var gk = Object.keys(g).sort(function (a, b) { return g[b] - g[a]; });
+      if (gk.length > 1) FACTS.push("記錄最多的是「" + gk[0] + "」（" + g[gk[0]] + " 家），第二名是「" + gk[1] + "」（" + g[gk[1]] + " 家）");
+    }
+    out = FACTS.slice();
+    var D = window.DIARY;
+    if (D && D.trips) out.push("旅遊日記有 " + D.trips.length + " 趟旅行、" + (D.spots || []).length.toLocaleString() + " 個景點，切到上面的「國外旅遊／台灣旅遊」看看～");
+    var good = R.filter(function (r) { return (r.rating || 0) >= 4.5 && !r.closed && !r.low; });
+    if (good.length) { var x = good[Math.floor(Math.random() * good.length)]; out.push("隨機推薦一家：「" + x.name + "」" + x.rating + "★" + (x.category ? "（" + x.category + "）" : "") + "，搜尋框打店名就找得到"); }
+    return out;
+  }
+
   function xmas() { var d = new Date(); return d.getMonth() === 11 && d.getDate() >= 20; }
-  function base() { return xmas() ? "santa" : "front"; }
+  // 季節造型：聖誕週＝聖誕姆；12～2 月＝圍巾姆；其他＝探險家
+  function base() { var m = new Date().getMonth(); return xmas() ? "santa" : (m === 11 || m <= 1) ? "scarf" : "front"; }
+  // 節日問候（開站第一句）；農曆新年日期逐年寫死
+  var CNY = { 2027: "02-06", 2028: "01-26", 2029: "02-13", 2030: "02-03", 2031: "01-23" };
+  function greet() {
+    var d = new Date(), md = ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    if (xmas()) return "聖誕快樂！";
+    if (md <= "01-03") return "新年快樂！今年也一起吃好吃的！";
+    var c = CNY[d.getFullYear()];
+    if (c) { var cd = new Date(d.getFullYear() + "-" + c + "T00:00:00"), diff = (d - cd) / 864e5; if (diff >= -1 && diff < 5) return "新春快樂！過年吃好料～"; }
+    return "";
+  }
 
   // 大洲造型：依旅行的國家（多國取第一個認得的），認不出來就用標題
   var CONT = [
@@ -66,7 +101,8 @@
       "#mumu .mm-name{display:block;font-size:11px;color:#999}" +
       "#mumu .mm-x{position:absolute;top:2px;right:4px;border:0;background:none;color:#999;font-size:15px;cursor:pointer;padding:0 3px;line-height:1}" +
       "#mumu-back{position:fixed;right:12px;bottom:26px;z-index:900;width:30px;height:30px;border-radius:50%;border:1px solid #ccc;background:#fff;font-size:15px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2);padding:0}" +
-      "@media (max-width:760px){#mumu{right:8px;bottom:18px}#mumu .mm-img{width:52px;height:52px}#mumu .mm-bub{max-width:170px;font-size:12px;margin-bottom:24px}#mumu-back{right:8px;bottom:18px}}" +
+      "@media (max-width:760px){#mumu{right:8px;bottom:18px}#mumu .mm-img{width:52px;height:52px}#mumu .mm-bub{max-width:170px;font-size:12px;margin-bottom:24px}#mumu-back{right:8px;bottom:18px}" +
+      "#mumu{transition:opacity .25s,transform .25s;transform-origin:right bottom}#mumu.mm-dim{opacity:.3;transform:scale(.6)}#mumu.mm-dim .mm-bub{visibility:hidden}}" +
       "@media (prefers-reduced-motion:reduce){#mumu.shake .mm-img{animation:none}#mumu .mm-img{transition:none}}";
     document.head.appendChild(st);
   }
@@ -123,15 +159,26 @@
     bub.appendChild(txt); bub.appendChild(x);
     img = document.createElement("img"); img.className = "mm-img"; img.decoding = "async";
     img.setAttribute("role", "button"); img.tabIndex = 0;
-    function tip() { say(cur || base(), TIPS[tipI % TIPS.length], 6000); tipI++; }
+    function tip() {
+      var F = facts(), line = tipI % 2 ? F[Math.floor(tipI / 2) % F.length] : TIPS[Math.floor(tipI / 2) % TIPS.length];
+      say(cur || base(), line || TIPS[0], 6500); tipI++;
+    }
     img.addEventListener("click", tip);
     img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tip(); } });
     root.appendChild(bub); root.appendChild(img);
     document.body.appendChild(root);
+    // 手機：捲動時縮小＋半透明，停下 1.2 秒後恢復（清單在面板內捲動，所以用 capture 監聽所有捲動）
+    var dimT = 0;
+    document.addEventListener("scroll", function () {
+      if (window.innerWidth > 760) return;
+      root.classList.add("mm-dim");
+      clearTimeout(dimT);
+      dimT = setTimeout(function () { root.classList.remove("mm-dim"); }, 1200);
+    }, { capture: true, passive: true });
     var hidden = false;
     try { hidden = localStorage.getItem(HIDE_KEY) === "1"; } catch (e) {}
     if (hidden) { setImg(base()); root.style.display = "none"; back().style.display = ""; }
-    else { say(base(), xmas() ? "聖誕快樂！" + TIPS[0] : TIPS[0], 5000); tipI = 1; }
+    else { say(base(), greet() + TIPS[0], 5000); tipI = 1; }
   }
 
   window.Mumu = {
@@ -145,7 +192,8 @@
       else if (score >= 3.5) k = "notbad";
       else if (score < 3.0) k = "darkface";
       else k = "peek";
-      say(k, (prefix || "") + S[k][2]);
+      var n = (r.visits || []).length;
+      say(k, (prefix || "") + S[k][2] + (n >= 3 && !r.low ? "（已經回訪 " + n + " 次了！）" : ""));
     },
     mode: function (m, g) {
       if (!root) return;
