@@ -69,6 +69,7 @@
   .gap-g { color: var(--muted); }
   @media (prefers-color-scheme: dark) { .gap.up { background: #1e3a24; color: #8fd19e; } .gap.down { background: #3a2a14; color: #f5b971; } }
   .drawbox { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--accent); border-radius: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .drawbox[hidden] { display: none; }
   .drawbox .dname { font-weight: 700; font-size: 1.05rem; flex: 1 1 auto; min-width: 0; }
   .drawbox .dname small { display: block; font-weight: 400; font-size: .78rem; color: var(--muted); }
   .drawbox.rolling .dname { opacity: .7; }
@@ -494,6 +495,7 @@ if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) document.write
 </script>
 <script>if (!window.PHOTOS) document.write('<script src="photos.public.js"><\/script>');</script>
 <script src="analytics.js"></script>
+<script src="mumu.js" defer></script>
 <script>
 // 照片：photos.js（_tools/photo_match.py 產生）→ 店家卡片、地圖小卡、日記景點／餐點的縮圖；點了放大，可左右切換（手機可滑）
 window.PhotoUI = (function () {
@@ -873,6 +875,7 @@ window.PhotoUI = (function () {
     for (var i = 0; i < current.length; i++) { if (current[i].id === id) { idx = i; break; } }
     if (idx >= state.limit) { state.limit = idx + 20; renderList(current); }
     state.openId = state.openId === id && fly ? null : id;
+    if (state.openId && idx >= 0 && window.Mumu) Mumu.shop(current[idx], shopScore(current[idx]));   // 姆姆依分數換表情
     document.querySelectorAll(".card").forEach(function (c) {
       c.classList.toggle("open", c.getAttribute("data-id") === state.openId);
     });
@@ -951,12 +954,14 @@ window.PhotoUI = (function () {
     box.hidden = false;
     if (!pool.length) { box.className = "drawbox"; box.innerHTML = '<div class="dname">這個範圍沒有 3.5★ 以上、還有營業的店<small>換個分類或地區再抽</small></div>'; return; }
     var pick = drawOne(pool);
+    if (window.Mumu) Mumu.drawStart();
     drawRecent.push(pick.id); if (drawRecent.length > 8) drawRecent.shift();
     var scope = pool.length + " 家";
     function done() {
       box.className = "drawbox";
       box.innerHTML = '<div class="dname">🎉 ' + drawLabel(pick) + '</div><button type="button" class="go" data-d="go">看這家</button><button type="button" data-d="again">再抽一次</button><button type="button" data-d="x" aria-label="關閉">×</button>';
       box.setAttribute("data-id", pick.id);
+      if (window.Mumu) Mumu.shop(pick, shopScore(pick), "抽到了！");
       gaTrack("draw_click", { pool: pool.length });
     }
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1094,6 +1099,7 @@ window.PhotoUI = (function () {
     var el = document.getElementById("diary");
     document.getElementById("count").textContent = "共 " + gTrips().length + " 趟" + (dstate.group === "台灣" ? "台灣" : "國外") + "旅行、" + gSpots().length + " 個景點";
     var t = dstate.trip && tripOf(dstate.trip);
+    if (window.Mumu) Mumu.trip(t);
     if (!t) {
       function tripCard(tr) {
         var n = DI.spots.filter(function (s) { return s.trip === tr.id; }).length;
@@ -1294,6 +1300,7 @@ window.PhotoUI = (function () {
   function setMode(m, g) {
     mode = m;
     if (m === "diary" && g && g !== dstate.group) { dstate.group = g; dstate.trip = null; dstate.day = 1; }   // 換到另一個日記分類：回到旅行列表
+    if (window.Mumu) Mumu.mode(m, dstate.group);
     document.querySelector(".side").classList.toggle("diary", m === "diary");
     document.querySelector(".side").classList.toggle("plan", m === "plan");
     document.querySelectorAll(".mode").forEach(function (b) {
