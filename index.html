@@ -868,6 +868,7 @@ window.PhotoUI = (function () {
     nb.setAttribute("aria-pressed", state.near ? "true" : "false");
     if (state.near) document.getElementById("nearMsg").textContent = rows.length ? state.nearKm + " km 內 " + rows.length + " 家，依距離排序（再按一次取消）" : "";
     renderChips(); renderList(rows); renderMarkers(rows, fit);
+    if (!rows.length && window.Mumu) Mumu.empty();
   }
 
   function openCard(id, fly) {
@@ -1017,7 +1018,7 @@ window.PhotoUI = (function () {
       diaryQ = [];
       var sc = document.createElement("script"); sc.src = window.DIARY_SRC || "diary.js";
       sc.onload = function () { var q = diaryQ; diaryQ = null; needDiary(function () { q.forEach(function (f) { f(); }); }); };
-      sc.onerror = function () { diaryQ = null; sc.remove(); document.getElementById("count").textContent = "旅遊資料載入失敗，請重新整理再試一次"; };
+      sc.onerror = function () { diaryQ = null; sc.remove(); document.getElementById("count").textContent = "旅遊資料載入失敗，請重新整理再試一次"; if (window.Mumu) Mumu.loading(true); };
       document.head.appendChild(sc);
     }
     diaryQ.push(cb);
@@ -1312,7 +1313,7 @@ window.PhotoUI = (function () {
 
   function setMode(m, g) {
     if ((m === "diary" || m === "plan") && DI !== window.DIARY) {      // 旅遊資料還沒載入：先載入再切換
-      mode = m; document.getElementById("count").textContent = "載入旅遊資料中…";
+      mode = m; document.getElementById("count").textContent = "載入旅遊資料中…"; if (window.Mumu) Mumu.loading();
       needDiary(function () { if (mode === m) setMode(m, g); });
       return;
     }
@@ -1758,7 +1759,17 @@ window.PhotoUI = (function () {
 
   render(true);
   setTimeout(function () { map.invalidateSize(); }, 100);
-  window.addEventListener("load", function () { setTimeout(function () { needDiary(function () {}); }, 2500); });   // 首頁顯示完再預載旅遊資料
+  window.addEventListener("load", function () { setTimeout(function () { needDiary(function () {}); }, 2500); });
+  // 給姆姆（mumu.js）用：目前地圖畫面裡、符合篩選的店，以及營業狀態
+  window.MumuCtx = {
+    view: function () {
+      if (mode !== "food") return null;
+      var b = map.getBounds();
+      return current.filter(function (r) { return !r.closed && typeof r.lat === "number" && b.contains([r.lat, r.lng]); });
+    },
+    open: function (r) { return openNow(r, new Date()); },
+    score: function (r) { return shopScore(r); }
+  };   // 首頁顯示完再預載旅遊資料
 })();
 </script>
 </body>
