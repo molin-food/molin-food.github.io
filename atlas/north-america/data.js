@@ -1,4 +1,4 @@
-/* 北美洲三趟旅程互動地圖資料檔 (紐約現代都會雜誌亮白底圖・15 座手繪水彩實景地標・150 張實拍・零低分負評・零價格・零私人資訊) */
+/* 北美洲三趟旅程互動地圖資料檔 (紐約現代都會雜誌亮白底圖・15 座手繪水彩實景地標・180 張實拍・零低分負評・零價格・零私人資訊) */
 window.STORY_ATLAS_DATA = {
   "id": "north-america",
   "title": "北美洲三趟旅程互動地圖",
@@ -28,7 +28,7 @@ window.STORY_ATLAS_DATA = {
         "lbl": "城市與國家公園"
       },
       {
-        "num": "150 張",
+        "num": "180 張",
         "lbl": "精選實拍風景"
       }
     ]
@@ -529,6 +529,18 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "從大韓航空轉機進波士頓！第一站先逛哈佛廣場、桑德斯劇院與 MIT 博物館，再去北端小義大利大吃漢堡跟炸肉排！",
       "photos": [
         {
+          "src": "../../photos_web/202308/20230812_145623938_iOS-7d63c7.webp",
+          "caption": "哈佛廣場 Harvard Hall 百年紅磚校舍"
+        },
+        {
+          "src": "../../photos_web/202308/20230812_151927519_iOS-34a393.webp",
+          "caption": "哈佛大學桑德斯劇院 Sanders Theater 哥德式建築"
+        },
+        {
+          "src": "../../photos_web/202308/20230812_152152961_iOS-08fa3c.webp",
+          "caption": "哈佛大學桑德斯劇院 Sanders Theater 哥德式建築"
+        },
+        {
           "src": "../../photos_web/202308/20230814_140505187_iOS-dc76b1.webp",
           "caption": "哈佛醫學院 Harvard Medical School 白色柱廊"
         },
@@ -537,11 +549,15 @@ window.STORY_ATLAS_DATA = {
           "caption": "哈佛醫學院 Harvard Medical School 白色柱廊"
         },
         {
+          "src": "../../photos_web/202308/20230812_172000529_iOS-1742bf.webp",
+          "caption": "麻省理工學院 MIT Museum 科技展廳"
+        },
+        {
           "src": "../../photos_web/202308/20230813_145433761_iOS-193dc4.webp",
           "caption": "邦克山紀念碑 Bunker Hill Monument"
         },
         {
-          "src": "../../photos_web/202308/20230813_145315714_iOS-12a2bc.webp",
+          "src": "../../photos_web/202308/20230813_152859959_iOS-7788f0.webp",
           "caption": "邦克山紀念碑 Bunker Hill Monument"
         },
         {
@@ -555,6 +571,14 @@ window.STORY_ATLAS_DATA = {
         {
           "src": "../../photos_web/202308/20230814_192909606_iOS-76d2cf.webp",
           "caption": "查爾斯河畔傍晚河景"
+        },
+        {
+          "src": "../../photos_web/202308/20230812_125900576_iOS-afb2b2.webp",
+          "caption": "波士頓南站 South Station 歷史車站與城市街景"
+        },
+        {
+          "src": "../../photos_web/202308/20230812_124806225_iOS-61c991.webp",
+          "caption": "波士頓南站 South Station 歷史車站與城市街景"
         }
       ],
       "metrics": [
@@ -638,8 +662,8 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "一路沿新英格蘭走廊南下曼哈頓，先在車上躺平養足體力，接下來五天要在紐約爆走爆吃！",
       "photos": [
         {
-          "src": "../../photos_web/202308/20230818_180148926_iOS-df8917.webp",
-          "caption": "紐約 Moynihan Train Hall 車站挑高大廳"
+          "src": "../../photos_web/202308/20230818_180152666_iOS-ac57db.webp",
+          "caption": "紐約 Moynihan Train Hall 車站挑高光影大廳"
         }
       ],
       "metrics": [
@@ -678,6 +702,38 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "墨鏡一戴誰都不愛！一次走完大都會盔甲展、自由女神、SUMMIT 雲端鏡屋，還吃遍 Katz's 燻牛肉三明治與 Peter Luger！",
       "photos": [
         {
+          "src": "../../photos_web/202308/20230816_150659902_iOS-76be47.webp",
+          "caption": "自由女神像 Liberty Island 經典港灣地標"
+        },
+        {
+          "src": "../../photos_web/202308/20230816_151323621_iOS-591647.webp",
+          "caption": "自由女神像 Liberty Island 經典港灣地標"
+        },
+        {
+          "src": "../../photos_web/202308/20230816_145043573_iOS-70d6f6.webp",
+          "caption": "Statue Cruises 渡輪橫越紐約港天際線"
+        },
+        {
+          "src": "../../photos_web/202308/20230816_165952992_iOS-fe0fe9.webp",
+          "caption": "艾利斯島 Ellis Island 百年移民歷史建築"
+        },
+        {
+          "src": "../../photos_web/202308/20230816_210406736_iOS-93a6dc.webp",
+          "caption": "9/11 國家紀念廣場與博物館水池建築"
+        },
+        {
+          "src": "../../photos_web/202308/20230816_210930605_iOS-fbfb87.webp",
+          "caption": "9/11 國家紀念廣場與博物館水池建築"
+        },
+        {
+          "src": "../../photos_web/202308/20230816_230616729_iOS-d63ba6.webp",
+          "caption": "曼哈頓下城華爾街 Wall St. 金融街景"
+        },
+        {
+          "src": "../../photos_web/202308/20230816_232312611_iOS-19e80f.webp",
+          "caption": "曼哈頓下城華爾街 Wall St. 金融街景"
+        },
+        {
           "src": "../../photos_web/202308/20230815_212828953_iOS-f78405.webp",
           "caption": "美國自然史博物館震撼展廳"
         },
@@ -702,15 +758,11 @@ window.STORY_ATLAS_DATA = {
           "caption": "曼哈頓與布魯克林街區公園"
         },
         {
-          "src": "../../photos_web/202308/20230817_223602785_iOS-f715c3.webp",
-          "caption": "曼哈頓與布魯克林街區公園"
-        },
-        {
-          "src": "../../photos_web/202308/20230818_200200961_iOS-cbd859.webp",
+          "src": "../../photos_web/202308/20230818_201027172_iOS-8efcfd.webp",
           "caption": "第五大道聖巴特里爵主教座堂"
         },
         {
-          "src": "../../photos_web/202308/20230818_201027172_iOS-8efcfd.webp",
+          "src": "../../photos_web/202308/20230818_200842260_iOS-2b80c7.webp",
           "caption": "第五大道聖巴特里爵主教座堂"
         },
         {
@@ -750,7 +802,7 @@ window.STORY_ATLAS_DATA = {
           "rating": 4.8,
           "shopId": "katz’s delicatessen",
           "mapsUrl": "",
-          "thumb": "",
+          "thumb": "../../photos_web/202308/20230816_182428722_iOS-7084d2.webp",
           "note": "幾乎完美的三明治！最強燻牛肉三明治稱號當之無愧，份量超有滿足感。"
         },
         {
@@ -894,11 +946,11 @@ window.STORY_ATLAS_DATA = {
           "caption": "尼加拉瓜大瀑布磅礴奔騰水勢"
         },
         {
-          "src": "../../photos_web/202308/20230821_163731770_iOS-d3bdb7.webp",
+          "src": "../../photos_web/202308/20230821_163742630_iOS-10dd52.webp",
           "caption": "尼加拉瓜大瀑布磅礴奔騰水勢"
         },
         {
-          "src": "../../photos_web/202308/20230821_163742630_iOS-10dd52.webp",
+          "src": "../../photos_web/202308/20230821_163927492_iOS-95e3e8.webp",
           "caption": "尼加拉瓜大瀑布磅礴奔騰水勢"
         },
         {
@@ -910,15 +962,15 @@ window.STORY_ATLAS_DATA = {
           "caption": "Niagara City Cruises 遊船直衝水霧核心"
         },
         {
-          "src": "../../photos_web/202308/20230821_183114228_iOS-790ffb.webp",
-          "caption": "尼加拉瓜瀑布近距離多角度實拍"
-        },
-        {
           "src": "../../photos_web/202308/20230821_183153423_iOS-092d66.webp",
           "caption": "尼加拉瓜瀑布近距離多角度實拍"
         },
         {
           "src": "../../photos_web/202308/20230821_184720844_iOS-730aeb.webp",
+          "caption": "尼加拉瓜瀑布近距離多角度實拍"
+        },
+        {
+          "src": "../../photos_web/202308/20230821_180201306_iOS-0213c4.webp",
           "caption": "尼加拉瓜瀑布近距離多角度實拍"
         },
         {
@@ -1039,12 +1091,12 @@ window.STORY_ATLAS_DATA = {
           "caption": "多倫多加拿大國家電視塔 CN Tower 高空夜景"
         },
         {
-          "src": "../../photos_web/202308/20230823_002027082_iOS-5e88bd.webp",
-          "caption": "多倫多加拿大國家電視塔 CN Tower 高空夜景"
+          "src": "../../photos_web/202308/20230822_201554081_iOS-b7a67a.webp",
+          "caption": "多倫多群島天際線與林蔭步道"
         },
         {
           "src": "../../photos_web/202308/20230822_193416484_iOS-20ea8d.webp",
-          "caption": "多倫多群島碼頭楓景與林蔭步道"
+          "caption": "多倫多群島天際線與林蔭步道"
         },
         {
           "src": "../../photos_web/202308/20230824_213834024_iOS-fb86d6.webp",
@@ -1169,12 +1221,24 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "聖誕節飛進洛杉磯！一邊聽天使之后主教座堂磅礴管風琴、在格里斐斯看城市全景，還朝聖了 Crypto.com Arena 聖誕大戰！",
       "photos": [
         {
-          "src": "../../photos_web/202312/20231224_192838976_iOS-ac1c62.webp",
+          "src": "../../photos_web/202312/20231224_193102312_iOS-023111.webp",
           "caption": "格里斐斯天文台俯瞰好萊塢與洛城夜色"
         },
         {
-          "src": "../../photos_web/202312/20231224_193102312_iOS-023111.webp",
+          "src": "../../photos_web/202312/20231224_193514303_iOS-4bba73.webp",
           "caption": "格里斐斯天文台俯瞰好萊塢與洛城夜色"
+        },
+        {
+          "src": "../../photos_web/202312/20231224_222040173_iOS-4465e3.webp",
+          "caption": "好萊塢星光大道與 Ovation Hollywood 節慶街景"
+        },
+        {
+          "src": "../../photos_web/202312/20231224_235848061_iOS-7eccd7.webp",
+          "caption": "好萊塢星光大道與 Ovation Hollywood 節慶街景"
+        },
+        {
+          "src": "../../photos_web/202312/20231225_001527093_iOS-6d9911.webp",
+          "caption": "好萊塢星光大道與 Ovation Hollywood 節慶街景"
         },
         {
           "src": "../../photos_web/202312/20231224_213546923_iOS-f2f0ec.webp",
@@ -1207,6 +1271,10 @@ window.STORY_ATLAS_DATA = {
         {
           "src": "../../photos_web/202312/20231225_201528258_iOS-e55545.webp",
           "caption": "FIGat7th 市中心巨型聖誕樹"
+        },
+        {
+          "src": "../../photos_web/202312/20231225_202342320_iOS-092415.webp",
+          "caption": "洛杉磯市中心 The Bloc 商場廣場"
         },
         {
           "src": "../../photos_web/202312/20231226_190431535_iOS-64d69b.webp",
@@ -1391,6 +1459,30 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "羚羊峽谷根本是為廣角鏡頭而生的奇景，不用修圖就美到不真實！馬蹄灣居高臨下也超壯觀！",
       "photos": [
         {
+          "src": "../../photos_web/202312/20231228_183603226_iOS-86a9b8.webp",
+          "caption": "羚羊峽谷 Antelope Canyon 光影波浪紅岩奇觀"
+        },
+        {
+          "src": "../../photos_web/202312/20231228_181913419_iOS-c64f69.webp",
+          "caption": "羚羊峽谷 Antelope Canyon 光影波浪紅岩奇觀"
+        },
+        {
+          "src": "../../photos_web/202312/20231228_183014208_iOS-20888a.webp",
+          "caption": "羚羊峽谷 Antelope Canyon 光影波浪紅岩奇觀"
+        },
+        {
+          "src": "../../photos_web/202312/20231228_190916131_iOS-a591fe.webp",
+          "caption": "羚羊峽谷 Antelope Canyon 光影波浪紅岩奇觀"
+        },
+        {
+          "src": "../../photos_web/202312/20231228_183742941_iOS-5b93e6.webp",
+          "caption": "羚羊峽谷 Antelope Canyon 光影波浪紅岩奇觀"
+        },
+        {
+          "src": "../../photos_web/202312/20231228_190036639_iOS-e5d218.webp",
+          "caption": "羚羊峽谷 Antelope Canyon 光影波浪紅岩奇觀"
+        },
+        {
           "src": "../../photos_web/202312/20231228_161920327_iOS-127619.webp",
           "caption": "馬蹄灣 Horseshoe Bend 270° 科羅拉多河奇景"
         },
@@ -1438,7 +1530,7 @@ window.STORY_ATLAS_DATA = {
         "12/28 下午｜馬蹄灣（Horseshoe Bend）俯瞰 270° 河道 ➔ 羚羊峽谷波浪紋紅砂岩秘境。",
         "12/28 晚間｜自駕返回內華達州拉斯維加斯，觀賞夜間大秀與酒店大道霓虹。"
       ],
-      "tip": "羚羊峽谷須由原住民部落嚮導帶團進入；目前本頁先精選馬蹄灣與鮑威爾湖實拍（羚羊峽谷原圖約落在距 Takeout 舊座標 5.4 km 處，預計接硬碟後補齊進輪播！）。"
+      "tip": "羚羊峽谷須由納瓦荷原住民部落嚮導帶團進入，嚮導會現場指點最佳光影角度與手機濾鏡設定；同日順遊馬蹄灣與鮑威爾湖，一次收進亞利桑那紅岩三絕景！"
     },
     {
       "id": "w23-vegas",
@@ -1459,6 +1551,30 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "跨年氣氛拉滿的不夜城！沿大道一次集齊紐約自由女神、巴黎艾菲爾鐵塔與發光巨蛋 MSG Sphere，再去百樂宮吃滿分早午餐！",
       "photos": [
         {
+          "src": "../../photos_web/202312/20231229_133423560_iOS-997a5c.webp",
+          "caption": "百樂宮噴泉水舞夜色與賭城大道天際線"
+        },
+        {
+          "src": "../../photos_web/202312/20231229_133426966_iOS-7a9b99.webp",
+          "caption": "百樂宮噴泉水舞夜色與賭城大道天際線"
+        },
+        {
+          "src": "../../photos_web/202312/20231229_134244447_iOS-a95472.webp",
+          "caption": "百樂宮酒店 Bellagio 節慶花藝溫室與大廳"
+        },
+        {
+          "src": "../../photos_web/202312/20231229_134416761_iOS-c15081.webp",
+          "caption": "百樂宮酒店 Bellagio 節慶花藝溫室與大廳"
+        },
+        {
+          "src": "../../photos_web/202312/20231229_161339708_iOS-024798.webp",
+          "caption": "Paris Las Vegas 艾菲爾鐵塔與大道夜色"
+        },
+        {
+          "src": "../../photos_web/202312/20231229_161845838_iOS-24967f.webp",
+          "caption": "Paris Las Vegas 艾菲爾鐵塔與大道夜色"
+        },
+        {
           "src": "../../photos_web/202312/20231229_122302762_iOS-ffac3d.webp",
           "caption": "New York-New York 賭場酒店復刻曼哈頓"
         },
@@ -1473,14 +1589,6 @@ window.STORY_ATLAS_DATA = {
         {
           "src": "../../photos_web/202312/20231229_130739226_iOS-9bfb72.webp",
           "caption": "阿麗雅賭場酒店 Aria 華麗大廳"
-        },
-        {
-          "src": "../../photos_web/202312/20231229_161339708_iOS-024798.webp",
-          "caption": "Paris Las Vegas 艾菲爾鐵塔與大道夜色"
-        },
-        {
-          "src": "../../photos_web/202312/20231229_161845838_iOS-24967f.webp",
-          "caption": "Paris Las Vegas 艾菲爾鐵塔與大道夜色"
         },
         {
           "src": "../../photos_web/202312/20231229_164315842_iOS-0107e2.webp",
@@ -1591,7 +1699,7 @@ window.STORY_ATLAS_DATA = {
           "caption": "金門大橋跨越海峽經典朱紅身姿"
         },
         {
-          "src": "../../photos_web/202312/20231231_194213749_iOS-2d3b20.webp",
+          "src": "../../photos_web/202312/20231231_194308121_iOS-7c82d5.webp",
           "caption": "Pier 39 漁人碼頭與港灣景色"
         },
         {
@@ -1617,6 +1725,10 @@ window.STORY_ATLAS_DATA = {
         {
           "src": "../../photos_web/202312/20240101_022630446_iOS-74af7e.webp",
           "caption": "Ferry Building 跨年迎新夜"
+        },
+        {
+          "src": "../../photos_web/202312/20240101_015645004_iOS-64f02b.webp",
+          "caption": "舊金山灣 Pier 7 木棧道與城市天際線"
         },
         {
           "src": "../../photos_web/202401/20240105_012538703_iOS-01cf27.webp",
@@ -1803,10 +1915,6 @@ window.STORY_ATLAS_DATA = {
         {
           "src": "../../photos_web/202401/20240104_004431777_iOS-acd789.webp",
           "caption": "Stanford ChEM-H 與神經科學研究中心"
-        },
-        {
-          "src": "../../photos_web/202401/20240103_190624745_iOS-d78b40.webp",
-          "caption": "Warm Springs BART 車站"
         }
       ],
       "metrics": [
@@ -1878,7 +1986,7 @@ window.STORY_ATLAS_DATA = {
           "caption": "新娘面紗瀑布 Bridalveil Falls"
         },
         {
-          "src": "../../photos_web/202401/20240105_234401674_iOS-c01c9b.webp",
+          "src": "../../photos_web/202401/20240105_234427843_iOS-0e3ae2.webp",
           "caption": "新娘面紗瀑布 Bridalveil Falls"
         },
         {
@@ -1938,6 +2046,14 @@ window.STORY_ATLAS_DATA = {
       "mumuPose": "lying",
       "mumuNote": "在步調超慢的 Carmel 童話小鎮吃頓美味餐酒館，沿一號公路聽太平洋浪濤聲，幸運地在雨停瞬間趕完 McWay 瀑布步道！",
       "photos": [
+        {
+          "src": "../../photos_web/202401/20240107_010052131_iOS-f47e6a.webp",
+          "caption": "Big Sur McWay Falls 海岸懸崖瀑布秘境"
+        },
+        {
+          "src": "../../photos_web/202401/20240107_005952905_iOS-90bf07.webp",
+          "caption": "Big Sur McWay Falls 海岸懸崖瀑布秘境"
+        },
         {
           "src": "../../photos_web/202401/20240107_001114768_iOS-20f9dd.webp",
           "caption": "Big Sur Pfeiffer Beach 海蝕洞海浪奇岩"
@@ -2008,11 +2124,11 @@ window.STORY_ATLAS_DATA = {
           "caption": "美國國會大廈 U.S. Capitol 圓頂與壁畫大廳"
         },
         {
-          "src": "../../photos_web/202505/20250526_193754740_iOS-95bf30.webp",
+          "src": "../../photos_web/202505/20250526_193815418_iOS-8ae0ff.webp",
           "caption": "美國國會大廈 U.S. Capitol 圓頂與壁畫大廳"
         },
         {
-          "src": "../../photos_web/202505/20250526_193815418_iOS-8ae0ff.webp",
+          "src": "../../photos_web/202505/20250526_194751934_iOS-16f130.webp",
           "caption": "美國國會大廈 U.S. Capitol 圓頂與壁畫大廳"
         },
         {
@@ -2057,6 +2173,10 @@ window.STORY_ATLAS_DATA = {
         },
         {
           "src": "../../photos_web/202505/20250530_185235592_iOS-e068e4.webp",
+          "caption": "美國國家歷史博物館"
+        },
+        {
+          "src": "../../photos_web/202505/20250530_190936370_iOS-992986.webp",
           "caption": "美國國家歷史博物館"
         }
       ],
