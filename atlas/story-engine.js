@@ -86,6 +86,7 @@
 
   const pinMap = new Map();
   const svgPathMap = new Map();
+  const svgArrowMap = new Map();
   const landmarkElMap = new Map();
   const phaseBtnMap = [];
 
@@ -226,6 +227,7 @@
     const ns = "http://www.w3.org/2000/svg";
     routeLinesLayer.innerHTML = "";
     svgPathMap.clear();
+    svgArrowMap.clear();
 
     ROUTES.forEach(leg => {
       const trip = TRIP_BY_ID[leg.tripId] || {};
@@ -246,6 +248,27 @@
       p.dataset.mode = leg.mode || "road";
       routeLinesLayer.appendChild(p);
       svgPathMap.set(leg.id, p);
+
+      try {
+        const len = typeof p.getTotalLength === "function" ? p.getTotalLength() : 0;
+        if (len >= 28) {
+          const hasTransportPin = STOPS.some(s => s.type === "transport" && s.routeId === leg.id);
+          const dist = hasTransportPin
+            ? Math.min(len - 18, Math.max(len * 0.72, len - 28))
+            : len * 0.54;
+          const pt = p.getPointAtLength(dist);
+          const pt1 = p.getPointAtLength(Math.max(0, dist - 3));
+          const pt2 = p.getPointAtLength(Math.min(len, dist + 3));
+          const deg = (Math.atan2(pt2.y - pt1.y, pt2.x - pt1.x) * 180) / Math.PI;
+          const arrow = document.createElementNS(ns, "path");
+          arrow.setAttribute("class", "route-arrow base");
+          arrow.setAttribute("d", "M -5.2 -3.8 L 4.4 0 L -5.2 3.8 L -2.6 0 Z");
+          arrow.setAttribute("fill", color);
+          arrow.setAttribute("transform", `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)}) rotate(${deg.toFixed(1)})`);
+          routeLinesLayer.appendChild(arrow);
+          svgArrowMap.set(leg.id, arrow);
+        }
+      } catch (_) {}
     });
   }
 
@@ -556,22 +579,29 @@
     svgPathMap.forEach((p, id) => {
       const legTrip = p.dataset.tripId;
       const legOrder = Number(p.dataset.order);
+      const arr = svgArrowMap.get(id);
       p.classList.remove("dimmed", "visited", "active");
+      if (arr) arr.classList.remove("dimmed", "visited", "active");
 
       if (state.tripFilter !== "all" && legTrip !== state.tripFilter) {
         p.classList.add("dimmed");
+        if (arr) arr.classList.add("dimmed");
         return;
       }
       if (!stop) return;
       if (legTrip !== stop.tripId) {
         p.classList.add("dimmed");
+        if (arr) arr.classList.add("dimmed");
         return;
       }
       if (id === activeRoute) {
-        p.classList.add(isCity ? "visited" : "active");
+        const cls = isCity ? "visited" : "active";
+        p.classList.add(cls);
+        if (arr) arr.classList.add(cls);
         p.setAttribute("stroke-width", "5.4");
       } else if (isCity ? legOrder <= curOrder : legOrder < curOrder) {
         p.classList.add("visited");
+        if (arr) arr.classList.add("visited");
         p.setAttribute("stroke-width", "4.2");
       } else {
         p.setAttribute("stroke-width", p.dataset.mode === "flight" ? "3.2" : "3.8");
@@ -622,8 +652,8 @@
         ${TRIPS.map(t => `<span class="leg-item"><span class="leg-swatch" style="background:${esc(t.color)};"></span>${esc(t.legendLabel || t.name)}</span>`).join("")}
       </div>
       <div class="legend-group">
-        <span class="leg-item"><span class="leg-swatch" style="background:#26190e;border-color:#eab851;"></span>✈ / 🚗 跨州移動</span>
-        <span class="leg-item"><span class="leg-swatch" style="background:#eab851;border-color:#26190e;"></span>×2 二訪城市對照</span>
+        <span class="leg-item"><span class="leg-swatch leg-swatch-transport"></span>✈ / 🚗 跨州移動</span>
+        <span class="leg-item"><span class="leg-swatch leg-swatch-dual"></span>×2 二訪城市對照</span>
       </div>
     `;
   }
@@ -1013,10 +1043,58 @@
     renderLightboxSlide();
   });
   document.addEventListener("keydown", ev => {
-    if (!lbEl || lbEl.hidden) return;
-    if (ev.key === "Escape") closeLightbox();
-    else if (ev.key === "ArrowLeft" && state.lbPhotos.length > 1) lbPrev?.click();
-    else if (ev.key === "ArrowRight" && state.lbPhotos.length > 1) lbNext?.click();
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const tag = ev.target && ev.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (ev.target && ev.target.isContentEditable)) return;
+
+    if (lbEl && !lbEl.hidden) {
+      if (ev.key === "Escape") {
+        ev.preventDefault();
+        closeLightbox();
+      } else if (ev.key === "ArrowLeft" && state.lbPhotos.length > 1) {
+        ev.preventDefault();
+        lbPrev?.click();
+      } else if (ev.key === "ArrowRight" && state.lbPhotos.length > 1) {
+        ev.preventDefault();
+        lbNext?.click();
+      }
+      return;
+    }
+
+    if (ev.key === "Escape") {
+      if (state.layerFilter === "pure") {
+        ev.preventDefault();
+        toggleLayerFilter("pure");
+      } else if (state.selectedId) {
+        ev.preventDefault();
+        goOverview();
+      } else if (isMobileView() && state.sheetState !== "closed") {
+        ev.preventDefault();
+        setSheetState("closed");
+      }
+      return;
+    }
+
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowRight") {
+      const seq = tourSequenceStops();
+      if (!seq.length) return;
+      ev.preventDefault();
+      stopAutoTour();
+      if (!state.selectedId) {
+        selectStop(ev.key === "ArrowRight" ? seq[0].id : seq[seq.length - 1].id, true);
+        return;
+      }
+      const idx = seq.findIndex(s => s.id === state.selectedId);
+      if (idx === -1) {
+        selectStop(seq[0].id, true);
+        return;
+      }
+      if (ev.key === "ArrowRight" && idx < seq.length - 1) {
+        selectStop(seq[idx + 1].id, true);
+      } else if (ev.key === "ArrowLeft" && idx > 0) {
+        selectStop(seq[idx - 1].id, true);
+      }
+    }
   });
 
   /* ==========================================================================
@@ -1133,6 +1211,7 @@
   function toggleLayerFilter(mode) {
     if (mode === "pure") {
       state.layerFilter = state.layerFilter === "pure" ? "all" : "pure";
+      if (state.layerFilter === "pure") stopAutoTour();
       document.body.classList.toggle("pure-mode", state.layerFilter === "pure");
     } else if (mode === "city") {
       state.layerFilter = state.layerFilter === "city" ? "all" : "city";
@@ -1288,16 +1367,31 @@
     renderFiltersAndLegend();
     renderTimeline();
     renderPins();
+    if (mapStage && !document.getElementById("pureExitBtn")) {
+      const pureBtn = document.createElement("button");
+      pureBtn.type = "button";
+      pureBtn.className = "pure-exit-btn";
+      pureBtn.id = "pureExitBtn";
+      pureBtn.textContent = "✕ 結束純賞地圖";
+      pureBtn.addEventListener("pointerdown", ev => ev.stopPropagation());
+      pureBtn.addEventListener("click", ev => {
+        ev.stopPropagation();
+        toggleLayerFilter("pure");
+      });
+      mapStage.appendChild(pureBtn);
+    }
     initMapDragPan();
 
-    // Parse URL hash (#trip=...&stop=...)
+    // Parse URL hash (#trip=...&stop=...&pure=1)
     let initTrip = "all";
     let initStop = "";
+    let initPure = false;
     if (location.hash && location.hash.length > 1) {
       location.hash.slice(1).split("&").forEach(kv => {
         const [k, v] = kv.split("=");
         if (k === "trip" && v && TRIP_BY_ID[decodeURIComponent(v)]) initTrip = decodeURIComponent(v);
         if (k === "stop" && v) initStop = decodeURIComponent(v);
+        if (k === "pure" && v === "1") initPure = true;
       });
     }
 
@@ -1310,8 +1404,9 @@
 
     if (initStop && STOPS.some(s => s.id === initStop)) {
       selectStop(initStop, true);
-    } else if (initTrip !== "all") {
-      renderOverview();
+    } else {
+      if (initTrip !== "all") renderOverview();
+      if (initPure) toggleLayerFilter("pure");
     }
   }
 

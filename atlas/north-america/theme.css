@@ -256,6 +256,26 @@ body {
   border: 1.5px solid #ffffff;
 }
 
+.leg-swatch-transport {
+  background: #0f172a;
+  border-color: #cbd5e1;
+}
+
+.leg-swatch-dual {
+  background: #ffffff;
+  border: 2.5px solid #0f172a;
+}
+
+.pure-exit-btn {
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.pure-exit-btn:hover {
+  background: #0f172a;
+}
+
 /* Mobile Bottom Sheet */
 .bottom-sheet {
   background: #ffffff;
