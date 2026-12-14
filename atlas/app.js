@@ -13,6 +13,7 @@
   const REGIONS = CFG.REGIONS;
   const REGION_BY_ID = CFG.REGION_BY_ID;
   const MUMU_STICKERS = CFG.MUMU_STICKERS;
+  const MUMU_FRONT = (window.Mumu3D && window.Mumu3D.FRONT_PHOTO) || (BASE + "assets/mumu/turn/mumu_front.webp");
 
   const IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const ADMIN_ENABLED = /[?&]admin=1(&|$)/.test(location.search);
@@ -102,16 +103,15 @@
     tourIdx: -1,
     tourPlaying: false,
     tourSpeedIdx: 0,
-    tourTimer: null,
-    travelerRaf: null,
+    tourMeta: null,
     geoCache: {},
     backTo: null
   };
 
   const SPEED_OPTIONS = [
-    { label: "1x", ms: 3400 },
-    { label: "1.5x", ms: 2200 },
-    { label: "2x", ms: 1400 }
+    { label: "1x", mult: 1.0, dwellMs: 3200 },
+    { label: "1.5x", mult: 1.5, dwellMs: 2200 },
+    { label: "2x", mult: 2.0, dwellMs: 1600 }
   ];
 
   const DB = {
@@ -128,7 +128,6 @@
   let map = null;
   let medallionMarkers = [];
   let routePinMarkers = [];
-  let mumuMarker = null;
 
   /* ==========================================================================
    * 基礎工具與旗幟圖片渲染（修正 Windows 國旗顯示為字母問題）
@@ -190,20 +189,80 @@
     return window.innerWidth < 960;
   }
 
+  function getVisibleMapBox() {
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    const pure = document.body.classList.contains("pure-mode");
+    const topbarRect = document.querySelector(".topbar")?.getBoundingClientRect();
+    const tlEl = !pure ? document.querySelector(".timeline-strip.visible") : null;
+    const tlRect = tlEl ? tlEl.getBoundingClientRect() : null;
+    let top = Math.max(topbarRect ? topbarRect.bottom + 8 : 74, tlRect ? tlRect.bottom + 8 : 0, 20);
+    let left = 16;
+    let right = W - 16;
+    const dockRect = document.getElementById("portal-dock")?.getBoundingClientRect();
+    const tourEl = !pure ? document.querySelector(".tour-bar.visible") : null;
+    const tourRect = tourEl ? tourEl.getBoundingClientRect() : null;
+    const backEl = document.querySelector(".backbar.on");
+    const backRect = backEl ? backEl.getBoundingClientRect() : null;
+    let bottom = H - 24;
+    [dockRect, tourRect, backRect].forEach(rc => {
+      if (rc && rc.height > 0) bottom = Math.min(bottom, rc.top - 10);
+    });
+    const sp = !pure ? document.getElementById("side-panel") : null;
+    const spRect = sp ? sp.getBoundingClientRect() : null;
+    if (spRect && spRect.width > 0 && spRect.height > 0) {
+      if (isMobile()) {
+        bottom = Math.min(bottom, spRect.top - 10);
+      } else {
+        left = Math.max(left, spRect.right + 14);
+      }
+    }
+    if (right - left < 120) {
+      left = 16;
+      right = W - 16;
+    }
+    if (bottom - top < 120) {
+      top = Math.min(top, Math.round(H * 0.25));
+      bottom = Math.max(top + 120, Math.round(H * 0.8));
+    }
+    return { left, top, right, bottom };
+  }
+
   function getMapPadding() {
     if (isMobile()) {
-      const collapsed = document.getElementById("side-panel")?.classList.contains("sheet-collapsed");
-      return { top: 118, bottom: collapsed ? 130 : Math.min(340, Math.round(window.innerHeight * 0.50)), left: 24, right: 24 };
+      const vis = getVisibleMapBox();
+      const H = Math.max(320, window.innerHeight);
+      const W = Math.max(320, window.innerWidth);
+      let top = Math.max(88, Math.round(vis.top) + 12);
+      let bottom = Math.max(110, Math.round(H - vis.bottom) + 12);
+      if (top + bottom > H - 120) {
+        const s = (H - 120) / (top + bottom);
+        top = Math.round(top * s);
+        bottom = Math.round(bottom * s);
+      }
+      return { top, bottom, left: Math.min(28, Math.round(W * 0.08)), right: Math.min(28, Math.round(W * 0.08)) };
     }
     if (document.body.classList.contains("pure-mode")) {
       return { top: 90, bottom: 90, left: 40, right: 40 };
     }
-    return {
-      top: document.body.classList.contains("has-timeline") ? 132 : 90,
-      bottom: 92,
-      left: 444,
-      right: 40
-    };
+    const vis = getVisibleMapBox();
+    const W = Math.max(400, window.innerWidth);
+    const H = Math.max(400, window.innerHeight);
+    let left = Math.max(24, Math.round(vis.left));
+    let right = Math.max(40, Math.round(W - vis.right));
+    let top = Math.max(90, Math.round(vis.top));
+    let bottom = Math.max(92, Math.round(H - vis.bottom));
+    if (left + right > W - 140) {
+      const s = (W - 140) / (left + right);
+      left = Math.round(left * s);
+      right = Math.round(right * s);
+    }
+    if (top + bottom > H - 140) {
+      const s = (H - 140) / (top + bottom);
+      top = Math.round(top * s);
+      bottom = Math.round(bottom * s);
+    }
+    return { top, bottom, left, right };
   }
 
   function fmtDate(d) {
@@ -766,10 +825,22 @@
     const stage = document.getElementById("map-stage");
     if (stage) {
       stage.innerHTML = `<div class="webgl-fallback-note gilded-box">
-        <img src="${esc(MUMU_STICKERS.front.src)}" alt="探險家姆姆" style="width:72px;height:72px;object-fit:contain;" />
+        <img src="${esc(MUMU_FRONT)}" alt="姆姆" style="width:72px;height:72px;object-fit:contain;" />
         <h3 style="margin:6px 0 4px;font-family:var(--font-head);">已切換至輕量閱讀模式</h3>
         <p style="margin:0;color:var(--muted);line-height:1.5;">此裝置暫不支援 WebGL 3D 地球儀繪圖，但左側（或下方）所有美食評分、旅遊日記與搜尋助手功能皆可完整操作！</p>
       </div>`;
+    }
+  }
+
+  function attachMumu3D() {
+    if (window.Mumu3D && map) {
+      window.Mumu3D.attach(map, {
+        getVisibleBox: getVisibleMapBox,
+        getPadding: getMapPadding,
+        isMobile,
+        flagHtml,
+        gaTrack
+      });
     }
   }
 
@@ -796,6 +867,7 @@
           map.setPadding({ top: 102, bottom: 260, left: 0, right: 0 });
         });
       }
+      attachMumu3D();
     } catch (_) {
       enableWebGLFallback();
       return;
@@ -830,6 +902,7 @@
       state.mapReady = true;
       try { map.setProjection({ type: "globe" }); } catch (_) {}
       initMapSourcesAndLayers();
+      attachMumu3D();
       CFG.applyMapTheme(map, REGION_BY_ID[state.region].theme);
       refreshMapData();
       renderMedallions();
@@ -876,7 +949,6 @@
     REGIONS.forEach(rg => {
       if (!rg.medallionLngLat) return;
       const st = DB.regionStats[rg.id] || { restaurants: 0, spots: 0, trips: 0 };
-      const sticker = MUMU_STICKERS[rg.mumu] || MUMU_STICKERS.front;
       const el = document.createElement("button");
       el.type = "button";
       el.className = "globe-medallion";
@@ -886,7 +958,7 @@
         : (state.dataLoaded ? `${st.restaurants}店 · ${st.spots}點` : "載入中…");
       el.innerHTML = `
         <span class="globe-medallion-inner">
-          <img class="medallion-avatar" src="${esc(sticker.src)}" alt="${esc(sticker.label)}" />
+          <img class="medallion-avatar" src="${esc(MUMU_FRONT)}" alt="姆姆" />
           <span class="globe-medallion-txt">
             <strong>${flagHtml(rg.flag)} ${esc(rg.name)}</strong>
             <small>${esc(subLabel)}</small>
@@ -914,28 +986,16 @@
   }
 
   function hideMumu() {
-    if (mumuMarker) {
-      mumuMarker.remove();
-      mumuMarker = null;
-    }
+    if (window.Mumu3D) window.Mumu3D.hide();
   }
 
-  function showMumu(lng, lat, mumuKey, bubbleText) {
-    hideMumu();
+  function showMumu(lng, lat, mumuKey, bubbleText, opts) {
     if (!map || state.webglFailed || typeof lng !== "number" || typeof lat !== "number" || Number.isNaN(lng) || Number.isNaN(lat)) return;
     const st = MUMU_STICKERS[mumuKey] || MUMU_STICKERS.front;
-    const el = document.createElement("div");
-    el.className = "mumu-marker";
     const text = bubbleText || st.quote;
-    el.innerHTML = `
-      <div class="mumu-inner">
-        <div class="mumu-bubble">${flagHtml(text)}</div>
-        <img class="mumu-sticker-img" src="${esc(st.src)}" alt="${esc(st.label)}" />
-      </div>
-    `;
-    mumuMarker = new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -18] })
-      .setLngLat([lng, lat])
-      .addTo(map);
+    if (window.Mumu3D) {
+      window.Mumu3D.perchAt(lng, lat, text, opts || { lift: 0, hop: true });
+    }
   }
 
   function matchesSubFilter(item, sub) {
@@ -1031,16 +1091,44 @@
   /* ==========================================================================
    * 路線繪製、站點寶石標記與自動導覽控制器
    * ========================================================================== */
+  function buildLegArc(aStop, bStop) {
+    if (!aStop || !bStop) return [];
+    const a = [aStop.lng, aStop.lat];
+    const b = [bStop.lng, bStop.lat];
+    const dist = havKm(a[1], a[0], b[1], b[0]);
+    if (dist < 0.01) return [a, b];
+    const lift = dist > 500 ? 4.2 : (dist > 60 ? 0.25 : 0.004);
+    return buildArcPoints(a, b, 24, lift);
+  }
+
+  function buildRoutePathCoords(stops, fromIdx, toIdx) {
+    if (!Array.isArray(stops) || !stops[fromIdx] || !stops[toIdx]) return [];
+    if (toIdx === fromIdx) return [];
+    const merged = [];
+    if (toIdx > fromIdx) {
+      for (let i = fromIdx; i < toIdx; i++) {
+        const seg = buildLegArc(stops[i], stops[i + 1]);
+        if (merged.length && seg.length) seg.shift();
+        merged.push(...seg);
+      }
+      return merged;
+    }
+    for (let i = fromIdx; i > toIdx; i--) {
+      const seg = buildLegArc(stops[i - 1], stops[i]).slice().reverse();
+      if (merged.length && seg.length) seg.shift();
+      merged.push(...seg);
+    }
+    return merged;
+  }
+
   function clearRoute() {
     pauseTour();
-    if (state.travelerRaf) {
-      cancelAnimationFrame(state.travelerRaf);
-      state.travelerRaf = null;
-    }
+    if (window.Mumu3D) window.Mumu3D.hide();
     routePinMarkers.forEach(m => m.remove());
     routePinMarkers = [];
     state.tourStops = [];
     state.tourIdx = -1;
+    state.tourMeta = null;
 
     if (map && state.mapReady) {
       ["route-glow-src", "route-done-src", "route-active-src", "route-traveler-src"].forEach(sid => {
@@ -1064,8 +1152,9 @@
 
   function drawRouteFromStops(stops, activeIdx, drawLines) {
     if (!map || !state.mapReady || state.webglFailed) return;
+    map.getSource("route-traveler-src")?.setData({ type: "FeatureCollection", features: [] });
     if (drawLines === false) {
-      ["route-glow-src", "route-done-src", "route-active-src", "route-traveler-src"].forEach(sid => {
+      ["route-glow-src", "route-done-src", "route-active-src"].forEach(sid => {
         map.getSource(sid)?.setData({ type: "FeatureCollection", features: [] });
       });
       return;
@@ -1076,10 +1165,8 @@
     for (let i = 1; i < valid.length; i++) {
       const a = [valid[i - 1].lng, valid[i - 1].lat];
       const b = [valid[i].lng, valid[i].lat];
-      const dist = havKm(a[1], a[0], b[1], b[0]);
-      if (dist < 0.01) continue;
-      const lift = dist > 500 ? 4.2 : (dist > 60 ? 0.25 : 0.004);
-      const coords = buildArcPoints(a, b, 24, lift);
+      if (havKm(a[1], a[0], b[1], b[0]) < 0.01) continue;
+      const coords = buildLegArc(valid[i - 1], valid[i]);
       const feat = { type: "Feature", geometry: { type: "LineString", coordinates: coords } };
       glowFeatures.push(feat);
       if (activeIdx >= 0 && i === activeIdx) activeFeatures.push(feat);
@@ -1089,24 +1176,6 @@
     map.getSource("route-glow-src")?.setData({ type: "FeatureCollection", features: glowFeatures });
     map.getSource("route-done-src")?.setData({ type: "FeatureCollection", features: doneFeatures });
     map.getSource("route-active-src")?.setData({ type: "FeatureCollection", features: activeFeatures });
-
-    if (state.travelerRaf) cancelAnimationFrame(state.travelerRaf);
-    if (activeFeatures.length) {
-      const seg = activeFeatures[0].geometry.coordinates;
-      const t0 = performance.now();
-      const stepDot = now => {
-        const p = Math.min(1, (now - t0) / 1000);
-        const idx = Math.min(seg.length - 1, Math.floor(p * (seg.length - 1)));
-        map.getSource("route-traveler-src")?.setData({
-          type: "FeatureCollection",
-          features: [{ type: "Feature", geometry: { type: "Point", coordinates: seg[idx] } }]
-        });
-        if (p < 1) state.travelerRaf = requestAnimationFrame(stepDot);
-      };
-      state.travelerRaf = requestAnimationFrame(stepDot);
-    } else {
-      map.getSource("route-traveler-src")?.setData({ type: "FeatureCollection", features: [] });
-    }
   }
 
   let _drawLines = true;
@@ -1114,6 +1183,7 @@
     clearRoute();
     _drawLines = !options || options.drawLines !== false;
     state.tourStops = stops;
+    state.tourMeta = (options && options.tourMeta) || null;
     if (!stops.length) {
       refreshMapData();
       return;
@@ -1168,17 +1238,64 @@
     }
   }
 
+  function applyStopArrivalUI(idx, st, opts) {
+    state.tourIdx = idx;
+    routePinMarkers.forEach((m, i) => m.getElement().classList.toggle("active", i === idx));
+    drawRouteFromStops(state.tourStops, idx, _drawLines);
+    updateTourUI();
+
+    document.querySelectorAll("[data-tour-idx]").forEach(el => {
+      const match = Number(el.dataset.tourIdx) === idx;
+      el.classList.toggle("active", match);
+      el.classList.toggle("hl", match);
+      if (match) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    if (st && st.onSelect) st.onSelect(st, idx, opts);
+  }
+
+  function handleTourEnd() {
+    state.tourPlaying = false;
+    updateTourUI();
+    if (state.tourMeta && state.tourMeta.isDiaryDay && window.Mumu3D) {
+      const spotStops = state.tourStops.filter(s => s.kind === "spot");
+      const mtnStops = spotStops.filter(s => s.spotIcon === "🏔️");
+      const isMountain = spotStops.length > 0 && mtnStops.length * 2 >= spotStops.length;
+      window.Mumu3D.tourDone(state.tourMeta.trip, state.tourMeta.date, isMountain);
+    }
+  }
+
+  function getTourOptions(opts) {
+    return {
+      drawLines: _drawLines,
+      buildRoutePath: buildRoutePathCoords,
+      speed: SPEED_OPTIONS[state.tourSpeedIdx],
+      onLegStart: (fromIdx, toIdx) => {
+        drawRouteFromStops(state.tourStops, toIdx, _drawLines);
+      },
+      onArrive: (idx, st) => {
+        applyStopArrivalUI(idx, st, opts);
+      },
+      onEnd: handleTourEnd,
+      onStateChange: st => {
+        state.tourPlaying = !!(st.autoPlay && !st.paused && st.phase !== "end" && st.phase !== "idle");
+        updateTourUI();
+      }
+    };
+  }
+
   function tourGoTo(idx, opts) {
     if (!state.tourStops.length) return;
     const clamped = ((idx % state.tourStops.length) + state.tourStops.length) % state.tourStops.length;
-    const prevStop = state.tourIdx >= 0 ? state.tourStops[state.tourIdx] : null;
-    state.tourIdx = clamped;
     const st = state.tourStops[clamped];
 
-    routePinMarkers.forEach((m, i) => m.getElement().classList.toggle("active", i === clamped));
-    drawRouteFromStops(state.tourStops, clamped, _drawLines);
+    if (map && !state.webglFailed && window.Mumu3D) {
+      window.Mumu3D.stepTo(state.tourStops, clamped, getTourOptions(opts));
+      return;
+    }
 
     if (map && !state.webglFailed) {
+      const prevStop = state.tourIdx >= 0 ? state.tourStops[state.tourIdx] : null;
       const dist = prevStop ? havKm(prevStop.lat, prevStop.lng, st.lat, st.lng) : 40;
       const targetZoom = dist > 800 ? 4.8 : (dist > 150 ? 7.8 : (dist > 25 ? 11.4 : 14.7));
       map.flyTo({
@@ -1191,18 +1308,7 @@
         essential: true
       });
     }
-
-    showMumu(st.lng, st.lat, st.mumuKey, st.bubbleText || st.title);
-    updateTourUI();
-
-    document.querySelectorAll("[data-tour-idx]").forEach(el => {
-      const match = Number(el.dataset.tourIdx) === clamped;
-      el.classList.toggle("active", match);
-      el.classList.toggle("hl", match);
-      if (match) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-
-    if (st.onSelect) st.onSelect(st, clamped, opts);
+    applyStopArrivalUI(clamped, st, opts);
   }
 
   function updateTourUI() {
@@ -1219,26 +1325,30 @@
   function startTour() {
     if (!state.tourStops.length) return;
     stopSpin();
-    state.tourPlaying = true;
-    tourGoTo(state.tourIdx < 0 || state.tourIdx >= state.tourStops.length - 1 ? 0 : state.tourIdx + 1);
-    if (state.tourTimer) clearInterval(state.tourTimer);
-    state.tourTimer = setInterval(() => {
-      if (!state.tourPlaying) return;
-      if (state.tourIdx >= state.tourStops.length - 1) {
-        pauseTour();
+    if (map && !state.webglFailed && window.Mumu3D) {
+      const ds = window.Mumu3D.debugState();
+      if (ds.paused && ds.curIdx >= 0 && ds.phase !== "end" && ds.phase !== "idle") {
+        state.tourPlaying = true;
+        window.Mumu3D.resume();
+        updateTourUI();
         return;
       }
-      tourGoTo(state.tourIdx + 1);
-    }, SPEED_OPTIONS[state.tourSpeedIdx].ms);
+      const nextIdx = (state.tourIdx < 0 || state.tourIdx >= state.tourStops.length - 1 || ds.phase === "end")
+        ? 0
+        : state.tourIdx + 1;
+      state.tourPlaying = true;
+      window.Mumu3D.startTour(state.tourStops, nextIdx, getTourOptions());
+      updateTourUI();
+      return;
+    }
+    state.tourPlaying = true;
+    tourGoTo(state.tourIdx < 0 || state.tourIdx >= state.tourStops.length - 1 ? 0 : state.tourIdx + 1);
     updateTourUI();
   }
 
   function pauseTour() {
     state.tourPlaying = false;
-    if (state.tourTimer) {
-      clearInterval(state.tourTimer);
-      state.tourTimer = null;
-    }
+    if (window.Mumu3D) window.Mumu3D.pause();
     updateTourUI();
   }
 
@@ -1528,14 +1638,12 @@
    * 視圖 A1/A2：全球總覽 & 區域整合視角
    * ========================================================================== */
   function renderGlobalAllView(body, st) {
-    const mumu = MUMU_STICKERS.front;
     const regionCards = REGIONS.filter(r => r.id !== "global").map(r => {
       const rs = DB.regionStats[r.id] || { restaurants: 0, spots: 0, richTrips: 0 };
-      const mk = MUMU_STICKERS[r.mumu] || mumu;
       return `
         <div class="atlas-card" data-jump-region="${esc(r.id)}">
           <div class="card-row" style="align-items:center;">
-            <img class="card-thumb" style="width:44px;height:44px;object-fit:contain;background:var(--accent-soft);padding:3px;" src="${esc(mk.src)}" alt="${esc(mk.label)}" />
+            <img class="card-thumb" style="width:44px;height:44px;object-fit:contain;background:var(--accent-soft);padding:3px;" src="${esc(MUMU_FRONT)}" alt="姆姆" />
             <div style="flex:1;min-width:0;">
               <div class="card-title">
                 <span>${flagHtml(r.flag)} ${esc(r.name)}</span>
@@ -1551,7 +1659,7 @@
     body.innerHTML = `
       ${loadingBannerHtml()}
       <div class="atlas-hero">
-        <img class="atlas-hero-mumu" src="${esc(mumu.src)}" alt="${esc(mumu.label)}" />
+        <img class="atlas-hero-mumu" src="${esc(MUMU_FRONT)}" alt="姆姆" />
         <div>
           <h3>轉動地球・一鍵飛入區域畫冊</h3>
           <p>每個洲域都有專屬配色與文化框線；點選餐廳或遊記站點，姆姆會帶著評論跳出來陪你逛！</p>
@@ -1680,7 +1788,7 @@
     body.innerHTML = `
       ${loadingBannerHtml()}
       <div class="atlas-hero">
-        <img class="atlas-hero-mumu" src="${esc(mumu.src)}" alt="${esc(mumu.label)}" />
+        <img class="atlas-hero-mumu" src="${esc(MUMU_FRONT)}" alt="姆姆" />
         <div>
           <h3>${flagHtml(rg.flag)} ${esc(rg.name)}・${esc(rg.badge)}</h3>
           <p>${esc(mumu.quote)}</p>
@@ -1752,16 +1860,16 @@
       idx, lng: s.lng, lat: s.lat, kind: "spot", badgeText: String(s.n),
       title: `${s.flag} ${s.name}`, subtitle: `${s.date} · 海拔 ${s.elevation} · ${s.subtitle}`,
       mumuKey: s.mumu, bubbleText: `${s.flag} ${s.name.split(" ")[0]}｜${s.date}`, notes: s.notes,
+      lift: 17,
       onSelect: (_, i) => {
         strip.querySelectorAll(".tl-pill").forEach(p => p.classList.toggle("active", p.dataset.saIdx !== undefined && Number(p.dataset.saIdx) === i));
         renderSAStopHighlight(s, i);
       }
     }));
 
-    mountTourStops(stops, { maxZoom: 4.5 });
+    mountTourStops(stops, { maxZoom: 4.5, tourMeta: { isDiaryDay: false } });
 
     const listHtml = sa.stops.map((s, idx) => {
-      const mk = MUMU_STICKERS[s.mumu] || MUMU_STICKERS.warrior;
       return `
         <div class="stop-item" data-tour-idx="${idx}">
           <div class="stop-badge spot">${s.n}</div>
@@ -1769,14 +1877,14 @@
             <div style="font-weight:700;font-size:13px;">${flagHtml(s.flag)} ${esc(s.name)}</div>
             <div style="font-size:11px;color:var(--muted);">${esc(s.date)} · 海拔 ${esc(s.elevation)} · ${esc(s.subtitle)}</div>
           </div>
-          <img src="${esc(mk.src)}" alt="${esc(mk.label)}" style="width:32px;height:32px;object-fit:contain;flex-shrink:0;" />
+          <img src="${esc(MUMU_FRONT)}" alt="姆姆" style="width:32px;height:32px;object-fit:contain;flex-shrink:0;" />
         </div>
       `;
     }).join("");
 
     body.innerHTML = `
       <div class="atlas-hero">
-        <img class="atlas-hero-mumu" src="${esc(MUMU_STICKERS.warrior.src)}" alt="南美探險姆姆" />
+        <img class="atlas-hero-mumu" src="${esc(MUMU_FRONT)}" alt="姆姆" />
         <div>
           <h3>2027 南美五國 360° 大滿貫</h3>
           <p>${esc(sa.summary[0])}</p>
@@ -1808,7 +1916,7 @@
     strip.querySelectorAll("[data-sa-idx]").forEach(btn => {
       btn.addEventListener("click", () => { pauseTour(); tourGoTo(Number(btn.dataset.saIdx)); });
     });
-    showMumu(-68.0, -18.0, "warrior", "2027 南美五國 360° 探險準備就緒！");
+    showMumu(-68.0, -18.0, "warrior", "2027 南美五國 360° 探險準備就緒！", { lift: 0, hop: true });
   }
 
   function renderSAStopHighlight(s, idx) {
@@ -1825,8 +1933,8 @@
           <a class="btn-secondary" href="${esc(CFG.SOUTH_AMERICA_PREVIEW.externalUrl)}" target="_blank" rel="noopener" style="font-size:11px;padding:4px 8px;">完整版 ↗</a>
         </div>
         <div class="detail-mumu-tag">
-          <img src="${esc(mk.src)}" alt="${esc(mk.label)}" />
-          <span><strong>${esc(mk.label)}：</strong>${esc(s.subtitle)}</span>
+          <img src="${esc(MUMU_FRONT)}" alt="姆姆" />
+          <span><strong>姆姆：</strong>${esc(s.subtitle)}</span>
         </div>
         <ul style="margin:6px 0 8px 18px;padding:0;font-size:12px;line-height:1.5;">
           ${s.notes.map(n => `<li>${esc(n)}</li>`).join("")}
@@ -1868,22 +1976,21 @@
     const photos = PhotoUI.shop(r);
     const hrs = formatHours(r.id, false);
     const photoStrip = PhotoUI.strip("shop:" + r.id, photos, r.name);
-    const notes = (r.info || []).map(n => `<p class="note">${esc(n)}</p>`).join("");
-    let items = (r.visits || []).map(visitHtml).join("");
-    if (r.low) {
-      items = `<p class="note">3.5★ 以下的店不公開詳細評語。</p>`;
-    } else {
+    const notes = r.low ? "" : (r.info || []).map(n => `<p class="note">${esc(n)}</p>`).join("");
+    let items = r.low ? `<p class="note">3.5★ 以下的店不公開詳細評語。</p>` : (r.visits || []).map(visitHtml).join("");
+    if (!r.low) {
       const sb = !items && !r.summary && r.sib ? DB.shopById[r.sib] : null;
       if (sb && !sb.low) {
         items = `<p class="note">這家分店沒有寫食評，以下是同品牌「${esc(sb.name)}」的食評：</p>` +
           (sb.summary ? `<p class="line">${esc(sb.summary)}</p>` : "") + (sb.visits || []).map(visitHtml).join("");
       }
     }
+    const quoteText = r.low ? "3.5★ 以下不公開詳細評語。" : mk.quote;
     return `
       <div class="detail">
         <div class="detail-mumu-tag">
-          <img src="${esc(mk.src)}" alt="${esc(mk.label)}" />
-          <span><strong>${esc(mk.label)}：</strong>${esc(mk.quote)}${hrs ? `<br><small>🕒 ${esc(hrs)}</small>` : ""}</span>
+          <img src="${esc(MUMU_FRONT)}" alt="姆姆" />
+          <span><strong>姆姆：</strong>${esc(quoteText)}${hrs ? `<br><small>🕒 ${esc(hrs)}</small>` : ""}</span>
         </div>
         ${photoStrip}
         ${notes}
@@ -1932,7 +2039,7 @@
               <div class="card-meta">${meta}</div>
             </div>
           </div>
-          ${r.summary ? `<p class="card-snippet">${esc(r.summary)}</p>` : (r.low && !isOpen ? `<p class="card-snippet" style="opacity:.72">3.5★ 以下不公開詳細評語</p>` : "")}
+          ${r.low ? (isOpen ? "" : `<p class="card-snippet" style="opacity:.72">3.5★ 以下不公開詳細評語</p>`) : (r.summary ? `<p class="card-snippet">${esc(r.summary)}</p>` : "")}
           ${isOpen ? renderShopDetailInner(r) : ""}
         </article>
       `;
@@ -2057,6 +2164,7 @@
   function selectRestaurant(shop, stayInPlace) {
     if (!shop) return;
     stopSpin();
+    pauseTour();
     state.selectedShopId = shop.id;
     state.selectedSpotId = null;
 
@@ -2077,7 +2185,7 @@
       });
       const mkKey = CFG.pickMumuForRestaurant(shop, state.region);
       const stars = shop.rating ? `★${Number(shop.rating).toFixed(1)}` : "";
-      showMumu(shop.lng, shop.lat, mkKey, `${shop.name} ${stars}`);
+      showMumu(shop.lng, shop.lat, mkKey, `${shop.name} ${stars}`, { lift: 12, hop: true });
     }
 
     const rg = REGION_BY_ID[state.region] || REGION_BY_ID.global;
@@ -2093,12 +2201,13 @@
   function selectLooseSpot(spot) {
     if (!spot) return;
     stopSpin();
+    pauseTour();
     state.selectedSpotId = spot.id;
     state.selectedShopId = null;
 
     if (map && !state.webglFailed && spot._hasCoord) {
       map.flyTo({ center: [spot.lng, spot.lat], zoom: 15.2, pitch: 42, padding: getMapPadding(), duration: 1050 });
-      showMumu(spot.lng, spot.lat, CFG.pickMumuForSpot(spot, spot._region || state.region, 0), `${spot.icon || "📍"} ${spot.name}`);
+      showMumu(spot.lng, spot.lat, CFG.pickMumuForSpot(spot, spot._region || state.region, 0), `${spot.icon || "📍"} ${spot.name}`, { lift: 12, hop: true });
     }
 
     const trip = DB.trips.find(t => t.id === spot.trip);
@@ -2119,8 +2228,8 @@
             <button id="btn-back-list" class="btn-secondary" type="button">返回列表</button>
           </div>
           <div class="detail-mumu-tag">
-            <img src="${esc(mk.src)}" alt="${esc(mk.label)}" />
-            <span><strong>${esc(mk.label)}：</strong>${esc(mk.quote)}</span>
+            <img src="${esc(MUMU_FRONT)}" alt="姆姆" />
+            <span><strong>姆姆：</strong>${esc(mk.quote)}</span>
           </div>
           ${PhotoUI.strip("spot:" + spot.id, photos, spot.name)}
           ${lines.length ? `<ul style="margin:6px 0 0 18px;padding:0;font-size:12px;line-height:1.5;">${lines.map(l => `<li>${flagHtml(l)}</li>`).join("")}</ul>` : `<p class="note">已標記於探索地圖的景點足跡。</p>`}
@@ -2279,18 +2388,27 @@
             badgeText: String(tourStops.filter(x => x.kind === "spot").length + 1),
             title: b.name || sp.name, subtitle: `Day ${d.n} ${d.date || ""}`,
             mumuKey: CFG.pickMumuForSpot(sp, state.region, idx),
-            bubbleText: `Day ${d.n}｜${b.name || sp.name}`, spotId: sp.id
+            bubbleText: `Day ${d.n}｜${b.name || sp.name}`, spotId: sp.id,
+            spotIcon: sp.icon || "", lift: 17
           });
         } else if (b.t === "meal" && b.shop && dayFilter !== -1) {
           const sr = findShopByName(b.shop);
           if (sr && sr._hasCoord && inBox(sr.lat, sr.lng) && !farFromDay(sr.lat, sr.lng)) {
             const idx = tourStops.length;
+            const score = typeof b.rating === "number" ? b.rating : (typeof sr.rating === "number" ? sr.rating : (sr.score || 0));
+            const isLow = !!(b.low || sr.low);
             tourStops.push({
               idx, lng: sr.lng, lat: sr.lat, kind: "meal", badgeText: "🍴",
               title: b.shop, subtitle: `Day ${d.n} · ${b.meal || ""}`,
               mumuKey: CFG.pickMumuForRestaurant(sr, state.region),
-              bubbleText: `🍴 ${b.shop}${typeof b.rating === "number" ? " ★" + b.rating.toFixed(1) : ""}`,
-              shopId: sr.id
+              bubbleText: isLow
+                ? `🍴 ${b.shop}`
+                : `🍴 ${b.shop}${typeof b.rating === "number" ? " ★" + b.rating.toFixed(1) : ""}`,
+              shopId: sr.id,
+              shopName: sr.name,
+              score,
+              low: isLow,
+              lift: 17
             });
           }
         }
@@ -2303,13 +2421,22 @@
           idx, lng: sp.lng, lat: sp.lat, kind: "spot", badgeText: String(idx + 1),
           title: sp.name, subtitle: trip.title,
           mumuKey: CFG.pickMumuForSpot(sp, state.region, idx),
-          bubbleText: sp.name, spotId: sp.id
+          bubbleText: sp.name, spotId: sp.id,
+          spotIcon: sp.icon || "", lift: 17
         });
       });
     }
 
     const mapStops = dayFilter === -1 ? tourStops.slice(0, 35) : tourStops;
-    mountTourStops(mapStops, { maxZoom: 13.8 });
+    const isDiaryDay = dayFilter !== -1 && !trip.undated && !trip.spotsOnly && targetDays.length === 1;
+    mountTourStops(mapStops, {
+      maxZoom: 13.8,
+      tourMeta: {
+        isDiaryDay,
+        trip,
+        date: (isDiaryDay && targetDays[0]) ? (targetDays[0].date || "") : ""
+      }
+    });
 
     let bodyContentHtml = "";
     if (dayFilter === -1 && days.length && !trip.undated) {
@@ -2346,7 +2473,7 @@
           if (b.t === "meal") {
             const sr = b.shop ? findShopByName(b.shop) : null;
             const dayPhotos = sr && d.date ? PhotoUI.shop(sr).filter(p => p.d === d.date) : [];
-            const det = (b.detail || []).length
+            const det = !b.low && (b.detail || []).length
               ? `<details class="d-more"><summary>看完整食評（${b.detail.filter(l => /(?:⭐️?|🌟)\s*\d/.test(l)).length} 道）</summary>` +
                 b.detail.map(renderDiaryDetailLine).join("") +
                 (sr ? `<a href="#" class="to-shop" data-id="${esc(sr.id)}" style="display:inline-block;margin-top:4px;">在美食地圖開啟這家店 →</a>` : "") + `</details>`
@@ -2359,8 +2486,7 @@
                     <span>${flagHtml(b.meal || "餐食")}${b.dish ? "｜" + flagHtml(b.dish) : ""}${b.shop ? " · " + esc(b.shop) : ""}</span>
                     <span>${typeof b.rating === "number" ? `<b class="star-badge">★ ${b.rating.toFixed(1)}</b>` : ""}${b.price ? " · " + esc(b.price) : ""}</span>
                   </div>
-                  ${(b.lines || []).map(l => `<p class="line">${flagHtml(l)}</p>`).join("")}
-                  ${b.low ? `<p class="line" style="opacity:.7">（3.5★ 以下不公開詳細評語）</p>` : ""}
+                  ${b.low ? `<p class="line" style="opacity:.7">（3.5★ 以下不公開詳細評語）</p>` : (b.lines || []).map(l => `<p class="line">${flagHtml(l)}</p>`).join("")}
                   ${sr ? PhotoUI.strip(`meal:${sr.id}:${d.date}`, dayPhotos, sr.name) : ""}
                   ${det}
                 </div>
@@ -2857,13 +2983,18 @@
             stopIdx = tourStops.length;
             if (it.type === "spot") spotCounter++;
             const shopRef = it.type === "meal" ? (DB.shopById[it.shopId] || findShopByName(it.name)) : null;
+            const isLow = !!(shopRef && shopRef.low);
             tourStops.push({
               idx: stopIdx, lng: it.lng, lat: it.lat, kind: it.type === "meal" ? "meal" : "spot",
               badgeText: it.type === "meal" ? "🍴" : String(spotCounter),
               title: it.name, subtitle: `${d.label} · ${sc.label}`,
               mumuKey: it.type === "meal" ? CFG.pickMumuForRestaurant(shopRef || { rating: it.rating }, state.region) : CFG.pickMumuForSpot(it, state.region, stopIdx),
               bubbleText: it.type === "meal" ? `${sc.label}｜${it.name} ${it.rating ? "★" + Number(it.rating).toFixed(1) : ""}` : `${d.label} ${sc.label}｜${it.name}`,
-              shopRef
+              shopRef,
+              shopName: shopRef ? shopRef.name : it.name,
+              score: typeof it.rating === "number" ? it.rating : (shopRef && typeof shopRef.rating === "number" ? shopRef.rating : 0),
+              low: isLow,
+              lift: 17
             });
           }
 
@@ -2935,7 +3066,7 @@
       `;
     }).join("");
 
-    mountTourStops(tourStops, { maxZoom: 13.5, drawLines: true, showTourBar: true });
+    mountTourStops(tourStops, { maxZoom: 13.5, drawLines: true, showTourBar: true, tourMeta: { isDiaryDay: false } });
 
     const b = plan.budget, nt = n => Math.round(n).toLocaleString();
     const budgetHtml = b ? `
@@ -3162,12 +3293,26 @@
     document.querySelectorAll(".mode-btn[data-mode]").forEach(btn => btn.addEventListener("click", () => setMode(btn.dataset.mode, "topbar")));
 
     document.getElementById("tour-play")?.addEventListener("click", () => { if (state.tourPlaying) pauseTour(); else startTour(); });
-    document.getElementById("tour-prev")?.addEventListener("click", () => { pauseTour(); tourGoTo((state.tourIdx < 0 ? 0 : state.tourIdx) - 1); });
-    document.getElementById("tour-next")?.addEventListener("click", () => { pauseTour(); tourGoTo(state.tourIdx + 1); });
+    document.getElementById("tour-prev")?.addEventListener("click", () => {
+      pauseTour();
+      tourGoTo((state.tourIdx <= 0 ? state.tourStops.length : state.tourIdx) - 1);
+    });
+    document.getElementById("tour-next")?.addEventListener("click", () => {
+      if (window.Mumu3D && window.Mumu3D.isBusyWalking()) {
+        window.Mumu3D.next();
+        return;
+      }
+      if (state.tourPlaying && window.Mumu3D && window.Mumu3D.debugState().phase === "stop") {
+        window.Mumu3D.next();
+        return;
+      }
+      pauseTour();
+      tourGoTo(state.tourIdx < 0 ? 0 : state.tourIdx + 1);
+    });
     document.getElementById("tour-speed")?.addEventListener("click", () => {
       state.tourSpeedIdx = (state.tourSpeedIdx + 1) % SPEED_OPTIONS.length;
       document.getElementById("tour-speed").textContent = SPEED_OPTIONS[state.tourSpeedIdx].label;
-      if (state.tourPlaying) startTour();
+      if (window.Mumu3D) window.Mumu3D.setSpeed(SPEED_OPTIONS[state.tourSpeedIdx]);
     });
 
     // 手機 Bottom Sheet 收合
@@ -3217,6 +3362,7 @@
   function boot() {
     initSlotGuards();
     bindGlobalControls();
+    if (window.Mumu3D) window.Mumu3D.mountDexButton();
     initHoverCard();
     renderPortalDock();
     applyThemeVisuals("global");

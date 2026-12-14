@@ -1942,45 +1942,308 @@ body.pure-mode #restore-ui-btn {
   box-shadow: 0 0 0 5px rgba(232, 185, 89, 0.55), 0 6px 14px rgba(0, 0, 0, 0.4);
 }
 
-@keyframes mumuPop {
-  0% { opacity: 0; transform: translateY(18px) scale(0.45); }
-  60% { opacity: 1; transform: translateY(-6px) scale(1.08); }
-  82% { transform: translateY(2px) scale(0.97); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes mmWad {
+  0%, 100% { transform: rotate(-5deg) scale(1.03, 0.96); }
+  25%, 75% { transform: translateY(-5%) scale(0.985, 1.02); }
+  50% { transform: rotate(5deg) scale(1.03, 0.96); }
+}
+
+@keyframes mmHop {
+  0%, 100% { transform: scale(1.06, 0.92); }
+  45% { transform: translateY(-22%) scale(0.97, 1.04); }
 }
 
 .mumu-marker {
+  position: relative;
+  width: 0;
+  height: 0;
+  overflow: visible;
   pointer-events: none;
   z-index: 12;
+  --sz: 74px;
+  --up: 0px;
 }
 
-.mumu-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  animation: mumuPop 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.mumu-marker .mm3d-lift {
+  position: absolute;
+  left: calc(var(--sz) * -0.5);
+  top: calc(var(--sz) * -0.928);
+  width: var(--sz);
+  height: var(--sz);
+  transition: transform 0.32s cubic-bezier(0.3, 1.6, 0.5, 1);
+  pointer-events: none;
 }
 
-.mumu-bubble {
+.mumu-marker.up .mm3d-lift {
+  transform: translateY(calc(var(--up, 17px) * -1));
+}
+
+.mumu-marker .mm3d-sh {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 4%;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.38), transparent 70%);
+  pointer-events: none;
+}
+
+.mumu-marker .mm3d-in {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 92.8%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.mumu-marker .mm3d-in img.mm3d-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  user-select: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+}
+
+.mumu-marker .mm3d-in img.mm3d-frame.on {
+  opacity: 1;
+}
+
+.mumu-marker.walking .mm3d-in {
+  animation: mmWad 0.5s ease-in-out infinite;
+}
+
+.mumu-marker.hop .mm3d-in {
+  animation: mmHop 0.75s cubic-bezier(0.28, 0.84, 0.42, 1) 0.2s infinite;
+}
+
+.mumu-marker.paused .mm3d-in {
+  animation-play-state: paused !important;
+}
+
+.mumu-marker .mm3d-say {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 215px;
   background: var(--panel-solid);
   color: var(--ink);
   border: 1.5px solid var(--border);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
   border-radius: 12px;
-  padding: 4px 9px;
-  font-size: 11.5px;
-  font-weight: 700;
-  max-width: 205px;
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 1.35;
   text-align: center;
-  margin-bottom: 3px;
-  line-height: 1.3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
 }
 
-.mumu-inner img.mumu-sticker-img {
-  width: 72px;
-  height: 72px;
+.mumu-marker.talk .mm3d-say {
+  opacity: 1;
+}
+
+.mumu-marker.walking .mm3d-say {
+  top: 8px;
+}
+
+.mumu-marker.bub-above .mm3d-say {
+  top: auto;
+  bottom: calc(var(--sz) * 0.928 + var(--up, 0px) + 8px);
+}
+
+.mumu-marker .mm3d-say .mm3d-btitle {
+  display: block;
+  font-weight: 700;
+}
+
+.mumu-marker .mm3d-say .mm3d-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* 導覽列圖鑑入口鈕、掉落寶物卡片與圖鑑彈窗 */
+.mumu-dex-btn {
+  flex-shrink: 0;
+  border-color: var(--gold);
+  background: rgba(255, 250, 240, 0.92);
+}
+
+.mm3d-got {
+  position: fixed;
+  right: 18px;
+  bottom: 132px;
+  z-index: 2600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 10px 34px 10px 12px;
+  border-radius: 16px;
+  background: var(--panel-solid);
+  color: var(--ink);
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-body);
+}
+
+.mm3d-got img {
+  width: 76px;
+  height: 76px;
   object-fit: contain;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.32));
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.mm3d-got small,
+.mm3d-got b {
+  display: block;
+}
+
+.mm3d-got small {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mm3d-got b {
+  font-size: 16px;
+  margin: 2px 0 6px;
+}
+
+.mm3d-got div button {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  min-height: 32px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.mm3d-got .mm3d-x {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.mm3d-dex {
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(86vh, 760px);
+  box-sizing: border-box;
+  padding: 0 18px 18px;
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  background: #fffaf3;
+  color: #2c1e14;
+  font-family: var(--font-body);
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.42);
+}
+
+.mm3d-dex::backdrop {
+  background: rgba(0, 0, 0, 0.48);
+}
+
+.mm3d-dh {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fffaf3;
+  padding: 12px 0 6px;
+  font-size: 18px;
+}
+
+.mm3d-dh button {
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.mm3d-dex p {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #66584b;
+}
+
+.mm3d-dex ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 10px;
+}
+
+.mm3d-dex li {
+  background: #ffffff;
+  border: 1px solid #eadfce;
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.mm3d-dex li img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+.mm3d-dex li b {
+  display: block;
+  font-size: 14px;
+}
+
+.mm3d-dex li span {
+  color: #66584b;
+}
+
+.mm3d-dex li.no {
+  background: #f6efe5;
+  border-style: dashed;
+}
+
+.mm3d-dex li.no img {
+  filter: brightness(0);
+  opacity: 0.2;
+}
+
+.mm3d-dex li.no b {
+  color: #776a5e;
 }
 
 /* ============================================================================
@@ -2255,5 +2518,53 @@ body.is-admin #adm {
   body.no-webgl .side-panel {
     height: calc(100vh - 180px);
     max-height: none;
+  }
+
+  .mumu-marker {
+    --sz: 52px;
+  }
+
+  .mumu-marker .mm3d-say {
+    max-width: 168px;
+    font-size: 11.5px;
+    padding: 4px 8px;
+    line-height: 1.3;
+  }
+
+  .mumu-marker .mm3d-say .mm3d-sub {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .mm3d-got {
+    right: auto;
+    left: 50%;
+    bottom: auto;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 20px);
+    padding: 8px 30px 8px 10px;
+    gap: 9px;
+  }
+
+  .mm3d-got img {
+    width: 56px;
+    height: 56px;
+  }
+
+  .mm3d-dex ul {
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mumu-marker .mm3d-in {
+    animation: none !important;
+  }
+  .mumu-marker .mm3d-lift,
+  .mumu-marker .mm3d-say {
+    transition: none;
   }
 }
