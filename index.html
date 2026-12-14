@@ -70,6 +70,9 @@
   @media (prefers-color-scheme: dark) { .gap.up { background: #1e3a24; color: #8fd19e; } .gap.down { background: #3a2a14; color: #f5b971; } }
   .drawbox { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--accent); border-radius: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .drawbox[hidden] { display: none; }
+  .drawbox .dsel-l { flex: 1 1 100%; font-size: .8rem; color: var(--muted); }
+  .drawbox .dsel { font: inherit; font-size: .85rem; max-width: 100%; margin-left: 4px; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: inherit; }
+  .drawbox .dsel option, .drawbox .dsel optgroup { color: #222; background: #fff; }
   .drawbox .dname { font-weight: 700; font-size: 1.05rem; flex: 1 1 auto; min-width: 0; }
   .drawbox .dname small { display: block; font-weight: 400; font-size: .78rem; color: var(--muted); }
   .drawbox.rolling .dname { opacity: .7; }
@@ -929,11 +932,37 @@ window.PhotoUI = (function () {
   // 範圍＝目前的篩選（大類／細分類／地區／搜尋／附近）；完全沒篩選時只抽台灣的店。
   // 只抽沒歇業、3.5★ 以上（沒星等也沒區間的不抽）；分數越高越容易抽到（權重 (★−3)²）；最近抽過的 8 家先不重複。
   var drawRecent = [], FOREIGN_AREA = /^(北美|日本|歐洲|東南亞|韓國|港澳|海外)$/;
+  // 抽籤框裡可另外指定區域："" ＝跟著目前篩選；"a:花蓮"＝地區；"d:台北市大安區"＝雙北行政區（靠地址判斷）。指定區域時保留大類／分類／搜尋條件，只換地區。
+  var drawWhere = "";
+  function districtOf(r) { var m = /([台臺]北市|新北市)([^\d\s,]{1,3}區)/.exec(r.address || ""); return m ? m[1].replace("臺", "台") + m[2] : ""; }
+  function drawable(r) { return !r.closed && !r.low && shopScore(r) >= 3.5; }
+  function drawBase() {      // 只套大類／分類／搜尋（不含地區、附近）的店
+    var near = state.near, area = state.area;
+    state.near = null; state.area = "全部";
+    var rows = filtered().filter(drawable);
+    state.near = near; state.area = area;
+    return rows;
+  }
+  function inWhere(r, w) { return w.charAt(0) === "a" ? r.area === w.slice(2) : districtOf(r) === w.slice(2); }
   function drawPool() {
+    if (drawWhere) return drawBase().filter(function (r) { return inWhere(r, drawWhere); });
     var noFilter = !state.near && state.group === "全部" && state.cat === "全部" && state.area === "全部" && !state.q.trim();
     return current.filter(function (r) {
-      return !r.closed && !r.low && shopScore(r) >= 3.5 && (!noFilter || (r.area && !r.region && !FOREIGN_AREA.test(r.area)));
+      return drawable(r) && (!noFilter || (r.area && !r.region && !FOREIGN_AREA.test(r.area)));
     });
+  }
+  function drawSelect() {
+    var ac = {}, dc = {};
+    drawBase().forEach(function (r) {
+      if (r.area) ac[r.area] = (ac[r.area] || 0) + 1;
+      var d = districtOf(r); if (d) dc[d] = (dc[d] || 0) + 1;
+    });
+    function opts(c, k) {
+      var names = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; });
+      if (drawWhere.slice(0, 2) === k && !c[drawWhere.slice(2)]) names.push(drawWhere.slice(2));
+      return names.map(function (n) { var v = k + n; return '<option value="' + esc(v) + '"' + (v === drawWhere ? " selected" : "") + ">" + esc(n) + "（" + (c[n] || 0) + "）</option>"; }).join("");
+    }
+    return '<label class="dsel-l">抽哪個區域<select class="dsel" aria-label="抽哪個區域"><option value="">跟著目前的篩選</option><optgroup label="縣市／國家">' + opts(ac, "a:") + '</optgroup><optgroup label="雙北行政區（有地址的店）">' + opts(dc, "d:") + "</optgroup></select></label>";
   }
   function shortName(n) {   // Google 清單匯入的長店名（「百壽爺日式拉麵專門店/新北拉麵/…」）只留第一段
     n = String(n || ""); var m = n.length > 18 ? n.split(/\s*[\/｜|]\s*|\s+-\s+/)[0] : n;
@@ -948,20 +977,20 @@ window.PhotoUI = (function () {
     return fresh[fresh.length - 1];
   }
   function drawLabel(r) {
-    return esc(shortName(r.name)) + "<small>" + [shopStar(r), r.category, r.region || r.area, r.cost || "", state.near && r._km != null ? r._km.toFixed(1) + " km" : ""]
+    return esc(shortName(r.name)) + "<small>" + [shopStar(r), r.category, r.region || r.area, r.cost || "", !drawWhere && state.near && r._km != null ? r._km.toFixed(1) + " km" : ""]
       .filter(Boolean).map(esc).join(" · ") + "</small>";
   }
   function drawRun() {
     var box = document.getElementById("drawBox"), pool = drawPool();
     box.hidden = false;
-    if (!pool.length) { box.className = "drawbox"; box.innerHTML = '<div class="dname">這個範圍沒有 3.5★ 以上、還有營業的店<small>換個分類或地區再抽</small></div>'; return; }
+    if (!pool.length) { box.className = "drawbox"; box.innerHTML = '<div class="dname">這個範圍沒有 3.5★ 以上、還有營業的店<small>換個分類或區域再抽</small></div><button type="button" data-d="x" aria-label="關閉">×</button>' + drawSelect(); return; }
     var pick = drawOne(pool);
     if (window.Mumu) Mumu.drawStart();
     drawRecent.push(pick.id); if (drawRecent.length > 8) drawRecent.shift();
     var scope = pool.length + " 家";
     function done() {
       box.className = "drawbox";
-      box.innerHTML = '<div class="dname">🎉 ' + drawLabel(pick) + '</div><button type="button" class="go" data-d="go">看這家</button><button type="button" data-d="again">再抽一次</button><button type="button" data-d="x" aria-label="關閉">×</button>';
+      box.innerHTML = '<div class="dname">🎉 ' + drawLabel(pick) + '</div><button type="button" class="go" data-d="go">看這家</button><button type="button" data-d="again">再抽一次</button><button type="button" data-d="x" aria-label="關閉">×</button>' + drawSelect();
       box.setAttribute("data-id", pick.id);
       if (window.Mumu) Mumu.shop(pick, shopScore(pick), "抽到了！");
       gaTrack("draw_click", { pool: pool.length });
@@ -972,11 +1001,21 @@ window.PhotoUI = (function () {
     var n = 0, steps = 14;
     (function spin() {
       var r = pool[Math.floor(Math.random() * pool.length)];
-      box.innerHTML = '<div class="dname">🎲 ' + esc(shortName(r.name)) + "<small>從目前顯示的 " + scope + "裡抽（先選分類、地區或「附近」可以縮小範圍）</small></div>";
+      box.innerHTML = '<div class="dname">🎲 ' + esc(shortName(r.name)) + "<small>從" + (drawWhere ? esc(drawWhere.slice(2)) : "目前顯示的") + " " + scope + "裡抽</small></div>";
       if (++n < steps) setTimeout(spin, 40 + n * 9); else done();
     })();
   }
-  document.getElementById("drawBtn").addEventListener("click", drawRun);
+  function drawAsk() {      // 先選區域，再按「開始抽」
+    var box = document.getElementById("drawBox");
+    box.hidden = false; box.className = "drawbox";
+    box.innerHTML = drawSelect() + '<button type="button" class="go" data-d="again">開始抽</button><button type="button" data-d="x" aria-label="關閉">×</button>';
+  }
+  document.getElementById("drawBtn").addEventListener("click", drawAsk);
+  document.getElementById("drawBox").addEventListener("change", function (e) {
+    if (!e.target.classList.contains("dsel")) return;
+    drawWhere = e.target.value; drawRecent = [];
+    if (this.querySelector(".dname")) drawRun();      // 已經抽過：換區域就直接重抽
+  });
   document.getElementById("drawBox").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     var box = this, d = b.getAttribute("data-d");
