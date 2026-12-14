@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<!-- Google Analytics 4（只在正式網址記錄，本機預覽不算） -->
+<script>
+  if (location.hostname === 'molin-food.github.io') {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MNK5Z192BJ';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){dataLayer.push(arguments);};
+    gtag('js', new Date());
+    gtag('config', 'G-MNK5Z192BJ');
+  }
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐹</text></svg>">
+<title>姆姆的美食小店｜美食地圖</title>
+<meta name="description" content="來姆姆的小店玩：點一點、抱著走、轉一圈看小尾巴，還可以餵姆姆吃東西。">
+<link rel="canonical" href="https://molin-food.github.io/mumu/">
+<!-- 只下載招牌用到的 7 個字 -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E5%A7%86%E5%A7%86%E7%9A%84%E7%BE%8E%E9%A3%9F%E5%B0%8F%E5%BA%97&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #2b1d16;
+    color: #3d2a1e;
+    overflow: hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #2f7f7a; outline-offset: 2px; }
+
+  .app { display: flex; flex-direction: column; height: 100dvh; }
+
+  /* ============ SCENE ============ */
+  .scene {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    background: linear-gradient(180deg, #f9e7c8 0%, #f6dcba 55%, #efcfa4 78%, #e8bd8a 100%);
+    transition: background 0.9s ease;
+  }
+  .scene.night {
+    background: linear-gradient(180deg, #4a3a52 0%, #5a4358 55%, #6b4c55 78%, #7a5748 100%);
+  }
+  /* wall texture dots */
+  .scene::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(160,110,60,.14) 1.5px, transparent 1.6px);
+    background-size: 34px 34px;
+    transition: opacity .9s;
+  }
+  .scene.night::before { opacity: .35; }
+
+  /* floor */
+  .floor {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 21%;
+    background:
+      repeating-linear-gradient(0deg, rgba(90,52,28,.30) 0 2px, transparent 2px 30px),
+      repeating-linear-gradient(90deg, rgba(90,52,28,.16) 0 2px, transparent 2px 130px),
+      linear-gradient(180deg, #c08a5c 0%, #a67144 45%, #8a5a34 100%);
+    box-shadow: inset 0 14px 18px rgba(90,52,28,.28);
+    border-top: 6px solid #7c4f2c;
+    transition: filter .9s;
+  }
+  .scene.night .floor { filter: brightness(.62) saturate(.85); }
+  .rug {
+    position: absolute; left: 50%; bottom: 2.5%; width: min(72%, 640px); height: 13%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, #d96a5b 0 55%, #c45547 56% 72%, #e9c493 73% 82%, #c45547 83% 100%);
+    border-radius: 50%;
+    opacity: .92;
+    transition: filter .9s;
+  }
+  .scene.night .rug { filter: brightness(.7); }
+
+  /* awning */
+  .awning {
+    position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 6;
+    background: repeating-linear-gradient(90deg, #2f7f7a 0 56px, #f7ecd4 56px 112px);
+    box-shadow: 0 6px 14px rgba(80,45,20,.25);
+    transition: filter .9s;
+  }
+  .awning::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px;
+    background:
+      radial-gradient(circle at 28px -4px, #2f7f7a 27px, transparent 28px) 0 0 / 112px 22px repeat-x,
+      radial-gradient(circle at 84px -4px, #f7ecd4 27px, transparent 28px) 0 0 / 112px 22px repeat-x;
+    filter: drop-shadow(0 4px 4px rgba(80,45,20,.18));
+  }
+  .scene.night .awning { filter: brightness(.72); }
+
+  /* sign */
+  .sign {
+    position: absolute; top: 76px; left: 50%; transform: translateX(-50%);
+    z-index: 5; text-align: center; white-space: nowrap;
+    background: linear-gradient(180deg, #8a5a36, #74482a);
+    border: 4px solid #5d3820; border-radius: 18px;
+    padding: 10px 30px 12px;
+    box-shadow: 0 10px 22px rgba(70,40,18,.35), inset 0 1px 0 rgba(255,230,190,.45);
+    transition: filter .9s;
+  }
+  .scene.night .sign { filter: brightness(.88); box-shadow: 0 10px 22px rgba(0,0,0,.45), 0 0 34px rgba(255,190,90,.35); }
+  .sign h1 {
+    margin: 0; font-family: "Noto Serif TC", serif; font-weight: 900;
+    font-size: clamp(26px, 5.4vw, 42px); letter-spacing: .14em; color: #ffe9bd;
+    text-shadow: 0 2px 0 rgba(60,32,12,.65);
+  }
+  .sign p { margin: 3px 0 0; font-size: clamp(11px, 2.2vw, 14px); letter-spacing: .34em; color: #f3cf96; font-weight: 700; }
+  .sign .bulb { position: absolute; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: #ffd98a; box-shadow: 0 0 0 2px rgba(90,55,25,.5); transition: box-shadow .6s, background .6s; }
+  .sign .bulb.l { left: 10px; } .sign .bulb.r { right: 10px; }
+  .scene.night .sign .bulb { background: #ffe6a8; box-shadow: 0 0 14px 5px rgba(255,200,100,.85); }
+
+  /* windows */
+  .window {
+    position: absolute; top: 17%; width: clamp(104px, 19vw, 196px); aspect-ratio: 3 / 4.1;
+    z-index: 2; border: 9px solid #7c4f2c; border-bottom-width: 13px;
+    border-radius: 999px 999px 14px 14px;
+    overflow: hidden; background: linear-gradient(180deg, #9fd9ef 0%, #cdeef7 55%, #eaf8ee 100%);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.35), 0 12px 24px rgba(90,55,25,.22);
+    transition: background 0.9s;
+  }
+  .window.left { left: 4.5%; } .window.right { right: 4.5%; }
+  .scene.night .window { background: linear-gradient(180deg, #1d2a52 0%, #2c3a68 55%, #46507e 100%); }
+  .window .sun {
+    position: absolute; top: 12%; right: 16%; width: 34%; aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, #fff3b0 0 55%, #ffd95e 56% 100%);
+    box-shadow: 0 0 26px 8px rgba(255,220,110,.65);
+    transition: all .9s;
+  }
+  .scene.night .window .sun {
+    background: radial-gradient(circle at 38% 38%, #fdf6d8 0 58%, #e8dcb0 100%);
+    box-shadow: 0 0 20px 4px rgba(240,230,180,.45);
+    transform: translate(-38%, 6%) scale(.82);
+  }
+  .window .cloud { position: absolute; background: #fff; border-radius: 999px; opacity: .95; transition: opacity .9s, transform 6s ease-in-out; }
+  .window .cloud::before, .window .cloud::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
+  .cloud.c1 { top: 20%; left: 10%; width: 52%; height: 11%; }
+  .cloud.c1::before { width: 55%; aspect-ratio: 1; left: 12%; top: -95%; }
+  .cloud.c1::after { width: 38%; aspect-ratio: 1; right: 8%; top: -60%; }
+  .cloud.c2 { top: 40%; left: 42%; width: 42%; height: 9%; opacity: .8; }
+  .cloud.c2::before { width: 50%; aspect-ratio: 1; left: 16%; top: -90%; }
+  .cloud.c2::after { width: 34%; aspect-ratio: 1; right: 10%; top: -55%; }
+  .scene.night .window .cloud { opacity: .14; }
+  .window .stars { position: absolute; inset: 0; opacity: 0; transition: opacity .9s;
+    background-image:
+      radial-gradient(2px 2px at 18% 22%, #fff 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 66% 14%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 84% 38%, #ffeeb8 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 34% 46%, #fff 50%, transparent 51%),
+      radial-gradient(1.8px 1.8px at 52% 30%, #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 12% 58%, #ffeeb8 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 76% 62%, #fff 50%, transparent 51%);
+  }
+  .scene.night .window .stars { opacity: 1; }
+  .window .hills { position: absolute; left: -10%; right: -10%; bottom: -4%; height: 34%; transition: filter .9s; }
+  .window .hills::before, .window .hills::after { content: ""; position: absolute; border-radius: 50%; }
+  .window .hills::before { left: -18%; bottom: -46%; width: 88%; aspect-ratio: 1.6; background: #7fb069; }
+  .window .hills::after { right: -22%; bottom: -58%; width: 92%; aspect-ratio: 1.6; background: #5d9153; }
+  .scene.night .window .hills { filter: brightness(.45) saturate(.7); }
+  .window .mullion-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 6px; margin-left: -3px; background: #7c4f2c; z-index: 3; }
+  .window .mullion-h { position: absolute; left: 0; right: 0; top: 46%; height: 6px; background: #7c4f2c; z-index: 3; }
+  .window .curtain { position: absolute; top: 0; width: 26%; height: 46%; z-index: 4;
+    background: repeating-linear-gradient(90deg, #e86a5e 0 7px, #d95547 7px 14px);
+    transition: filter .9s; }
+  .window .curtain.l { left: 0; border-radius: 0 0 60% 0 / 0 0 34% 0; }
+  .window .curtain.r { right: 0; border-radius: 0 0 0 60% / 0 0 0 34%; }
+  .scene.night .window .curtain { filter: brightness(.68); }
+  .sill-plant { position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); z-index: 5; width: 44px; pointer-events: none; }
+
+  /* hanging lamps */
+  .lamp { position: absolute; top: 54px; z-index: 4; width: 54px; margin-left: -27px; pointer-events: none; transition: filter .9s; }
+  .lamp .cord { width: 3px; height: 64px; margin: 0 auto; background: #5d4630; }
+  .lamp .shade { width: 54px; height: 30px; margin: 0 auto; background: linear-gradient(180deg, #e8873a, #d96f27); clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); border-radius: 4px; }
+  .lamp .glow { width: 16px; height: 16px; margin: -5px auto 0; border-radius: 50%; background: #ffe9b0; box-shadow: 0 0 8px 2px rgba(255,220,140,.5); transition: box-shadow .7s; }
+  .scene.night .lamp .glow { box-shadow: 0 0 44px 26px rgba(255,196,92,.55); }
+  .lamp.a { left: 24%; } .lamp.b { left: 76%; }
+  .lamp.b .cord { height: 92px; }
+
+  /* bunting */
+  .bunting { position: absolute; top: 128px; left: 0; right: 0; height: 40px; z-index: 1; pointer-events: none; opacity: .95; transition: filter .9s; }
+  .scene.night .bunting { filter: brightness(.75); }
+
+  /* chalk menu */
+  .menu-board {
+    position: absolute; z-index: 3; right: 5%; top: 56%;
+    width: clamp(104px, 15vw, 148px); padding: 12px 12px 10px;
+    background: #33413c; color: #f2ead8; border: 6px solid #7c4f2c; border-radius: 10px;
+    transform: rotate(2deg); box-shadow: 0 10px 20px rgba(80,45,20,.3);
+    font-size: clamp(11px, 1.7vw, 13.5px); line-height: 1.75; transition: filter .9s;
+  }
+  .scene.night .menu-board { filter: brightness(.85); }
+  .menu-board b { display: block; text-align: center; letter-spacing: .2em; color: #ffd98a; border-bottom: 1px dashed rgba(242,234,216,.5); padding-bottom: 4px; margin-bottom: 4px; }
+  .menu-board span { display: flex; justify-content: space-between; }
+
+  /* shelf with jars */
+  .shelf { position: absolute; z-index: 3; left: 4.5%; top: 58%; width: clamp(110px, 16vw, 160px); transition: filter .9s; }
+  .scene.night .shelf { filter: brightness(.78); }
+  .shelf .plank { height: 9px; background: linear-gradient(180deg, #96683f, #7c4f2c); border-radius: 3px; box-shadow: 0 5px 8px rgba(80,45,20,.3); }
+  .shelf .jars { display: flex; align-items: flex-end; gap: 8px; padding: 0 6px; }
+  .jar { border-radius: 6px 6px 8px 8px; position: relative; box-shadow: inset -5px 0 8px rgba(0,0,0,.14); }
+  .jar::before { content: ""; position: absolute; top: -6px; left: 12%; right: 12%; height: 7px; border-radius: 3px; background: #8a5a36; }
+  .jar.j1 { width: 30px; height: 42px; background: linear-gradient(180deg, #f6e3c2 0 62%, #d99a4e 62%); }
+  .jar.j2 { width: 26px; height: 34px; background: linear-gradient(180deg, #f3d9d7 0 58%, #c45547 58%); }
+  .jar.j3 { width: 32px; height: 48px; background: linear-gradient(180deg, #e6f0e2 0 60%, #7fb069 60%); }
+
+  /* table + food */
+  .table-wrap {
+    position: absolute; z-index: 8; left: 69%; bottom: 4.5%;
+    width: clamp(230px, 30vw, 340px); transform: translateX(-50%);
+    pointer-events: none;
+  }
+  .table-top {
+    position: relative; height: 26px; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 38%, #c98d5a 0%, #a96f3f 68%, #8a5a30 100%);
+    box-shadow: 0 8px 0 #74482a, 0 22px 26px rgba(70,40,18,.35);
+    transition: filter .9s;
+  }
+  .scene.night .table-top { filter: brightness(.8); }
+  .table-leg { width: 22px; height: clamp(52px, 9vh, 84px); margin: 6px auto 0; background: linear-gradient(90deg, #6e4525, #8a5a30 45%, #6e4525); border-radius: 4px; }
+  .table-foot { width: 46%; height: 12px; margin: 0 auto; border-radius: 50%; background: #74482a; }
+  .food-stage { position: absolute; left: 50%; bottom: calc(100% - 36px); transform: translateX(-50%); width: 60%; z-index: 2; }
+  .food { display: none; width: 100%; height: auto; filter: drop-shadow(0 6px 6px rgba(80,45,20,.28)); }
+  .food.active { display: block; animation: food-pop .55s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes food-pop { 0% { transform: scale(.4) translateY(16px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+  .steam { opacity: 0; }
+  .food.active .steam { animation: steam-rise 2.2s ease-in-out infinite; }
+  .food.active .steam.s2 { animation-delay: .7s; }
+  .food.active .steam.s3 { animation-delay: 1.3s; }
+  @keyframes steam-rise { 0% { opacity: 0; transform: translateY(6px); } 35% { opacity: .85; } 100% { opacity: 0; transform: translateY(-10px); } }
+
+  .stool { position: absolute; z-index: 7; bottom: 3.2%; width: clamp(54px, 9vw, 84px); pointer-events: none; transition: filter .9s; }
+  .scene.night .stool { filter: brightness(.78); }
+  .stool .seat { height: 16px; border-radius: 50%; background: radial-gradient(ellipse at 50% 35%, #e8873a, #c96a28); box-shadow: 0 5px 0 #a4551f; }
+  .stool .legs { display: flex; justify-content: space-between; padding: 2px 9px 0; }
+  .stool .legs i { width: 7px; height: 40px; background: #7c4f2c; border-radius: 3px; transform: rotate(5deg); }
+  .stool .legs i:last-child { transform: rotate(-5deg); }
+  .stool.left { left: 8%; } .stool.right { right: 6%; }
+
+  .plant { position: absolute; z-index: 7; bottom: 2.6%; width: clamp(56px, 9vw, 88px); pointer-events: none; transition: filter .9s; }
+  .scene.night .plant { filter: brightness(.72); }
+  .plant.left { left: 1.8%; } .plant.right { right: 1.4%; transform: scaleX(-1); }
+
+  .clock { position:absolute; z-index:2; top:31%; left:50%; transform:translateX(-50%); width:clamp(64px,8vw,92px); aspect-ratio:1; border-radius:50%; background:#fffaf0; border:7px solid #7c4f2c; box-shadow:0 8px 16px rgba(80,45,20,.25); transition:filter .9s; }
+  .scene.night .clock{filter:brightness(.82)}
+  .clock::before{content:"";position:absolute;left:50%;top:50%;width:5px;height:32%;background:#5a3d24;border-radius:3px;transform-origin:50% 0;transform:translateX(-50%) rotate(305deg)}
+  .clock::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:40%;background:#e86a5e;border-radius:3px;transform-origin:50% 0;transform:translateX(-50%) rotate(65deg)}
+  .clock i{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#5a3d24;z-index:2}
+  .frame-pic{position:absolute;z-index:2;top:34%;width:clamp(62px,8.5vw,104px);aspect-ratio:4/5;background:#fff6e6;border:6px solid #96683f;border-radius:8px;box-shadow:0 8px 16px rgba(80,45,20,.22);display:grid;place-items:center;transition:filter .9s}
+  .scene.night .frame-pic{filter:brightness(.8)}
+  .frame-pic svg{width:72%}
+  .frame-pic.a{left:31%;transform:rotate(-3deg)} .frame-pic.b{right:31%;transform:rotate(3deg)}
+
+  .home {
+    position: absolute; z-index: 21; top: 9px; left: 12px; padding: 7px 13px; border-radius: 999px;
+    background: #fffaf0; color: #5a3d24; border: 2px solid #e0bd8a; font-size: 14px; font-weight: 800; text-decoration: none;
+  }
+  .home:focus-visible { outline: 3px solid #e86a5e; outline-offset: 2px; }
+  body.night .home { background: #4a3757; border-color: #6b4c74; color: #f6e3c2; }
+
+  /* hint chip */
+  .hint {
+    position: absolute; z-index: 12; top: 86px; left: 14px;
+    background: rgba(255,250,238,.92); color: #6b4a2f; font-weight: 700;
+    font-size: 13px; padding: 8px 13px; border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(80,45,20,.22); pointer-events: none;
+    transition: background .7s, color .7s;
+  }
+  .scene.night .hint { background: rgba(43,32,52,.88); color: #f3cf96; }
+
+  /* ============ MUMU ============ */
+  .mumu-wrap {
+    position: absolute; z-index: 15; left: 0; top: 0;
+    width: clamp(158px, 32vw, 258px);
+    transform: translate(-50%, -100%);
+    cursor: grab; touch-action: none;
+    will-change: left, top;
+  }
+  .mumu-wrap.dragging { cursor: grabbing; }
+  /* strolling past the table: she slips behind it instead of through it */
+  .mumu-wrap.behind-table { z-index: 7; }
+  .mumu-shadow {
+    position: absolute; left: 50%; bottom: -8px; width: 72%; height: 20px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(70,40,18,.42), transparent 68%);
+    border-radius: 50%; pointer-events: none;
+    transition: transform .25s, opacity .25s;
+  }
+  .mumu-wrap.airborne .mumu-shadow { transform: translateX(-50%) scale(.72); opacity: .55; }
+  .mumu-inner { position: relative; transform-origin: 50% 92%; animation: breathe 3.2s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(1,1); } 50% { transform: scale(1.012,.988) translateY(1.5px); } }
+  /* 八張實拍照疊在一起（正面起順時針每 45 度一張，順序見下方 img） */
+  .mumu-views {
+    position: relative; width: 100%; aspect-ratio: 512 / 476;
+    transform-origin: 50% 55%; will-change: transform;
+  }
+  .mumu-img {
+    position: absolute; left: 0; top: 0; display: block; width: 100%; height: auto; /* 照片 512x512、腳底在 y=475 */
+    pointer-events: none; opacity: 0;
+    filter: drop-shadow(0 4px 5px rgba(80,45,20,.18));
+    transition: filter .9s;
+  }
+  .mumu-img:first-child { opacity: 1; }
+  .scene.night .mumu-img { filter: drop-shadow(0 4px 5px rgba(0,0,0,.4)) brightness(.94) saturate(1.05); }
+  .mumu-wrap.hopping .mumu-inner { animation: hop .62s cubic-bezier(.28,.84,.42,1); }
+  @keyframes hop {
+    0% { transform: translateY(0) scale(1.06,.9); }
+    32% { transform: translateY(-13%) scale(.97,1.05); }
+    55% { transform: translateY(-15%) scale(1,1); }
+    78% { transform: translateY(0) scale(1.07,.88); }
+    100% { transform: translateY(0) scale(1,1); }
+  }
+  /* waddle stroll: rock side to side, light bounce, squash at each step */
+  .mumu-wrap.walking .mumu-inner { animation: waddle .6s ease-in-out infinite; }
+  @keyframes waddle {
+    0%, 100% { transform: rotate(-4.2deg) translateY(0) scale(1.035,.955); }
+    25% { transform: rotate(-.5deg) translateY(-3.4%) scale(.985,1.02); }
+    50% { transform: rotate(4.2deg) translateY(0) scale(1.035,.955); }
+    75% { transform: rotate(.5deg) translateY(-3.4%) scale(.985,1.02); }
+  }
+  .mumu-wrap.walking .mumu-shadow { animation: shadow-waddle .6s ease-in-out infinite; }
+  @keyframes shadow-waddle {
+    0%, 50%, 100% { transform: translateX(-50%) scaleX(1.09); opacity: .95; }
+    25%, 75% { transform: translateX(-50%) scaleX(.8); opacity: .58; }
+  }
+  /* sniffing the food at a stop */
+  .mumu-wrap.sniffing .mumu-inner { animation: sniff .55s ease-in-out 3; }
+  @keyframes sniff {
+    0%, 100% { transform: rotate(0deg) translateY(0) scale(1,1); }
+    30% { transform: rotate(-1.6deg) translateY(2.2%) scale(1.045,.97); }
+    55% { transform: rotate(0deg) translateY(-1%) scale(.99,1.015); }
+    80% { transform: rotate(1.6deg) translateY(2%) scale(1.04,.975); }
+  }
+  .mumu-wrap.walking.hopping .mumu-inner,
+  .mumu-wrap.sniffing.hopping .mumu-inner { animation: hop .62s cubic-bezier(.28,.84,.42,1); }
+
+
+  .bubble {
+    position: absolute; left: 50%; bottom: calc(100% + 12px);
+    transform: translate(calc(-50% + var(--bubble-shift, 0px)), 6px) scale(.92);
+    width: max-content; max-width: min(240px, 62vw);
+    background: #fffaf0; color: #4a3220; font-weight: 700;
+    font-size: clamp(14px, 2.6vw, 16.5px); line-height: 1.45; text-align: center;
+    padding: 10px 15px; border-radius: 18px; border: 2.5px solid #e8c493;
+    box-shadow: 0 8px 20px rgba(80,45,20,.25);
+    opacity: 0; pointer-events: none; z-index: 16;
+    transition: opacity .28s, transform .28s cubic-bezier(.2,1.5,.4,1);
+  }
+  .bubble.show { opacity: 1; transform: translate(calc(-50% + var(--bubble-shift, 0px)), 0) scale(1); }
+  .bubble::after {
+    content: ""; position: absolute; left: calc(50% - var(--bubble-shift, 0px)); top: 100%; margin-left: -8px;
+    border: 8px solid transparent; border-top-color: #e8c493; border-bottom: 0;
+  }
+  .bubble::before {
+    content: ""; position: absolute; left: calc(50% - var(--bubble-shift, 0px)); top: calc(100% - 3px); margin-left: -6px; z-index: 1;
+    border: 6px solid transparent; border-top-color: #fffaf0; border-bottom: 0;
+  }
+
+  .heart { position: absolute; z-index: 18; pointer-events: none; will-change: transform, opacity; }
+  .heart svg { display: block; filter: drop-shadow(0 2px 3px rgba(160,40,60,.35)); }
+  .sparkle { position: absolute; z-index: 18; pointer-events: none; color: #f2b544; font-size: 18px; line-height: 1; }
+
+  /* ============ CONTROLS ============ */
+  .controls {
+    flex: 0 0 auto; z-index: 30;
+    background: linear-gradient(180deg, #fff6e6, #f9e8cd);
+    border-top: 3px solid #e0bd8a;
+    padding: 10px 12px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    transition: background .8s, border-color .8s;
+  }
+  body.night .controls { background: linear-gradient(180deg, #3c2c44, #32253c); border-top-color: #5a4358; }
+  .controls-inner { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: center; }
+  .group-label { font-size: 12.5px; font-weight: 900; letter-spacing: .18em; color: #9a6b3f; margin-right: 2px; }
+  body.night .group-label { color: #d9b078; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    min-height: 48px; padding: 8px 16px;
+    border-radius: 999px; border: 2.5px solid #e0bd8a;
+    background: #fffaf0; color: #5a3d24; font-weight: 800; font-size: 15px;
+    box-shadow: 0 3px 0 #e0bd8a; transition: transform .12s, box-shadow .12s, background .3s, border-color .3s, color .3s;
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #e0bd8a; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn svg { width: 24px; height: 24px; flex: 0 0 auto; }
+  .btn[aria-pressed="true"] { background: #e86a5e; border-color: #c94f43; color: #fff; box-shadow: 0 3px 0 #c94f43; }
+  body.night .btn { background: #4a3757; border-color: #6b4c74; color: #f6e3c2; box-shadow: 0 3px 0 #2c1f36; }
+  body.night .btn[aria-pressed="true"] { background: #e86a5e; border-color: #c94f43; color: #fff; }
+  .food-btn[aria-pressed="true"] svg { background: #fffaf0; border-radius: 50%; box-shadow: 0 0 0 2px #fffaf0; }
+  .divider { width: 2px; height: 34px; background: #e0bd8a; border-radius: 2px; margin: 0 4px; }
+  body.night .divider { background: #6b4c74; }
+  .segmented { display: inline-flex; background: rgba(160,110,60,.16); border-radius: 999px; padding: 4px; gap: 4px; }
+  body.night .segmented { background: rgba(0,0,0,.3); }
+  .segmented .btn { min-height: 40px; padding: 6px 14px; border: none; box-shadow: none; background: transparent; }
+  .segmented .btn[aria-pressed="true"] { background: #2f7f7a; color: #fff; box-shadow: 0 2px 8px rgba(30,90,85,.4); }
+  body.night .segmented .btn { color: #e8d5b5; }
+  body.night .segmented .btn[aria-pressed="true"] { background: #2f7f7a; color: #fff; }
+
+  @media (max-width: 640px) {
+    .awning { height: 40px; }
+    .home { top: 4px; left: 8px; font-size: 13px; padding: 5px 11px; }
+    .sign { top: 58px; padding: 7px 20px 9px; }
+    .hint { top: 52%; left: auto; right: 10px; max-width: 56%; border-radius: 16px; font-size: 12px; padding: 6px 11px; }
+    .window { top: 20%; }
+    .menu-board { display: none; }
+    .shelf { top: 52%; }
+    .lamp.a { left: 16%; } .lamp.b { left: 84%; }
+    .lamp .cord { height: 40px; } .lamp.b .cord { height: 58px; }
+    .bunting { top: 104px; }
+    .table-wrap { left: 73%; transform: translateX(-50%); bottom: 5.5%; width: 202px; }
+    .frame-pic { display: none; }
+    .clock { top: 40%; width: 58px; border-width: 5px; }
+    .stool.left { display: none; }
+    .group-label { display: none; }
+    .btn { padding: 7px 11px; font-size: 13.5px; min-height: 44px; gap: 5px; }
+    .btn svg { width: 20px; height: 20px; }
+    .segmented .btn { padding: 6px 10px; min-height: 38px; }
+    .controls-inner { gap: 6px; }
+    .divider { display: none; }
+  }
+  /* 手機橫放：店面很矮，縮小姆姆和擺設、按鈕排成一列可橫滑 */
+  @media (max-height: 520px) {
+    .awning { height: 30px; }
+    .home { top: 2px; left: 8px; font-size: 12px; padding: 4px 10px; }
+    .sign { top: 42px; padding: 4px 18px 5px; border-width: 3px; }
+    .sign h1 { font-size: 20px; } .sign p, .sign .bulb { display: none; }
+    .hint, .clock, .frame-pic, .shelf, .menu-board, .bunting, .lamp { display: none; }
+    .window { top: 21%; width: 84px; border-width: 6px; }
+    .mumu-wrap { width: 128px; }
+    .table-wrap { width: 190px; left: 69%; }
+    .table-top { height: 18px; } .table-leg { height: 30px; } .food-stage { bottom: calc(100% - 26px); width: 48%; }
+    .stool, .plant { width: 46px; } .stool .legs i { height: 24px; }
+    .controls { padding: 6px 8px; }
+    .controls-inner { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; gap: 6px; padding-bottom: 3px; }
+    .controls-inner > * { flex: 0 0 auto; }
+    .group-label, .divider { display: none; }
+    .btn { min-height: 40px; padding: 5px 10px; font-size: 13px; gap: 4px; }
+    .btn svg { width: 18px; height: 18px; }
+    .segmented { padding: 2px; } .segmented .btn { min-height: 36px; padding: 4px 9px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mumu-inner, .food.active .steam { animation: none !important; }
+    .mumu-wrap.hopping .mumu-inner { animation-duration: .01s; }
+    .mumu-wrap.walking .mumu-inner, .mumu-wrap.walking .mumu-shadow,
+    .mumu-wrap.sniffing .mumu-inner { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="scene" id="scene" aria-label="姆姆的美食小店互動場景">
+    <div class="floor"></div>
+    <div class="rug"></div>
+
+    <div class="window left" aria-hidden="true">
+      <div class="stars"></div><div class="sun"></div>
+      <div class="cloud c1"></div><div class="cloud c2"></div>
+      <div class="hills"></div>
+      <div class="mullion-v"></div><div class="mullion-h"></div>
+      <div class="curtain l"></div><div class="curtain r"></div>
+    </div>
+    <div class="window right" aria-hidden="true">
+      <div class="stars"></div><div class="sun"></div>
+      <div class="cloud c2"></div><div class="cloud c1"></div>
+      <div class="hills"></div>
+      <div class="mullion-v"></div><div class="mullion-h"></div>
+      <div class="curtain l"></div><div class="curtain r"></div>
+    </div>
+
+    <svg class="bunting" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 4 Q 300 40 600 10 T 1200 4" fill="none" stroke="#8a5a36" stroke-width="2.5"/>
+      <g>
+        <polygon points="70,14 104,18 86,42" fill="#e86a5e"/><polygon points="180,22 214,24 196,46" fill="#f2b544"/>
+        <polygon points="290,26 324,26 306,48" fill="#2f7f7a"/><polygon points="400,24 434,21 416,44" fill="#e8873a"/>
+        <polygon points="510,17 544,14 526,38" fill="#e86a5e"/><polygon points="620,12 654,12 636,36" fill="#f2b544"/>
+        <polygon points="730,14 764,17 746,40" fill="#2f7f7a"/><polygon points="840,19 874,23 856,45" fill="#e8873a"/>
+        <polygon points="950,23 984,24 966,46" fill="#e86a5e"/><polygon points="1060,20 1094,16 1076,40" fill="#f2b544"/>
+      </g>
+    </svg>
+
+    <div class="lamp a" aria-hidden="true"><div class="cord"></div><div class="shade"></div><div class="glow"></div></div>
+    <div class="lamp b" aria-hidden="true"><div class="cord"></div><div class="shade"></div><div class="glow"></div></div>
+
+    <div class="awning" aria-hidden="true"></div>
+    <a class="home" href="../">← 回美食地圖</a>
+    <div class="sign">
+      <span class="bulb l"></span><span class="bulb r"></span>
+      <h1>姆姆的美食小店</h1>
+      <p>美食部落格 · 今日推薦</p>
+    </div>
+
+    <div class="hint" id="hint">點點姆姆，或拖著姆姆在店裡走走</div>
+
+    <div class="clock" aria-hidden="true"><i></i></div>
+    <div class="frame-pic a" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="13" width="16" height="7" rx="1.5" fill="#f9e2b8"/><rect x="4" y="16.4" width="16" height="2.2" fill="#f2a7b8"/><path d="M3.6 13.4c.6-2.4 2.8-3.4 8.4-3.4s7.8 1 8.4 3.4c-1.6 1-3-1-4.6 0s-3-1-4.6 0-3-1-4.6 0-2.4.6-3 0Z" fill="#fff7fa" stroke="#ecc9d2"/><path d="M12 3.4c-1.7 0-2.7 1.3-2.3 2.7.3 1.1 1.4 1.9 2.3 2.3.9-.4 2-1.2 2.3-2.3.4-1.4-.6-2.7-2.3-2.7Z" fill="#e23e57"/><path d="M12 3.6c-.7-1-2-1.3-3-.8.7.8 1.8 1.1 3 .8.7-1 2-1.3 3-.8-.7.8-1.8 1.1-3 .8Z" fill="#5d9153"/></svg></div>
+    <div class="frame-pic b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 2 12.6 8" stroke="#e86a5e" stroke-width="2.4" stroke-linecap="round"/><path d="M6.5 8h11l-1.4 12a2 2 0 0 1-2 1.8H9.9a2 2 0 0 1-2-1.8Z" fill="#e9c184"/><g fill="#4a2e20"><circle cx="10" cy="18.6" r="1.7"/><circle cx="13.8" cy="18.6" r="1.7"/><circle cx="11.9" cy="15.8" r="1.6"/></g></svg></div>
+
+    <div class="shelf" aria-hidden="true">
+      <div class="jars"><div class="jar j1"></div><div class="jar j3"></div><div class="jar j2"></div></div>
+      <div class="plank"></div>
+    </div>
+
+    <div class="menu-board" aria-hidden="true">
+      <b>今日菜單</b>
+      <span><i>草莓蛋糕</i><i>120</i></span>
+      <span><i>豚骨拉麵</i><i>220</i></span>
+      <span><i>珍珠奶茶</i><i>65</i></span>
+    </div>
+
+    <svg class="plant left" viewBox="0 0 90 110" aria-hidden="true">
+      <path d="M45 62 C30 40 14 34 6 38 C12 56 28 66 45 62Z" fill="#5d9153"/>
+      <path d="M45 62 C60 40 76 34 84 38 C78 56 62 66 45 62Z" fill="#7fb069"/>
+      <path d="M45 64 C42 42 36 26 45 12 C54 26 48 42 45 64Z" fill="#6aa35e"/>
+      <path d="M24 66 h42 l-5 38 a6 6 0 0 1 -6 5 h-20 a6 6 0 0 1 -6 -5 Z" fill="#c96a4a"/>
+      <rect x="20" y="60" width="50" height="11" rx="4" fill="#b5573a"/>
+    </svg>
+    <svg class="plant right" viewBox="0 0 90 110" aria-hidden="true">
+      <path d="M45 62 C30 40 14 34 6 38 C12 56 28 66 45 62Z" fill="#5d9153"/>
+      <path d="M45 62 C60 40 76 34 84 38 C78 56 62 66 45 62Z" fill="#7fb069"/>
+      <path d="M45 64 C42 42 36 26 45 12 C54 26 48 42 45 64Z" fill="#6aa35e"/>
+      <path d="M24 66 h42 l-5 38 a6 6 0 0 1 -6 5 h-20 a6 6 0 0 1 -6 -5 Z" fill="#c96a4a"/>
+      <rect x="20" y="60" width="50" height="11" rx="4" fill="#b5573a"/>
+    </svg>
+
+    <div class="stool left" aria-hidden="true"><div class="seat"></div><div class="legs"><i></i><i></i></div></div>
+    <div class="stool right" aria-hidden="true"><div class="seat"></div><div class="legs"><i></i><i></i></div></div>
+
+    <div class="table-wrap" aria-hidden="true">
+      <div class="food-stage">
+        <!-- 草莓蛋糕 -->
+        <svg class="food active" id="food-cake" viewBox="0 0 240 150">
+          <ellipse cx="120" cy="128" rx="104" ry="17" fill="#fdf6ea"/>
+          <ellipse cx="120" cy="124" rx="104" ry="17" fill="#ffffff"/>
+          <ellipse cx="120" cy="123" rx="78" ry="12" fill="#f3e4cf"/>
+          <path d="M58 122 L58 74 Q58 64 68 64 L172 64 Q182 64 182 74 L182 122 Q120 134 58 122Z" fill="#f9e2b8"/>
+          <path d="M58 96 Q120 108 182 96 L182 108 Q120 120 58 108Z" fill="#f2a7b8"/>
+          <path d="M58 78 Q120 90 182 78 L182 86 Q120 98 58 86Z" fill="#fff3f6"/>
+          <path d="M54 70 Q54 50 78 48 L162 48 Q186 50 186 70 Q186 84 172 82 Q166 94 154 84 Q146 96 134 84 Q124 96 112 84 Q102 96 90 84 Q80 94 70 83 Q54 86 54 70Z" fill="#fff7fa"/>
+          <g>
+            <path d="M120 16 C106 16 98 28 102 40 C105 50 114 58 120 62 C126 58 135 50 138 40 C142 28 134 16 120 16Z" fill="#e23e57"/>
+            <path d="M120 18 C114 8 104 6 98 10 C104 16 112 19 120 18 C128 19 136 16 142 10 C136 6 126 8 120 18Z" fill="#5d9153"/>
+            <g fill="#ffd9de"><circle cx="112" cy="32" r="2.2"/><circle cx="126" cy="30" r="2.2"/><circle cx="119" cy="43" r="2.2"/><circle cx="108" cy="45" r="2"/><circle cx="131" cy="44" r="2"/></g>
+          </g>
+          <circle cx="78" cy="52" r="9" fill="#f28ba0"/><circle cx="162" cy="52" r="9" fill="#f28ba0"/>
+          <circle cx="75" cy="49" r="3" fill="#ffc4d0"/><circle cx="159" cy="49" r="3" fill="#ffc4d0"/>
+        </svg>
+        <!-- 豚骨拉麵 -->
+        <svg class="food" id="food-ramen" viewBox="0 0 240 150">
+          <g fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+            <path class="steam" d="M88 44 q-8 -12 0 -22 q8 -10 0 -20"/>
+            <path class="steam s2" d="M120 42 q-8 -12 0 -22 q8 -10 0 -20"/>
+            <path class="steam s3" d="M152 44 q-8 -12 0 -22 q8 -10 0 -20"/>
+          </g>
+          <ellipse cx="120" cy="132" rx="86" ry="12" fill="#8a5a30" opacity=".35"/>
+          <path d="M34 66 h172 q-4 52 -46 64 q-40 10 -80 0 q-42 -12 -46 -64Z" fill="#2f5d8a"/>
+          <path d="M34 66 h172 q-1 14 -6 26 H40 q-5 -12 -6 -26Z" fill="#3d74ab"/>
+          <path d="M86 134 h68 l6 10 H80Z" fill="#264b70"/>
+          <ellipse cx="120" cy="66" rx="86" ry="15" fill="#f7e3b0"/>
+          <ellipse cx="120" cy="65" rx="76" ry="12" fill="#fbeec4"/>
+          <g fill="none" stroke="#eebd63" stroke-width="5" stroke-linecap="round">
+            <path d="M58 64 q14 -8 28 0 q14 8 28 0 q14 -8 28 0 q14 8 28 0"/>
+            <path d="M66 72 q12 -7 24 0 q12 7 24 0 q12 -7 24 0 q12 7 24 0"/>
+          </g>
+          <circle cx="82" cy="58" r="17" fill="#fff8ec"/><circle cx="82" cy="58" r="8.5" fill="#f6a93b"/>
+          <ellipse cx="158" cy="60" rx="21" ry="13" fill="#e8a58e"/>
+          <ellipse cx="158" cy="60" rx="13" ry="7.5" fill="#f3c3ae"/>
+          <g fill="#6aa35e"><circle cx="118" cy="54" r="4"/><circle cx="130" cy="60" r="4"/><circle cx="112" cy="64" r="3.6"/><circle cx="140" cy="52" r="3.4"/></g>
+          <rect x="176" y="18" width="34" height="44" rx="3" fill="#2e4a3a" transform="rotate(14 193 40)"/>
+          <g stroke="#c98d5a" stroke-width="5" stroke-linecap="round">
+            <path d="M196 8 L150 58"/><path d="M212 16 L164 62"/>
+          </g>
+        </svg>
+        <!-- 珍珠奶茶 -->
+        <svg class="food" id="food-boba" viewBox="0 0 240 150">
+          <ellipse cx="120" cy="136" rx="62" ry="10" fill="#8a5a30" opacity=".35"/>
+          <path d="M138 6 L122 52" stroke="#e86a5e" stroke-width="13" stroke-linecap="round"/>
+          <path d="M138 6 L122 52" stroke="#f28b7d" stroke-width="5" stroke-linecap="round"/>
+          <path d="M76 44 h88 l-9 88 a10 10 0 0 1 -10 9 h-50 a10 10 0 0 1 -10 -9Z" fill="#f3d9ae"/>
+          <path d="M76 44 h88 l-3 30 H79Z" fill="#e9c184"/>
+          <path d="M80 96 h80 l-3 30 H83Z" fill="#d9a45f" opacity=".55"/>
+          <rect x="70" y="36" width="100" height="13" rx="6" fill="#fff6e6"/>
+          <path d="M88 52 q4 40 8 82" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".5" fill="none"/>
+          <g fill="#4a2e20">
+            <circle cx="98" cy="126" r="9"/><circle cx="118" cy="130" r="9.5"/><circle cx="138" cy="126" r="9"/>
+            <circle cx="108" cy="114" r="8.5"/><circle cx="129" cy="113" r="8.5"/><circle cx="94" cy="112" r="7.5"/><circle cx="146" cy="112" r="7.5"/>
+          </g>
+          <g fill="#7a5340"><circle cx="95" cy="123" r="2.6"/><circle cx="115" cy="127" r="2.6"/><circle cx="135" cy="123" r="2.6"/></g>
+          <circle cx="120" cy="78" r="15" fill="#fffaf0" opacity=".92"/>
+          <path d="M120 70 c-2.4-3.4-8.6-3-10.4.8-1.6 3.4.6 6.8 10.4 12.6 9.8-5.8 12-9.2 10.4-12.6C128.6 67 122.4 66.6 120 70Z" fill="#e86a5e"/>
+        </svg>
+      </div>
+      <div class="table-top"></div>
+      <div class="table-leg"></div>
+      <div class="table-foot"></div>
+    </div>
+
+    <div class="mumu-wrap" id="mumu" role="button" tabindex="0" aria-label="姆姆：點一下打招呼，拖曳移動">
+      <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+      <div class="mumu-inner">
+        <div class="mumu-views" id="mumuViews">
+          <img class="mumu-img" src="../assets/mumu/turn/mumu_front.webp" width="512" height="512" alt="姆姆，橘黃色耳朵、白色身體的倉鼠絨毛玩偶" fetchpriority="high" draggable="false">
+          <img class="mumu-img" src="../assets/mumu/turn/mumu_front_right.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false">
+          <img class="mumu-img" src="../assets/mumu/turn/mumu_right.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false">
+          <img class="mumu-img" src="../assets/mumu/turn/mumu_back_right.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false">
+          <img class="mumu-img" src="../assets/mumu/turn/mumu_back.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false">
+          <img class="mumu-img" src="../assets/mumu/turn/mumu_back_left.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false">
+          <img class="mumu-img" src="../assets/mumu/turn/mumu_left.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false">
+          <img class="mumu-img" src="../assets/mumu/turn/mumu_front_left.webp" width="512" height="512" alt="" aria-hidden="true" draggable="false">
+        </div>
+      </div>
+      <div class="mumu-shadow"></div>
+    </div>
+  </main>
+
+  <nav class="controls" aria-label="互動控制">
+    <div class="controls-inner">
+      <span class="group-label">餵姆姆</span>
+      <button class="btn food-btn" data-food="cake" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5 20v-6h14v6M5 14c2 1.6 4-1.6 7 0s5-1.6 7 0" fill="none" stroke="#e86a5e" stroke-width="2" stroke-linecap="round"/><path d="M12 5c-1.8 0-2.8 1.4-2.4 2.8.3 1.2 1.5 2 2.4 2.4.9-.4 2.1-1.2 2.4-2.4C14.8 6.4 13.8 5 12 5Z" fill="#e23e57"/></svg>
+        草莓蛋糕
+      </button>
+      <button class="btn food-btn" data-food="ramen" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18c0 4.4-3.6 8-9 8s-9-3.6-9-8Z" fill="#2f5d8a"/><ellipse cx="12" cy="11" rx="9" ry="2.2" fill="#f7e3b0"/><path d="M8 7c0-1.6 1.4-1.8 1.4-3.4M13 7c0-1.6 1.4-1.8 1.4-3.4" fill="none" stroke="#c98d5a" stroke-width="1.8" stroke-linecap="round"/></svg>
+        豚骨拉麵
+      </button>
+      <button class="btn food-btn" data-food="boba" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2 12.6 8" stroke="#e86a5e" stroke-width="2.6" stroke-linecap="round"/><path d="M6.5 8h11l-1.4 12a2 2 0 0 1-2 1.8H9.9a2 2 0 0 1-2-1.8Z" fill="#e9c184"/><g fill="#4a2e20"><circle cx="10" cy="18.6" r="1.7"/><circle cx="13.8" cy="18.6" r="1.7"/><circle cx="11.9" cy="15.8" r="1.6"/></g></svg>
+        珍珠奶茶
+      </button>
+
+      <span class="divider" aria-hidden="true"></span>
+
+      <div class="segmented" role="group" aria-label="拖曳模式">
+        <button class="btn" id="modeMove" aria-pressed="true">拖曳移動</button>
+        <button class="btn" id="modeRotate" aria-pressed="false">拖曳旋轉</button>
+      </div>
+      <button class="btn" id="walkBtn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="#2f7f7a"><ellipse cx="8" cy="15.5" rx="3.1" ry="4.6" transform="rotate(-14 8 15.5)"/><circle cx="4.6" cy="9.6" r="1.5"/><circle cx="8" cy="8.2" r="1.6"/><circle cx="11.2" cy="9.4" r="1.4"/></g><g fill="#e8873a"><ellipse cx="16.6" cy="16.8" rx="2.7" ry="4" transform="rotate(12 16.6 16.8)"/><circle cx="13.8" cy="11.6" r="1.3"/><circle cx="16.8" cy="10.4" r="1.4"/><circle cx="19.6" cy="11.4" r="1.2"/></g></svg>
+        <span id="walkLabel">散步</span>
+      </button>
+      <button class="btn" id="spinBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6" fill="none" stroke="#2f7f7a" stroke-width="2.4" stroke-linecap="round"/><path d="M20.5 2.8v4.4h-4.4" fill="none" stroke="#2f7f7a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        轉一圈
+      </button>
+      <button class="btn" id="dayNightBtn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" id="dayNightIcon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="#f2b544"/></svg>
+        <span id="dayNightLabel">夜晚模式</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var scene = document.getElementById("scene");
+  var mumu = document.getElementById("mumu");
+  var mumuViews = document.getElementById("mumuViews");
+  var viewImgs = mumuViews.querySelectorAll(".mumu-img");
+  var bubble = document.getElementById("bubble");
+  var hint = document.getElementById("hint");
+
+  var lines = {
+    tap: [
+      "歡迎光臨姆姆的美食小店！",
+      "今天想吃什麼？姆姆幫你推薦！",
+      "這家店的招牌，每一道都好吃喔。",
+      "聞到香味了嗎？肚子咕嚕咕嚕叫了。",
+      "美食部落格新文章，記得來看看！",
+      "姆姆最喜歡跟你一起吃東西了。",
+      "吃飽飽，才有力氣去旅行呀。",
+      "悄悄告訴你：甜點是另一個胃。"
+    ],
+    drop: [
+      "哇，被你抱著走了一圈！",
+      "這裡視野不錯，就坐這裡吧。",
+      "輕輕放下姆姆喔，謝謝你。",
+      "新座位！離美食更近了嗎？"
+    ],
+    cake: [
+      "草莓蛋糕！酸酸甜甜，是姆姆的最愛！",
+      "鮮奶油像雲朵一樣，入口即化～",
+      "這顆草莓好大顆，姆姆要一口吃掉！"
+    ],
+    ramen: [
+      "豚骨拉麵上桌！湯頭濃郁到不行。",
+      "吸溜吸溜——麵條好彈牙！",
+      "溏心蛋的蛋黃流出來了，好幸福。"
+    ],
+    boba: [
+      "珍珠奶茶！珍珠 Q 彈，茶香剛剛好。",
+      "半糖去冰，姆姆的固定搭配。",
+      "咕嚕咕嚕，珍珠一顆接一顆。"
+    ],
+    night: ["夜晚的小店，燈光暖暖的，好舒服。", "晚上也要吃飽飽，做個美食夢。"],
+    day: ["早安！陽光灑進來，開店囉！", "白天的小店，適合來份早午餐。"],
+    spin: ["轉圈圈～姆姆是美食小陀螺！", "頭有點暈，但是好開心！"],
+    rotate: ["左右拖曳，讓姆姆轉給你看！"],
+    back: ["背面也有小尾巴喔，還有左邊的黃色斑！", "被你看到背面了，尾巴小小的很可愛吧？"],
+    side: ["側面看，姆姆的臉頰圓滾滾的。", "這一側的耳朵，粉色在正面那一面喔。"],
+    walkStart: ["散步時間！姆姆搖搖晃晃出發囉～", "吃飽要走一走，才裝得下甜點呀。"],
+    walkStop: ["散步結束，姆姆休息一下。", "呼，走了好多步，腳腳辛苦了。"],
+    walkEdge: ["走到這邊啦，看看窗外放鬆一下。", "這邊的盆栽長得真好，姆姆也想曬太陽。", "店裡每個角落，姆姆都巡過囉。"],
+    "sniff-cake": ["聞聞看～是草莓蛋糕的香味！", "鮮奶油的香氣飄過來了，好想吃一口。"],
+    "sniff-ramen": ["聞聞看～豚骨拉麵的湯頭好香！", "這個香味，肚子又咕嚕咕嚕叫了。"],
+    "sniff-boba": ["聞聞看～珍珠奶茶的茶香剛剛好！", "黑糖珍珠的甜香，姆姆聞到了！"]
+  };
+  var counters = {};
+  function pick(key) {
+    var arr = lines[key];
+    var i = counters[key] || 0;
+    counters[key] = (i + 1) % arr.length;
+    return arr[i];
+  }
+
+  var bubbleTimer = null;
+  function say(text, holdMs) {
+    bubble.textContent = text;
+    bubble.classList.add("show");
+    render(); // re-clamp bubble position for the new text width
+    if (bubbleTimer) clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, holdMs || 3400);
+  }
+
+  var HEART_SVG = '<svg viewBox="0 0 24 24" width="100%" height="100%"><path d="M12 21C5 15.5 2 11.8 2 8.2 2 5.2 4.3 3 7.2 3c1.9 0 3.7 1 4.8 2.6C13.1 4 14.9 3 16.8 3 19.7 3 22 5.2 22 8.2c0 3.6-3 7.3-10 12.8Z" fill="COLOR"/></svg>';
+  var heartColors = ["#e86a5e", "#f28ba0", "#e23e57", "#f2b544"];
+  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  function burstHearts(n) {
+    if (motionQuery.matches) return;
+    var rect = mumu.getBoundingClientRect();
+    var srect = scene.getBoundingClientRect();
+    var cx = rect.left - srect.left + rect.width / 2;
+    var cy = rect.top - srect.top + rect.height * 0.32;
+    for (var i = 0; i < (n || 7); i++) {
+      var h = document.createElement("span");
+      h.className = "heart";
+      var size = 16 + Math.random() * 18;
+      h.style.width = size + "px"; h.style.height = size + "px";
+      h.style.left = (cx - size / 2) + "px"; h.style.top = (cy - size / 2) + "px";
+      h.innerHTML = HEART_SVG.replace("COLOR", heartColors[i % heartColors.length]);
+      scene.appendChild(h);
+      var dx = (Math.random() - 0.5) * 190;
+      var dy = -(90 + Math.random() * 130);
+      var rot = (Math.random() - 0.5) * 70;
+      var anim = h.animate([
+        { transform: "translate(0,0) scale(.4) rotate(0deg)", opacity: 0 },
+        { transform: "translate(" + dx * 0.5 + "px," + dy * 0.55 + "px) scale(1.12) rotate(" + rot * 0.6 + "deg)", opacity: 1, offset: 0.35 },
+        { transform: "translate(" + dx + "px," + dy + "px) scale(.85) rotate(" + rot + "deg)", opacity: 0 }
+      ], { duration: 1150 + Math.random() * 450, easing: "cubic-bezier(.2,.7,.3,1)" });
+      anim.onfinish = (function (el) { return function () { el.remove(); }; })(h);
+    }
+  }
+  function sparkleAtTable() {
+    if (motionQuery.matches) return;
+    var stage = document.querySelector(".food-stage");
+    var r = stage.getBoundingClientRect(), s = scene.getBoundingClientRect();
+    for (var i = 0; i < 6; i++) {
+      var sp = document.createElement("span");
+      sp.className = "sparkle"; sp.textContent = "✦";
+      sp.style.left = (r.left - s.left + Math.random() * r.width) + "px";
+      sp.style.top = (r.top - s.top + Math.random() * r.height * 0.6) + "px";
+      scene.appendChild(sp);
+      var a = sp.animate([
+        { transform: "translateY(8px) scale(.4)", opacity: 0 },
+        { transform: "translateY(-14px) scale(1.25)", opacity: 1, offset: 0.4 },
+        { transform: "translateY(-34px) scale(.7)", opacity: 0 }
+      ], { duration: 950 + Math.random() * 350, easing: "ease-out" });
+      a.onfinish = (function (el) { return function () { el.remove(); }; })(sp);
+    }
+  }
+
+  function hop() {
+    if (motionQuery.matches) return;
+    mumu.classList.remove("hopping");
+    void mumu.offsetWidth;
+    mumu.classList.add("hopping");
+    mumu.classList.add("airborne");
+    setTimeout(function () { mumu.classList.remove("airborne"); }, 380);
+    setTimeout(function () { mumu.classList.remove("hopping"); }, 660);
+  }
+  /* ---- 八方向轉圈 ----
+     每 45 度一張：0 正面、1 前右、2 右側、3 後右、4 背面、5 後左、6 左側、7 前左 */
+  var VIEWS = viewImgs.length, STEP = 360 / VIEWS;
+  var rotY = 0;
+  var tiltDeg = 0, liftScale = 1;
+  function currentView() {
+    var norm = ((rotY % 360) + 360) % 360;
+    return Math.round(norm / STEP) % VIEWS;
+  }
+  function isBack(v) { return v >= 3 && v <= 5; }
+  function renderAngle() {
+    var norm = ((rotY % 360) + 360) % 360;
+    var seg = Math.floor(norm / STEP) % VIEWS;
+    var p = (norm % STEP) / STEP;
+    // 中段短暫交疊：新的一張先淡入、舊的再淡出，永遠有一張不透明，身體不會變透明
+    var t = Math.max(0, Math.min(1, (p - 0.3) / 0.4));
+    for (var i = 0; i < VIEWS; i++) {
+      viewImgs[i].style.opacity =
+        i === seg ? String(Math.min(1, 2 - 2 * t)) : (i === (seg + 1) % VIEWS ? String(Math.min(1, 2 * t)) : "0");
+    }
+    var squeeze = 1 - 0.05 * Math.sin(Math.PI * p);
+    mumuViews.style.transform =
+      "scaleX(" + squeeze.toFixed(3) + ") rotate(" + tiltDeg + "deg) scale(" + liftScale + ")";
+  }
+  var angleAnim = null;
+  function animateAngle(to, duration, onDone) {
+    if (angleAnim) cancelAnimationFrame(angleAnim);
+    var from = rotY, start = null;
+    var reduced = motionQuery.matches;
+    if (reduced) duration = Math.min(duration, 80);
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / duration);
+      var eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      rotY = from + (to - from) * eased;
+      renderAngle();
+      if (p < 1) { angleAnim = requestAnimationFrame(frame); }
+      else { angleAnim = null; rotY = to; renderAngle(); if (onDone) onDone(); }
+    }
+    angleAnim = requestAnimationFrame(frame);
+  }
+  function greet() {
+    hop();
+    burstHearts(7);
+    var v = currentView();
+    say(isBack(v) ? pick("back") : (v === 0 ? pick("tap") : pick("side")));
+  }
+
+  /* ---- position ---- */
+  var pos = { x: 0, y: 0 }; // anchor: center-x, bottom-y in scene px
+  var placed = false;
+  function clampPos() {
+    var w = scene.clientWidth, h = scene.clientHeight;
+    var mw = mumu.offsetWidth;
+    pos.x = Math.max(mw * 0.42, Math.min(w - mw * 0.42, pos.x));
+    pos.y = Math.max(mumu.offsetHeight + 46, Math.min(h - 6, pos.y));
+  }
+  function render() {
+    clampPos();
+    mumu.style.left = pos.x + "px";
+    mumu.style.top = pos.y + "px";
+    // keep the speech bubble inside the scene when she is near an edge
+    var half = bubble.offsetWidth / 2;
+    var w = scene.clientWidth;
+    var center = Math.max(half + 8, Math.min(w - half - 8, pos.x));
+    mumu.style.setProperty("--bubble-shift", (center - pos.x).toFixed(1) + "px");
+  }
+  function placeInitial() {
+    var w = scene.clientWidth, h = scene.clientHeight;
+    if (!placed) {
+      pos.x = w * (w < 640 ? 0.34 : 0.36);
+      pos.y = h * 0.965;
+      placed = true;
+    }
+    render();
+  }
+  window.addEventListener("resize", render);
+
+  /* ---- stroll (walk) mode ----
+     Waddle patrol: left edge <-> food table <-> right edge.
+     Walking right shows the right-side photo, walking left the left-side
+     photo; at each stop she turns to the front, sniffs / looks around and
+     says a line, then turns (sometimes the long way, past her back) and
+     keeps going. Any interaction pauses the stroll and resumes it after.
+     The food stop depends on the direction of travel: heading right she
+     stops on the table's left side, heading left on its right side, so
+     she never has to cross the table to reach the food. Continuing past
+     the table, she slips behind it (back lane, slightly higher and
+     smaller, table drawn over her) instead of walking through it. */
+  var tableWrap = document.querySelector(".table-wrap");
+  var currentFood = "cake";
+  var walking = false;       // stroll mode toggled on
+  var walkState = "off";     // turn | walk | pause | paused
+  var walkDir = 1;           // 1 = right, -1 = left
+  var walkPlan = [];         // remaining stops: {type:"food"} / {type:"edge",side}
+  var walkToken = 0;         // bumped to invalidate pending stroll callbacks
+  var walkTimer = null;
+  var walkRaf = null;
+  var walkLastTs = null;
+  var turnCount = 0;
+  var walkBtn = document.getElementById("walkBtn");
+  var walkLabel = document.getElementById("walkLabel");
+  var WALK_HINT = "散步中：點姆姆會停下來看你，也能拖著姆姆換位置";
+
+  function walkBounds() {
+    var w = scene.clientWidth, mw = mumu.offsetWidth;
+    var srect = scene.getBoundingClientRect();
+    var trect = tableWrap.getBoundingClientRect();
+    var tableLeft = trect.left - srect.left;
+    var tableRight = tableLeft + trect.width;
+    // clear of the tabletop on either side (plush half-width + a small gap)
+    var clear = mw * 0.47 + 6;
+    var minX = mw * 0.46, maxX = Math.max(minX, w - mw * 0.46);
+    return {
+      left: mw * 0.58,
+      right: maxX,
+      tableCenter: (tableLeft + tableRight) / 2,
+      zoneL: tableLeft - clear, zoneR: tableRight + clear,   // 會碰到桌子的範圍（不受牆邊限制）
+      // food stop when approaching from the left (walking right) ...
+      tableStopLeft: Math.max(minX, Math.min(maxX, tableLeft - clear)),
+      // ... and when approaching from the right (walking left)
+      tableStopRight: Math.max(minX, Math.min(maxX, tableRight + clear))
+    };
+  }
+  // The food stop is chosen by the direction of travel recorded in the
+  // plan, so route planning (rebuildPlan) and arrival (walkFrame) always
+  // agree: rightward -> table's left side, leftward -> its right side.
+  function stopX(stop) {
+    var b = walkBounds();
+    if (stop.type === "food") {
+      var dir = stop.dir || walkDir;
+      return dir > 0 ? b.tableStopLeft : b.tableStopRight;
+    }
+    return stop.side === "right" ? b.right : b.left;
+  }
+  function planFor(dir) {
+    return dir > 0
+      ? [{ type: "food", dir: 1 }, { type: "edge", side: "right" }]
+      : [{ type: "food", dir: -1 }, { type: "edge", side: "left" }];
+  }
+  function rebuildPlan() {
+    walkPlan = planFor(walkDir).filter(function (s) {
+      return (stopX(s) - pos.x) * walkDir > 14;
+    });
+    if (!walkPlan.length) { // already at the far end: head back
+      walkDir = -walkDir;
+      walkPlan = planFor(walkDir).filter(function (s) {
+        return (stopX(s) - pos.x) * walkDir > 14;
+      });
+    }
+    if (!walkPlan.length) walkPlan = [{ type: "food", dir: walkDir }];
+  }
+  function scheduleWalk(delay, token, fn) {
+    if (walkTimer) clearTimeout(walkTimer);
+    walkTimer = setTimeout(function () {
+      walkTimer = null;
+      if (walking && token === walkToken) fn();
+    }, delay);
+  }
+  function turnThen(target, duration, token, fn) {
+    animateAngle(target, duration, function () {
+      rotY = ((rotY % 360) + 360) % 360;
+      renderAngle();
+      if (walking && token === walkToken && fn) fn();
+    });
+  }
+  // angle for facing walkDir; longTurn goes the scenic way past her back
+  function sideAngle(longTurn) {
+    var front = Math.round(rotY / 360) * 360;
+    if (longTurn) return front + (walkDir > 0 ? -270 : 270);
+    var base = walkDir > 0 ? 90 : 270;
+    return base + 360 * Math.round((rotY - base) / 360);
+  }
+  function beginWalkLeg(longTurn) {
+    var token = walkToken;
+    walkState = "turn";
+    mumu.classList.remove("sniffing");
+    mumu.classList.add("walking");
+    applyLane();
+    turnThen(sideAngle(longTurn), longTurn ? 980 : 430, token, function () {
+      walkState = "walk";
+      walkLastTs = null;
+      if (walkRaf) cancelAnimationFrame(walkRaf);
+      walkRaf = requestAnimationFrame(walkFrame);
+    });
+  }
+  // 桌子範圍內的深度 0～1：走到桌後（畫在桌子後面、稍微高一點、小一點）
+  function laneDepth() {
+    var b = walkBounds();
+    if (pos.x <= b.zoneL + 0.5 || pos.x >= b.zoneR - 0.5) return 0;
+    var d = Math.min(1, (pos.x - b.zoneL) / 90, (b.zoneR - pos.x) / 90);
+    return d * d * (3 - 2 * d);
+  }
+  function applyLane() {
+    var d = laneDepth();
+    mumu.classList.toggle("behind-table", d > 0);
+    liftScale = 1 - 0.06 * d;
+    renderAngle();
+    return d;
+  }
+  function leaveLane() {       // 被抱起來或用方向鍵移動：回到桌前
+    mumu.classList.remove("behind-table");
+    liftScale = 1;
+  }
+  function walkFrame(ts) {
+    if (!walking || walkState !== "walk") { walkRaf = null; return; }
+    if (walkLastTs === null) walkLastTs = ts;
+    var dt = Math.min(0.05, (ts - walkLastTs) / 1000);
+    walkLastTs = ts;
+    var speed = Math.max(44, Math.min(88, scene.clientWidth * 0.07));
+    pos.x += walkDir * speed * dt;
+    var depth = applyLane();
+    // settle gently onto the shop floor while strolling
+    var groundY = scene.clientHeight * 0.965;
+    var laneY = groundY - Math.min(54, scene.clientHeight * 0.066) * depth;
+    pos.y += (laneY - pos.y) * Math.min(1, dt * (depth > 0 ? 3.2 : 1.7));
+    render();
+    var stop = walkPlan[0];
+    if (stop && (pos.x - stopX(stop)) * walkDir >= 0) {
+      pos.x = stopX(stop);
+      render();
+      arriveStop(stop);
+      return;
+    }
+    walkRaf = requestAnimationFrame(walkFrame);
+  }
+  function arriveStop(stop) {
+    var token = walkToken;
+    walkPlan.shift();
+    walkState = "pause";
+    walkRaf = null;
+    mumu.classList.remove("walking");
+    applyLane();
+    // 窄螢幕：左邊牆角就在桌邊，走到那裡也聞一聞
+    var b = walkBounds();
+    var atFood = stop.type === "food" || (stop.side === "left" && Math.abs(b.left - b.tableStopLeft) < 15);
+    // turn to face the viewer, then sniff / look around and chat
+    turnThen(Math.round(rotY / 360) * 360, 400, token, function () {
+      if (atFood) {
+        mumu.classList.add("sniffing");
+        burstHearts(4);
+        say(pick("sniff-" + currentFood), 3000);
+      } else {
+        hop();
+        burstHearts(3);
+        say(pick("walkEdge"), 3000);
+      }
+      scheduleWalk(2800, token, function () {
+        mumu.classList.remove("sniffing");
+        var longTurn = false;
+        if (!walkPlan.length) { // reached an edge: turn around, sometimes via her back
+          walkDir = -walkDir;
+          rebuildPlan();
+          turnCount++;
+          longTurn = turnCount % 2 === 1;
+        }
+        beginWalkLeg(longTurn);
+      });
+    });
+  }
+  // pause the stroll for an interaction; resumeWalking() picks it back up
+  function pauseWalking() {
+    walkToken++;
+    if (walkTimer) { clearTimeout(walkTimer); walkTimer = null; }
+    if (walkRaf) { cancelAnimationFrame(walkRaf); walkRaf = null; }
+    walkState = "paused";
+    mumu.classList.remove("walking");
+    mumu.classList.remove("sniffing");
+  }
+  function resumeWalking(delay) {
+    if (!walking) return;
+    scheduleWalk(delay, walkToken, function () {
+      rebuildPlan();
+      beginWalkLeg(false);
+    });
+  }
+  function setWalking(on) {
+    if (on === walking) return;
+    walking = on;
+    spinning = false; // turning for the stroll supersedes a spin in progress
+    walkBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    walkLabel.textContent = on ? "散步中" : "散步";
+    if (on) {
+      var b = walkBounds();
+      var view = currentView();
+      if (view >= 1 && view <= 3) walkDir = 1;
+      else if (view >= 5) walkDir = -1;
+      else walkDir = pos.x <= b.tableCenter ? 1 : -1;
+      hint.textContent = WALK_HINT;
+      say(pick("walkStart"), 3000);
+      burstHearts(5);
+      rebuildPlan();
+      beginWalkLeg(false);
+    } else {
+      pauseWalking();
+      walkState = "off";
+      hint.textContent = mode === "move"
+        ? "點點姆姆，或拖著姆姆在店裡走走"
+        : "左右拖曳姆姆，轉到背面看看小尾巴";
+      animateAngle(Math.round(rotY / 360) * 360, 440, function () {
+        rotY = ((rotY % 360) + 360) % 360;
+        renderAngle();
+      });
+      say(pick("walkStop"), 3000);
+    }
+  }
+  walkBtn.addEventListener("click", function () { setWalking(!walking); });
+  function applyMotion() {      // 系統設定「減少動畫」時停用散步
+    if (motionQuery.matches && walking) setWalking(false);
+    walkBtn.disabled = motionQuery.matches;
+    walkBtn.title = motionQuery.matches ? "你的裝置設定了減少動畫，所以停用散步" : "";
+  }
+  if (motionQuery.addEventListener) motionQuery.addEventListener("change", applyMotion);
+
+  /* ---- drag: move or rotate ---- */
+  var mode = "move";
+  var drag = null;
+
+  mumu.addEventListener("pointerdown", function (e) {
+    e.preventDefault();
+    if (walking) pauseWalking();
+    if (angleAnim) { cancelAnimationFrame(angleAnim); angleAnim = null; spinning = false; }
+    mumu.setPointerCapture(e.pointerId);
+    drag = {
+      id: e.pointerId, startX: e.clientX, startY: e.clientY,
+      origX: pos.x, origY: pos.y, origRot: rotY,
+      moved: false, lastX: e.clientX, velX: 0, t: performance.now()
+    };
+    mumu.classList.add("dragging");
+  });
+  mumu.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.startX, dy = e.clientY - drag.startY;
+    if (Math.abs(dx) + Math.abs(dy) > 9) drag.moved = true;
+    var now = performance.now();
+    if (now > drag.t) drag.velX = (e.clientX - drag.lastX) / (now - drag.t);
+    drag.lastX = e.clientX; drag.t = now;
+    if (mode === "move") {
+      if (!drag.moved) return;      // 手指微動仍算點一下
+      leaveLane();
+      pos.x = drag.origX + dx;
+      pos.y = drag.origY + dy;
+      render();
+      tiltDeg = Math.max(-9, Math.min(9, drag.velX * 7));
+      liftScale = 1.04;
+      renderAngle();
+      mumu.classList.add("airborne");
+    } else {
+      rotY = drag.origRot + dx * 1.6;
+      renderAngle();
+    }
+  });
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var wasMoved = drag.moved;
+    drag = null;
+    mumu.classList.remove("dragging");
+    mumu.classList.remove("airborne");
+    tiltDeg = 0;
+    liftScale = mumu.classList.contains("behind-table") ? 1 - 0.06 * laneDepth() : 1;
+    if (!wasMoved) {
+      renderAngle();
+      if (walking) {
+        // tapped mid-stroll: stop, face the viewer, then resume in a bit
+        turnThen(Math.round(rotY / 360) * 360, 340, walkToken, null);
+        hop();
+        burstHearts(7);
+        say(pick("tap"));
+        resumeWalking(3800);
+      } else {
+        greet();
+      }
+    } else if (mode === "move") {
+      renderAngle();
+      hop();
+      burstHearts(4);
+      say(pick("drop"), 2600);
+      if (walking) resumeWalking(1700); // keep strolling from the new spot
+    } else {
+      // 停在最近的一張照片
+      var snapped = Math.round(rotY / STEP) * STEP;
+      burstHearts(5);
+      animateAngle(snapped, 380, function () {
+        var v = currentView();
+        say(isBack(v) ? pick("back") : (v === 0 ? pick("spin") : pick("side")), 3000);
+      });
+      if (walking) resumeWalking(3000);
+    }
+  }
+  mumu.addEventListener("pointerup", endDrag);
+  mumu.addEventListener("pointercancel", endDrag);
+  mumu.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (walking) {
+        pauseWalking();
+        turnThen(Math.round(rotY / 360) * 360, 340, walkToken, null);
+        hop();
+        burstHearts(7);
+        say(pick("tap"));
+        resumeWalking(3800);
+      } else {
+        greet();
+      }
+      return;
+    }
+    if (mode === "rotate" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+      e.preventDefault();
+      if (walking) pauseWalking();
+      var dir = e.key === "ArrowRight" ? STEP : -STEP;
+      animateAngle(Math.round(rotY / STEP) * STEP + dir, 420, function () {
+        if (isBack(currentView())) say(pick("back"), 3000);
+      });
+      if (walking) resumeWalking(3000);
+      return;
+    }
+    var step = 26, used = true;
+    if (e.key === "ArrowLeft") pos.x -= step;
+    else if (e.key === "ArrowRight") pos.x += step;
+    else if (e.key === "ArrowUp") pos.y -= step;
+    else if (e.key === "ArrowDown") pos.y += step;
+    else used = false;
+    if (used) {
+      e.preventDefault();
+      if (walking) pauseWalking();
+      leaveLane(); renderAngle();
+      render();
+      if (walking) resumeWalking(2600);
+    }
+  });
+
+  /* ---- mode switch ---- */
+  var modeMove = document.getElementById("modeMove");
+  var modeRotate = document.getElementById("modeRotate");
+  function setMode(m) {
+    mode = m;
+    modeMove.setAttribute("aria-pressed", m === "move" ? "true" : "false");
+    modeRotate.setAttribute("aria-pressed", m === "rotate" ? "true" : "false");
+    hint.textContent = walking ? WALK_HINT
+      : (m === "move" ? "點點姆姆，或拖著姆姆在店裡走走" : "左右拖曳姆姆，轉到背面看看小尾巴");
+    if (m === "rotate") say(pick("rotate"), 2600);
+  }
+  modeMove.addEventListener("click", function () { setMode("move"); });
+  modeRotate.addEventListener("click", function () { setMode("rotate"); });
+
+  /* ---- spin button ---- */
+  var spinning = false;
+  document.getElementById("spinBtn").addEventListener("click", function () {
+    if (spinning) return;
+    spinning = true;
+    if (walking) pauseWalking();
+    burstHearts(8);
+    say(pick("spin"));
+    // full turn through right side -> back -> left side -> front
+    var target = Math.round(rotY / STEP) * STEP + 360;
+    var backTimer = setTimeout(function () { say(pick("back"), 2200); }, 620);
+    animateAngle(target, 1400, function () {
+      clearTimeout(backTimer);
+      spinning = false;
+      burstHearts(6);
+      if (walking) resumeWalking(1400);
+    });
+  });
+
+  /* ---- feeding ---- */
+  var foodBtns = document.querySelectorAll(".food-btn");
+  foodBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var food = btn.getAttribute("data-food");
+      currentFood = food;
+      if (walking) pauseWalking();
+      foodBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      document.querySelectorAll(".food").forEach(function (f) { f.classList.remove("active"); });
+      var el = document.getElementById("food-" + food);
+      void el.offsetWidth;
+      el.classList.add("active");
+      sparkleAtTable();
+      hop();
+      burstHearts(9);
+      say(pick(food));
+      if (walking) resumeWalking(3200);
+    });
+  });
+
+  /* ---- day / night ---- */
+  var dnBtn = document.getElementById("dayNightBtn");
+  var dnLabel = document.getElementById("dayNightLabel");
+  var dnIcon = document.getElementById("dayNightIcon");
+  var MOON = '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="#f2b544"/>';
+  var SUN = '<circle cx="12" cy="12" r="4.6" fill="#f2b544"/><g stroke="#f2b544" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></g>';
+  dnBtn.addEventListener("click", function () {
+    var night = scene.classList.toggle("night");
+    document.body.classList.toggle("night", night);
+    dnBtn.setAttribute("aria-pressed", night ? "true" : "false");
+    dnLabel.textContent = night ? "白天模式" : "夜晚模式";
+    dnIcon.innerHTML = night ? SUN : MOON;
+    burstHearts(5);
+    say(pick(night ? "night" : "day"));
+  });
+
+  /* ---- init ---- */
+  applyMotion();
+  renderAngle();
+  placeInitial();
+  requestAnimationFrame(placeInitial);
+  setTimeout(function () { say("歡迎光臨姆姆的美食小店！點點我，或拖著我走走～", 4200); }, 450);
+})();
+</script>
+<script defer src="../analytics.js"></script>
+</body>
+</html>

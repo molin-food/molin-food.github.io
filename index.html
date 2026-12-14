@@ -263,6 +263,13 @@
   .pin.dpin img { transform: rotate(45deg); width: 24px; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
   .cluster.dcl { background: #1971c2; }
   .back { border: 0; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; padding: 8px 0 0; }
+  @media (max-width: 820px) { .mm-perch .pop-photos, .mm-perch .pop-sum, .mm-perch .pop-dish { display: none; } }   /* 手機：姆姆站在標記上時泡泡精簡，才放得下 */
+  .tour-go { font: inherit; font-size: .9rem; font-weight: 700; margin: 8px 0 4px; padding: 8px 16px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  .map-wrap { position: relative; }
+  .tourbar { position: absolute; top: 10px; right: 10px; z-index: 1000; display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 12px; border-radius: 999px; background: var(--panel); color: var(--ink); font-size: .85rem; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+  .tourbar[hidden] { display: none; }
+  .tourbar span { font-weight: 700; white-space: nowrap; }
+  .tourbar button { font: inherit; min-height: 34px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: none; color: inherit; cursor: pointer; white-space: nowrap; }
   .trip-h { margin: 6px 0 0; font-size: 1.25rem; }
   .day-h { margin: 12px 0 4px; font-size: 1.05rem; }
   .chips.regions { padding-top: 2px; flex-wrap: wrap; overflow-x: visible; }
@@ -864,6 +871,7 @@ window.PhotoUI = (function () {
   }
 
   function render(fit) {
+    if (fit) stopGuide();      // 換篩選：姆姆不用再帶路
     var rows = current = filtered();
     document.getElementById("count").textContent = "共 " + DATA.length + " 家餐廳" +
       (rows.length !== DATA.length ? "，顯示 " + rows.length + " 家" : "");
@@ -980,7 +988,35 @@ window.PhotoUI = (function () {
     return esc(shortName(r.name)) + "<small>" + [shopStar(r), r.category, r.region || r.area, r.cost || "", !drawWhere && state.near && r._km != null ? r._km.toFixed(1) + " km" : ""]
       .filter(Boolean).map(esc).join(" · ") + "</small>";
   }
+  // 抽中後姆姆在地圖上走到那家店，再打開食評（姆姆被收起來、系統設定減少動畫、店沒座標時不走，維持原本按「看這家」）
+  var guideTok = 0;
+  function stopGuide() { guideTok++; if (window.Mumu && Mumu.stopWalk) Mumu.stopWalk(); }
+  function ensureShown(r) {      // 抽籤可以另選區域，抽到的店可能不在目前的清單裡：放寬篩選讓它出現
+    function has() { return current.some(function (x) { return x.id === r.id; }); }
+    if (has()) return;
+    nearOff(); state.area = "全部"; render(false);
+    if (has()) return;
+    state.group = "全部"; state.cat = "全部"; state.q = ""; document.getElementById("search").value = ""; render(false);
+  }
+  function drawGuide(r) {
+    if (!window.Mumu || !Mumu.canWalk || !Mumu.canWalk() || mode !== "food" || typeof r.lat !== "number") return;
+    ensureShown(r);
+    var m = markers[r.id], tok = ++guideTok, raised = null;
+    if (!m) return;
+    map.closePopup();
+    map.setView(m.getLatLng(), Math.max(map.getZoom(), 17), { animate: false });      // 17 以上標記不群聚
+    setTimeout(function () {
+      if (tok !== guideTok || mode !== "food") return;
+      Mumu.walk(map, m.getLatLng(), { shop: r, score: shopScore(r), arrive: function () {
+        if (tok !== guideTok || mode !== "food" || !markers[r.id]) return;
+        var pp = markers[r.id].getPopup && markers[r.id].getPopup();
+        if (pp) { pp.options.offset = L.point(0, 45 - Mumu.headroom()); raised = pp; map.getContainer().classList.add("mm-perch"); }      // 姆姆站在標記上：食評泡泡往上讓位
+        state.openId = null; openCard(r.id, true);
+      }, closed: function () { map.getContainer().classList.remove("mm-perch"); if (raised) raised.options.offset = L.point(0, 7); raised = null; } });
+    }, 500);
+  }
   function drawRun() {
+    stopGuide();
     var box = document.getElementById("drawBox"), pool = drawPool();
     box.hidden = false;
     if (!pool.length) { box.className = "drawbox"; box.innerHTML = '<div class="dname">這個範圍沒有 3.5★ 以上、還有營業的店<small>換個分類或區域再抽</small></div><button type="button" data-d="x" aria-label="關閉">×</button>' + drawSelect(); return; }
@@ -993,6 +1029,7 @@ window.PhotoUI = (function () {
       box.innerHTML = '<div class="dname">🎉 ' + drawLabel(pick) + '</div><button type="button" class="go" data-d="go">看這家</button><button type="button" data-d="again">再抽一次</button><button type="button" data-d="x" aria-label="關閉">×</button>' + drawSelect();
       box.setAttribute("data-id", pick.id);
       if (window.Mumu) Mumu.shop(pick, shopScore(pick), "抽到了！");
+      drawGuide(pick);
       gaTrack("draw_click", { pool: pool.length });
     }
     var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1020,9 +1057,12 @@ window.PhotoUI = (function () {
     var b = e.target.closest("button"); if (!b) return;
     var box = this, d = b.getAttribute("data-d");
     if (d === "again") drawRun();
-    else if (d === "x") { box.hidden = true; }
+    else if (d === "x") { box.hidden = true; stopGuide(); }
     else if (d === "go") {
-      var id = box.getAttribute("data-id"); state.openId = null; openCard(id, true);
+      stopGuide();
+      var id = box.getAttribute("data-id"), hit = DATA.filter(function (r) { return r.id === id; })[0];
+      if (hit) ensureShown(hit);
+      state.openId = null; openCard(id, true);
       var card = document.querySelector('.card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
       if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -1201,6 +1241,8 @@ window.PhotoUI = (function () {
         '</div>' + (t.undated ? "" : '<div class="chips" id="daychips">' + chips + "</div>") + body;
     }
     renderSpots(fit);
+    var dh = t && tourStops.length > 1 && window.Mumu && Mumu.tour && el.querySelector(".day-h");
+    if (dh) dh.insertAdjacentHTML("afterend", '<button type="button" class="tour-go" data-tour="1">🐹 跟姆姆走一遍（' + tourStops.length + " 站）</button>");
   }
 
   var rLayer = L.layerGroup();   // 點進一趟旅行時用：不群聚，照順序畫出每天的路徑
@@ -1240,8 +1282,66 @@ window.PhotoUI = (function () {
       '">讀這天的遊記 ↓</a><a class="pop-link" href="' + esc(spotMaps(s)) + '" target="_blank" rel="noopener">Google 地圖 →</a></div>';
   }
 
+  // ---- 🐹 跟姆姆走一遍：沿著當天路線一站一站走（走路本身在 mumu.js 的 Mumu.tour）----
+  var tourStops = [], tour = null, tourBar = document.createElement("div");
+  tourBar.className = "tourbar"; tourBar.hidden = true; tourBar.setAttribute("role", "group"); tourBar.setAttribute("aria-label", "跟姆姆走一遍");
+  document.querySelector(".map-wrap").appendChild(tourBar);
+  function noFlag(s) { return String(s || "").replace(RE_FLAGS, "").trim(); }
+  function tourText(lines) {      // 站牌台詞：日記裡第一句像心得的話（跳過價格、太短的行）
+    for (var i = 0; i < (lines || []).length; i++) {
+      var l = noFlag(lines[i]).replace(/^[-*・\s]+/, "").replace(/^總評[:：]\s*/, "");
+      if (l.length < 6 || /^(?:[\d.,:/～~\-\s]|原價|門票|票價|NT|[¥$€£₩฿])/.test(l) || /(?:[¥$€£₩฿]|NT\$)\s*\d|\d\s*(?:元|円)/.test(l) || /[:：]\s*$/.test(l)) continue;
+      var c = /^.{6,44}?[。！!？?～]/.exec(l);
+      return c ? c[0] : l.length > 44 ? l.slice(0, 43) + "…" : l;
+    }
+    return "";
+  }
+  function stopTour() { if (tour && window.Mumu) Mumu.stopWalk(); }
+  function tourUi(i, end) {
+    var t = tripOf(dstate.trip), ds = t ? t.days : [], at = ds.map(function (d) { return d.n; }).indexOf(dstate.day), nx = ds[at + 1];
+    tourBar.hidden = false;
+    tourBar.innerHTML = end
+      ? "<span>走完了！</span><button type=\"button\" data-t=\"again\">再走一次</button>" + (nx ? '<button type="button" data-t="day">Day ' + nx.n + " →</button>" : "")
+      : "<span>" + (i + 1) + "／" + tourStops.length + ' 站</span><button type="button" data-t="pause">' + (tour && tour.paused ? "▶ 繼續" : "⏸ 暫停") + '</button><button type="button" data-t="next">下一站</button>';
+    tourBar.innerHTML += '<button type="button" data-t="x" aria-label="結束">×</button>';
+  }
+  function startTour() {
+    if (!window.Mumu || !Mumu.tour || tourStops.length < 2) return;
+    map.closePopup();
+    var t = tripOf(dstate.trip), now = 0;
+    var stops = tourStops.map(function (s, i) {
+      var a = tourStops[i - 1], km = a ? kmBetween(a.lat, a.lng, s.lat, s.lng) : 0;
+      return Object.assign({ go: km ? "直線約 " + (km < 1 ? Math.max(10, Math.round(km * 100) * 10) + " 公尺" : km < 10 ? km.toFixed(1) + " 公里" : Math.round(km) + " 公里") : "" }, s);
+    });
+    tour = Mumu.tour(map, stops, {
+      stop: function (i) { now = i; tourUi(i); if (stops[i].spot) highlightSpot(stops[i].spot); },
+      sync: function () { if (!tourBar.querySelector('[data-t="again"]')) tourUi(now); },
+      end: function () {
+        tourUi(0, true);
+        var dy = t.days.filter(function (d) { return d.n === dstate.day; })[0] || {};
+        var sp = stops.filter(function (s) { return s.icon; }), mt = sp.filter(function (s) { return s.icon === "🏔️"; });      // 山區＝一半以上的景點在山區（餐廳不算）
+        Mumu.tourDone(t, dy.date, mt.length > 0 && mt.length * 2 >= sp.length);
+      },
+      closed: function () { tour = null; tourBar.hidden = true; }
+    });
+    gaTrack("mumu_tour", { stops: stops.length });
+  }
+  tourBar.addEventListener("click", function (e) {
+    var b = e.target.closest("button"), d = b && b.getAttribute("data-t"); if (!d) return;
+    if (d === "x") stopTour();
+    else if (d === "again") startTour();
+    else if (d === "next" && tour) { map.closePopup(); tour.next(); var pb = tourBar.querySelector('[data-t="pause"]'); if (pb) pb.textContent = "⏸ 暫停"; }
+    else if (d === "pause" && tour) { if (tour.paused) map.closePopup(); b.textContent = tour.toggle() ? "▶ 繼續" : "⏸ 暫停"; }
+    else if (d === "day") {
+      var ds = tripOf(dstate.trip).days, at = ds.map(function (x) { return x.n; }).indexOf(dstate.day);
+      dstate.day = ds[at + 1].n; renderDiary(true); startTour();
+    }
+  });
+  map.on("popupopen", function () { if (tour && !tour.paused) { tour.toggle(); var b = tourBar.querySelector('[data-t="pause"]'); if (b) b.textContent = "▶ 繼續"; } });      // 點開標記看內容：先停著等
+
   var routes = [], arrows = [];
   function renderSpots(fit) {
+    stopTour(); tourStops = [];
     dLayer.clearLayers(); rLayer.clearLayers(); dMarkers = {}; routes = []; arrows = [];
     var pts = [];
     var t = dstate.trip && tripOf(dstate.trip);
@@ -1283,11 +1383,15 @@ window.PhotoUI = (function () {
             var s = spotOf(b.id);
             if (!s || typeof s.lat !== "number" || !stop(s.lat, s.lng)) return;
             k++;
+            if (dstate.day !== OV && !t.spotsOnly) tourStops.push({ lat: s.lat, lng: s.lng, title: noFlag(b.name), text: tourText(b.lines), photo: PhotoUI.thumb(PhotoUI.list("spot", b.id)), spot: b.id, icon: s.icon });
             if (!seen[s.id]) { seen[s.id] = { s: s, ord: [], color: color, day: dy.n }; order.push(s.id); }
             if (dstate.day !== OV) seen[s.id].ord.push(k);
           } else if (b.t === "meal" && b.shop) {   // 餐廳（美食地圖有座標的）也是路徑上的一站，用小圓點表示
             var r = shopOf(b.shop);
             if (!r || typeof r.lat !== "number" || !inBox(t, r.lat, r.lng) || farFromDay(r.lat, r.lng) || !stop(r.lat, r.lng)) return;
+            if (dstate.day !== OV && !t.spotsOnly) tourStops.push({ lat: r.lat, lng: r.lng, title: noFlag(shortName(r.name)),
+              text: noFlag(b.meal) + (typeof b.rating === "number" ? " ★ " + b.rating.toFixed(1) : "") + (b.low || !tourText(b.lines) ? "" : "｜" + tourText(b.lines)),
+              photo: PhotoUI.thumb(PhotoUI.shop(r).filter(function (p) { return p.d === dy.date; })), shop: { low: b.low }, score: b.rating, lift: 14 });
             L.marker([r.lat, r.lng], { title: r.name, icon: L.divIcon({ className: "", html: '<div class="mdot" style="border-color:' + color + '">🍴</div>',
               iconSize: [26, 26], iconAnchor: [13, 13], popupAnchor: [0, -12] }) }).addTo(rLayer)
               .bindPopup('<div class="pop-name">🍴 ' + esc(r.name) + '</div><div class="pop-meta">Day ' + dy.n + " · " + fx(b.meal) +
@@ -1555,6 +1659,7 @@ window.PhotoUI = (function () {
     if (res.intent === "need") { out.innerHTML = '<p class="empty">' + esc(res.text) + "</p>"; return; }
     var reqObj = res.intent === "plan" ? (res.plan && res.plan.req) : res.req;
     var cities = (reqObj && reqObj.cities && reqObj.cities.length) ? reqObj.cities : f.cities;
+    if (res.intent === "plan" && window.Mumu && Mumu.collect) Mumu.collect("repair");
     var dest = cities && cities.length ? cities.join("、") : (f.note ? "(free_text)" : "(unspecified)");
     var resCount = res.intent === "plan" ? ((res.plan && res.plan.days) ? res.plan.days.length : 0)
       : res.intent === "spots" ? ((res.spots || []).length)
@@ -1740,6 +1845,7 @@ window.PhotoUI = (function () {
   });
   document.getElementById("diary").addEventListener("click", function (e) {
     if (e.target.closest(".to-shop, .d-more")) return;   // 交給下面的 document 處理／讓 <details> 自己展開
+    if (e.target.closest("[data-tour]")) { startTour(); return; }
     if (e.target.closest(".back")) { dstate.trip = null; renderDiary(true); return; }
     var rg = e.target.closest("[data-region]");
     if (rg) { dstate.region = rg.getAttribute("data-region"); renderDiary(true); document.getElementById("diary").scrollTop = 0; return; }
@@ -1801,6 +1907,7 @@ window.PhotoUI = (function () {
   window.addEventListener("load", function () { setTimeout(function () { needDiary(function () {}); }, 2500); });
   // 給姆姆（mumu.js）用：目前地圖畫面裡、符合篩選的店，以及營業狀態
   window.MumuCtx = {
+    track: gaTrack,
     view: function () {
       if (mode !== "food") return null;
       var b = map.getBounds();

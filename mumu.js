@@ -1,4 +1,5 @@
-/* 姆姆小助手（平面主站）：右下角的倉鼠布偶，跟著操作換表情、講一句話。
+/* 姆姆小助手（平面主站）：右下角的立體倉鼠布偶，跟著操作做動作、講一句話；也會在地圖上走路。
+   去背貼圖（S）平常不顯示，只當「寶物」：抽籤、走日記路線等時機掉落，收進圖鑑（紀錄只存在瀏覽器的 localStorage）。
    index.html 只在幾個地方呼叫 window.Mumu.*（openCard、setMode、renderDiary、抽籤），不改原本邏輯。
    貼圖與台詞沿用 3D 版 atlas/themes.js 的 MUMU_STICKERS（這裡複製一份，主站不載入 3D 版的檔案）。 */
 (function () {
@@ -117,7 +118,16 @@
     st.textContent =
       "#mumu{position:fixed;right:12px;bottom:26px;z-index:900;display:flex;align-items:flex-end;gap:6px;pointer-events:none;font-family:inherit}" +
       "#mumu .mm-img{width:64px;height:64px;object-fit:contain;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));transition:transform .3s}" +
-      "#mumu .mm-img:hover{transform:translateY(-3px)}" +
+      "#mumu .mm-img:hover{transform:translateY(-3px)}#mumu .mm-img{transform-origin:50% 92%}#mumu.hop .mm-img{animation:mmHop .6s cubic-bezier(.28,.84,.42,1) 2}" +
+      "#mumu .mm-book{display:block;margin-top:5px;border:0;background:none;padding:2px 0;font:inherit;font-size:12px;font-weight:700;color:#b5460f;cursor:pointer}" +
+      ".mm-got{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:2600;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px 34px 10px 12px;border-radius:16px;background:#fff;color:#333;border:2px solid #f5b942;box-shadow:0 6px 24px rgba(0,0,0,.28);font-family:inherit}" +
+      ".mm-got img{width:84px;height:84px;object-fit:contain;position:relative;z-index:1}.mm-got small,.mm-got b{display:block}.mm-got small{color:#8a5a00;font-size:12px;font-weight:700}.mm-got b{font-size:17px;margin:2px 0 6px}" +
+      ".mm-got div button{font:inherit;font-size:13px;min-height:34px;padding:4px 14px;border-radius:999px;border:1px solid #ddd;background:#fff;color:#333;cursor:pointer}.mm-got .mm-x{position:absolute;top:4px;right:6px;border:0;background:none;color:#777;font-size:20px;line-height:1;padding:6px;cursor:pointer}" +
+      ".mm-dex{width:min(680px,calc(100vw - 24px));max-height:min(86vh,760px);box-sizing:border-box;padding:0 18px 18px;border:0;border-radius:18px;background:#fffaf3;color:#333;font-family:inherit;box-shadow:0 12px 48px rgba(0,0,0,.4)}.mm-dex::backdrop{background:rgba(0,0,0,.45)}" +
+      ".mm-dh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:#fffaf3;padding:12px 0 6px;font-size:18px}.mm-dh button{font:inherit;font-size:24px;line-height:1;width:40px;height:40px;border:0;background:none;color:inherit;cursor:pointer}" +
+      ".mm-dex p{margin:0 0 12px;font-size:13px;color:#666}.mm-dex ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}" +
+      ".mm-dex li{background:#fff;border:1px solid #eadfce;border-radius:14px;padding:10px;text-align:center;font-size:12px;line-height:1.45}.mm-dex li img{width:88px;height:88px;object-fit:contain;display:block;margin:0 auto 6px}.mm-dex li b{display:block;font-size:14px}.mm-dex li span{color:#666}" +
+      ".mm-dex li.no{background:#f6efe5;border-style:dashed}.mm-dex li.no img{filter:brightness(0);opacity:.2}.mm-dex li.no b{color:#777}" +
       "#mumu.shake .mm-img{animation:mmShake .15s linear 4}" +
       "@keyframes mmShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}" +
       "#mumu .mm-bub{pointer-events:auto;position:relative;max-width:220px;background:#fff;color:#333;border:1px solid #ddd;border-radius:12px;padding:7px 24px 7px 10px;font-size:13px;line-height:1.45;box-shadow:0 2px 8px rgba(0,0,0,.15);margin-bottom:30px;transition:opacity .25s}" +
@@ -127,24 +137,48 @@
       "#mumu-back{position:fixed;right:12px;bottom:26px;z-index:900;width:30px;height:30px;border-radius:50%;border:1px solid #ccc;background:#fff;font-size:15px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.2);padding:0}" +
       "@media (max-width:760px){#mumu{right:8px;bottom:18px}#mumu .mm-img{width:52px;height:52px}#mumu .mm-bub{max-width:170px;font-size:12px;margin-bottom:24px}#mumu-back{right:8px;bottom:18px}" +
       "#mumu{transition:opacity .25s,transform .25s;transform-origin:right bottom}#mumu.mm-dim{opacity:.3;transform:scale(.6)}#mumu.mm-dim .mm-bub{visibility:hidden}}" +
-      "@media (prefers-reduced-motion:reduce){#mumu.shake .mm-img{animation:none}#mumu .mm-img{transition:none}}";
+      ".mm-walker{background:none;border:0}.mm-walker .mm-in{position:absolute;inset:0;transform-origin:50% 92%}" +
+      ".mm-walker .mm-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}.mm-walker .mm-in img.on{opacity:1}" +
+      ".mm-walker .mm-lift{position:absolute;inset:0;transition:transform .32s cubic-bezier(.3,1.6,.5,1)}.mm-walker.up .mm-lift{transform:translateY(calc(var(--up) * -1))}" +
+      ".mm-walker .mm-sh{position:absolute;left:14%;right:14%;bottom:1px;height:9px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.4),transparent 70%)}" +
+      ".mm-walker .mm-say{position:absolute;left:50%;bottom:calc(100% + 8px + var(--up,0px));transform:translateX(-50%);white-space:nowrap;background:#fff;color:#333;border:1px solid #ddd;border-radius:12px;padding:5px 11px;font:700 13px/1.4 inherit;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.2);opacity:0;transition:opacity .2s}" +
+      ".mm-walker.talk .mm-say{opacity:1}" +
+      ".mm-walker.tour .mm-say{top:calc(100% + 1px);bottom:auto;white-space:normal;width:max-content;max-width:200px;padding:7px 10px;font-weight:400;font-size:12.5px}" +
+      ".mm-walker.tour .mm-say b,.mm-walker.tour .mm-say span{display:block}.mm-walker.tour .mm-say b{font-size:13px}.mm-walker.tour .mm-say img{display:block;width:100%;max-width:180px;height:84px;object-fit:cover;border-radius:8px;margin:4px 0}" +
+      "@media (max-width:820px){.mm-walker.tour .mm-say{max-width:176px;font-size:12px;padding:5px 9px}.mm-walker.tour .mm-say img{display:none}}" +
+      ".mm-walker.paused .mm-in{animation-play-state:paused!important}" +
+      ".mm-walker.walking .mm-in{animation:mmWad .5s ease-in-out infinite}.mm-walker.hop .mm-in{animation:mmHop .75s cubic-bezier(.28,.84,.42,1) .25s infinite}" +
+      "@keyframes mmWad{0%,100%{transform:rotate(-5deg) scale(1.03,.96)}25%,75%{transform:translateY(-5%) scale(.985,1.02)}50%{transform:rotate(5deg) scale(1.03,.96)}}" +
+      "@keyframes mmHop{0%,100%{transform:scale(1.06,.92)}45%{transform:translateY(-22%) scale(.97,1.04)}}" +
+      "@media (prefers-reduced-motion:reduce){.mm-walker .mm-in{animation:none!important}#mumu.shake .mm-img,#mumu.hop .mm-img{animation:none}.mm-walker .mm-lift{transition:none}#mumu .mm-img{transition:none}}";
     document.head.appendChild(st);
   }
 
+  // 右下角的立體姆姆：換面向（照片載好才換，避免閃一下）
+  var face = "";
+  function look(v) {
+    if (v === face) return;
+    face = v;
+    var i = new Image(), u = DIR + "turn/mumu_" + v + ".webp";
+    i.onload = function () { if (face === v) img.src = u; };
+    i.src = u;
+  }
+  // 心情用動作表示：難吃／維修＝搖頭，轉身＝背面，其他＝跳一下
   function setImg(k) {
-    if (!S[k]) k = base();
-    if (k === cur) return;
-    cur = k;
-    img.src = DIR + S[k][0];          // 用到才載入（不預載 16 張）
-    img.alt = S[k][1];
-    root.setAttribute("aria-label", "姆姆小助手：" + S[k][1]);
+    cur = S[k] ? k : base();
+    look(cur === "back" ? "back" : "front");
+    var c = cur === "darkface" || cur === "repair" || cur === "battle" ? "shake" : cur === "back" || cur === "sleep" ? "" : "hop";
+    root.classList.remove("shake", "hop"); void root.offsetWidth;
+    if (c) root.classList.add(c);
   }
   function say(k, text, ms) {
     if (!root) return;
     setImg(k);
     txt.innerHTML = "";
-    var nm = document.createElement("span"); nm.className = "mm-name"; nm.textContent = S[cur][1];
+    var nm = document.createElement("span"); nm.className = "mm-name"; nm.textContent = "姆姆";
     txt.appendChild(nm); txt.appendChild(document.createTextNode(text || S[cur][2]));
+    var bk = document.createElement("button"); bk.type = "button"; bk.className = "mm-book"; bk.textContent = "📖 寶物圖鑑 " + total() + "／" + KEYS.length;
+    bk.addEventListener("click", book); txt.appendChild(bk);
     bub.hidden = false;
     clearTimeout(hideT);
     hideT = setTimeout(function () { bub.hidden = true; }, ms || 4500);
@@ -159,6 +193,7 @@
     try { localStorage.removeItem(HIDE_KEY); } catch (e) {}
     back().style.display = "none"; root.style.display = "";
     say(base(), "我回來了！" + TIPS[0]);
+    setTimeout(function () { collect("back"); }, 900);
   }
   var backBtn = null;
   function back() {
@@ -183,11 +218,12 @@
     x.addEventListener("click", hide);
     bub.appendChild(txt); bub.appendChild(x);
     img = document.createElement("img"); img.className = "mm-img"; img.decoding = "async";
-    img.setAttribute("role", "button"); img.tabIndex = 0;
+    img.setAttribute("role", "button"); img.tabIndex = 0; img.alt = "姆姆"; img.draggable = false;
+    root.setAttribute("aria-label", "姆姆小助手");
     function tip() {
       var F = facts(), line = tipI % 2 ? F[Math.floor(tipI / 2) % F.length] : TIPS[Math.floor(tipI / 2) % TIPS.length];
       line = line || TIPS[0];
-      if (line.charAt(0) === "") say("eggfront", line.slice(1), 6500); else say(cur || base(), line, 6500);
+      if (line.charAt(0) === "") { say("eggfront", line.slice(1), 6500); collect("eggfront"); } else say(cur || base(), line, 6500);
       tipI++;
     }
     img.addEventListener("click", tip);
@@ -205,26 +241,321 @@
     var hidden = false;
     try { hidden = localStorage.getItem(HIDE_KEY) === "1"; } catch (e) {}
     if (hidden) { setImg(base()); root.style.display = "none"; back().style.display = ""; }
-    else { say(base(), greet() + TIPS[0], 5000); tipI = 1; }
+    else {
+      say(base(), greet() + TIPS[0], 5000); tipI = 1;
+      setTimeout(function () { if (night()) collect("sleep"); if (xmas()) collect("santa"); }, 6000);
+    }
+  }
+
+  // ---- 寶物：去背貼圖當收集品 ----
+  // 怎麼拿到（圖鑑裡還沒拿到的只顯示黑影＋這句提示）
+  var HINT = {
+    front: "第一次和姆姆在地圖上走到目的地", verygood: "走到一家 4.5★ 以上的店", excellent: "走到三家不同的 4.5★ 以上的店",
+    notbad: "走到一家 3.5～4.4★ 的店", darkface: "走日記路線時，踩到一家不到 3.5★ 的雷", battle: "抽三次「今天吃什麼」",
+    ninja: "跟姆姆走完一天日本行程", arthur: "跟姆姆走完一天歐洲行程", hippo: "跟姆姆走完一天非洲行程", boss: "跟姆姆走完一天美國或加拿大行程",
+    lying: "跟姆姆走完一天韓國、港星泰或馬爾地夫行程", peek: "跟姆姆走完一天台灣行程", warrior: "跟姆姆走完一天山區行程",
+    scarf: "跟姆姆走完一天 1 月或 2 月的行程", santa: "12 月的旅行裡，或是聖誕節前後來逛逛", arab: "國外旅遊裡有一份沙漠國家的景點清單",
+    repair: "請搜尋助手排一份行程", back: "把姆姆收起來，再叫回來", sleep: "夜深人靜的時候再來", egg: "有時候，什麼都找不到也是一種收穫", eggfront: "多點姆姆幾下，聽聽彩蛋推薦"
+  };
+  var KEYS = Object.keys(HINT), BAG_KEY = "mumu_stickers_v1", bag = null, queue = [], showing = false;
+  function load() {
+    if (bag) return bag;
+    try { bag = JSON.parse(localStorage.getItem(BAG_KEY)); } catch (e) {}
+    if (!bag || typeof bag !== "object") bag = {};
+    if (!bag.got || typeof bag.got !== "object") bag.got = {};
+    if (!Array.isArray(bag.top)) bag.top = [];
+    bag.draws = Number(bag.draws) || 0;
+    return bag;
+  }
+  function save() { try { localStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch (e) {} }
+  function total() { var g = load().got; return KEYS.filter(function (k) { return g[k]; }).length; }
+  function collect(k) {
+    if (!root || root.style.display === "none" || !HINT[k] || load().got[k]) return;
+    bag.got[k] = new Date().toISOString().slice(0, 10); save();
+    queue.push([k, total()]);
+    if (window.MumuCtx && MumuCtx.track) MumuCtx.track("mumu_sticker", { sticker: k, total: total() });
+    if (!showing) drop();
+  }
+  function reach(name, score, low) {      // 走到一家店
+    collect("front");
+    if (typeof score !== "number" || !score) { if (low) collect("darkface"); return; }
+    if (score < 3.5) collect("darkface");
+    else if (score < 4.5) collect("notbad");
+    else {
+      if (load().top.length < 3 && bag.top.indexOf(name) < 0) { bag.top.push(name); save(); }
+      collect("verygood");
+      if (bag.top.length >= 3) collect("excellent");
+    }
+  }
+  // 寶物從姆姆腳下跳出來，落到畫面下方的卡片
+  function drop() {
+    var q = queue.shift(); showing = !!q;
+    if (!q) return;
+    var k = q[0], d = document.createElement("div"); d.className = "mm-got"; d.setAttribute("role", "status");
+    d.innerHTML = '<img alt=""><div><small></small><b></b><button type="button">看圖鑑</button></div><button type="button" class="mm-x" aria-label="關閉">×</button>';
+    var im = d.querySelector("img"), from = (W && W.marker ? W.marker.getElement().querySelector(".mm-in") : img).getBoundingClientRect(), t = 0;
+    d.querySelector("small").textContent = "獲得寶物　" + q[1] + "／" + KEYS.length;
+    d.querySelector("b").textContent = S[k][1] + "！";
+    function end() { clearTimeout(t); if (!d.parentNode) return; d.remove(); setTimeout(drop, 250); }
+    d.querySelector("div button").addEventListener("click", function () { queue = []; end(); book(); });
+    d.querySelector(".mm-x").addEventListener("click", end);
+    im.onload = im.onerror = function () {
+      im.onload = im.onerror = null;
+      document.body.appendChild(d);
+      if (im.animate && !reduced()) {
+        var to = im.getBoundingClientRect(), x = from.left + from.width / 2 - to.left - to.width / 2, y = from.top + from.height / 2 - to.top - to.height / 2;
+        im.animate([
+          { transform: "translate(" + x + "px," + y + "px) scale(.2)", opacity: 0 },
+          { transform: "translate(" + x * 0.9 + "px," + (y - 70) + "px) scale(1) rotate(-12deg)", opacity: 1, offset: 0.35, easing: "ease-in" },
+          { transform: "translate(0,0) scale(1.12) rotate(6deg)", offset: 0.85 }, { transform: "none" }
+        ], { duration: 1100, easing: "ease-out" });
+      }
+      t = setTimeout(end, queue.length ? 3600 : 5500);
+    };
+    im.src = DIR + S[k][0];
+  }
+  // 圖鑑
+  function book() {
+    var d = document.createElement("dialog"), g = load().got, n = total();
+    d.className = "mm-dex"; d.setAttribute("aria-label", "姆姆寶物圖鑑");
+    if (!d.showModal) return;
+    d.innerHTML = '<div class="mm-dh"><b>姆姆寶物圖鑑 ' + n + "／" + KEYS.length + '</b><button type="button" aria-label="關閉圖鑑">×</button></div><p>' +
+      (n === KEYS.length ? "全部收集完成！你是姆姆最好的旅伴。" : "抽籤、跟姆姆走日記路線，就會撿到寶物。") + " 紀錄只存在這台裝置的瀏覽器。</p><ul></ul>";
+    var ul = d.querySelector("ul");
+    KEYS.forEach(function (k) {
+      var li = document.createElement("li"), i = document.createElement("img"), b = document.createElement("b"), s = document.createElement("span");
+      if (!g[k]) li.className = "no";
+      i.loading = "lazy"; i.alt = g[k] ? S[k][1] : "還沒拿到"; i.src = DIR + S[k][0]; i.draggable = false;
+      b.textContent = g[k] ? S[k][1] : "？？？"; s.textContent = g[k] ? S[k][2] : HINT[k];
+      li.appendChild(i); li.appendChild(b); li.appendChild(s); ul.appendChild(li);
+    });
+    d.addEventListener("click", function (e) { if (e.target === d || e.target.closest(".mm-dh button")) d.close(); });
+    d.addEventListener("close", function () { d.remove(); });
+    document.body.appendChild(d); d.showModal();
+    if (window.MumuCtx && MumuCtx.track) MumuCtx.track("mumu_book", { total: n });
+  }
+
+  // ---- 姆姆在地圖上走路（抽籤帶路用；之後日記路線也可以用同一套）----
+  // 八方向照片：0 正面（朝下走）、1 前右、2 右、3 後右、4 背面（朝上走）、5 後左、6 左、7 前左
+  var TURN = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"], turnReady = null, W = null;
+  function reduced() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function loadTurn() {      // 第一次要走路才載入（約 220 KB）
+    if (!turnReady) turnReady = Promise.all(TURN.map(function (v) {
+      return new Promise(function (ok, no) { var i = new Image(); i.onload = ok; i.onerror = no; i.src = DIR + "turn/mumu_" + v + ".webp"; });
+    })).catch(function (e) { turnReady = null; throw e; });
+    return turnReady;
+  }
+  function grade(r, score) {
+    if (r.low || !score) return "peek";
+    return score >= 4.5 ? "excellent" : score >= 4.0 ? "verygood" : score >= 3.5 ? "notbad" : score < 3.0 ? "darkface" : "peek";
+  }
+  function stopWalk() {      // 收掉地圖上的姆姆，右下角的回來（同一時間只會有一隻）
+    var w = W; W = null;
+    if (!w) return;
+    cancelAnimationFrame(w.raf); clearTimeout(w.timer);
+    if (w.onClose) w.map.off("popupclose", w.onClose);
+    if (w.marker) w.marker.remove();
+    if (root) root.style.visibility = "";
+    if (w.closed) w.closed();
+  }
+  var PIN = 37;      // 大頭針的高度：姆姆站在針頂
+  function size() { return window.innerWidth <= 820 ? 56 : 74; }
+  // 在地圖上放一隻會走路的姆姆：走路時腳踩座標，到了就跳到標記上面（perch）
+  function makeWalker(map, at, sz) {
+    var mk = L.marker(at, {
+      keyboard: false, zIndexOffset: 5000, title: "", icon: L.divIcon({
+        className: "mm-walker", iconSize: [sz, sz], iconAnchor: [sz / 2, Math.round(sz * 0.93)],
+        html: '<div class="mm-lift"><i class="mm-sh"></i><div class="mm-in">' + TURN.map(function (v) { return '<img alt="" draggable="false" src="' + DIR + "turn/mumu_" + v + '.webp">'; }).join("") +
+          '</div></div><span class="mm-say"></span>'
+      })
+    }).addTo(map);
+    var el = mk.getElement(), im = el.querySelectorAll(".mm-in img"), view = -1;
+    function on(k) { if (k === view) return; if (view >= 0) im[view].classList.remove("on"); im[k].classList.add("on"); view = k; }
+    root.style.visibility = "hidden"; bub.hidden = true;
+    return {
+      marker: mk, el: el, say: el.querySelector(".mm-say"), face: on,
+      perch: function (h) { on(0); el.style.setProperty("--up", h + "px"); el.classList.remove("walking"); el.classList.add("up", "hop"); },
+      leave: function () { el.classList.remove("up", "hop"); },
+      toward: function (a, b) {      // 依畫面上的方向選照片：往下＝正面、往右＝右側、往上＝背面
+        on(Math.round(((Math.atan2(b.x - a.x, b.y - a.y) * 180 / Math.PI + 360) % 360) / 45) % 8);
+      }
+    };
+  }
+  // 走到 ll（店的座標），跳到標記上一直跳；到了呼叫 o.arrive()，收掉時呼叫 o.closed()
+  function walk(map, ll, o) {
+    stopWalk();
+    var w = W = { map: map, id: o.shop && o.shop.id, closed: o.closed };
+    function fail() { if (W === w) { stopWalk(); o.arrive(); } }
+    var late = setTimeout(fail, 4000);                 // 照片載太久就不走了，直接開食評
+    loadTurn().then(function () { clearTimeout(late); if (W === w) go(); }, function () { clearTimeout(late); fail(); });
+    function go() {
+      var sz = size(), box = map.getContainer().getBoundingClientRect(), c = img.getBoundingClientRect();
+      var end = map.latLngToContainerPoint(ll);
+      // 起點：右下角姆姆站的位置；手機的地圖在上半部，就從地圖右下角走進來
+      var sx = Math.min(box.width - sz / 2, Math.max(sz / 2, c.left + c.width / 2 - box.left)), sy = Math.min(box.height - 6, Math.max(sz, c.bottom - box.top));
+      var start = L.point(sx, sy), d = end.subtract(start);
+      var bend = L.point(start.x + d.x * 0.75, start.y + d.y * 0.15);      // 先橫著走、再往上轉，會看到不同角度
+      var A = map.containerPointToLatLng(start), B = map.containerPointToLatLng(bend), C = map.containerPointToLatLng(end);
+      var dur = Math.max(1800, Math.min(3800, start.distanceTo(end) / 0.17));
+      var k = makeWalker(map, A, sz), el = k.el, sayEl = k.say;
+      w.marker = k.marker; sayEl.textContent = "跟我來！";
+      el.classList.add("walking", "talk");
+      var prev = 0, p = 0, skip = false;
+      w.marker.on("click", function () { skip = true; });      // 點姆姆＝加速跑過去
+      function at(t) {
+        var u = 1 - t;
+        return L.latLng(u * u * A.lat + 2 * u * t * B.lat + t * t * C.lat, u * u * A.lng + 2 * u * t * B.lng + t * t * C.lng);
+      }
+      k.face(6);
+      w.raf = requestAnimationFrame(function step(ts) {
+        if (W !== w) return;
+        p = Math.min(1, p + (prev ? Math.min(80, ts - prev) : 0) / dur * (skip ? 5 : 1)); prev = ts;
+        var t = p < 0.5 ? p + p * (1 - 2 * p) * -0.3 : p;
+        var a = map.latLngToContainerPoint(at(Math.min(0.98, t))), b = map.latLngToContainerPoint(at(Math.min(1, t + 0.02)));
+        w.marker.setLatLng(at(t));
+        if (p > 0.3) el.classList.remove("talk");
+        if (p < 1) {
+          k.toward(a, b);
+          w.raf = requestAnimationFrame(step);
+          return;
+        }
+        // 到了：跳上標記、一直跳，掉寶物 → 開食評
+        k.perch(PIN);
+        if (o.shop) reach(o.shop.name, o.score, o.shop.low);
+        sayEl.textContent = o.text || "就是這家！";
+        el.classList.add("talk");
+        w.timer = setTimeout(function () {
+          if (W !== w) return;
+          el.classList.remove("talk");
+          o.arrive();
+          w.onClose = function () { if (W === w) stopWalk(); };      // 關掉泡泡，姆姆就回右下角
+          w.timer = setTimeout(function () { if (W === w) map.on("popupclose", w.onClose); }, 900);
+        }, 1300);
+      });
+    }
+  }
+
+  // ---- 跟姆姆走一遍：沿著 stops（[{lat,lng,title,text,photo,score?,shop?,go}]）一站一站走 ----
+  // stop.lift＝標記高度（姆姆跳上去站的位置）。o：stop(i)、end()、closed()。回傳 {toggle, next, paused}；減少動畫時不走路，直接換站
+  function tour(map, stops, o) {
+    stopWalk();
+    if (!root || !window.L || stops.length < 2) return null;
+    var w = W = { map: map, closed: o.closed }, calm = reduced(), i = 0, paused = false, hurry = false, phase = "", left = 0, p = 0, dur = 1, last = 0, k = null;
+    function ll(n) { return L.latLng(stops[n].lat, stops[n].lng); }
+    function lift(n) { return stops[n].lift || PIN; }
+    // 這一段的兩端都要在畫面裡、距離也夠走；不然才移動地圖，避免每一站都縮放
+    function camera(a, b) {
+      var s = map.getSize(), small = s.x < 500, px = small ? 90 : 130, top = small ? 84 : 120, bot = small ? 130 : 190;
+      function ok(q) { return q.x >= px * 0.8 && q.x <= s.x - px * 0.8 && q.y >= top - 10 && q.y <= s.y - bot + 10; }
+      var A = map.latLngToContainerPoint(a), B = map.latLngToContainerPoint(b);
+      if (ok(A) && ok(B) && (A.distanceTo(B) >= 80 || map.getZoom() >= 16)) return false;
+      map.fitBounds(L.latLngBounds([a, b]), { paddingTopLeft: [px, top], paddingBottomRight: [px, bot], maxZoom: 16, animate: !calm });
+      return true;
+    }
+    function talk(t, x, photo) {
+      k.say.innerHTML = "";
+      var b = document.createElement("b"); b.textContent = t; k.say.appendChild(b);
+      if (photo) { var g = document.createElement("img"); g.alt = ""; g.src = photo; g.onerror = function () { g.remove(); }; k.say.appendChild(g); }
+      if (x) { var e = document.createElement("span"); e.textContent = x; k.say.appendChild(e); }
+    }
+    // 到站時姆姆或對話泡泡超出地圖邊緣，就把地圖挪一點，讓整段話看得到
+    function intoView() {
+      var m = map.getContainer().getBoundingClientRect(), a = k.el.getBoundingClientRect(), b = k.say.getBoundingClientRect(), g = 8;
+      var x0 = Math.min(a.left, b.left) - m.left, x1 = Math.max(a.right, b.right) - m.left, y1 = Math.max(a.bottom, b.bottom) - m.top, y0 = a.top - lift(i) - m.top;
+      var dx = x0 < g ? x0 - g : x1 > m.width - g ? x1 - m.width + g : 0;
+      var dy = y1 > m.height - 22 ? y1 - m.height + 22 : y0 < 56 ? y0 - 56 : 0;      // 下方留給地圖版權列、上方留給控制列
+      if (dx || dy) map.panBy([dx, dy], { animate: !calm });
+    }
+    function arrive() {
+      var s = stops[i];
+      phase = "stop"; hurry = false; k.marker.setLatLng(ll(i)); k.perch(lift(i)); k.el.classList.add("talk");
+      talk((i + 1) + ". " + s.title, s.text, s.photo);
+      left = Math.max(3000, Math.min(6500, 2400 + (s.text || "").length * 75 + (s.photo ? 700 : 0)));
+      p = 0;
+      o.stop(i);
+      intoView();
+      if (s.shop) reach(s.title, s.score, s.shop.low);
+    }
+    function depart() {
+      if (i >= stops.length - 1) {
+        phase = "end"; collect("front"); talk("走完了！", "今天走了 " + stops.length + " 站，辛苦囉～"); o.end(); return;
+      }
+      k.leave(); k.toward(map.latLngToContainerPoint(ll(i)), map.latLngToContainerPoint(ll(i + 1)));
+      talk("下一站：" + stops[i + 1].title, stops[i + 1].go);
+      phase = "cam"; left = camera(ll(i), ll(i + 1)) ? 900 : 350;
+    }
+    function step(dt) {
+      if (phase === "stop") {
+        left -= dt;
+        if (left <= 0) depart();
+      } else if (phase === "cam") {
+        left -= dt;
+        if (left <= 0) {
+          if (calm) { i++; arrive(); return; }
+          phase = "leg"; p = 0; k.el.classList.add("walking");
+          dur = Math.max(1300, Math.min(3800, map.latLngToContainerPoint(ll(i)).distanceTo(map.latLngToContainerPoint(ll(i + 1))) / 0.14));
+        }
+      } else if (phase === "leg") {
+        p += dt / dur * (hurry ? 5 : 1);
+        if (p >= 1) { i++; arrive(); return; }
+        var a = ll(i), b = ll(i + 1);
+        k.toward(map.latLngToContainerPoint(a), map.latLngToContainerPoint(b));
+        var c = map.options.crs, A = c.project(a), B = c.project(b);      // 用投影座標內插，遠距離也會走在畫好的直線上
+        k.marker.setLatLng(c.unproject(L.point(A.x + (B.x - A.x) * p, A.y + (B.y - A.y) * p)));
+      }
+    }
+    var ctl = {
+      paused: false,
+      toggle: function () { paused = ctl.paused = !paused; if (k) k.el.classList.toggle("paused", paused); return paused; },
+      next: function () {
+        if (W !== w || !k || phase === "end") return;
+        if (paused) ctl.toggle();
+        if (phase === "stop") depart(); else hurry = true;      // 走到一半再按：加速跑完，不用瞬移
+      }
+    };
+    function go() {
+      if (W !== w) return;
+      camera(ll(0), ll(1));
+      k = makeWalker(map, ll(0), size()); w.marker = k.marker;
+      k.el.classList.add("tour");
+      k.marker.on("click", function () { ctl.next(); if (o.sync) o.sync(); });
+      arrive();
+      w.raf = requestAnimationFrame(function tick(ts) {
+        if (W !== w) return;
+        var dt = last ? Math.min(80, ts - last) : 0; last = ts;
+        if (!paused) step(dt);
+        w.raf = requestAnimationFrame(tick);
+      });
+    }
+    loadTurn().then(go, function () { if (W === w) stopWalk(); });
+    return ctl;
   }
 
   window.Mumu = {
+    tour: tour, collect: collect, book: book,
+    headroom: function () { return PIN + size() + 8; },      // 姆姆站在標記上的總高度：食評泡泡要往上讓這麼多
+    // 走完日記的一天：t＝旅行、date＝那天、mtn＝山區行程
+    tourDone: function (t, date, mtn) {
+      collect(t.group === "台灣" ? "peek" : contOf(t) || "");
+      if (mtn) collect("warrior");
+      var m = String(date || "").slice(5, 7);
+      if (m === "01" || m === "02") collect("scarf"); else if (m === "12") collect("santa");
+    },
+    canWalk: function () { return !!(root && root.style.display !== "none" && !reduced() && !document.hidden && window.L && window.Promise); },
+    walk: walk, stopWalk: stopWalk,
     // 打開店卡片：依分數換表情；3.5★ 以下已遮蔽評語的店（low）和沒分數的店不提分數
     shop: function (r, score, prefix) {
       if (!root || !r) return;
-      var k;
-      if (r.low || !score) k = "peek";
-      else if (score >= 4.5) k = "excellent";
-      else if (score >= 4.0) k = "verygood";
-      else if (score >= 3.5) k = "notbad";
-      else if (score < 3.0) k = "darkface";
-      else k = "peek";
+      if (W && W.id !== r.id) stopWalk();      // 改看別家店：地圖上的姆姆收回來
+      var k = grade(r, score);
       var n = (r.visits || []).length, C = window.MumuCtx, st = C && C.open ? C.open(r) : { open: null };
       var os = st.open === true ? "現在有開" + (st.until ? "（到 " + st.until + "）" : "") : st.open === false ? "現在沒開喔" : "";
+      if (prefix && !window.Mumu.canWalk()) reach(r.name, score, r.low);      // 減少動畫、不走路時，抽到就算走到
       say(k, (prefix || "") + S[k][2] + (n >= 3 && !r.low ? "（已經回訪 " + n + " 次了！）" : "") + (os ? "｜" + os : ""));
     },
     mode: function (m, g) {
       if (!root) return;
+      stopWalk();
       lastTrip = null;
       if (m === "food") say(base(), "美食地圖：" + TIPS[0]);
       else if (m === "plan") say("lying", "告訴我日期和地點，我幫你排行程～");
@@ -234,18 +565,20 @@
       if (!t) { lastTrip = null; return; }
       if (!root || t.id === lastTrip) return;
       lastTrip = t.id;
+      if (contOf(t) === "arab") setTimeout(function () { collect("arab"); }, 1200);
       if (t.group === "台灣") return;
       var k = contOf(t);
       if (k) say(k, (t.title || "") + "｜" + S[k][2]);
     },
-    empty: function () { if (root) say("egg", "咦？什麼都沒找到…換個關鍵字或篩選試試？", 4000); },
+    empty: function () { if (root) { say("egg", "咦？什麼都沒找到…換個關鍵字或篩選試試？", 4000); collect("egg"); } },
     loading: function (fail) { if (root) say("repair", fail ? "載入失敗了…重新整理再試一次？" : "旅遊資料搬運中，敲敲打打馬上就好！", fail ? 6000 : 3000); },
     drawStart: function () {
       if (!root) return;
-      setImg("battle");
-      root.classList.remove("shake"); void root.offsetWidth; root.classList.add("shake");
+      stopWalk();
+      if (!reduced()) loadTurn().catch(function () {});      // 抽籤動畫時先載入走路的照片
       say("battle", S.battle[2], 2000);
-      setTimeout(function () { root.classList.remove("shake"); }, 700);
+      load().draws++; save();
+      if (bag.draws >= 3) collect("battle");
     },
     say: say
   };
