@@ -145,7 +145,7 @@
     else mapCanvas.classList.remove("no-anim");
 
     mapCanvas.style.transform = `translate(${state.camera.tx.toFixed(2)}%, ${state.camera.ty.toFixed(2)}%) scale(${state.camera.scale.toFixed(3)})`;
-    const invPin = Math.max(0.45, 1 / Math.pow(state.camera.scale, 0.72));
+    const invPin = Math.max(0.32, 1 / Math.pow(state.camera.scale, 0.86));
     mapCanvas.style.setProperty("--pin-inv-scale", invPin.toFixed(3));
     mapStage.classList.toggle("is-zoomed", state.camera.scale > 1.02);
     mapStage.classList.toggle("is-overview", state.camera.scale <= 1.25);
@@ -466,25 +466,25 @@
 
     const { shadow, mumuWrap } = mountTravelerSprite(poseKey, 23, 18, -46);
     const duration = Math.max(1900, Math.min(3400, totalLen * 3.8));
-    const isFlight = mode === "flight";
     let startTs = null;
 
     function step(ts) {
       if (!startTs) startTs = ts;
       const rawElapsed = ts - startTs;
-      const arrived = isFlight && rawElapsed >= duration;
-      const elapsed = isFlight ? Math.min(rawElapsed, duration) : (rawElapsed % duration);
-      const dist = (elapsed / duration) * totalLen;
+      const arrived = rawElapsed >= duration;
+      const progress = Math.min(1, rawElapsed / duration);
+      const eased = arrived ? 1 : (1 - Math.pow(1 - progress, 1.35));
+      const dist = eased * totalLen;
       try {
         const pt = pathEl.getPointAtLength(dist);
         const pt2 = pathEl.getPointAtLength(Math.min(totalLen, dist + 2));
         const pt1 = pathEl.getPointAtLength(Math.max(0, dist - 2));
         const dx = pt2.x - pt1.x;
         const tilt = arrived ? 0 : (dx < -0.1 ? -3 : 3);
-        const hopPhase = ts / 155;
-        const hop = -Math.abs(Math.sin(hopPhase)) * 8.5;
-        const rock = Math.sin(hopPhase) * 7.2 + tilt;
-        const sScale = 1 - Math.abs(Math.sin(hopPhase)) * 0.25;
+        const hopPhase = arrived ? (ts / 210) : (ts / 155);
+        const hop = -Math.abs(Math.sin(hopPhase)) * (arrived ? 7.5 : 8.5);
+        const rock = arrived ? (Math.sin(ts / 340) * 5.2) : (Math.sin(hopPhase) * 7.2 + tilt);
+        const sScale = 1 - Math.abs(Math.sin(hopPhase)) * (arrived ? 0.22 : 0.25);
         const cScale = mumuScaleComp();
 
         travelerMarker.setAttribute("transform", `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)}) scale(${cScale.toFixed(3)})`);

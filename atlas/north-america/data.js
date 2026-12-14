@@ -13,7 +13,7 @@ window.STORY_ATLAS_DATA = {
     "badgesHtml": "<span class=\"pill pill-date\">🗓 2023/8 · 2023/12 · 2025/5</span><span class=\"pill pill-trip\" style=\"background:#1E4E79;\">🍁 2023 美加東 17日</span><span class=\"pill pill-trip\" style=\"background:#D94E34;\">🏜️ 2023 美西 17日</span><span class=\"pill pill-trip\" style=\"background:#1F6E58;\">🏛️ 2025 美東 10日</span>",
     "title": "橫跨東西岸的三趟北美大冒險（44 天精華足跡）",
     "desc": "以現代紐約都會雜誌版面串聯 2023 美加東、2023 美西寒假國家公園與 2025 美東都會藝文！點選單趟路線自動放大聚焦東西岸，展開精選實拍照與 3.5★ 以上口碑美食。",
-    "tourBtnLabel": "▶ 開啟 22 站全覽路線導覽",
+    "tourBtnLabel": "▶ 開啟 23 站全覽路線導覽",
     "kpis": [
       {
         "num": "3 趟",
@@ -43,11 +43,11 @@ window.STORY_ATLAS_DATA = {
       "dates": "2023/08/11 – 08/27",
       "daysCount": 17,
       "countrySummary": "🇺🇸 美國・🇨🇦 加拿大",
-      "routeSummary": "波士頓 ➔ 紐約一訪 ➔ 尼加拉瀑布 ➔ 多倫多",
+      "routeSummary": "波士頓 ➔ 紐約一訪 ➔ 飛多倫多 ➔ 自駕往返尼加拉瀑布 ➔ 多倫多深度遊",
       "legendLabel": "2023 美加東 (17日)",
       "badgeMetric": "🇺🇸+🇨🇦",
       "badgeMetricLbl": "雙國四大名城",
-      "summary": "首次踏上北美東岸！從哈佛與 MIT 紅磚校園起跑，經歷曼哈頓摩天高空與自由女神，再北上加拿大直擊尼加拉瀑布與多倫多離島夕陽。",
+      "summary": "首次踏上北美東岸！從哈佛與 MIT 紅磚校園起跑，經歷曼哈頓摩天高空與自由女神，8/19 直飛多倫多後於 8/20–21 自駕往返尼加拉瓜大瀑布，再回到多倫多深度慢遊離島與古堡。",
       "camera": {
         "cx": 77.2,
         "cy": 39.2,
@@ -138,9 +138,9 @@ window.STORY_ATLAS_DATA = {
     {
       "key": "battle",
       "name": "熱血出發姆",
-      "badge": "衝刺瀑布",
-      "target": "e23-leg-nyc-nia",
-      "desc": "飛越紐約州北上五大湖區，奔向世界級大瀑布！"
+      "badge": "飛抵多倫多",
+      "target": "e23-leg-nyc-tor",
+      "desc": "8/19 飛越美加邊境直奔多倫多皮爾遜機場，展開安大略湖畔之旅！"
     },
     {
       "key": "warrior",
@@ -152,9 +152,9 @@ window.STORY_ATLAS_DATA = {
     {
       "key": "notbad",
       "name": "覺得不錯姆",
-      "badge": "安大略湖畔",
-      "target": "e23-leg-nia-tor",
-      "desc": "沿安大略湖濱花園一路逛進多倫多，步調愜意滿分！"
+      "badge": "自駕奔瀑布",
+      "target": "e23-leg-tor-nia",
+      "desc": "8/20 從多倫多租車沿安大略湖西岸一路自駕南下尼加拉瓜大瀑布！"
     },
     {
       "key": "arthur",
@@ -249,7 +249,7 @@ window.STORY_ATLAS_DATA = {
       ]
     },
     {
-      "id": "r-e23-nyc-nia",
+      "id": "r-e23-nyc-tor",
       "tripId": "east-2023",
       "order": 4,
       "mode": "flight",
@@ -259,8 +259,28 @@ window.STORY_ATLAS_DATA = {
           42.55
         ],
         [
-          77.05,
-          38.8
+          77.6,
+          35.4
+        ],
+        [
+          70.35,
+          34.8
+        ]
+      ]
+    },
+    {
+      "id": "r-e23-tor-nia",
+      "tripId": "east-2023",
+      "order": 5,
+      "mode": "road",
+      "path": [
+        [
+          70.35,
+          34.8
+        ],
+        [
+          69.45,
+          38.55
         ],
         [
           73.15,
@@ -271,7 +291,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-e23-nia-tor",
       "tripId": "east-2023",
-      "order": 6,
+      "order": 7,
       "mode": "road",
       "path": [
         [
@@ -279,8 +299,8 @@ window.STORY_ATLAS_DATA = {
           39.45
         ],
         [
-          71.05,
-          37.33
+          72.2,
+          36.15
         ],
         [
           70.35,
@@ -763,53 +783,98 @@ window.STORY_ATLAS_DATA = {
         "8/16｜Statue Cruises 登自由女神島＆艾利斯島 ➔ WTC ＆ 華爾街 ➔ 時代廣場 ➔ SUMMIT One Vanderbilt 夜景。",
         "8/17｜布魯克林 DUMBO Jane's Carousel ➔ 河岸公園散步 ➔ Peter Luger 百年牛排館大啖乾式熟成。",
         "8/18｜The Shed ＆ Moynihan Train Hall ➔ 第五大道聖巴特里爵主教座堂 ➔ Shake Shack 與巧克力名店巡禮。",
-        "8/19｜中央公園悠閒收尾 ➔ 品嚐 Junior's 經典美食後準備北上五大湖區。"
+        "8/19｜中央公園悠閒收尾 ➔ 品嚐 Junior's 經典美食後，搭機飛往加拿大多倫多！"
       ],
       "tip": "可點擊上方「🗽 同城二訪對照切換」按鈕，一秒比較 2023 首訪與 2025 二訪紐約（古根漢／大都會／Edge／百老匯）的玩法差別！"
     },
     {
-      "id": "e23-leg-nyc-nia",
+      "id": "e23-leg-nyc-tor",
       "tripId": "east-2023",
       "order": 4,
       "type": "transport",
       "icon": "✈",
-      "x": 76.85,
-      "y": 39.8,
-      "routeId": "r-e23-nyc-nia",
-      "label": "紐約 ➔ 尼加拉瀑布",
-      "title": "北上五大湖｜紐約 ➔ 尼加拉瓜瀑布",
-      "subtitle": "告別喧囂的曼哈頓摩天大樓，跨越美加邊境迎向世界三大跨國瀑布",
-      "date": "8/19 – 8/20",
+      "x": 77.1,
+      "y": 37.9,
+      "routeId": "r-e23-nyc-tor",
+      "label": "紐約 ➔ 多倫多",
+      "title": "飛越美加邊境｜紐約 ➔ 多倫多",
+      "subtitle": "告別曼哈頓摩天大樓，8/19 搭機飛抵安大略湖畔的加拿大多倫多",
+      "date": "8/19",
       "season": "盛夏 8 月",
-      "weather": "18–26°C · 爽朗湖風",
-      "vibe": "✈ 北上五大湖跨國轉場",
+      "weather": "19–26°C · 晴朗湖風",
+      "vibe": "✈ 北上安大略省跨國飛行",
       "mumuPose": "battle",
-      "mumuNote": "全速衝刺加拿大安大略省！準備切換成濕身等級的大瀑布震撼模式！",
+      "mumuNote": "8/19 全速飛抵多倫多皮爾遜機場！明天就準備租車自駕直衝尼加拉瓜大瀑布！",
       "photos": [
         {
-          "src": "../../photos_web/202308/20230820_201639501_iOS-0909e2.webp",
-          "caption": "尼加拉河谷上空 Skylon Tower 夜景"
+          "src": "../../photos_web/202308/20230822_201554081_iOS-b7a67a.webp",
+          "caption": "飛抵多倫多・晴空下的 CN Tower 地標"
         }
       ],
       "metrics": [
         {
-          "label": "跨區方向",
-          "val": "美國紐約 ➔ 加拿大安大略省"
+          "label": "交通方式",
+          "val": "跨國班機（紐約 ➔ 多倫多）"
         },
         {
-          "label": "沿途風景",
-          "val": "伊利湖／安大略湖水系與濱湖花園"
+          "label": "接續行程",
+          "val": "隔日 8/20 自駕南下尼加拉瓜瀑布"
         }
       ],
+      "foods": [],
       "days": [
-        "8/20 抵達加拿大側入住並漫步奧克維爾 Gairloch Gardens，傍晚直上 Skylon Tower 旋轉餐廳邊吃牛排邊看瀑布燈光秀。"
+        "8/19｜自紐約搭機飛抵加拿大多倫多，安頓休息準備隔天啟程自駕瀑布之旅。"
       ],
-      "tip": "加拿大側能正面欣賞馬蹄瀑布與美國瀑布全景，視野遠勝美國側，晚上還有彩色投射燈光映照水霧。"
+      "tip": "先飛多倫多作為加拿大據點，隔天自駕往返尼加拉瓜瀑布再回市區慢玩，行李與路線都最省力。"
+    },
+    {
+      "id": "e23-leg-tor-nia",
+      "tripId": "east-2023",
+      "order": 5,
+      "type": "transport",
+      "icon": "🚗",
+      "x": 70.1,
+      "y": 37.9,
+      "routeId": "r-e23-tor-nia",
+      "label": "多倫多 ➔ 尼加拉瀑布",
+      "title": "安大略湖西岸自駕｜多倫多 ➔ 尼加拉瓜瀑布",
+      "subtitle": "8/20 從多倫多自駕南下金馬蹄走廊，順遊奧克維爾湖畔花園直奔大瀑布",
+      "date": "8/20",
+      "season": "盛夏 8 月",
+      "weather": "18–26°C · 爽朗湖風",
+      "vibe": "🚗 安大略湖畔去程自駕",
+      "mumuPose": "notbad",
+      "mumuNote": "沿著安大略湖西岸公路開向尼加拉瓜！中途先在 Gairloch Gardens 湖畔花園散散步～",
+      "photos": [
+        {
+          "src": "../../photos_web/202308/20230820_165811752_iOS-24c3fb.webp",
+          "caption": "安大略湖畔 Gairloch Gardens 清幽花園"
+        },
+        {
+          "src": "../../photos_web/202308/20230820_170550997_iOS-2b5d82.webp",
+          "caption": "安大略湖畔 Gairloch Gardens 清幽花園"
+        }
+      ],
+      "metrics": [
+        {
+          "label": "交通方式",
+          "val": "租車自駕（多倫多 ➔ 尼加拉瀑布）"
+        },
+        {
+          "label": "沿途亮點",
+          "val": "奧克維爾 Gairloch Gardens 濱湖花園"
+        }
+      ],
+      "foods": [],
+      "days": [
+        "8/20｜自多倫多取車自駕出發 ➔ 中途漫步奧克維爾 Gairloch Gardens ➔ 傍晚抵達尼加拉瓜瀑布並登上 Skylon Tower 旋轉餐廳。"
+      ],
+      "tip": "沿 QEW 高速公路繞行安大略湖西岸車程輕鬆好開，順路停靠 Oakville 湖濱花園很適合當自駕中繼點。"
     },
     {
       "id": "e23-niagara",
       "tripId": "east-2023",
-      "order": 5,
+      "order": 6,
       "type": "city",
       "badge": "3",
       "x": 73.15,
@@ -910,50 +975,47 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "e23-leg-nia-tor",
       "tripId": "east-2023",
-      "order": 6,
+      "order": 7,
       "type": "transport",
       "icon": "🚗",
-      "x": 71.25,
-      "y": 37.23,
+      "x": 71.95,
+      "y": 36.65,
       "routeId": "r-e23-nia-tor",
       "label": "瀑布 ➔ 多倫多",
-      "title": "安大略湖西岸｜尼加拉 ➔ 多倫多湖濱",
-      "subtitle": "從瀑布區租車自駕與 GO Train 串聯多倫多市區與離島",
-      "date": "8/21 – 8/22",
+      "title": "自駕返回多倫多｜尼加拉瓜瀑布 ➔ 多倫多",
+      "subtitle": "8/21 搭完霧中號角船後自駕北返多倫多，展開接下來的五日市區與離島探索",
+      "date": "8/21",
       "season": "夏末 8 月",
       "weather": "18–25°C · 舒爽微風",
-      "vibe": "🚗 安大略湖畔公路",
-      "mumuPose": "notbad",
-      "mumuNote": "沿安大略湖西岸一路開進多倫多市中心，準備解鎖高塔、水族館與童話古堡！",
+      "vibe": "🚗 瀑布北返多倫多自駕",
+      "mumuPose": "lying",
+      "mumuNote": "被瀑布水霧洗禮完超滿足！自駕順順開回多倫多，接下來五天慢慢逛高塔、水族館跟古堡！",
       "photos": [
         {
-          "src": "../../photos_web/202308/20230820_165811752_iOS-24c3fb.webp",
-          "caption": "安大略湖畔 Gairloch Gardens 清幽花園"
-        },
-        {
-          "src": "../../photos_web/202308/20230820_170550997_iOS-2b5d82.webp",
-          "caption": "安大略湖畔 Gairloch Gardens 清幽花園"
+          "src": "../../photos_web/202308/20230820_201639501_iOS-0909e2.webp",
+          "caption": "告別尼加拉河谷・Skylon Tower 高空夜景回眸"
         }
       ],
       "metrics": [
         {
           "label": "交通方式",
-          "val": "租車 ＋ GO Transit 湖濱火車"
+          "val": "自駕北返（尼加拉瀑布 ➔ 多倫多）"
         },
         {
-          "label": "路線風景",
-          "val": "金馬蹄地帶沿湖走廊"
+          "label": "接續行程",
+          "val": "8/22 起搭 GO Train 與渡輪暢遊多倫多"
         }
       ],
+      "foods": [],
       "days": [
-        "8/22 取車與搭乘 Long Branch GO 進城，直接搭渡輪前往多倫多群島遠眺 CN Tower 天際線。"
+        "8/21｜結束尼加拉瓜大瀑布與 Niagara City Cruises 行程後，自駕沿安大略湖西岸返回多倫多。"
       ],
-      "tip": "Long Branch GO 轉乘火車進 Union Station 比市區找停車位輕鬆許多，出站就能步行串聯港灣與 CN Tower。"
+      "tip": "回多倫多後隔天改搭 Long Branch GO 進 Union Station，比市區找停車位更輕鬆，出站就能步行串聯港灣與 CN Tower。"
     },
     {
       "id": "e23-toronto",
       "tripId": "east-2023",
-      "order": 7,
+      "order": 8,
       "type": "city",
       "badge": "4",
       "x": 70.35,
@@ -961,7 +1023,7 @@ window.STORY_ATLAS_DATA = {
       "label": "多倫多",
       "title": "多倫多｜CN Tower・多倫多群島・Casa Loma 古堡",
       "subtitle": "2023 美加東壓軸五日：從離島看最美夕陽天際線，走訪瑞普利水族館、名校與百年歐風城堡",
-      "date": "8/22 – 8/27",
+      "date": "8/19 抵達・8/21 – 8/27",
       "season": "夏末 8 月",
       "weather": "16–25°C · 清爽宜人",
       "vibe": "🍁 加拿大都會 × 湖島與古堡",
@@ -982,11 +1044,7 @@ window.STORY_ATLAS_DATA = {
         },
         {
           "src": "../../photos_web/202308/20230822_193416484_iOS-20ea8d.webp",
-          "caption": "多倫多群島碼頭遙望市中心天際線"
-        },
-        {
-          "src": "../../photos_web/202308/20230822_201554081_iOS-b7a67a.webp",
-          "caption": "多倫多群島碼頭遙望市中心天際線"
+          "caption": "多倫多群島碼頭楓景與林蔭步道"
         },
         {
           "src": "../../photos_web/202308/20230824_213834024_iOS-fb86d6.webp",
@@ -1032,7 +1090,7 @@ window.STORY_ATLAS_DATA = {
       "metrics": [
         {
           "label": "停留天數",
-          "val": "6 天（8/22–8/27）"
+          "val": "6 天主力（8/19 飛抵・8/21–8/27）"
         },
         {
           "label": "必訪地標",
@@ -1082,13 +1140,15 @@ window.STORY_ATLAS_DATA = {
         }
       ],
       "days": [
+        "8/19 & 8/21｜8/19 自紐約飛抵多倫多、8/20–21 自駕往返尼加拉瓜瀑布後回到多倫多深度慢遊。",
         "8/22｜多倫多群島搭渡輪賞全景天際線 ➔ 加拿大國家電視塔 CN Tower。",
         "8/23｜多倫多舊市政廳 ➔ Yonge-Dundas 廣場 ➔ Gooderham 紅磚建築 ➔ 瑞普利水族館。",
         "8/24｜漫步多倫多大學古典學院建築 ➔ 山丘上的歐風豪宅城堡 Casa Loma。",
         "8/25｜King St W 逛街探店 ➔ High Park 自然散步 ➔ 國民咖啡 Tim Hortons。",
         "8/26–27｜皇家安大略博物館巡禮 ➔ 多倫多皮爾遜機場貴賓室結束 17 天美加東旅程！"
       ],
-      "tip": "已同步補齊多倫多 CN Tower 夜景、多倫多群島天際線、Casa Loma 古堡與瑞普利水族館共 15 張實拍照！"
+      "tip": "已同步補齊多倫多 CN Tower 夜景、多倫多群島天際線、Casa Loma 古堡與瑞普利水族館共 14 張實拍照！",
+      "labelPos": "left"
     },
     {
       "id": "w23-la",

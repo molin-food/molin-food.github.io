@@ -571,13 +571,13 @@ body.pure-mode .landmark-caption,
 .map-pin:hover,
 .map-pin:focus-visible {
   z-index: 30;
-  transform: translate(-50%, -50%) scale(calc(var(--pin-inv-scale, 1) * 1.15));
+  transform: translate(-50%, -50%) scale(calc(var(--pin-inv-scale, 1) * 1.12));
   outline: none;
 }
 
 .map-pin.selected {
   z-index: 32;
-  transform: translate(-50%, -50%) scale(calc(var(--pin-inv-scale, 1) * 1.18));
+  transform: translate(-50%, -50%) scale(calc(var(--pin-inv-scale, 1) * 1.14));
 }
 
 .map-pin.hidden-pin {
@@ -595,33 +595,34 @@ body.pure-mode .landmark-caption,
 }
 
 .map-pin.city .pin-core {
-  width: 28px;
-  height: 28px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  border: 2px solid #fff7e2;
+  border: 1.6px solid #fff7e2;
   background: var(--pin-color, var(--story-accent));
-  font-size: 11px;
+  font-size: 9.5px;
 }
 
 .map-pin.transport .pin-core {
-  padding: 2px 7px;
+  padding: 1px 5px;
   border-radius: 999px;
-  border: 1.5px solid #edd291;
+  border: 1.2px solid #edd291;
   background: rgba(34, 24, 15, 0.9);
-  font-size: 11px;
-  gap: 3px;
+  font-size: 9.2px;
+  line-height: 1.2;
+  gap: 2px;
 }
 
 .map-pin.selected .pin-core {
-  box-shadow: 0 0 0 3px rgba(234, 184, 81, 0.9), 0 4px 14px rgba(192, 77, 41, 0.55);
+  box-shadow: 0 0 0 2.5px rgba(234, 184, 81, 0.9), 0 3px 11px rgba(192, 77, 41, 0.5);
 }
 
 .map-pin.selected.city .pin-core::after {
   content: "";
   position: absolute;
-  inset: -6px;
+  inset: -4.5px;
   border-radius: 50%;
-  border: 2px solid var(--story-gold-bright);
+  border: 1.6px solid var(--story-gold-bright);
   animation: pinPulse 1.7s ease-out infinite;
   pointer-events: none;
 }
@@ -633,15 +634,15 @@ body.pure-mode .landmark-caption,
 
 .pin-dual-tag {
   position: absolute;
-  top: -6px;
-  right: -8px;
+  top: -5px;
+  right: -6px;
   background: #eab851;
   color: #2b1a0c;
-  border: 1.5px solid #fffdf8;
-  font-size: 9px;
+  border: 1.2px solid #fffdf8;
+  font-size: 7.5px;
   font-weight: 900;
   line-height: 1;
-  padding: 1.5px 4px;
+  padding: 1px 3px;
   border-radius: 999px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
@@ -650,9 +651,9 @@ body.pure-mode .landmark-caption,
   background: rgba(255, 250, 240, 0.94);
   color: var(--story-ink);
   border: 1px solid rgba(110, 75, 42, 0.42);
-  padding: 1px 6px;
+  padding: 1px 5px;
   border-radius: 6px;
-  font-size: 10.2px;
+  font-size: 9.5px;
   font-weight: 800;
   line-height: 1.25;
   white-space: nowrap;
