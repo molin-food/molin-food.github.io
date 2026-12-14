@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- Google Analytics 4（只在正式網址記錄，本機預覽不算） -->
+<script>
+  if (location.hostname === 'molin-food.github.io') {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MNK5Z192BJ';
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){dataLayer.push(arguments);};
+    gtag('js', new Date());
+    gtag('config', 'G-MNK5Z192BJ');
+  }
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<title>非洲 17 天互動旅遊地圖｜東非動物大遷徙・模里西斯環島</title>
+<meta name="description" content="橫跨 2026 年 7 月肯亞、坦尚尼亞遊獵大環線 11 天與模里西斯印度洋環島 6 天，收錄 11 大站點、13 座手繪水彩地標、精選實拍風景與 3.5★ 以上口碑餐廳。" />
+<link rel="canonical" href="https://molin-food.github.io/" />
+<link rel="icon" type="image/png" href="../../assets/mumu/mumu_03_hippo_sticker_256.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="zh_TW" />
+<meta property="og:title" content="非洲 17 天互動旅遊地圖｜東非動物大遷徙・模里西斯環島" />
+<meta property="og:description" content="從馬賽馬拉、塞倫蓋堤熱氣球、吉力馬札羅雪峰一路飛往模里西斯海底瀑布與七色土，點圖展開 17 天草原與印度洋故事！" />
+<meta property="og:image" content="https://molin-food.github.io/atlas/africa/assets/africa-map.webp" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="../story-engine.css" />
+<link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+<div class="paper-grain" aria-hidden="true"></div>
+
+<div class="story-shell">
+  <!-- Top Bar -->
+  <header class="topbar framed-box">
+    <div class="brand">
+      <button type="button" class="brand-seal" id="brandSealBtn" title="回到非洲全覽" aria-label="回到非洲全覽">🦁</button>
+      <div style="min-width:0;">
+        <div class="brand-title-row">
+          <h1 class="brand-title">非洲 17 天互動旅遊地圖｜東非動物大遷徙・模里西斯環島</h1>
+          <span class="highway-badge">🇰🇪 🇹🇿 🇲🇺 2026 SAFARI &amp; ISLAND EDITION</span>
+        </div>
+        <p class="brand-sub">切換東非肯坦遊獵 11 日與模里西斯印度洋環島 6 日雙幅探險海圖，點擊站點展開實拍照、手繪地標與 3.5★ 以上口碑美食！</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="nav-home-pills">
+        <a class="home-pill" href="../../globe/?region=africa">🌍 3D 地球儀</a>
+        <a class="home-pill" href="../../">🗺️ 平面主站</a>
+      </div>
+      <div class="filter-bar" id="filterBar" aria-label="篩選非洲分段與圖層"></div>
+    </div>
+  </header>
+
+  <!-- Chronological Timeline Strip -->
+  <nav class="timeline-strip" id="timelineStrip" aria-label="非洲行程時間軸"></nav>
+
+  <!-- Mobile Quick Trigger -->
+  <div class="mobile-overview-bar">
+    <span>👆 點選地圖路線或站點展開實拍照與遊記</span>
+    <button type="button" class="nav-btn" id="mobileOverviewBtn">📖 總覽目錄</button>
+  </div>
+
+  <!-- Main 2-Column Layout -->
+  <main class="main-grid">
+    <!-- Left Column: Pan/Zoom Map Canvas + SVG Routes + Auto-Tour -->
+    <section class="map-panel" aria-label="非洲互動行程地圖">
+      <svg class="map-corner tl" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22 L2 6 Q2 2 6 2 L22 2 M6 14 L6 6 L14 6" fill="none" stroke="#c27d2e" stroke-width="1.8"/></svg>
+      <svg class="map-corner tr" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22 L2 6 Q2 2 6 2 L22 2 M6 14 L6 6 L14 6" fill="none" stroke="#c27d2e" stroke-width="1.8"/></svg>
+      <svg class="map-corner bl" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22 L2 6 Q2 2 6 2 L22 2 M6 14 L6 6 L14 6" fill="none" stroke="#c27d2e" stroke-width="1.8"/></svg>
+      <svg class="map-corner br" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22 L2 6 Q2 2 6 2 L22 2 M6 14 L6 6 L14 6" fill="none" stroke="#c27d2e" stroke-width="1.8"/></svg>
+
+      <div class="map-stage" id="mapStage">
+        <div class="map-canvas" id="mapCanvas">
+          <img class="map-base-img" id="mapBaseImg" src="assets/africa-map.webp" alt="東非肯亞坦尚尼亞與模里西斯復古羊皮紙雙幅旅遊底圖" />
+          <svg class="route-svg" id="routeSvg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <filter id="glowGold" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <g id="routeLinesLayer"></g>
+          </svg>
+          <svg class="landmarks-svg" id="landmarksSvg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+            <g id="landmarksLayer"></g>
+          </svg>
+          <svg class="traveler-svg" id="travelerSvg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+            <g id="travelerMarker" style="display:none;"></g>
+          </svg>
+        </div>
+
+        <div class="map-zoom-ctrls" aria-label="地圖縮放控制">
+          <button type="button" class="zoom-btn" id="zoomInBtn" title="放大">＋</button>
+          <button type="button" class="zoom-btn" id="zoomOutBtn" title="縮小">－</button>
+          <button type="button" class="zoom-btn reset" id="zoomResetBtn" title="重設全景">全景</button>
+        </div>
+        <div id="mapTooltip" class="map-tooltip"></div>
+      </div>
+
+      <!-- Auto-Tour Controls -->
+      <div class="tour-bar">
+        <div class="tour-controls">
+          <button type="button" class="tour-btn" id="tourToggleBtn">▶ 自動導覽</button>
+          <button type="button" class="speed-btn" id="tourSpeedBtn">1x</button>
+        </div>
+        <div class="tour-progress-wrap">
+          <div class="tour-track"><div class="tour-fill" id="tourFill"></div></div>
+          <span id="tourCounter" style="font-variant-numeric:tabular-nums;">0 / 14</span>
+        </div>
+      </div>
+
+      <div class="map-legend" id="mapLegend"></div>
+    </section>
+
+    <!-- Right Column: Desktop Journal Panel -->
+    <aside class="detail-panel framed-box desktop-only" id="desktopPanel"></aside>
+  </main>
+
+  <footer class="footer-note">Africa Travel Atlas (July 2026) • 東非肯坦遊獵 11 日 ✦ 模里西斯印度洋環島 6 日</footer>
+</div>
+
+<!-- Mobile Bottom Sheet -->
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<section class="bottom-sheet" id="bottomSheet" role="dialog" aria-modal="true" aria-label="站點旅遊手札">
+  <div class="sheet-grab-bar" id="sheetGrabBar">
+    <span class="sheet-state-hint" id="sheetHint">上拉看完整細節</span>
+    <span class="sheet-handle"></span>
+    <button type="button" class="sheet-close-btn" id="sheetCloseBtn" aria-label="關閉">✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</section>
+
+<!-- Fullscreen Photo Lightbox -->
+<div class="story-lightbox" id="storyLightbox" hidden role="dialog" aria-modal="true" aria-label="站點實拍照片放大檢視">
+  <button type="button" class="lb-close" id="storyLbClose" aria-label="關閉燈箱">×</button>
+  <button type="button" class="lb-prev" id="storyLbPrev" aria-label="上一張照片">‹</button>
+  <figure class="lb-figure">
+    <img id="storyLbImg" alt="" />
+    <figcaption class="lb-cap" id="storyLbCap"></figcaption>
+  </figure>
+  <button type="button" class="lb-next" id="storyLbNext" aria-label="下一張照片">›</button>
+</div>
+
+<script defer src="data.js"></script>
+<script defer src="../story-engine.js"></script>
+</body>
+</html>

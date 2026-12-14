@@ -128,7 +128,9 @@
       pitch: 28,
       bearing: 0,
       mumu: "hippo",
-      medallionLngLat: [36.5, -3.5]
+      medallionLngLat: [36.5, -3.5],
+      storyUrl: BASE + "atlas/africa/",
+      storyLabel: "🗺️ 開啟非洲手繪互動地圖 ↗"
     },
     {
       id: "other-asia",

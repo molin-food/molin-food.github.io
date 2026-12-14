@@ -639,21 +639,23 @@
       </button>
     `).join("");
 
+    const ui = CFG.ui || {};
     filterBar.innerHTML = `
-      <button type="button" class="filter-btn ${state.tripFilter === "all" && state.layerFilter !== "pure" ? "active" : ""}" data-trip="all">全部三趟 (${STOPS.length})</button>
+      <button type="button" class="filter-btn ${state.tripFilter === "all" && state.layerFilter !== "pure" ? "active" : ""}" data-trip="all">${esc(ui.allTripsLabel || "全部三趟")} (${STOPS.length})</button>
       ${tripBtns}
       <span class="filter-sep" aria-hidden="true"></span>
-      <button type="button" class="filter-btn ${state.layerFilter === "city" ? "active" : ""}" data-layer="city">📍 僅看城市</button>
+      <button type="button" class="filter-btn ${state.layerFilter === "city" ? "active" : ""}" data-layer="city">${esc(ui.cityOnlyLabel || "📍 僅看城市")}</button>
       <button type="button" class="filter-btn ${state.layerFilter === "pure" ? "active" : ""}" data-layer="pure">👁️ 純賞地圖</button>
     `;
 
+    const hasDualVisit = STOPS.some(s => s.dualVisitGroup);
     mapLegend.innerHTML = `
       <div class="legend-group">
         ${TRIPS.map(t => `<span class="leg-item"><span class="leg-swatch" style="background:${esc(t.color)};"></span>${esc(t.legendLabel || t.name)}</span>`).join("")}
       </div>
       <div class="legend-group">
-        <span class="leg-item"><span class="leg-swatch leg-swatch-transport"></span>✈ / 🚗 跨州移動</span>
-        <span class="leg-item"><span class="leg-swatch leg-swatch-dual"></span>×2 二訪城市對照</span>
+        <span class="leg-item"><span class="leg-swatch leg-swatch-transport"></span>${esc(ui.legendTransport || "✈ / 🚗 跨州移動")}</span>
+        ${hasDualVisit ? `<span class="leg-item"><span class="leg-swatch leg-swatch-dual"></span>×2 二訪城市對照</span>` : ""}
       </div>
     `;
   }
@@ -703,6 +705,7 @@
       { num: activeTripObj.badgeMetric || "公路+航段", lbl: activeTripObj.badgeMetricLbl || "旅程風格" }
     ] : (CFG.overview && CFG.overview.kpis) || [];
 
+    const ui = CFG.ui || {};
     const tripCardsHtml = TRIPS.map(t => `
       <div class="trip-card" style="--trip-card-color:${esc(t.color)};">
         <div class="trip-card-top">
@@ -712,14 +715,14 @@
         <div class="trip-card-meta">${esc(t.dates)} · ${esc(t.routeSummary)}</div>
         <div class="trip-card-actions">
           <button type="button" class="trip-mini-btn" data-focus-trip="${esc(t.id)}">🔍 聚焦地圖</button>
-          <button type="button" class="trip-mini-btn primary" data-tour-trip="${esc(t.id)}">▶ 導覽此趟</button>
+          <button type="button" class="trip-mini-btn primary" data-tour-trip="${esc(t.id)}">${esc(ui.tourTripBtn || "▶ 導覽此趟")}</button>
         </div>
       </div>
     `).join("");
 
     const galleryHtml = `
       <div class="section-block">
-        <div class="section-title">🐾 解鎖 16 款北美旅途姆姆造型（點擊跳往站點）</div>
+        <div class="section-title">${esc(ui.mumuGalleryTitle || "🐾 解鎖 16 款北美旅途姆姆造型（點擊跳往站點）")}</div>
         <div class="mumu-gallery">
           ${MUMU_META.map(p => `
             <button type="button" class="mumu-tile" data-jump-stop="${esc(p.target)}" title="${esc(p.name)}：${esc(p.desc)}">
@@ -740,7 +743,7 @@
         ${kpis.map(k => `<div class="kpi-card"><div class="kpi-num">${esc(k.num)}</div><div class="kpi-lbl">${esc(k.lbl)}</div></div>`).join("")}
       </div>
       <button class="start-tour-btn" type="button" id="overviewStartTourBtn">▶ ${esc(activeTripObj ? `開啟《${activeTripObj.shortName}》路線導覽` : (CFG.overview.tourBtnLabel || "開啟全覽自動路線導覽"))}</button>
-      ${state.tripFilter === "all" ? `<div class="section-block"><div class="section-title">🛣 三趟北美洲旅程總覽</div><div class="trip-cards-list">${tripCardsHtml}</div></div>` : ""}
+      ${state.tripFilter === "all" ? `<div class="section-block"><div class="section-title">${esc(ui.tripsOverviewTitle || "🛣 三趟北美洲旅程總覽")}</div><div class="trip-cards-list">${tripCardsHtml}</div></div>` : ""}
       ${galleryHtml}
       <div class="section-block">
         <div class="section-title">🧭 站點手札索引（${seq.length} 站，點選即飛往）</div>
@@ -794,9 +797,10 @@
     }
 
     // Real photo carousel
+    const ui = CFG.ui || {};
     const photos = Array.isArray(s.photos) ? s.photos : [];
     const curPh = photos[clamp(state.carouselIdx, 0, Math.max(0, photos.length - 1))];
-    const modeLabel = s.type === "transport" ? `${s.icon || "✈"} 跨州移動段` : `📍 第 ${s.badge || s.order} 站`;
+    const modeLabel = s.type === "transport" ? `${s.icon || "✈"} ${ui.transportBadgeLabel || "跨州移動段"}` : `📍 第 ${s.badge || s.order} 站`;
     const carouselHtml = curPh ? `
       <div class="photo-carousel" data-carousel-stop="${esc(s.id)}">
         <div class="carousel-stage" id="carouselStage">
