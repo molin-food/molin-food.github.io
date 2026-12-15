@@ -203,6 +203,35 @@
   .scene.night .menu-board { filter: brightness(.85); }
   .menu-board b { display: block; text-align: center; letter-spacing: .2em; color: #ffd98a; border-bottom: 1px dashed rgba(242,234,216,.5); padding-bottom: 4px; margin-bottom: 4px; }
   .menu-board span { display: flex; justify-content: space-between; }
+  button.menu-board { font: inherit; text-align: left; cursor: pointer; }
+  .menu-board #menuRows { display: block; }
+  .menu-board #menuRows span { gap: 4px; }
+  button.menu-board:hover { filter: brightness(1.12); }
+  button.menu-board:focus-visible { outline: 3px solid #ffd98a; outline-offset: 3px; }
+  .menu-board span i { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .menu-board span i + i { flex: 0 0 auto; margin-left: 6px; color: #ffd98a; }
+  .menu-board small { display: block; text-align: center; margin-top: 4px; font-size: .82em; opacity: .75; }
+  /* 姆姆剛推薦的店：泡泡下方的小連結 */
+  .tip-link { position: absolute; z-index: 40; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: calc(100% - 24px);
+    padding: 8px 16px; border-radius: 999px; background: #fff8ec; border: 2px solid #e86a5e; color: #8a3a2f; font-weight: 700;
+    text-decoration: none; box-shadow: 0 4px 14px rgba(80,45,20,.25); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tip-link[hidden] { display: none; }
+  /* 今日推薦清單 */
+  .picks { width: min(560px, calc(100vw - 24px)); max-height: min(86vh, 720px); box-sizing: border-box; padding: 0 16px 16px; border: 0; border-radius: 18px;
+    background: #fffaf3; color: #3a2a20; font-family: inherit; box-shadow: 0 12px 48px rgba(0,0,0,.4); }
+  .picks::backdrop { background: rgba(0,0,0,.45); }
+  .picks .ph { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 14px 0 8px; background: #fffaf3; }
+  .picks .ph b { font-size: 18px; }
+  .picks .ph button { border: 0; background: none; font-size: 26px; line-height: 1; padding: 4px 8px; cursor: pointer; color: #777; }
+  .picks p { margin: 0 0 10px; font-size: 13px; color: #6b5a4c; }
+  .picks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .picks li { background: #fff; border: 1px solid #eadfce; border-radius: 14px; padding: 12px 14px; }
+  .picks li b { font-size: 16px; }
+  .picks li .meta { display: block; margin: 2px 0 6px; font-size: 13px; color: #8a6a50; }
+  .picks li .sum { display: block; font-size: 13.5px; line-height: 1.6; color: #4a3a30; }
+  .picks li a { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 999px; background: #e86a5e; color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 700; }
+  .picks .pf { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .picks .pf button { font: inherit; font-size: 14px; min-height: 40px; padding: 6px 16px; border-radius: 999px; border: 1px solid #d9c6ae; background: #fff; cursor: pointer; }
 
   /* shelf with jars */
   .shelf { position: absolute; z-index: 3; left: 4.5%; top: 58%; width: clamp(110px, 16vw, 160px); transition: filter .9s; }
@@ -499,6 +528,7 @@
       <p>美食部落格 · 今日推薦</p>
     </div>
 
+    <a class="tip-link" id="tipLink" hidden></a>
     <div class="hint" id="hint">點點姆姆，或拖著姆姆在店裡走走</div>
 
     <div class="clock" aria-hidden="true"><i></i></div>
@@ -510,12 +540,11 @@
       <div class="plank"></div>
     </div>
 
-    <div class="menu-board" aria-hidden="true">
-      <b>今日菜單</b>
-      <span><i>草莓蛋糕</i><i>120</i></span>
-      <span><i>豚骨拉麵</i><i>220</i></span>
-      <span><i>珍珠奶茶</i><i>65</i></span>
-    </div>
+    <button type="button" class="menu-board" id="menuBoard" aria-label="今日推薦：姆姆挑的 4.5 星店家">
+      <b>今日推薦</b>
+      <span id="menuRows"><span><i>草莓蛋糕</i><i>120</i></span><span><i>豚骨拉麵</i><i>220</i></span><span><i>珍珠奶茶</i><i>65</i></span></span>
+      <small>點我看推薦</small>
+    </button>
 
     <svg class="plant left" viewBox="0 0 90 110" aria-hidden="true">
       <path d="M45 62 C30 40 14 34 6 38 C12 56 28 66 45 62Z" fill="#5d9153"/>
@@ -656,9 +685,27 @@
         <svg viewBox="0 0 24 24" aria-hidden="true" id="dayNightIcon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="#f2b544"/></svg>
         <span id="dayNightLabel">夜晚模式</span>
       </button>
+
+      <span class="divider" aria-hidden="true"></span>
+
+      <button class="btn" id="picksBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9Z" fill="#f2b544" stroke="#c98d2a" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        今日推薦
+      </button>
+      <button class="btn" id="bookBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5C6.5 3.6 9.3 3.8 12 5.6c2.7-1.8 5.5-2 8-1.1v14.6c-2.5-.9-5.3-.7-8 1.1-2.7-1.8-5.5-2-8-1.1Z" fill="#fff3dc" stroke="#b5460f" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 5.6v14.6" stroke="#b5460f" stroke-width="1.7"/></svg>
+        <span id="bookLabel">寶物圖鑑</span>
+      </button>
     </div>
   </nav>
 </div>
+
+<dialog class="picks" id="picks" aria-labelledby="picksTitle">
+  <div class="ph"><b id="picksTitle">姆姆的今日推薦</b><button type="button" data-p="x" aria-label="關閉">×</button></div>
+  <p>從美食地圖裡挑出我給 4.5★ 以上、還有營業的店；每天換一批。點「去地圖看」會回美食地圖打開那家店。</p>
+  <ul id="picksList"><li>菜單準備中…</li></ul>
+  <div class="pf"><button type="button" data-p="more">換一批</button><button type="button" data-p="x">關閉</button></div>
+</dialog>
 
 <script>
 (function () {
@@ -833,8 +880,11 @@
     hop();
     burstHearts(7);
     var v = currentView();
+    tapN++;
+    if (v === 0 && tapN % 3 === 0 && recommend(null)) return;
     say(isBack(v) ? pick("back") : (v === 0 ? pick("tap") : pick("side")));
   }
+  var tapN = 0;
 
   /* ---- position ---- */
   var pos = { x: 0, y: 0 }; // anchor: center-x, bottom-y in scene px
@@ -1268,9 +1318,144 @@
       hop();
       burstHearts(9);
       say(pick(food));
+      clearTimeout(feedRec);
+      feedRec = setTimeout(function () { recommend(food); }, 3000);
       if (walking) resumeWalking(3200);
     });
   });
+
+  var feedRec = null;
+
+  /* ---- 真實店家：從美食地圖（../data.js）挑 4.5★ 以上的店 ---- */
+  var TOP = null, shopsP = null, dayOff = 0, tipT = null;
+  var tipLink = document.getElementById("tipLink");
+  var FOOD_RE = {
+    cake: function (r) { return (r.group === "甜點" && r.category !== "飲料") || r.group === "巧克力"; },
+    ramen: function (r) { return r.category === "拉麵"; },
+    boba: function (r) { return r.category === "飲料"; }
+  };
+  var FOOD_NAME = { cake: "甜點", ramen: "拉麵", boba: "飲料" };
+  function scoreOf(r) {
+    if (typeof r.rating === "number") return r.rating;
+    var m = r.tier && String(r.tier).match(/(\d(?:\.\d)?)\s*[-～~]\s*(\d(?:\.\d)?)/);
+    return m ? (parseFloat(m[1]) + parseFloat(m[2])) / 2 : 0;
+  }
+  function starOf(r) { return (typeof r.rating === "number" ? "" : "約") + scoreOf(r).toFixed(1) + "★"; }
+  function nameOf(r) { return String(r.name || "").split(/\s*[\/｜|]\s*/)[0].trim() || r.name; }
+  function emojiOf(r) { var c = window.CATEGORIES && window.CATEGORIES[r.category]; return (c && c.emoji) || "🍽️"; }
+  function placeOf(r) { return r.region || r.area || r.group || ""; }
+  function sumOf(r, max) {
+    var t = String(r.summary || "").replace(/\s+/g, " ").trim();
+    if (!t) return "";
+    var first = t.split(/[。！？!]/)[0];
+    if (first.length >= 8) t = first;
+    return t.length > max ? t.slice(0, max) + "…" : t;
+  }
+  function loadShops() {
+    if (shopsP) return shopsP;
+    shopsP = new Promise(function (ok, no) {
+      if (window.RESTAURANTS) return ok();
+      var sc = document.createElement("script");
+      sc.src = "../data.js"; sc.onload = ok; sc.onerror = no;
+      document.head.appendChild(sc);
+    }).then(function () {
+      TOP = (window.RESTAURANTS || []).filter(function (r) {
+        return !r.closed && !r.low && r.id && scoreOf(r) >= 4.5 && scoreOf(r) <= 5;
+      });
+      return TOP;
+    }).catch(function (e) { shopsP = null; throw e; });
+    return shopsP;
+  }
+  function seeded(seed) { return function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }; }
+  function todaySeed(off) {
+    var d = new Date(), s = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+    return (s * 31 + off * 977) % 2147483647 || 1;
+  }
+  // 每天固定一批（同一天重開頁面一樣），台灣 2 家＋國外 1 家，分類不重複
+  function dailyPicks(n, off) {
+    if (!TOP || !TOP.length) return [];
+    var rnd = seeded(todaySeed(off)), arr = TOP.slice(), out = [], cats = {};
+    for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+    var want = [{ tw: true }, { tw: true }, { tw: false }];
+    want.slice(0, n).forEach(function (w) {
+      var hit = arr.filter(function (r) { return out.indexOf(r) < 0 && !cats[r.category] && ((r.group !== "國外旅遊") === w.tw) && r.summary; })[0] ||
+        arr.filter(function (r) { return out.indexOf(r) < 0 && !cats[r.category]; })[0];
+      if (hit) { out.push(hit); cats[hit.category] = 1; }
+    });
+    return out;
+  }
+  function shopUrl(r) { return "../#shop=" + encodeURIComponent(r.id); }
+  function track(name, p) { try { if (window.gtag) gtag("event", name, p || {}); } catch (e) {} }
+  function showTip(r) {
+    tipLink.textContent = "👉 去地圖看 " + nameOf(r);
+    tipLink.href = shopUrl(r);
+    tipLink.onclick = function () { track("mumu_shop_go", { from: "tip" }); };
+    tipLink.hidden = false;
+    clearTimeout(tipT);
+    tipT = setTimeout(function () { tipLink.hidden = true; }, 9000);
+  }
+  // 姆姆講一家真的店（food＝餵的食物，null＝隨機）；資料還沒載好就回 false
+  function recommend(food) {
+    if (!TOP) { loadShops().catch(function () {}); return false; }
+    var pool = food ? TOP.filter(FOOD_RE[food]) : TOP;
+    if (!pool.length) return false;
+    var r = pool[Math.floor(Math.random() * pool.length)], s = sumOf(r, 34);
+    say((food ? "說到" + FOOD_NAME[food] + "，" : "偷偷推薦：") + nameOf(r) + "（" + starOf(r) + (placeOf(r) ? "・" + placeOf(r) : "") + "）" + (s ? "——" + s : ""), 5600);
+    showTip(r);
+    return true;
+  }
+  var menuRows = document.getElementById("menuRows");
+  function fillBoard() {
+    var p = dailyPicks(3, 0);
+    if (!p.length) return;
+    menuRows.innerHTML = "";
+    p.forEach(function (r) {
+      var row = document.createElement("span"), a = document.createElement("i"), b = document.createElement("i");
+      a.textContent = nameOf(r); b.textContent = scoreOf(r).toFixed(1); row.appendChild(a); row.appendChild(b); menuRows.appendChild(row);
+    });
+  }
+  var picks = document.getElementById("picks"), picksList = document.getElementById("picksList");
+  function renderPicks() {
+    var p = dailyPicks(3, dayOff);
+    picksList.innerHTML = "";
+    if (!p.length) { picksList.innerHTML = "<li>菜單暫時拿不到，請稍後再試。</li>"; return; }
+    p.forEach(function (r) {
+      var li = document.createElement("li"), b = document.createElement("b"), m = document.createElement("span"), s = document.createElement("span"), a = document.createElement("a");
+      b.textContent = emojiOf(r) + " " + nameOf(r);
+      m.className = "meta"; m.textContent = [starOf(r), r.category, placeOf(r)].filter(Boolean).join("・");
+      s.className = "sum"; s.textContent = sumOf(r, 90);
+      a.href = shopUrl(r); a.textContent = "去地圖看這家";
+      a.addEventListener("click", function () { track("mumu_shop_go", { from: "menu" }); });
+      li.appendChild(b); li.appendChild(m); if (s.textContent) li.appendChild(s); li.appendChild(a); picksList.appendChild(li);
+    });
+  }
+  function openPicks() {
+    if (!picks.showModal) return;
+    picksList.innerHTML = "<li>姆姆翻菜單中…</li>";
+    picks.showModal();
+    loadShops().then(renderPicks, function () { picksList.innerHTML = "<li>菜單暫時拿不到，請稍後再試。</li>"; });
+    say("這幾家都是 4.5 星以上，姆姆掛保證！", 3000);
+    hop();
+    track("mumu_shop_picks");
+  }
+  document.getElementById("menuBoard").addEventListener("click", openPicks);
+  document.getElementById("picksBtn").addEventListener("click", openPicks);
+  picks.addEventListener("click", function (e) {
+    var k = e.target.closest && e.target.closest("[data-p]");
+    if (e.target === picks || (k && k.getAttribute("data-p") === "x")) picks.close();
+    else if (k && k.getAttribute("data-p") === "more") { dayOff++; renderPicks(); }
+  });
+
+  /* ---- 寶物圖鑑（和美食地圖共用同一份紀錄，mumu.js 只開圖鑑模式） ---- */
+  var bookLabel = document.getElementById("bookLabel");
+  function bookCount() {
+    if (window.Mumu && Mumu.stickers) { var c = Mumu.stickers(); bookLabel.textContent = "寶物圖鑑 " + c.got + "／" + c.all; }
+  }
+  document.getElementById("bookBtn").addEventListener("click", function () {
+    if (window.Mumu && Mumu.book) { Mumu.book(); track("mumu_book", { from: "shop" }); }
+  });
+  window.addEventListener("load", bookCount);
+  window.addEventListener("focus", bookCount);
 
   /* ---- day / night ---- */
   var dnBtn = document.getElementById("dayNightBtn");
@@ -1294,8 +1479,12 @@
   placeInitial();
   requestAnimationFrame(placeInitial);
   setTimeout(function () { say("歡迎光臨姆姆的美食小店！點點我，或拖著我走走～", 4200); }, 450);
+  // 頁面載好後再抓店家資料（約 4 MB，從美食地圖過來通常已在快取），抓到就把牆上菜單換成今日推薦
+  window.addEventListener("load", function () { setTimeout(function () { loadShops().then(fillBoard, function () {}); }, 800); });
 })();
 </script>
+<script>window.MUMU_DIR = "../assets/mumu/"; window.MUMU_BOOK_ONLY = true;</script>
+<script defer src="../mumu.js"></script>
 <script defer src="../analytics.js"></script>
 </body>
 </html>

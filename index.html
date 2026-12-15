@@ -942,6 +942,24 @@ window.PhotoUI = (function () {
   });
   // 測試用：網址加 #near=25.0418,121.5440 直接用這個位置
   (function () { var m = /near=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/.exec(location.hash); if (m) setTimeout(function () { nearOn(+m[1], +m[2]); }, 0); })();
+  // 姆姆小店的推薦連結：#shop=店id → 直接開那家店（開完清掉網址，重新整理不會一直跳）
+  (function () {
+    var m = /[#&]shop=([^&]+)/.exec(location.hash), id, hit;
+    if (!m) return;
+    try { id = decodeURIComponent(m[1]); } catch (e) { return; }
+    hit = DATA.filter(function (r) { return r.id === id; })[0];
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    if (!hit) return;
+    function go() {      // 等地圖和清單都畫好再開（太早開，泡泡會被第一次群聚重繪關掉）
+      ensureShown(hit); state.openId = null; openCard(id, true);
+      setTimeout(function () {
+        var card = document.querySelector('.card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
+        if (card) card.scrollIntoView({ block: "start" });
+      }, 400);
+    }
+    if (document.readyState === "complete") setTimeout(go, 600);
+    else window.addEventListener("load", function () { setTimeout(go, 600); });
+  })();
 
   // ---- 🎲 今天吃什麼：從「目前顯示的店」抽一家 ----
   // 範圍＝目前的篩選（大類／細分類／地區／搜尋／附近）；完全沒篩選時只抽台灣的店。

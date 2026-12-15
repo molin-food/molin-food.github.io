@@ -4,7 +4,7 @@
    貼圖與台詞沿用 3D 版 atlas/themes.js 的 MUMU_STICKERS（這裡複製一份，主站不載入 3D 版的檔案）。 */
 (function () {
   "use strict";
-  var DIR = "assets/mumu/";
+  var DIR = window.MUMU_DIR || "assets/mumu/";      // 姆姆小店（/mumu/）設成 "../assets/mumu/"
   var S = {
     front:     ["mumu_01_front_sticker_256.png",     "探險家姆姆",   "準備出發囉！"],
     lying:     ["mumu_02_lying_sticker_256.png",     "悠閒躺躺姆",   "慢旅步調最舒服，先躺平再逛！"],
@@ -154,6 +154,8 @@
       "@keyframes mmWad{0%,100%{transform:rotate(-5deg) scale(1.03,.96)}25%,75%{transform:translateY(-5%) scale(.985,1.02)}50%{transform:rotate(5deg) scale(1.03,.96)}}" +
       "@keyframes mmHop{0%,100%{transform:scale(1.06,.92)}45%{transform:translateY(-22%) scale(.97,1.04)}}" +
       "@media (prefers-reduced-motion:reduce){.mm-walker .mm-in{animation:none!important}#mumu.shake .mm-img,#mumu.hop .mm-img{animation:none}.mm-walker .mm-lift{transition:none}#mumu .mm-img{transition:none}}";
+    // 姆姆小店自己也有 id="mumu" 的元素：只開圖鑑時讓右下角姆姆的樣式對不到它
+    if (window.MUMU_BOOK_ONLY) st.textContent = st.textContent.replace(/#mumu\b/g, "#mumu-main-off");
     document.head.appendChild(st);
   }
 
@@ -222,6 +224,7 @@
 
   function build() {
     css();
+    if (window.MUMU_BOOK_ONLY) return;      // 姆姆小店：只要圖鑑，不放右下角姆姆
     root = document.createElement("div"); root.id = "mumu"; root.setAttribute("role", "complementary");
     bub = document.createElement("div"); bub.className = "mm-bub"; bub.hidden = true;
     txt = document.createElement("div"); txt.setAttribute("aria-live", "polite");
@@ -688,7 +691,8 @@
       load().draws++; save();
       if (bag.draws >= 3) collect("battle");
     },
-    say: say
+    say: say,
+    stickers: function () { return { got: total(), all: KEYS.length }; }
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
