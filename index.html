@@ -263,6 +263,7 @@
   .pin.dpin img { transform: rotate(45deg); width: 24px; height: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
   .cluster.dcl { background: #1971c2; }
   .back { border: 0; background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; padding: 8px 0 0; }
+  .mm-side .leaflet-popup-tip-container { left: auto; right: 4px; margin-left: 0; }   /* 跟班姆姆站在標記右邊：小視窗往左挪，尖角在右下 */
   @media (max-width: 820px) { .mm-perch .pop-photos, .mm-perch .pop-sum, .mm-perch .pop-dish { display: none; } }   /* 手機：姆姆站在標記上時泡泡精簡，才放得下 */
   .tour-go { font: inherit; font-size: .9rem; font-weight: 700; margin: 8px 0 4px; padding: 8px 16px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
   .map-wrap { position: relative; }
@@ -897,7 +898,13 @@ window.PhotoUI = (function () {
       if (fly) {
         // 等地圖移動、群聚重新展開完再開泡泡，否則標記重繪時泡泡會被關掉
         map.once("moveend", function () {
-          setTimeout(function () { layer.zoomToShowLayer(m, function () { m.openPopup(); }); }, 60);
+          // zoomToShowLayer 第一次放大時會在標記還沒放上地圖前就回呼（_map 是空的，泡泡開不起來）→ 再試，最多 3 次
+          function tryOpen(n) {
+            layer.zoomToShowLayer(m, function () {
+              if (m._map) m.openPopup(); else if (n < 3) setTimeout(function () { tryOpen(n + 1); }, 120);
+            });
+          }
+          setTimeout(function () { tryOpen(0); }, 60);
         });
         map.setView(m.getLatLng(), Math.max(map.getZoom(), 16));
       }
@@ -1337,6 +1344,44 @@ window.PhotoUI = (function () {
       dstate.day = ds[at + 1].n; renderDiary(true); startTour();
     }
   });
+  // 🐹 跟班：點開哪個標記，姆姆先走過去，走到才打開小視窗（mumu.js 的 follow；不走的時候照常直接開）
+  (function () {
+    var op = L.Marker.prototype.openPopup;
+    L.Marker.prototype.openPopup = function (ll) {
+      var m = this, pp = m.getPopup && m.getPopup();
+      // 手機地圖只有 42vh：小視窗比地圖高時，自動平移會把標記推出畫面、群聚圖層把它拿掉，小視窗就被關掉了 → 限高、內容可捲動
+      if (pp && m._map) {
+        var ms = m._map.getSize(), o = pp.options;
+        if (!o._mmW) o._mmW = [o.maxWidth, o.minWidth];
+        o.maxHeight = ms.y < 600 ? Math.max(120, ms.y - 110) : null;
+        o.maxWidth = ms.x < 560 ? Math.max(180, ms.x - 165) : o._mmW[0];      // 窄螢幕：讓出姆姆站的寬度
+        o.minWidth = Math.min(o._mmW[1] || 50, o.maxWidth);
+      }
+      if (!m._mmNow && m._map === map && window.Mumu && Mumu.follow && Mumu.follow(map, m, function () {
+        if (!m._map) return;
+        m._mmNow = true; try { op.call(m, ll); } finally { m._mmNow = false; }
+        sidePop(m);
+      })) { map.closePopup(); return m; }      // 姆姆出發：上一個小視窗先關掉
+      op.call(m, ll); sidePop(m);
+      return m;
+    };
+    // 姆姆站在標記右邊：小視窗整個往左挪、尖角移到右下對著標記，才不會蓋住姆姆（關掉時還原）
+    function sidePop(m) {
+      var p = m.getPopup && m.getPopup();
+      if (!p || !p._container || !p._map || !Mumu.followAt || !Mumu.followAt(m.getLatLng())) return;
+      if (!p._mmOff) p._mmOff = L.point(p.options.offset || [0, 7]);
+      p.options.offset = L.point(p._mmOff.x - Math.round(p._container.offsetWidth / 2 - 24), p._mmOff.y);
+      L.DomUtil.addClass(p._container, "mm-side");
+      p.options.autoPanPaddingBottomRight = L.point(62, 5);      // 右邊留給姆姆、左邊讓開縮放鈕
+      p.options.autoPanPaddingTopLeft = L.point(48, 5);
+      p._updatePosition(); p._adjustPan();
+    }
+    map.on("popupclose", function (e) {
+      var p = e.popup; if (!p._mmOff) return;
+      p.options.offset = p._mmOff; p._mmOff = null; p.options.autoPanPaddingBottomRight = p.options.autoPanPaddingTopLeft = null;
+      if (p._container) L.DomUtil.removeClass(p._container, "mm-side");
+    });
+  })();
   map.on("popupopen", function () { if (tour && !tour.paused) { tour.toggle(); var b = tourBar.querySelector('[data-t="pause"]'); if (b) b.textContent = "▶ 繼續"; } });      // 點開標記看內容：先停著等
 
   var routes = [], arrows = [];
