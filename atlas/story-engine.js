@@ -1,8 +1,8 @@
 /* ============================================================================
  * 大洲互動旅遊地圖標準引擎 (atlas/story-engine.js)
- * - 讀取 window.STORY_ATLAS_DATA，支援跨洲畫冊共用（北美、歐洲、日本、非洲）
- * - 功能：多趟分色路線切換、平滑 Pan & Zoom 聚焦、動態貝茲路徑與 16 款姆姆導覽動畫、
- *         實拍照輪播＋全螢幕燈箱、二訪城市對照分頁、高分美食連動、手機 Bottom Sheet
+ * - 讀取 window.STORY_ATLAS_DATA，支援跨洲畫冊共用（北美、非洲、歐洲、日本）
+ * - 功能：多趟分色路線切換、平滑 Pan & Zoom 聚焦、動態貝茲路徑與立體 8 方向姆姆走路、
+ *         21 款共用寶物圖鑑與防劇透收集、實拍照輪播＋燈箱、高分美食連動、手機 Bottom Sheet
  * ============================================================================ */
 (function () {
   "use strict";
@@ -23,6 +23,82 @@
   const VB_W = (CFG.viewBox && CFG.viewBox.w) || 1440;
   const VB_H = (CFG.viewBox && CFG.viewBox.h) || 900;
 
+  const MUMU_DIR = (() => {
+    if (typeof CFG.mumuBase === "string" && CFG.mumuBase) {
+      return CFG.mumuBase.endsWith("/") ? CFG.mumuBase : CFG.mumuBase + "/";
+    }
+    const sample = MUMU_SPRITES.front || "";
+    const slash = sample.lastIndexOf("/");
+    return slash >= 0 ? sample.slice(0, slash + 1) : "../../assets/mumu/";
+  })();
+  const TURN_DIR = MUMU_DIR + "turn/";
+  const FRONT_PHOTO = TURN_DIR + "mumu_front.webp";
+  const TURN_DIRS = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"];
+  const BAG_KEY = "mumu_stickers_v1";
+  const SPEEDS = [1, 1.5, 2];
+
+  const S = {
+    front:     ["mumu_01_front_sticker_256.png",     "探險家姆姆",   "準備出發囉！"],
+    lying:     ["mumu_02_lying_sticker_256.png",     "悠閒躺躺姆",   "慢旅步調最舒服，先躺平再逛！"],
+    hippo:     ["mumu_03_hippo_sticker_256.png",     "河馬探險姆",   "非洲大草原與野生動物我來了！"],
+    arab:      ["mumu_04_arab_sticker_256.png",      "沙漠旅人姆",   "沙漠陽光刺眼，記得防曬！"],
+    santa:     ["mumu_05_santa_sticker_256.png",     "冬日節慶姆",   "聖誕快樂！逛街喝熱飲最適合～"],
+    darkface:  ["mumu_06_darkface_sticker_256.png",  "眼神死姆姆",   "這家口味跟我不太合拍…參考看看就好"],
+    battle:    ["mumu_07_battle_sticker_256.png",    "熱血出發姆",   "抽抽抽——！"],
+    arthur:    ["mumu_08_arthur_sticker_256.png",    "亞瑟騎士姆",   "穿梭歐洲古城與文藝復興殿堂！"],
+    ninja:     ["mumu_09_ninja_sticker_256.png",     "和風忍者姆",   "潛行日本巷弄與古剎神社中～"],
+    scarf:     ["mumu_10_scarf_sticker_256.png",     "圍巾保暖姆",   "冷風警報，圍巾圍緊一點！"],
+    notbad:    ["mumu_11_notbad_sticker_256.png",    "覺得不錯姆",   "水準在線！這家可以收進口袋名單"],
+    verygood:  ["mumu_12_verygood_sticker_256.png",  "覺得很好姆",   "大推！吃完很滿意！"],
+    excellent: ["mumu_13_excellent_sticker_256.png", "覺得優秀姆",   "滿分級神店！一定要再回訪！"],
+    warrior:   ["mumu_14_warrior_sticker_256.png",   "安地斯戰士姆", "翻山越嶺也要看這片世界級奇景！"],
+    peek:      ["mumu_15_peek_sticker_256.png",      "偷看探頭姆",   "巷口好像飄來熟悉的香味…"],
+    boss:      ["mumu_16_boss_sticker_256.png",      "墨鏡大爺姆",   "今天氣場全開，直接進場享受！"],
+    repair:    ["mumu_17_repair_sticker_256.png",    "維修工程姆",   "敲敲打打…馬上就好！"],
+    back:      ["mumu_18_back_sticker_256.png",      "轉身掰掰姆",   "我先去休息囉，想我再按右下角的 🐹"],
+    sleep:     ["mumu_19_sleep_sticker_256.png",     "眼罩睡覺姆",   "夜深了…呼嚕呼嚕"],
+    egg:       ["mumu_20_egg_sticker_256.png",       "抱蛋發呆姆",   "咦？什麼都沒找到…"],
+    eggfront:  ["mumu_21_eggfront_sticker_256.png",  "彩蛋姆姆",     "撿到一顆彩蛋！"]
+  };
+
+  const HINT = {
+    front: "第一次和姆姆在地圖上走到目的地",
+    verygood: "走到一家 4.5★ 以上的店",
+    excellent: "走到三家不同的 4.5★ 以上的店",
+    notbad: "走到一家 3.5～4.4★ 的店",
+    darkface: "走日記路線時，踩到一家不到 3.5★ 的雷",
+    battle: "抽三次「今天吃什麼」",
+    ninja: "跟姆姆走完一天日本行程",
+    arthur: "跟姆姆走完一天歐洲行程",
+    hippo: "跟姆姆走完一天非洲行程",
+    boss: "跟姆姆走完一天美國或加拿大行程",
+    lying: "跟姆姆走完一天韓國、港星泰或馬爾地夫行程",
+    peek: "跟姆姆走完一天台灣行程",
+    warrior: "跟姆姆走完一天山區行程",
+    scarf: "跟姆姆走完一天 1 月或 2 月的行程",
+    santa: "12 月的旅行裡，或是聖誕節前後來逛逛",
+    arab: "國外旅遊裡有一份沙漠國家的景點清單",
+    repair: "請搜尋助手排一份行程",
+    back: "把姆姆收起來，再叫回來",
+    sleep: "夜深人靜的時候再來",
+    egg: "有時候，什麼都找不到也是一種收穫",
+    eggfront: "多點姆姆幾下，聽聽彩蛋推薦"
+  };
+
+  const KEYS = Object.keys(HINT);
+
+  const CONT = [
+    [/日本|沖繩|北海道|東京|京都|大阪|九州|奈良/, "ninja"],
+    [/阿聯酋|杜拜/, "arab"],
+    [/肯亞|坦尚尼亞|模里西斯|非洲/, "hippo"],
+    [/美國|加拿大|美東|美西|美加/, "boss"],
+    [/秘魯|智利|阿根廷|巴西|玻利維亞|南美/, "warrior"],
+    [/英國|蘇格蘭|法國|德國|義大利|瑞士|奧地利|捷克|匈牙利|斯洛|西班牙|比利時|荷蘭|歐洲/, "arthur"],
+    [/韓國|濟州|首爾|釜山|香港|澳門|新加坡|泰國|曼谷|清邁|柬埔寨|馬爾地夫/, "lying"]
+  ];
+
+  const MOUNTAIN_RE = /國家公園|雪山|峽谷|高山|吉力馬札羅|火山口|雪峰/;
+
   const esc = s => String(s == null ? "" : s)
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -31,6 +107,8 @@
     .replace(/'/g, "&#39;");
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const ptDist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const reducedMotion = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   function gaTrack(name, params) {
     if (window.MolinGA && typeof window.MolinGA.track === "function") {
@@ -76,8 +154,6 @@
     carouselIdx: 0,
     tourPlaying: false,
     tourSpeed: 1,
-    autoTourTimer: null,
-    animRafId: null,
     sheetState: "closed",
     camera: { scale: 1, tx: 0, ty: 0 },
     lbPhotos: [],
@@ -106,12 +182,342 @@
     return MUMU_META.find(p => p.key === key) || MUMU_META[0] || { key: "front", name: "探險家姆姆", badge: "旅程導覽", desc: "" };
   }
 
-  function mumuForRating(rating) {
-    const r = Number(rating || 0);
-    if (r >= 4.5) return "excellent";
-    if (r >= 4.0) return "verygood";
-    if (r >= 3.5) return "notbad";
-    return "peek";
+  function stickerImgUrl(key) {
+    if (S[key]) return MUMU_DIR + S[key][0];
+    return MUMU_SPRITES[key] || FRONT_PHOTO;
+  }
+
+  /* ==========================================================================
+   * 共用 21 款寶物圖鑑讀寫 (mumu_stickers_v1) ＋ 掉落提示 ＋ 圖鑑彈窗
+   * ========================================================================== */
+  let memBag = { got: {}, top: [], draws: 0 };
+
+  function todayStr() {
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+  }
+
+  function normalizeBag(raw) {
+    const out = raw && typeof raw === "object" && !Array.isArray(raw) ? Object.assign({}, raw) : {};
+    const got = {};
+    if (out.got && typeof out.got === "object" && !Array.isArray(out.got)) {
+      Object.keys(out.got).forEach(k => {
+        if (out.got[k]) got[k] = String(out.got[k]);
+      });
+    }
+    const top = [];
+    if (Array.isArray(out.top)) {
+      out.top.forEach(name => {
+        if (typeof name === "string" && name && top.indexOf(name) < 0 && top.length < 3) {
+          top.push(name);
+        }
+      });
+    }
+    out.got = got;
+    out.top = top;
+    out.draws = Number(out.draws) || 0;
+    return out;
+  }
+
+  function mergeBags(a, b) {
+    const base = normalizeBag(a);
+    const inc = normalizeBag(b);
+    const merged = Object.assign({}, base, inc);
+    const got = Object.assign({}, base.got);
+    Object.keys(inc.got).forEach(k => {
+      if (!got[k]) got[k] = inc.got[k];
+    });
+    const top = base.top.slice();
+    inc.top.forEach(name => {
+      if (name && top.indexOf(name) < 0 && top.length < 3) top.push(name);
+    });
+    merged.got = got;
+    merged.top = top;
+    merged.draws = Math.max(base.draws, inc.draws);
+    return merged;
+  }
+
+  function readRawStorageBag() {
+    try {
+      const s = localStorage.getItem(BAG_KEY);
+      if (!s) return { ok: true, data: null };
+      const parsed = JSON.parse(s);
+      return { ok: true, data: parsed && typeof parsed === "object" ? parsed : null };
+    } catch (_) {
+      return { ok: false, data: null };
+    }
+  }
+
+  function readBag() {
+    const res = readRawStorageBag();
+    if (res.ok) {
+      memBag = normalizeBag(res.data || {});
+      return memBag;
+    }
+    memBag = normalizeBag(memBag);
+    return memBag;
+  }
+
+  function mergeAndWrite(mutator) {
+    const res = readRawStorageBag();
+    let bag = res.ok ? mergeBags(memBag, res.data || {}) : normalizeBag(memBag);
+    if (typeof mutator === "function") {
+      const out = mutator(bag);
+      if (out && typeof out === "object") bag = normalizeBag(out);
+    }
+    memBag = bag;
+    try {
+      localStorage.setItem(BAG_KEY, JSON.stringify(bag));
+    } catch (_) {}
+    syncDexBadges();
+    return bag;
+  }
+
+  function countTotal(bag) {
+    const g = (bag || readBag()).got || {};
+    let n = 0;
+    for (let i = 0; i < KEYS.length; i++) {
+      if (g[KEYS[i]]) n++;
+    }
+    return n;
+  }
+
+  function contOfTrip(tripObj) {
+    const txt = [
+      tripObj ? tripObj.name : "",
+      tripObj ? tripObj.countrySummary : "",
+      CFG.id === "africa" ? "非洲" : CFG.id === "north-america" ? "美國 加拿大" : "",
+      (CFG.overview && CFG.overview.title) || ""
+    ].join(" ");
+    let best = null;
+    let pos = 1e9;
+    CONT.forEach(c => {
+      const m = txt.match(c[0]);
+      if (m && m.index < pos) {
+        pos = m.index;
+        best = c[1];
+      }
+    });
+    return best;
+  }
+
+  function tripMonthSet(tripObj) {
+    const dates = String((tripObj && tripObj.dates) || "");
+    const set = new Set();
+    const rx = /(?:^|\d{4}\/|[\s–\-])(\d{1,2})\//g;
+    let m;
+    while ((m = rx.exec(dates)) !== null) {
+      set.add(Number(m[1]));
+    }
+    return set;
+  }
+
+  function tripKeysFor(tripObj) {
+    const out = ["front"];
+    const c = contOfTrip(tripObj);
+    if (c && out.indexOf(c) < 0) out.push(c);
+    const months = tripMonthSet(tripObj);
+    if (months.has(12) && out.indexOf("santa") < 0) out.push("santa");
+    if ((months.has(1) || months.has(2)) && out.indexOf("scarf") < 0) out.push("scarf");
+    const mTxt = [
+      tripObj ? tripObj.name : "",
+      tripObj ? tripObj.routeSummary : "",
+      tripObj ? tripObj.badgeMetric : "",
+      tripObj ? tripObj.badgeMetricLbl : "",
+      tripObj ? tripObj.summary : ""
+    ].join(" ");
+    if (MOUNTAIN_RE.test(mTxt) && out.indexOf("warrior") < 0) out.push("warrior");
+    return out;
+  }
+
+  function computeAtlasCollectibles() {
+    const set = new Set(["front"]);
+    const scopedTrips = state.tripFilter === "all"
+      ? TRIPS
+      : TRIPS.filter(t => t.id === state.tripFilter);
+    scopedTrips.forEach(t => {
+      tripKeysFor(t).forEach(k => set.add(k));
+    });
+    const seq = tourSequenceStops();
+    let hiCount = 0;
+    seq.forEach(s => {
+      (Array.isArray(s.foods) ? s.foods : []).forEach(f => {
+        if (f && (f.low || (f.rating != null && Number(f.rating) > 0 && Number(f.rating) < 3.5))) {
+          set.add("darkface");
+          return;
+        }
+        const r = Number((f && f.rating) || 0);
+        if (r >= 4.5) {
+          set.add("verygood");
+          hiCount += 1;
+        } else if (r >= 3.5) {
+          set.add("notbad");
+        }
+      });
+    });
+    if (hiCount >= 3) set.add("excellent");
+    return KEYS.filter(k => set.has(k));
+  }
+
+  const dropQueue = [];
+  let showingDrop = false;
+  let activeDropEl = null;
+
+  function enqueueDrop(keys) {
+    if (!Array.isArray(keys) || !keys.length) return;
+    const bag = readBag();
+    const total = countTotal(bag);
+    keys.forEach(k => {
+      if (S[k]) dropQueue.push([k, total]);
+    });
+    if (!showingDrop) showNextDrop();
+  }
+
+  function showNextDrop() {
+    const q = dropQueue.shift();
+    showingDrop = !!q;
+    if (!q) return;
+
+    const k = q[0];
+    const total = q[1];
+    const d = document.createElement("div");
+    d.className = "sm-got";
+    d.setAttribute("role", "status");
+    d.innerHTML =
+      '<img alt=""><div><small></small><b></b><button type="button">看圖鑑</button></div>' +
+      '<button type="button" class="sm-x" aria-label="關閉">×</button>';
+
+    const im = d.querySelector("img");
+    d.querySelector("small").textContent = "獲得寶物　" + total + "／" + KEYS.length;
+    d.querySelector("b").textContent = S[k][1] + "！";
+
+    const originEl = (walker.inEl && !walker.el?.hidden ? walker.inEl : null) || document.getElementById("storyDexBtn");
+    const fromRect = originEl ? originEl.getBoundingClientRect() : null;
+    let dismissTimer = 0;
+
+    function end() {
+      clearTimeout(dismissTimer);
+      if (activeDropEl === d) activeDropEl = null;
+      if (!d.parentNode) return;
+      d.remove();
+      setTimeout(showNextDrop, 220);
+    }
+
+    d.querySelector("div button").addEventListener("click", () => {
+      dropQueue.length = 0;
+      end();
+      openDex();
+    });
+    d.querySelector(".sm-x").addEventListener("click", end);
+
+    im.onload = im.onerror = function () {
+      im.onload = im.onerror = null;
+      document.body.appendChild(d);
+      activeDropEl = d;
+      if (im.animate && !reducedMotion() && fromRect && fromRect.width > 0) {
+        const to = im.getBoundingClientRect();
+        const x = fromRect.left + fromRect.width / 2 - to.left - to.width / 2;
+        const y = fromRect.top + fromRect.height / 2 - to.top - to.height / 2;
+        try {
+          im.animate([
+            { transform: `translate(${x}px,${y}px) scale(.2)`, opacity: 0 },
+            { transform: `translate(${x * 0.9}px,${y - 60}px) scale(1) rotate(-10deg)`, opacity: 1, offset: 0.35, easing: "ease-in" },
+            { transform: "translate(0,0) scale(1.1) rotate(5deg)", offset: 0.85 },
+            { transform: "none" }
+          ], { duration: 920, easing: "ease-out" });
+        } catch (_) {}
+      }
+      dismissTimer = setTimeout(end, 3800);
+    };
+    im.alt = S[k][1];
+    im.src = stickerImgUrl(k);
+  }
+
+  function openDex() {
+    document.querySelectorAll("dialog.sm-dex").forEach(el => el.remove());
+    const bag = readBag();
+    const g = bag.got || {};
+    const n = countTotal(bag);
+    const d = document.createElement("dialog");
+    d.className = "sm-dex";
+    d.setAttribute("aria-label", "姆姆寶物圖鑑");
+    if (typeof d.showModal !== "function") return;
+    d.innerHTML =
+      `<div class="sm-dh"><b>姆姆寶物圖鑑 ${n}／${KEYS.length}</b><button type="button" aria-label="關閉圖鑑">×</button></div>` +
+      `<p>${n === KEYS.length ? "全部收集完成！你是姆姆最好的旅伴。" : "在平面主站抽籤、3D 地球儀或手繪互動地圖跟姆姆走過旅程，就會撿到寶物（共用同一本圖鑑）。"} 紀錄只存在這台裝置的瀏覽器。</p><ul></ul>`;
+    const ul = d.querySelector("ul");
+    KEYS.forEach(k => {
+      const li = document.createElement("li");
+      const im = document.createElement("img");
+      const b = document.createElement("b");
+      const s = document.createElement("span");
+      if (!g[k]) li.className = "no";
+      im.loading = "lazy";
+      im.alt = g[k] ? S[k][1] : "還沒拿到";
+      im.src = stickerImgUrl(k);
+      im.draggable = false;
+      b.textContent = g[k] ? S[k][1] : "？？？";
+      s.textContent = g[k] ? S[k][2] : HINT[k];
+      li.appendChild(im);
+      li.appendChild(b);
+      li.appendChild(s);
+      ul.appendChild(li);
+    });
+    d.addEventListener("click", e => {
+      if (e.target === d || e.target.closest(".sm-dh button")) d.close();
+    });
+    d.addEventListener("close", () => d.remove());
+    document.body.appendChild(d);
+    d.showModal();
+    gaTrack("mumu_book", { total: n });
+  }
+
+  function mountStoryDexBtn() {
+    const nav = document.querySelector(".nav-home-pills");
+    if (!nav) return;
+    let btn = document.getElementById("storyDexBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "storyDexBtn";
+      btn.className = "home-pill sm-dex-btn";
+      btn.title = "查看姆姆寶物圖鑑";
+      btn.addEventListener("click", openDex);
+      nav.appendChild(btn);
+    }
+    syncDexBadges();
+  }
+
+  function syncDexBadges() {
+    const bag = readBag();
+    const total = countTotal(bag);
+    const btn = document.getElementById("storyDexBtn");
+    if (btn) btn.textContent = `📖 寶物圖鑑 ${total}／${KEYS.length}`;
+  }
+
+  function refreshPanelTreasureUI() {
+    syncDexBadges();
+    const bag = readBag();
+    if (!state.selectedId) {
+      const html = buildOverviewHtml();
+      desktopPanel.innerHTML = html;
+      sheetBody.innerHTML = html;
+      bindPanelContent(desktopPanel, null);
+      bindPanelContent(sheetBody, null);
+      return;
+    }
+    const stop = STOPS.find(x => x.id === state.selectedId);
+    if (!stop) return;
+    const moodHtml = buildMoodCardHtml(stop, bag);
+    [desktopPanel, sheetBody].forEach(panel => {
+      if (!panel) return;
+      const oldCard = panel.querySelector(".mumu-mood-card");
+      if (oldCard) {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = moodHtml;
+        if (tmp.firstElementChild) oldCard.replaceWith(tmp.firstElementChild);
+      }
+    });
   }
 
   /* ==========================================================================
@@ -147,10 +553,13 @@
 
     mapCanvas.style.transform = `translate(${state.camera.tx.toFixed(2)}%, ${state.camera.ty.toFixed(2)}%) scale(${state.camera.scale.toFixed(3)})`;
     const invPin = Math.max(0.32, 1 / Math.pow(state.camera.scale, 0.86));
+    const invMumu = Math.max(0.40, 1 / Math.pow(state.camera.scale, 0.78));
     mapCanvas.style.setProperty("--pin-inv-scale", invPin.toFixed(3));
+    mapCanvas.style.setProperty("--mumu-inv-scale", invMumu.toFixed(3));
     mapStage.classList.toggle("is-zoomed", state.camera.scale > 1.02);
     mapStage.classList.toggle("is-overview", state.camera.scale <= 1.25);
     updateLandmarkTransforms();
+    updateBubblePlacement();
   }
 
   function zoomBy(factor) {
@@ -172,7 +581,7 @@
 
     mapStage.addEventListener("pointerdown", e => {
       if (state.camera.scale <= 1.02) return;
-      if (e.target.closest(".map-pin, .map-landmark, .map-zoom-ctrls")) return;
+      if (e.target.closest(".map-pin, .map-landmark, .map-zoom-ctrls, .story-mumu")) return;
       dragging = true;
       startX = e.clientX;
       startY = e.clientY;
@@ -357,9 +766,8 @@
 
       g.addEventListener("click", ev => {
         ev.stopPropagation();
-        stopAutoTour();
         const target = resolveLandmarkStop(lm);
-        if (target) selectStop(target.id, true);
+        if (target) jumpOrHurryToStop(target.id, true);
       });
       g.addEventListener("mouseenter", () => {
         const target = resolveLandmarkStop(lm);
@@ -398,8 +806,7 @@
 
       btn.addEventListener("click", ev => {
         ev.stopPropagation();
-        stopAutoTour();
-        selectStop(s.id, true);
+        jumpOrHurryToStop(s.id, true);
       });
       btn.addEventListener("mouseenter", () => showTooltip(s));
       btn.addEventListener("mouseleave", hideTooltip);
@@ -436,142 +843,738 @@
   }
 
   /* ==========================================================================
-   * Animated 16-Pose Mumu Traveler on SVG
+   * 3D 8-Direction Mumu Walker on Canvas & Shared Route State
    * ========================================================================== */
-  function mountTravelerSprite(poseKey, shadowCy, shadowRx, imgY) {
-    const ns = "http://www.w3.org/2000/svg";
-    const xlinkNs = "http://www.w3.org/1999/xlink";
-    travelerMarker.innerHTML = "";
-    const spriteUri = MUMU_SPRITES[poseKey] || MUMU_SPRITES.front || "";
+  const walker = {
+    el: null,
+    liftEl: null,
+    inEl: null,
+    sayEl: null,
+    frames: [],
+    face: 0,
+    phase: "idle", // "idle" | "leg" | "stop" | "end"
+    pos: null,     // { x, y } in VB coords
+    fromStop: null,
+    targetStop: null,
+    segments: [],
+    segIdx: 0,
+    segDist: 0,
+    totalDist: 0,
+    speedPxPerSec: 185,
+    rafId: null,
+    dwellTimer: null,
+    lastTs: 0,
+    hurry: false,
+    paused: false,
+    pendingJumpId: null,
+    pendingOpenSheet: false,
+    onArrive: null,
+    walkedStops: new Set(),
+    completedTrips: new Set(),
+    tourSeq: [],
+    tourIdx: -1
+  };
 
-    const shadow = document.createElementNS(ns, "ellipse");
-    shadow.setAttribute("cx", "0");
-    shadow.setAttribute("cy", String(shadowCy));
-    shadow.setAttribute("rx", String(shadowRx));
-    shadow.setAttribute("ry", "4.8");
-    shadow.setAttribute("fill", "rgba(38, 25, 14, 0.28)");
+  let turnReady = null;
+  let turnLoaded = false;
 
-    const mumuWrap = document.createElementNS(ns, "g");
-    const mumuImg = document.createElementNS(ns, "image");
-    mumuImg.setAttribute("width", "76");
-    mumuImg.setAttribute("height", "76");
-    mumuImg.setAttribute("x", "-38");
-    mumuImg.setAttribute("y", String(imgY));
-    mumuImg.setAttribute("href", spriteUri);
-    mumuImg.setAttributeNS(xlinkNs, "xlink:href", spriteUri);
-    mumuWrap.appendChild(mumuImg);
-
-    travelerMarker.appendChild(shadow);
-    travelerMarker.appendChild(mumuWrap);
-    travelerMarker.style.display = "block";
-    return { shadow, mumuWrap };
+  function hydrateTurnFrames() {
+    if (!walker.frames.length) return;
+    walker.frames.forEach((im, idx) => {
+      const url = TURN_DIR + "mumu_" + TURN_DIRS[idx] + ".webp";
+      if (im.getAttribute("src") !== url) im.src = url;
+    });
   }
 
-  function mumuScaleComp() {
-    return Math.max(0.54, 1 / Math.pow(state.camera.scale, 0.55));
+  function ensureTurnLoaded() {
+    if (walker.frames.length && !walker.frames[0].getAttribute("src")) {
+      walker.frames[0].src = FRONT_PHOTO;
+    }
+    if (turnLoaded) return Promise.resolve();
+    if (!turnReady) {
+      const loader = Promise.all(
+        TURN_DIRS.map(dir => new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = resolve;
+          im.onerror = reject;
+          im.src = TURN_DIR + "mumu_" + dir + ".webp";
+        }))
+      ).then(() => {
+        turnLoaded = true;
+        hydrateTurnFrames();
+      }).catch(() => {
+        turnReady = null;
+      });
+      const timeout = new Promise(resolve => setTimeout(resolve, 4000));
+      turnReady = Promise.race([loader, timeout]);
+    }
+    return turnReady;
   }
 
-  function animateTravelerOnPath(pathEl, mode, poseKey) {
-    if (state.animRafId) {
-      cancelAnimationFrame(state.animRafId);
-      state.animRafId = null;
+  function setFace(idx) {
+    const k = ((idx % 8) + 8) % 8;
+    walker.face = k;
+    if (!walker.frames.length) return;
+    if (!walker.frames[k].getAttribute("src")) {
+      walker.frames[k].src = TURN_DIR + "mumu_" + TURN_DIRS[k] + ".webp";
     }
-    if (!pathEl || typeof pathEl.getTotalLength !== "function") {
-      travelerMarker.style.display = "none";
-      return;
-    }
-    let totalLen = 0;
-    try { totalLen = pathEl.getTotalLength(); } catch (_) { totalLen = 0; }
-    if (!totalLen || totalLen < 5) {
-      travelerMarker.style.display = "none";
-      return;
-    }
-
-    const { shadow, mumuWrap } = mountTravelerSprite(poseKey, 23, 18, -46);
-    const duration = Math.max(1900, Math.min(3400, totalLen * 3.8));
-    let startTs = null;
-
-    function step(ts) {
-      if (!startTs) startTs = ts;
-      const rawElapsed = ts - startTs;
-      const arrived = rawElapsed >= duration;
-      const progress = Math.min(1, rawElapsed / duration);
-      const eased = arrived ? 1 : (1 - Math.pow(1 - progress, 1.35));
-      const dist = eased * totalLen;
-      try {
-        const pt = pathEl.getPointAtLength(dist);
-        const pt2 = pathEl.getPointAtLength(Math.min(totalLen, dist + 2));
-        const pt1 = pathEl.getPointAtLength(Math.max(0, dist - 2));
-        const dx = pt2.x - pt1.x;
-        const tilt = arrived ? 0 : (dx < -0.1 ? -3 : 3);
-        const hopPhase = arrived ? (ts / 210) : (ts / 155);
-        const hop = -Math.abs(Math.sin(hopPhase)) * (arrived ? 7.5 : 8.5);
-        const rock = arrived ? (Math.sin(ts / 340) * 5.2) : (Math.sin(hopPhase) * 7.2 + tilt);
-        const sScale = 1 - Math.abs(Math.sin(hopPhase)) * (arrived ? 0.22 : 0.25);
-        const cScale = mumuScaleComp();
-
-        travelerMarker.setAttribute("transform", `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)}) scale(${cScale.toFixed(3)})`);
-        mumuWrap.setAttribute("transform", `translate(0,${hop.toFixed(1)}) rotate(${rock.toFixed(1)})`);
-        shadow.setAttribute("transform", `scale(${sScale.toFixed(2)},1)`);
-      } catch (_) {}
-      state.animRafId = requestAnimationFrame(step);
-    }
-    state.animRafId = requestAnimationFrame(step);
+    walker.frames.forEach((im, i) => {
+      im.classList.toggle("on", i === k);
+    });
   }
 
-  function animateTravelerAtPoint(stop, poseKey) {
-    if (state.animRafId) {
-      cancelAnimationFrame(state.animRafId);
-      state.animRafId = null;
-    }
-    if (!stop) {
+  function faceFromDelta(dx, dy) {
+    if (Math.hypot(dx, dy) < 1e-4) return walker.face || 0;
+    return Math.round(((Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360) / 45) % 8;
+  }
+
+  function updateBubblePlacement() {
+    if (!walker.el || walker.el.hidden || !walker.pos) return;
+    const sxPct = (walker.pos.x / VB_W) * 100 * state.camera.scale + state.camera.tx;
+    const syPct = (walker.pos.y / VB_H) * 100 * state.camera.scale + state.camera.ty;
+    walker.el.classList.toggle("bub-below", syPct < 24);
+    walker.el.classList.toggle("bub-align-left", sxPct < 18);
+    walker.el.classList.toggle("bub-align-right", sxPct > 82);
+  }
+
+  function setWalkerSay(text) {
+    if (!walker.sayEl || !walker.el) return;
+    const t = String(text || "").trim();
+    walker.sayEl.textContent = t;
+    walker.el.classList.toggle("talk", Boolean(t));
+  }
+
+  function mountStoryMumu() {
+    if (travelerMarker) {
+      travelerMarker.innerHTML = "";
       travelerMarker.style.display = "none";
-      return;
+    }
+    if (!mapCanvas) return;
+    let el = document.getElementById("storyMumu");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "storyMumu";
+      el.className = "story-mumu";
+      el.hidden = true;
+      el.innerHTML =
+        '<div class="sm-shadow"></div>' +
+        '<div class="sm-lift"><div class="sm-in">' +
+        TURN_DIRS.map((d, i) => `<img class="sm-f${i === 0 ? " on" : ""}" data-dir="${i}" alt="" draggable="false" />`).join("") +
+        '</div></div>' +
+        '<div class="sm-say" aria-hidden="true"></div>';
+      mapCanvas.appendChild(el);
+    }
+    walker.el = el;
+    walker.liftEl = el.querySelector(".sm-lift");
+    walker.inEl = el.querySelector(".sm-in");
+    walker.sayEl = el.querySelector(".sm-say");
+    walker.frames = Array.from(el.querySelectorAll(".sm-f"));
+
+    if (!el.dataset.bound) {
+      el.dataset.bound = "1";
+      walker.inEl?.addEventListener("pointerdown", ev => ev.stopPropagation());
+      walker.inEl?.addEventListener("click", ev => {
+        ev.stopPropagation();
+        if (walker.phase === "leg") {
+          walker.hurry = true;
+          if (walker.paused) resumeLegLoop();
+        } else if (walker.targetStop) {
+          const cur = walker.targetStop;
+          const note = cur.mumuNote ? String(cur.mumuNote).split(/[！。!]/)[0] : "";
+          const label = cur.label || cur.title;
+          setWalkerSay(note && walker.sayEl?.textContent === label ? note : label);
+          updateBubblePlacement();
+        }
+      });
+    }
+  }
+
+  function positionWalkerAt(x, y, faceIdx) {
+    walker.pos = { x, y };
+    if (walker.el) {
+      walker.el.hidden = false;
+      walker.el.style.left = ((x / VB_W) * 100).toFixed(3) + "%";
+      walker.el.style.top = ((y / VB_H) * 100).toFixed(3) + "%";
+    }
+    if (typeof faceIdx === "number") setFace(faceIdx);
+    updateBubblePlacement();
+  }
+
+  function cancelWalkerAsync() {
+    if (walker.rafId) {
+      cancelAnimationFrame(walker.rafId);
+      walker.rafId = null;
+    }
+    if (walker.dwellTimer) {
+      clearTimeout(walker.dwellTimer);
+      walker.dwellTimer = null;
+    }
+  }
+
+  function hideWalker() {
+    cancelWalkerAsync();
+    walker.phase = "idle";
+    walker.paused = false;
+    walker.hurry = false;
+    walker.pendingJumpId = null;
+    walker.pendingOpenSheet = false;
+    walker.onArrive = null;
+    walker.fromStop = null;
+    walker.targetStop = null;
+    walker.pos = null;
+    walker.finalDest = null;
+    walker.segments = [];
+    walker.segIdx = 0;
+    walker.segDist = 0;
+    walker.totalDist = 0;
+    if (walker.el) {
+      walker.el.classList.remove("walking", "perched", "hopping", "talk", "paused");
+      walker.el.hidden = true;
+    }
+  }
+
+  function stopPinXY(s) {
+    return { x: (s.x / 100) * VB_W, y: (s.y / 100) * VB_H };
+  }
+
+  function getStandXY(stop) {
+    if (!stop) return { x: VB_W / 2, y: VB_H / 2 };
+    if (stop.type === "transport") {
+      const el = stop.routeId ? svgPathMap.get(stop.routeId) : null;
+      const info = el ? svgEndpoints(el) : null;
+      return info ? info.endPt : stopPinXY(stop);
     }
     const lm = LANDMARKS.find(l => landmarkMatchesStop(l, stop.id));
-    const getStandXY = () => {
-      if (lm) {
-        const eff = currentLandmarkScale() * (lm.scale || 1);
-        const anchorX = ((typeof lm.x === "number" ? lm.x : stop.x) / 100) * VB_W + (lm.dx || 0);
-        const anchorY = ((typeof lm.y === "number" ? lm.y : stop.y) / 100) * VB_H + (lm.dy || 0);
-        return {
-          cx: clamp(anchorX + (lm.mumuDx || 0) * eff, 44, VB_W - 44),
-          cy: clamp(anchorY + (typeof lm.mumuDy === "number" ? lm.mumuDy : -16) * eff, 76, VB_H - 36)
-        };
-      }
+    if (lm) {
+      const eff = currentLandmarkScale() * (lm.scale || 1);
+      const anchorX = ((typeof lm.x === "number" ? lm.x : stop.x) / 100) * VB_W + (lm.dx || 0);
+      const anchorY = ((typeof lm.y === "number" ? lm.y : stop.y) / 100) * VB_H + (lm.dy || 0);
       return {
-        cx: clamp((stop.x / 100) * VB_W, 44, VB_W - 44),
-        cy: clamp((stop.y / 100) * VB_H, 76, VB_H - 36)
+        x: clamp(anchorX + (lm.mumuDx || 0) * eff, 44, VB_W - 44),
+        y: clamp(anchorY + (typeof lm.mumuDy === "number" ? lm.mumuDy : -16) * eff, 76, VB_H - 36)
       };
-    };
-    const { shadow, mumuWrap } = mountTravelerSprite(poseKey, lm ? -6 : -10, lm ? 15 : 16, lm ? -72 : -78);
-
-    function step(ts) {
-      let hop = -Math.abs(Math.sin(ts / 210)) * 7.5;
-      let rock = Math.sin(ts / 340) * 5.2;
-      let sScale = 1 - Math.abs(Math.sin(ts / 210)) * 0.22;
-
-      if (poseKey === "boss") {
-        hop = Math.sin(ts / 480) * 1.8;
-        rock = Math.sin(ts / 520) * 3.0;
-        sScale = 0.94 + Math.sin(ts / 480) * 0.04;
-      } else if (poseKey === "scarf") {
-        hop = -Math.abs(Math.sin(ts / 180)) * 3.8;
-        rock = Math.sin(ts / 95) * 4.5;
-        sScale = 1 - Math.abs(Math.sin(ts / 180)) * 0.14;
-      }
-
-      const { cx, cy } = getStandXY();
-      const cScale = mumuScaleComp();
-      travelerMarker.setAttribute("transform", `translate(${cx.toFixed(1)},${cy.toFixed(1)}) scale(${cScale.toFixed(3)})`);
-      mumuWrap.setAttribute("transform", `translate(0,${hop.toFixed(1)}) rotate(${rock.toFixed(1)})`);
-      shadow.setAttribute("transform", `scale(${sScale.toFixed(2)},1)`);
-      state.animRafId = requestAnimationFrame(step);
     }
-    state.animRafId = requestAnimationFrame(step);
+    return {
+      x: clamp((stop.x / 100) * VB_W, 44, VB_W - 44),
+      y: clamp((stop.y / 100) * VB_H, 76, VB_H - 36)
+    };
   }
 
-  function updateRoutesAndTimeline(stop) {
+  function makeSvgSeg(pathEl, fromDist, toDist) {
+    const len = Math.abs(toDist - fromDist);
+    return { kind: "svg", pathEl, fromDist, toDist, len };
+  }
+
+  function makeLineSeg(from, to) {
+    return { kind: "line", from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, len: ptDist(from, to) };
+  }
+
+  function svgEndpoints(pathEl) {
+    const total = typeof pathEl.getTotalLength === "function" ? pathEl.getTotalLength() : 0;
+    if (!total || total < 1) return null;
+    const p0 = pathEl.getPointAtLength(0);
+    const p1 = pathEl.getPointAtLength(total);
+    return { total, startPt: { x: p0.x, y: p0.y }, endPt: { x: p1.x, y: p1.y } };
+  }
+
+  function appendBridgeIfNeeded(segs, curPt, nextPt) {
+    if (!curPt || !nextPt) return curPt;
+    if (ptDist(curPt, nextPt) > 4) {
+      segs.push(makeLineSeg(curPt, nextPt));
+    }
+    return nextPt;
+  }
+
+  function buildWalkPlan(fromStop, toStop, startOverride) {
+    const destStand = getStandXY(toStop);
+    const destPin = stopPinXY(toStop);
+    const activeEl = toStop.routeId ? svgPathMap.get(toStop.routeId) : null;
+    const activeInfo = activeEl ? svgEndpoints(activeEl) : null;
+    const isBackward = Boolean(fromStop && fromStop.tripId === toStop.tripId && toStop.order < fromStop.order);
+    const finalDest = toStop.type === "city"
+      ? destStand
+      : (activeInfo ? (isBackward ? activeInfo.startPt : activeInfo.endPt) : destPin);
+
+    if (!fromStop || fromStop.id === toStop.id) {
+      if (toStop.type === "transport" && activeEl && activeInfo) {
+        return {
+          startPos: activeInfo.startPt,
+          finalDest: activeInfo.endPt,
+          segments: [makeSvgSeg(activeEl, 0, activeInfo.total)],
+          fromSameTripTransport: false
+        };
+      }
+      return { startPos: destStand, finalDest: destStand, segments: [], fromSameTripTransport: false };
+    }
+
+    // Visual position sits on landmark perch; logical route anchor stays at pin/route endpoint
+    const fromVisualPos = startOverride || walker.pos || getStandXY(fromStop);
+    const fromActiveEl = fromStop.routeId ? svgPathMap.get(fromStop.routeId) : null;
+    const fromActiveInfo = fromActiveEl ? svgEndpoints(fromActiveEl) : null;
+    const fromRouteAnchor = fromStop.type === "city"
+      ? stopPinXY(fromStop)
+      : (startOverride || walker.pos || (fromActiveInfo ? fromActiveInfo.endPt : stopPinXY(fromStop)));
+
+    const segs = [];
+    let curPt = { x: fromVisualPos.x, y: fromVisualPos.y };
+    let anchorPt = { x: fromRouteAnchor.x, y: fromRouteAnchor.y };
+
+    if (fromStop.tripId === toStop.tripId) {
+      const tripRoutes = [];
+      svgPathMap.forEach((p, id) => {
+        if (p.dataset.tripId !== toStop.tripId) return;
+        const info = svgEndpoints(p);
+        if (info) tripRoutes.push({ id, p, order: Number(p.dataset.order), ...info });
+      });
+
+      if (toStop.order > fromStop.order) {
+        tripRoutes.sort((a, b) => a.order - b.order);
+        tripRoutes.forEach(r => {
+          if (r.order >= fromStop.order && r.order <= toStop.order && ptDist(anchorPt, r.startPt) < 35) {
+            curPt = appendBridgeIfNeeded(segs, curPt, r.startPt);
+            segs.push(makeSvgSeg(r.p, 0, r.total));
+            curPt = r.endPt;
+            anchorPt = r.endPt;
+          }
+        });
+        if (ptDist(curPt, finalDest) > 4 && (segs.length > 0 || ptDist(anchorPt, destPin) < 40 || fromStop.type === "transport")) {
+          curPt = appendBridgeIfNeeded(segs, curPt, finalDest);
+        } else if (segs.length === 0) {
+          return { startPos: finalDest, finalDest, segments: [], fromSameTripTransport: false };
+        }
+        return {
+          startPos: fromVisualPos,
+          finalDest,
+          segments: segs,
+          fromSameTripTransport: fromStop.type === "transport" && toStop.type === "city"
+        };
+      }
+
+      if (toStop.order < fromStop.order) {
+        tripRoutes.sort((a, b) => b.order - a.order);
+        tripRoutes.forEach(r => {
+          if (r.order >= toStop.order && r.order <= fromStop.order && ptDist(anchorPt, r.endPt) < 35) {
+            curPt = appendBridgeIfNeeded(segs, curPt, r.endPt);
+            segs.push(makeSvgSeg(r.p, r.total, 0));
+            curPt = r.startPt;
+            anchorPt = r.startPt;
+          }
+        });
+        if (ptDist(curPt, finalDest) > 4 && (segs.length > 0 || ptDist(anchorPt, destPin) < 40)) {
+          curPt = appendBridgeIfNeeded(segs, curPt, finalDest);
+        } else if (segs.length === 0) {
+          return { startPos: finalDest, finalDest, segments: [], fromSameTripTransport: false };
+        }
+        return { startPos: fromVisualPos, finalDest, segments: segs, fromSameTripTransport: false };
+      }
+    }
+
+    // Cross-trip bridging (e.g. Amboseli -> Nairobi -> Mauritius flight in Africa)
+    const fromRoutes = [];
+    const toRoutes = [];
+    svgPathMap.forEach((p, id) => {
+      const info = svgEndpoints(p);
+      if (!info) return;
+      if (p.dataset.tripId === fromStop.tripId) fromRoutes.push({ id, p, order: Number(p.dataset.order), ...info });
+      else if (p.dataset.tripId === toStop.tripId) toRoutes.push({ id, p, order: Number(p.dataset.order), ...info });
+    });
+
+    if (fromStop.tripId !== toStop.tripId && fromRoutes.length && toRoutes.length) {
+      // Forward bridge across sequential trips
+      fromRoutes.sort((a, b) => a.order - b.order);
+      toRoutes.sort((a, b) => a.order - b.order);
+      const candFrom = [];
+      let testPt = { x: fromRouteAnchor.x, y: fromRouteAnchor.y };
+      fromRoutes.forEach(r => {
+        if (r.order >= fromStop.order && ptDist(testPt, r.startPt) < 35) {
+          candFrom.push(r);
+          testPt = r.endPt;
+        }
+      });
+      const candTo = [];
+      let bridged = false;
+      toRoutes.forEach(r => {
+        if (r.order <= toStop.order && ptDist(testPt, r.startPt) < 35) {
+          bridged = true;
+          candTo.push(r);
+          testPt = r.endPt;
+        }
+      });
+      const toRouteAnchor = toStop.type === "transport" && activeInfo ? activeInfo.endPt : destPin;
+      if (bridged && candTo.length && ptDist(testPt, toRouteAnchor) < 40) {
+        candFrom.concat(candTo).forEach(r => {
+          curPt = appendBridgeIfNeeded(segs, curPt, r.startPt);
+          segs.push(makeSvgSeg(r.p, 0, r.total));
+          curPt = r.endPt;
+        });
+        curPt = appendBridgeIfNeeded(segs, curPt, finalDest);
+        return { startPos: fromVisualPos, finalDest, segments: segs, fromSameTripTransport: false };
+      }
+
+      // Backward bridge across sequential trips (e.g. Mauritius -> Amboseli)
+      fromRoutes.sort((a, b) => b.order - a.order);
+      toRoutes.sort((a, b) => b.order - a.order);
+      const revFrom = [];
+      let backPt = { x: fromRouteAnchor.x, y: fromRouteAnchor.y };
+      fromRoutes.forEach(r => {
+        if (r.order <= fromStop.order && ptDist(backPt, r.endPt) < 35) {
+          revFrom.push(r);
+          backPt = r.startPt;
+        }
+      });
+      const revTo = [];
+      let revBridged = false;
+      toRoutes.forEach(r => {
+        if (r.order >= toStop.order && ptDist(backPt, r.endPt) < 35) {
+          revBridged = true;
+          revTo.push(r);
+          backPt = r.startPt;
+        }
+      });
+      const toRouteAnchorBack = toStop.type === "transport" && activeInfo ? activeInfo.startPt : destPin;
+      if (revBridged && revTo.length && ptDist(backPt, toRouteAnchorBack) < 40) {
+        revFrom.concat(revTo).forEach(r => {
+          curPt = appendBridgeIfNeeded(segs, curPt, r.endPt);
+          segs.push(makeSvgSeg(r.p, r.total, 0));
+          curPt = r.startPt;
+        });
+        curPt = appendBridgeIfNeeded(segs, curPt, finalDest);
+        return { startPos: fromVisualPos, finalDest, segments: segs, fromSameTripTransport: false };
+      }
+    }
+
+    // Disconnected trip switch: transport legs still fly cleanly; city stops place directly
+    if (toStop.type === "transport" && activeEl && activeInfo) {
+      return {
+        startPos: activeInfo.startPt,
+        finalDest: activeInfo.endPt,
+        segments: [makeSvgSeg(activeEl, 0, activeInfo.total)],
+        fromSameTripTransport: false
+      };
+    }
+    return { startPos: destStand, finalDest: destStand, segments: [], fromSameTripTransport: false };
+  }
+
+  function evalSegmentAt(seg, dist) {
+    const d = clamp(dist, 0, seg.len);
+    if (seg.kind === "svg") {
+      const sign = seg.toDist >= seg.fromDist ? 1 : -1;
+      const pathDist = clamp(seg.fromDist + sign * d, 0, seg.pathEl.getTotalLength());
+      const total = seg.pathEl.getTotalLength();
+      const pt = seg.pathEl.getPointAtLength(pathDist);
+      const p1 = seg.pathEl.getPointAtLength(Math.max(0, pathDist - 2));
+      const p2 = seg.pathEl.getPointAtLength(Math.min(total, pathDist + 2));
+      return { x: pt.x, y: pt.y, dx: sign * (p2.x - p1.x), dy: sign * (p2.y - p1.y) };
+    }
+    const t = seg.len > 0 ? d / seg.len : 1;
+    return {
+      x: seg.from.x + (seg.to.x - seg.from.x) * t,
+      y: seg.from.y + (seg.to.y - seg.from.y) * t,
+      dx: seg.to.x - seg.from.x,
+      dy: seg.to.y - seg.from.y
+    };
+  }
+
+  function awardTripComplete(tripObj) {
+    if (!tripObj || walker.completedTrips.has(tripObj.id)) return;
+    walker.completedTrips.add(tripObj.id);
+    const keys = tripKeysFor(tripObj);
+    const newly = [];
+    mergeAndWrite(bag => {
+      keys.forEach(k => {
+        if (!bag.got[k]) {
+          bag.got[k] = todayStr();
+          newly.push(k);
+        }
+      });
+    });
+    if (newly.length) {
+      enqueueDrop(newly);
+      refreshPanelTreasureUI();
+    }
+  }
+
+  function awardOnWalkArrive(stop) {
+    if (!stop) return;
+    walker.walkedStops.add(stop.id);
+    if (walker.fromStop) walker.walkedStops.add(walker.fromStop.id);
+
+    const newly = [];
+    mergeAndWrite(bag => {
+      if (!bag.got.front) {
+        bag.got.front = todayStr();
+        newly.push("front");
+      }
+      if (stop.type === "city" && Array.isArray(stop.foods)) {
+        stop.foods.forEach(f => {
+          if (!f) return;
+          const isLow = Boolean(f.low || (f.rating != null && Number(f.rating) > 0 && Number(f.rating) < 3.5));
+          if (isLow) {
+            if (!bag.got.darkface) {
+              bag.got.darkface = todayStr();
+              newly.push("darkface");
+            }
+            return;
+          }
+          const r = Number(f.rating || 0);
+          if (r >= 4.5) {
+            if (!bag.got.verygood) {
+              bag.got.verygood = todayStr();
+              newly.push("verygood");
+            }
+            if (f.name && bag.top.indexOf(f.name) < 0 && bag.top.length < 3) {
+              bag.top.push(f.name);
+            }
+            if (bag.top.length >= 3 && !bag.got.excellent) {
+              bag.got.excellent = todayStr();
+              newly.push("excellent");
+            }
+          } else if (r >= 3.5) {
+            if (!bag.got.notbad) {
+              bag.got.notbad = todayStr();
+              newly.push("notbad");
+            }
+          }
+        });
+      }
+    });
+
+    if (newly.length) {
+      enqueueDrop(newly);
+      refreshPanelTreasureUI();
+    }
+
+    // If all stops of this trip have now been walked in-session, award trip treasures
+    const tripStops = STOPS.filter(x => x.tripId === stop.tripId);
+    if (tripStops.length >= 2 && tripStops.every(x => walker.walkedStops.has(x.id))) {
+      awardTripComplete(TRIP_BY_ID[stop.tripId]);
+    }
+  }
+
+  function onTourCompleted(seq) {
+    const tripIds = [];
+    if (state.tripFilter !== "all") {
+      tripIds.push(state.tripFilter);
+    } else {
+      (seq || []).forEach(s => {
+        if (s && s.tripId && tripIds.indexOf(s.tripId) < 0) tripIds.push(s.tripId);
+      });
+    }
+    tripIds.forEach(tid => awardTripComplete(TRIP_BY_ID[tid]));
+  }
+
+  function ensurePointInView(pt) {
+    if (!pt || state.camera.scale <= 1.02) return;
+    const sx = (pt.x / VB_W) * 100 * state.camera.scale + state.camera.tx;
+    const sy = (pt.y / VB_H) * 100 * state.camera.scale + state.camera.ty;
+    const dx = sx < 12 ? (12 - sx) : (sx > 88 ? 88 - sx : 0);
+    const dy = sy < 20 ? (20 - sy) : (sy > 90 ? 90 - sy : 0);
+    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+      applyCamera({ scale: state.camera.scale, tx: state.camera.tx + dx, ty: state.camera.ty + dy }, false);
+    }
+  }
+
+  function finishLeg(didWalk) {
+    cancelWalkerAsync();
+    const stop = walker.targetStop;
+    const dest = walker.segments.length
+      ? evalSegmentAt(walker.segments[walker.segments.length - 1], walker.segments[walker.segments.length - 1].len)
+      : (walker.finalDest || getStandXY(stop));
+    positionWalkerAt(dest.x, dest.y, 0);
+    ensurePointInView(dest);
+
+    walker.phase = "stop";
+    walker.paused = false;
+    walker.hurry = false;
+    walker.activeStop = stop;
+    if (walker.el) {
+      walker.el.classList.remove("walking", "paused");
+      walker.el.classList.add("perched", "hopping");
+    }
+    if (stop) setWalkerSay(stop.label || stop.title);
+
+    if (didWalk) {
+      awardOnWalkArrive(stop);
+    }
+
+    const pendingId = walker.pendingJumpId;
+    const pendingSheet = walker.pendingOpenSheet;
+    const cb = walker.onArrive;
+    walker.pendingJumpId = null;
+    walker.onArrive = null;
+
+    if (pendingId) {
+      selectStop(pendingId, pendingSheet, { onArrive: cb });
+      return;
+    }
+    if (typeof cb === "function") cb(Boolean(didWalk));
+  }
+
+  function tickWalk(ts) {
+    if (walker.phase !== "leg" || walker.paused) {
+      walker.rafId = null;
+      return;
+    }
+    const rawDt = walker.lastTs ? ts - walker.lastTs : 16;
+    walker.lastTs = ts;
+    const dt = Math.min(80, Math.max(0, rawDt));
+    const mult = state.tourSpeed * (walker.hurry ? 5 : 1);
+    let advance = (walker.speedPxPerSec * mult * dt) / 1000;
+
+    while (advance > 0 && walker.segIdx < walker.segments.length) {
+      const seg = walker.segments[walker.segIdx];
+      const rem = seg.len - walker.segDist;
+      if (advance < rem) {
+        walker.segDist += advance;
+        advance = 0;
+      } else {
+        advance -= rem;
+        walker.segIdx += 1;
+        walker.segDist = 0;
+      }
+    }
+
+    if (walker.segIdx >= walker.segments.length) {
+      finishLeg(true);
+      return;
+    }
+
+    const seg = walker.segments[walker.segIdx];
+    const sample = evalSegmentAt(seg, walker.segDist);
+    positionWalkerAt(sample.x, sample.y, faceFromDelta(sample.dx, sample.dy));
+    walker.rafId = requestAnimationFrame(tickWalk);
+  }
+
+  function resumeLegLoop() {
+    if (walker.phase !== "leg") return;
+    walker.paused = false;
+    walker.lastTs = performance.now();
+    if (walker.el) {
+      walker.el.classList.remove("paused", "perched", "hopping");
+      walker.el.classList.add("walking");
+    }
+    walker.rafId = requestAnimationFrame(tickWalk);
+  }
+
+  function startWalkOrPlace(stop, opts) {
+    cancelWalkerAsync();
+    const o = opts || {};
+    const prevStop = o.freshStart ? null : walker.activeStop;
+    const prevPos = o.freshStart ? null : walker.pos;
+    if (o.backtrackSegments) {
+      // Partial backtrack from interrupted leg back to previous stop
+      walker.segments = o.backtrackSegments;
+      walker.finalDest = o.backtrackSegments.length
+        ? evalSegmentAt(o.backtrackSegments[o.backtrackSegments.length - 1], o.backtrackSegments[o.backtrackSegments.length - 1].len)
+        : getStandXY(stop);
+      walker._startPos = null;
+      walker._fromSameTripTransport = false;
+    } else {
+      const plan = buildWalkPlan(prevStop, stop, prevPos);
+      walker.segments = plan.segments;
+      walker._startPos = plan.startPos;
+      walker.finalDest = plan.finalDest;
+      walker._fromSameTripTransport = plan.fromSameTripTransport;
+    }
+
+    walker.fromStop = prevStop;
+    walker.targetStop = stop;
+    walker.paused = false;
+    walker.hurry = false;
+    walker.pendingJumpId = null;
+    walker.onArrive = typeof o.onArrive === "function" ? o.onArrive : null;
+
+    if (!walker.el) mountStoryMumu();
+    ensureTurnLoaded();
+
+    const totalDist = walker.segments.reduce((acc, s) => acc + s.len, 0);
+    walker.totalDist = totalDist;
+    walker.segIdx = 0;
+    walker.segDist = 0;
+
+    if (!walker.segments.length || totalDist < 2 || reducedMotion()) {
+      const dest = walker.segments.length
+        ? evalSegmentAt(walker.segments[walker.segments.length - 1], walker.segments[walker.segments.length - 1].len)
+        : (walker._startPos || getStandXY(stop));
+      positionWalkerAt(dest.x, dest.y, 0);
+      const didWalk = Boolean(walker.segments.length > 0 || walker._fromSameTripTransport);
+      walker.segments = [];
+      finishLeg(didWalk);
+      return;
+    }
+
+    const startPt = o.backtrackSegments
+      ? evalSegmentAt(walker.segments[0], 0)
+      : walker._startPos;
+    const initSample = evalSegmentAt(walker.segments[0], Math.min(2, walker.segments[0].len));
+    positionWalkerAt(startPt.x, startPt.y, faceFromDelta(initSample.dx, initSample.dy));
+    ensurePointInView(walker.finalDest);
+
+    walker.phase = "leg";
+    walker.speedPxPerSec = clamp(totalDist / 1.45, 130, 320);
+    if (walker.el) {
+      walker.el.classList.remove("perched", "hopping", "paused");
+      walker.el.classList.add("walking");
+    }
+    setWalkerSay(`前往 ${stop.label || stop.title}`);
+    walker.lastTs = performance.now();
+    walker.rafId = requestAnimationFrame(tickWalk);
+  }
+
+  function buildBacktrackFromInterruptedLeg() {
+    const rev = [];
+    for (let i = Math.min(walker.segIdx, walker.segments.length - 1); i >= 0; i--) {
+      const seg = walker.segments[i];
+      const d = i === walker.segIdx ? walker.segDist : seg.len;
+      if (d < 0.5) continue;
+      if (seg.kind === "svg") {
+        const sign = seg.toDist >= seg.fromDist ? 1 : -1;
+        const curDist = clamp(seg.fromDist + sign * d, 0, seg.pathEl.getTotalLength());
+        rev.push(makeSvgSeg(seg.pathEl, curDist, seg.fromDist));
+      } else {
+        const pt = evalSegmentAt(seg, d);
+        rev.push(makeLineSeg({ x: pt.x, y: pt.y }, seg.from));
+      }
+    }
+    return rev;
+  }
+
+  function jumpOrHurryToStop(sid, openSheet, opts) {
+    const o = opts || {};
+    if (!sid) return;
+    if (walker.phase === "leg") {
+      if (walker.targetStop && sid === walker.targetStop.id) {
+        clearTourPlaybackUI();
+        walker.hurry = true;
+        if (walker.paused) resumeLegLoop();
+        return;
+      }
+      if (o.isNext) {
+        clearTourPlaybackUI();
+        walker.hurry = true;
+        walker.pendingJumpId = sid;
+        walker.pendingOpenSheet = Boolean(openSheet);
+        if (walker.paused) resumeLegLoop();
+        return;
+      }
+      if (o.isPrev && walker.fromStop && sid === walker.fromStop.id) {
+        clearTourPlaybackUI();
+        const rev = buildBacktrackFromInterruptedLeg();
+        walker.activeStop = walker.targetStop;
+        selectStop(sid, openSheet, { backtrackSegments: rev });
+        return;
+      }
+      walker.pos = null;
+    }
+    stopAutoTour();
+    const target = STOPS.find(x => x.id === sid);
+    if (target && state.tripFilter !== "all" && target.tripId !== state.tripFilter) {
+      applyTripFilter("all", { skipRender: true, keepSelection: true });
+    }
+    selectStop(sid, openSheet);
+  }
+
+  function updateRoutesAndTimeline(stop, walkOpts) {
     const curOrder = stop ? stop.order : 0;
     const activeRoute = stop ? stop.routeId : null;
     const isCity = Boolean(stop && stop.type === "city");
@@ -608,14 +1611,10 @@
       }
     });
 
-    if (stop && isCity) {
-      animateTravelerAtPoint(stop, stop.mumuPose || "front");
-    } else if (stop && activeRoute && svgPathMap.has(activeRoute)) {
-      const activePath = svgPathMap.get(activeRoute);
-      animateTravelerOnPath(activePath, activePath.dataset.mode, stop.mumuPose || "front");
+    if (stop) {
+      startWalkOrPlace(stop, walkOpts);
     } else {
-      if (state.animRafId) cancelAnimationFrame(state.animRafId);
-      travelerMarker.style.display = "none";
+      hideWalker();
     }
 
     phaseBtnMap.forEach(({ btn, stopObj }) => {
@@ -681,8 +1680,7 @@
       btn.style.setProperty("--tl-color", trip.color || "#c04d29");
       btn.innerHTML = `<span class="dot" style="background:${esc(trip.color || "#c04d29")};"></span><span>${esc(s.date)} ${esc(s.label || s.title)}</span>`;
       btn.addEventListener("click", () => {
-        stopAutoTour();
-        selectStop(s.id, true);
+        jumpOrHurryToStop(s.id, true);
       });
       timelineStrip.appendChild(btn);
       phaseBtnMap.push({ btn, stopObj: s });
@@ -692,11 +1690,38 @@
   /* ==========================================================================
    * Journal HTML Builders (Overview & Stop Detail + Real Photo Carousel)
    * ========================================================================== */
+  function buildMoodCardHtml(s, bag) {
+    const g = (bag && bag.got) || {};
+    const mumuMeta = getMumuMeta(s.mumuPose);
+    const unlocked = Boolean(s.mumuPose && g[s.mumuPose]);
+    const avatarSrc = unlocked ? stickerImgUrl(s.mumuPose) : FRONT_PHOTO;
+    const avatarAlt = unlocked ? mumuMeta.name : "探險家姆姆";
+    const pillTxt = unlocked ? `✨ ${mumuMeta.name}（已解鎖換裝）` : "🐾 探險家姆姆";
+    const tagTxt = unlocked ? mumuMeta.badge : "🔒 探索解鎖造型";
+
+    return `
+      <div class="mumu-mood-card${unlocked ? " is-unlocked" : ""}">
+        <img class="mumu-mood-avatar" src="${esc(avatarSrc)}" alt="${esc(avatarAlt)}" />
+        <div class="mumu-mood-body">
+          <div class="mumu-mood-top">
+            <span class="mumu-pose-pill">${esc(pillTxt)}</span>
+            <span class="mumu-pose-tag">${esc(tagTxt)}</span>
+          </div>
+          <div class="mumu-mood-note">${esc(s.mumuNote || mumuMeta.desc)}</div>
+        </div>
+      </div>`;
+  }
+
   function buildOverviewHtml() {
     const seq = tourSequenceStops();
     const activeTripObj = state.tripFilter !== "all" ? TRIP_BY_ID[state.tripFilter] : null;
     const totalPhotos = seq.reduce((acc, s) => acc + ((s.photos && s.photos.length) || 0), 0);
     const cityCount = seq.filter(s => s.type === "city").length;
+    const bag = readBag();
+    const gotMap = bag.got || {};
+    const totalAll = countTotal(bag);
+    const atlasCollectibles = computeAtlasCollectibles();
+    const atlasGotCount = atlasCollectibles.filter(k => Boolean(gotMap[k])).length;
 
     const kpis = activeTripObj ? [
       { num: activeTripObj.daysCount + "天", lbl: activeTripObj.dates },
@@ -720,16 +1745,24 @@
       </div>
     `).join("");
 
-    const galleryHtml = `
+    const chipsHtml = atlasCollectibles.map(k => {
+      const ok = Boolean(gotMap[k]);
+      const name = S[k] ? S[k][1] : k;
+      return `<span class="sm-t-chip${ok ? " got" : ""}">${ok ? `✓ ${esc(name)}` : "🔒 ？？？"}</span>`;
+    }).join("");
+
+    const treasureCardHtml = `
       <div class="section-block">
-        <div class="section-title">${esc(ui.mumuGalleryTitle || "🐾 解鎖 16 款北美旅途姆姆造型（點擊跳往站點）")}</div>
-        <div class="mumu-gallery">
-          ${MUMU_META.map(p => `
-            <button type="button" class="mumu-tile" data-jump-stop="${esc(p.target)}" title="${esc(p.name)}：${esc(p.desc)}">
-              <img src="${esc(MUMU_SPRITES[p.key] || "")}" alt="${esc(p.name)}" loading="lazy" />
-              <span class="mumu-tile-name">${esc(p.name)}</span>
-            </button>
-          `).join("")}
+        <div class="sm-treasure-card">
+          <div class="sm-treasure-head">
+            <img class="sm-treasure-front" src="${esc(FRONT_PHOTO)}" alt="探險家姆姆" />
+            <div class="sm-treasure-meta">
+              <div class="sm-treasure-title">🎁 本冊可收集寶物 ${atlasGotCount}／${atlasCollectibles.length}（全站共 ${totalAll}／${KEYS.length}）</div>
+              <div class="sm-treasure-sub">跟著立體姆姆走完路線與餐廳，解鎖後回到各站會自動換裝並同步至主站＆3D地球儀圖鑑！</div>
+            </div>
+            <button type="button" class="trip-mini-btn sm-treasure-open" data-action="open-dex">📖 寶物圖鑑</button>
+          </div>
+          <div class="sm-treasure-chips">${chipsHtml}</div>
         </div>
       </div>`;
 
@@ -744,19 +1777,22 @@
       </div>
       <button class="start-tour-btn" type="button" id="overviewStartTourBtn">▶ ${esc(activeTripObj ? `開啟《${activeTripObj.shortName}》路線導覽` : (CFG.overview.tourBtnLabel || "開啟全覽自動路線導覽"))}</button>
       ${state.tripFilter === "all" ? `<div class="section-block"><div class="section-title">${esc(ui.tripsOverviewTitle || "🛣 三趟北美洲旅程總覽")}</div><div class="trip-cards-list">${tripCardsHtml}</div></div>` : ""}
-      ${galleryHtml}
+      ${treasureCardHtml}
       <div class="section-block">
         <div class="section-title">🧭 站點手札索引（${seq.length} 站，點選即飛往）</div>
         <div class="index-list">
           ${seq.map(s => {
             const trip = TRIP_BY_ID[s.tripId] || {};
             const meta = getMumuMeta(s.mumuPose);
+            const unlocked = Boolean(s.mumuPose && gotMap[s.mumuPose]);
+            const rowMumuSrc = unlocked ? stickerImgUrl(s.mumuPose) : FRONT_PHOTO;
+            const rowMumuAlt = unlocked ? meta.name : "探險家姆姆";
             const phLen = (s.photos && s.photos.length) || 0;
             return `
               <button type="button" class="index-row" data-jump-stop="${esc(s.id)}">
                 <span class="index-left">
                   <span class="trip-dot" style="background:${esc(trip.color || "#c04d29")};"></span>
-                  <img class="index-mumu" src="${esc(MUMU_SPRITES[s.mumuPose] || "")}" alt="${esc(meta.name)}" loading="lazy" />
+                  <img class="index-mumu" src="${esc(rowMumuSrc)}" alt="${esc(rowMumuAlt)}" loading="lazy" />
                   <span class="index-title">${esc(s.title)}</span>
                 </span>
                 <span class="index-right">
@@ -777,6 +1813,7 @@
     const prevId = idx > 0 ? seq[idx - 1].id : "";
     const nextId = idx < seq.length - 1 ? seq[idx + 1].id : "";
     const trip = TRIP_BY_ID[s.tripId] || {};
+    const bag = readBag();
 
     // Dual-visit switcher (e.g. NYC 2023 vs 2025)
     let dualHtml = "";
@@ -820,39 +1857,31 @@
         ` : ""}
       </div>` : "";
 
-    const mumuMeta = getMumuMeta(s.mumuPose);
-    const mumuMoodCard = `
-      <div class="mumu-mood-card">
-        <img class="mumu-mood-avatar" src="${esc(MUMU_SPRITES[s.mumuPose] || "")}" alt="${esc(mumuMeta.name)}" />
-        <div class="mumu-mood-body">
-          <div class="mumu-mood-top">
-            <span class="mumu-pose-pill">🐾 ${esc(mumuMeta.name)}</span>
-            <span class="mumu-pose-tag">${esc(mumuMeta.badge)}</span>
-          </div>
-          <div class="mumu-mood-note">${esc(s.mumuNote || mumuMeta.desc)}</div>
-        </div>
-      </div>`;
+    const mumuMoodCard = buildMoodCardHtml(s, bag);
 
     const foodsHtml = (Array.isArray(s.foods) && s.foods.length > 0) ? `
       <div class="section-block">
         <div class="section-title">🍽️ 姆姆認證高分美食（3.5★ 以上精選）</div>
         <div class="food-list">
           ${s.foods.map((f, fi) => {
-            const pose = mumuForRating(f.rating);
+            const isLow = Boolean(f && (f.low || (f.rating != null && Number(f.rating) > 0 && Number(f.rating) < 3.5)));
             const starTxt = f.rating ? `★${Number(f.rating).toFixed(1)}` : "推薦";
             const globeHref = f.shopId
               ? `${CFG.globeBase || "../../globe/"}?region=${encodeURIComponent(CFG.id)}&shop=${encodeURIComponent(f.shopId)}&fromStory=${encodeURIComponent(CFG.id)}&fromTrip=${encodeURIComponent(state.tripFilter)}&fromStop=${encodeURIComponent(s.id)}`
               : "";
+            const noteHtml = isLow
+              ? '<div class="food-item-note">（3.5★ 以下不公開詳細評語）</div>'
+              : (f.note ? `<div class="food-item-note">${esc(f.note)}</div>` : "");
             return `
               <div class="food-item">
-                <img class="food-mumu" src="${esc(MUMU_SPRITES[pose] || "")}" alt="姆姆推薦" />
+                <img class="food-mumu" src="${esc(FRONT_PHOTO)}" alt="姆姆推薦" />
                 ${f.thumb ? `<img class="food-thumb" src="${esc(f.thumb)}" alt="${esc(f.name)}" data-food-lb="${fi}" loading="lazy" />` : ""}
                 <div class="food-item-body">
                   <div class="food-item-name">
                     <span>${esc(f.name)}</span>
                     <span class="food-star-pill">${esc(starTxt)}</span>
                   </div>
-                  ${f.note ? `<div class="food-item-note">${esc(f.note)}</div>` : ""}
+                  ${noteHtml}
                   ${(globeHref || f.mapsUrl) ? `
                     <div class="food-item-actions">
                       ${globeHref ? `<a class="food-link-chip" href="${esc(globeHref)}">🌍 3D 地球儀看食評</a>` : ""}
@@ -871,8 +1900,8 @@
         <button type="button" class="nav-btn" data-action="overview">⬅ 總覽</button>
         <div style="display:flex;gap:5px;align-items:center;">
           <span style="font-size:11.5px;color:var(--story-ink-muted);font-weight:700;">${idx + 1} / ${seq.length}</span>
-          <button type="button" class="nav-btn" ${idx === 0 ? "disabled" : ""} data-jump-stop="${esc(prevId)}">◀ 上一站</button>
-          <button type="button" class="nav-btn" ${idx === seq.length - 1 ? "disabled" : ""} data-jump-stop="${esc(nextId)}">下一站 ▶</button>
+          <button type="button" class="nav-btn" ${idx === 0 ? "disabled" : ""} data-step-dir="prev" data-jump-stop="${esc(prevId)}">◀ 上一站</button>
+          <button type="button" class="nav-btn" ${idx === seq.length - 1 ? "disabled" : ""} data-step-dir="next" data-jump-stop="${esc(nextId)}">下一站 ▶</button>
         </div>
       </div>
       ${dualHtml}
@@ -922,16 +1951,18 @@
       btn.addEventListener("click", () => goOverview());
     });
 
+    container.querySelectorAll("[data-action='open-dex']").forEach(btn => {
+      btn.addEventListener("click", () => openDex());
+    });
+
     container.querySelectorAll("[data-jump-stop]").forEach(btn => {
       btn.addEventListener("click", () => {
         const sid = btn.dataset.jumpStop;
         if (!sid) return;
-        stopAutoTour();
-        const target = STOPS.find(x => x.id === sid);
-        if (target && state.tripFilter !== "all" && target.tripId !== state.tripFilter) {
-          applyTripFilter("all", { skipRender: true });
-        }
-        selectStop(sid, true);
+        jumpOrHurryToStop(sid, true, {
+          isNext: btn.dataset.stepDir === "next",
+          isPrev: btn.dataset.stepDir === "prev"
+        });
       });
     });
 
@@ -1066,6 +2097,7 @@
     }
 
     if (ev.key === "Escape") {
+      if (document.querySelector("dialog.sm-dex[open]")) return;
       if (state.layerFilter === "pure") {
         ev.preventDefault();
         toggleLayerFilter("pure");
@@ -1083,20 +2115,21 @@
       const seq = tourSequenceStops();
       if (!seq.length) return;
       ev.preventDefault();
-      stopAutoTour();
       if (!state.selectedId) {
+        stopAutoTour();
         selectStop(ev.key === "ArrowRight" ? seq[0].id : seq[seq.length - 1].id, true);
         return;
       }
       const idx = seq.findIndex(s => s.id === state.selectedId);
       if (idx === -1) {
+        stopAutoTour();
         selectStop(seq[0].id, true);
         return;
       }
       if (ev.key === "ArrowRight" && idx < seq.length - 1) {
-        selectStop(seq[idx + 1].id, true);
+        jumpOrHurryToStop(seq[idx + 1].id, true, { isNext: true });
       } else if (ev.key === "ArrowLeft" && idx > 0) {
-        selectStop(seq[idx - 1].id, true);
+        jumpOrHurryToStop(seq[idx - 1].id, true, { isPrev: true });
       }
     }
   });
@@ -1130,6 +2163,7 @@
     sheetBody.scrollTop = 0;
     bindPanelContent(desktopPanel, null);
     bindPanelContent(sheetBody, null);
+    syncDexBadges();
     updateHash();
   }
 
@@ -1139,7 +2173,7 @@
     if (isMobileView()) setSheetState("expanded");
   }
 
-  function selectStop(id, openSheet) {
+  function selectStop(id, openSheet, walkOpts) {
     const s = STOPS.find(x => x.id === id);
     if (!s) return;
     const seq = tourSequenceStops();
@@ -1161,7 +2195,7 @@
 
     pinMap.forEach((el, k) => el.classList.toggle("selected", k === id));
     landmarkElMap.forEach(({ g, lm }) => g.classList.toggle("active", landmarkMatchesStop(lm, id)));
-    updateRoutesAndTimeline(s);
+    updateRoutesAndTimeline(s, walkOpts);
 
     tourFill.style.width = (((idx + 1) / Math.max(1, activeSeq.length)) * 100).toFixed(1) + "%";
     tourCounter.textContent = `${idx + 1} / ${activeSeq.length}`;
@@ -1186,6 +2220,9 @@
     if (state.layerFilter === "pure") {
       state.layerFilter = "all";
       document.body.classList.remove("pure-mode");
+    }
+    if (!(opts && opts.keepSelection)) {
+      hideWalker();
     }
 
     const trip = TRIP_BY_ID[state.tripFilter];
@@ -1215,7 +2252,10 @@
   function toggleLayerFilter(mode) {
     if (mode === "pure") {
       state.layerFilter = state.layerFilter === "pure" ? "all" : "pure";
-      if (state.layerFilter === "pure") stopAutoTour();
+      if (state.layerFilter === "pure") {
+        stopAutoTour();
+        hideWalker();
+      }
       document.body.classList.toggle("pure-mode", state.layerFilter === "pure");
     } else if (mode === "city") {
       state.layerFilter = state.layerFilter === "city" ? "all" : "city";
@@ -1282,42 +2322,13 @@
   document.getElementById("mobileOverviewBtn")?.addEventListener("click", () => goOverview());
 
   /* ==========================================================================
-   * Auto-Tour Controller
+   * Auto-Tour Relay Controller (走到 -> 停留 -> 走下一站)
    * ========================================================================== */
-  function startAutoTourFromIndex(startIdx) {
-    const seq = tourSequenceStops();
-    if (!seq.length) return;
-    stopAutoTour();
-    state.tourPlaying = true;
-    tourToggleBtn.classList.add("playing");
-    tourToggleBtn.textContent = "⏸ 暫停導覽";
-
-    let curIdx = clamp(startIdx || 0, 0, seq.length - 1);
-    selectStop(seq[curIdx].id, true);
-
-    function scheduleNext() {
-      if (!state.tourPlaying) return;
-      const delay = state.tourSpeed === 2 ? 2200 : 3800;
-      state.autoTourTimer = setTimeout(() => {
-        if (!state.tourPlaying) return;
-        curIdx += 1;
-        if (curIdx >= seq.length) {
-          stopAutoTour();
-          return;
-        }
-        selectStop(seq[curIdx].id, true);
-        scheduleNext();
-      }, delay);
-    }
-    scheduleNext();
-    gaTrack("story_autotour_start", { trip_id: state.tripFilter });
-  }
-
-  function stopAutoTour() {
+  function clearTourPlaybackUI() {
     state.tourPlaying = false;
-    if (state.autoTourTimer) {
-      clearTimeout(state.autoTourTimer);
-      state.autoTourTimer = null;
+    if (walker.dwellTimer) {
+      clearTimeout(walker.dwellTimer);
+      walker.dwellTimer = null;
     }
     if (tourToggleBtn) {
       tourToggleBtn.classList.remove("playing");
@@ -1325,19 +2336,101 @@
     }
   }
 
+  function pauseAutoTour() {
+    clearTourPlaybackUI();
+    if (walker.phase === "leg") {
+      if (walker.rafId) {
+        cancelAnimationFrame(walker.rafId);
+        walker.rafId = null;
+      }
+      walker.paused = true;
+      walker.el?.classList.remove("walking", "hopping");
+      walker.el?.classList.add("paused");
+    }
+  }
+
+  function stopAutoTour() {
+    clearTourPlaybackUI();
+    walker.paused = false;
+    walker.pendingJumpId = null;
+    walker.onArrive = null;
+  }
+
+  function makeTourArriveHandler(seq, idx) {
+    return function () {
+      if (!state.tourPlaying) return;
+      const stop = seq[idx];
+      if (idx >= seq.length - 1) {
+        onTourCompleted(seq);
+        walker.phase = "end";
+        walker.paused = false;
+        walker.hurry = false;
+        clearTourPlaybackUI();
+        return;
+      }
+      const baseDwell = stop && stop.type === "city" ? 1900 : 1050;
+      const delay = reducedMotion() ? 240 : Math.round(baseDwell / state.tourSpeed);
+      walker.dwellTimer = setTimeout(() => {
+        walker.dwellTimer = null;
+        if (!state.tourPlaying) return;
+        const nextIdx = idx + 1;
+        walker.tourIdx = nextIdx;
+        selectStop(seq[nextIdx].id, true, { onArrive: makeTourArriveHandler(seq, nextIdx) });
+      }, delay);
+    };
+  }
+
+  function resumePausedTour() {
+    const seq = walker.tourSeq.length ? walker.tourSeq : tourSequenceStops();
+    if (!seq.length) return;
+    const idx = clamp(walker.tourIdx >= 0 ? walker.tourIdx : seq.findIndex(s => s.id === (walker.targetStop && walker.targetStop.id)), 0, seq.length - 1);
+    state.tourPlaying = true;
+    if (tourToggleBtn) {
+      tourToggleBtn.classList.add("playing");
+      tourToggleBtn.textContent = "⏸ 暫停導覽";
+    }
+    walker.tourSeq = seq;
+    walker.tourIdx = idx;
+    walker.onArrive = makeTourArriveHandler(seq, idx);
+    resumeLegLoop();
+  }
+
+  function startAutoTourFromIndex(startIdx) {
+    const seq = tourSequenceStops();
+    if (!seq.length) return;
+    stopAutoTour();
+    state.tourPlaying = true;
+    if (tourToggleBtn) {
+      tourToggleBtn.classList.add("playing");
+      tourToggleBtn.textContent = "⏸ 暫停導覽";
+    }
+    const curIdx = clamp(startIdx || 0, 0, seq.length - 1);
+    walker.tourSeq = seq;
+    walker.tourIdx = curIdx;
+    const freshStart = walker.phase === "end" || !state.selectedId || curIdx === 0;
+    selectStop(seq[curIdx].id, true, {
+      freshStart,
+      onArrive: makeTourArriveHandler(seq, curIdx)
+    });
+    gaTrack("story_autotour_start", { trip_id: state.tripFilter });
+  }
+
   tourToggleBtn?.addEventListener("click", () => {
     if (state.tourPlaying) {
-      stopAutoTour();
+      pauseAutoTour();
+    } else if (walker.paused && walker.phase === "leg") {
+      resumePausedTour();
     } else {
       const seq = tourSequenceStops();
       let idx = state.selectedId ? seq.findIndex(s => s.id === state.selectedId) : 0;
-      if (idx < 0 || idx >= seq.length - 1) idx = 0;
+      if (idx < 0 || idx >= seq.length - 1 || walker.phase === "end") idx = 0;
       startAutoTourFromIndex(idx);
     }
   });
 
   tourSpeedBtn?.addEventListener("click", () => {
-    state.tourSpeed = state.tourSpeed === 1 ? 2 : 1;
+    const i = SPEEDS.indexOf(state.tourSpeed);
+    state.tourSpeed = SPEEDS[(i + 1) % SPEEDS.length];
     tourSpeedBtn.textContent = state.tourSpeed + "x";
   });
 
@@ -1371,6 +2464,9 @@
     renderFiltersAndLegend();
     renderTimeline();
     renderPins();
+    mountStoryMumu();
+    mountStoryDexBtn();
+
     if (mapStage && !document.getElementById("pureExitBtn")) {
       const pureBtn = document.createElement("button");
       pureBtn.type = "button";
@@ -1385,6 +2481,10 @@
       mapStage.appendChild(pureBtn);
     }
     initMapDragPan();
+
+    window.addEventListener("storage", e => {
+      if (!e || e.key === BAG_KEY) refreshPanelTreasureUI();
+    });
 
     // Parse URL hash (#trip=...&stop=...&pure=1)
     let initTrip = "all";
@@ -1413,6 +2513,27 @@
       if (initPure) toggleLayerFilter("pure");
     }
   }
+
+  window.StoryMumu = {
+    getState: () => ({
+      phase: walker.phase,
+      hasRaf: Boolean(walker.rafId),
+      hasTimer: Boolean(walker.dwellTimer),
+      paused: walker.paused,
+      hurry: walker.hurry,
+      face: walker.face,
+      pos: walker.pos ? { x: Number(walker.pos.x.toFixed(2)), y: Number(walker.pos.y.toFixed(2)) } : null,
+      targetStopId: walker.targetStop ? walker.targetStop.id : null,
+      tourPlaying: state.tourPlaying,
+      tourSpeed: state.tourSpeed,
+      walkerCount: document.querySelectorAll("#storyMumu").length,
+      walkerVisible: Boolean(walker.el && !walker.el.hidden),
+      bag: readBag()
+    }),
+    openDex,
+    readBag,
+    getWalkerEl: () => walker.el
+  };
 
   boot();
 })();

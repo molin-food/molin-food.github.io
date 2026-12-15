@@ -1,8 +1,8 @@
 /* ============================================================================
  * 大洲互動旅遊地圖標準引擎樣式 (atlas/story-engine.css)
  * - 透過 CSS 變數抽離色彩與字體主題，供北美洲及後續歐洲／日本／非洲畫冊共用
- * - 支援多趟旅程分色疊加、平滑 Pan & Zoom 聚焦、動態 SVG 路徑與 16 款姆姆導覽
- * - 支援實拍照輪播＋全螢幕燈箱、二訪城市對照切換、手機 375px 零溢出 Bottom Sheet
+ * - 支援多趟旅程分色疊加、平滑 Pan & Zoom 聚焦、動態 SVG 路徑與立體 8 方向姆姆走路
+ * - 支援 21 款共用寶物圖鑑（防劇透／掉落提示）、實拍照輪播＋燈箱、手機 Bottom Sheet
  * ============================================================================ */
 
 :root {
@@ -25,6 +25,7 @@
   --trip-2: #c04d29;
   --trip-3: #2b6b4f;
   --pin-inv-scale: 1;
+  --mumu-inv-scale: 1;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -1889,4 +1890,465 @@ body.pure-mode .landmark-caption,
   font-size: 11.4px;
   color: var(--story-ink-muted);
   padding: 4px 0 6px;
+}
+
+/* ==========================================================================
+ * 3D 8-Direction Mumu Walker (.story-mumu)
+ * ========================================================================== */
+.story-mumu {
+  position: absolute;
+  z-index: 36;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -92.8%) scale(var(--mumu-inv-scale, 1));
+  transform-origin: 50% 92.8%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.story-mumu[hidden],
+body.pure-mode .story-mumu {
+  display: none !important;
+}
+
+.sm-shadow {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 3%;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(24, 16, 10, 0.36), transparent 72%);
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+.sm-lift {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.story-mumu.perched .sm-lift {
+  transform: translateY(-11px);
+}
+
+.sm-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 92.8%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.sm-f {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(20, 14, 8, 0.28));
+}
+
+.sm-f.on {
+  opacity: 1;
+}
+
+@keyframes smWad {
+  0%, 100% { transform: rotate(-5deg) scale(1.03, 0.96); }
+  25%, 75% { transform: translateY(-5%) scale(0.985, 1.02); }
+  50% { transform: rotate(5deg) scale(1.03, 0.96); }
+}
+
+@keyframes smHop {
+  0%, 100% { transform: scale(1.05, 0.93); }
+  45% { transform: translateY(-20%) scale(0.97, 1.04); }
+}
+
+@keyframes smShadowHop {
+  0%, 100% { transform: scale(1.04, 1); opacity: 0.9; }
+  45% { transform: scale(0.76, 0.85); opacity: 0.55; }
+}
+
+.story-mumu.walking .sm-in {
+  animation: smWad 0.5s ease-in-out infinite;
+}
+
+.story-mumu.hopping .sm-in {
+  animation: smHop 0.78s cubic-bezier(0.28, 0.84, 0.42, 1) 0.15s infinite;
+}
+
+.story-mumu.hopping .sm-shadow {
+  animation: smShadowHop 0.78s ease-in-out 0.15s infinite;
+}
+
+.story-mumu.paused .sm-in,
+.story-mumu.paused .sm-shadow {
+  animation-play-state: paused !important;
+}
+
+.sm-say {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--story-card);
+  color: var(--story-ink);
+  border: 1.5px solid var(--story-gold);
+  box-shadow: 0 3px 10px rgba(20, 14, 8, 0.22);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.story-mumu.talk .sm-say {
+  opacity: 1;
+}
+
+.story-mumu.perched .sm-say {
+  bottom: calc(100% + 14px);
+}
+
+.story-mumu.bub-below .sm-say {
+  bottom: auto;
+  top: calc(100% + 6px);
+}
+
+.story-mumu.bub-align-left .sm-say {
+  left: 0;
+  transform: none;
+}
+
+.story-mumu.bub-align-right .sm-say {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .story-mumu {
+    width: 46px;
+    height: 46px;
+  }
+  .sm-say {
+    max-width: 120px;
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+}
+
+/* ==========================================================================
+ * Topbar Dex Pill, Overview Treasure Card & Unlocked Mood Card
+ * ========================================================================== */
+.home-pill.sm-dex-btn {
+  background: var(--story-card);
+  color: var(--story-ink);
+  border-color: var(--story-gold);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.sm-treasure-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--story-tint);
+  border: 1.5px solid var(--story-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sm-treasure-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sm-treasure-front {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(24, 16, 10, 0.2));
+}
+
+.sm-treasure-meta {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.sm-treasure-title {
+  font-size: 12.6px;
+  font-weight: 800;
+  color: var(--story-ink);
+  line-height: 1.35;
+}
+
+.sm-treasure-sub {
+  font-size: 11px;
+  color: var(--story-ink-sub);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.sm-treasure-open {
+  border-color: var(--story-gold);
+  background: var(--story-card);
+  color: var(--story-ink);
+  flex-shrink: 0;
+}
+
+.sm-treasure-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sm-t-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.6px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--story-card);
+  border: 1px dashed var(--story-border);
+  color: var(--story-ink-muted);
+}
+
+.sm-t-chip.got {
+  border-style: solid;
+  border-color: var(--story-gold);
+  color: var(--story-ink);
+}
+
+.mumu-mood-card.is-unlocked {
+  border-color: var(--story-gold);
+  box-shadow: 0 0 0 1px var(--story-gold), 0 4px 14px rgba(24, 16, 10, 0.1);
+}
+
+/* ==========================================================================
+ * Treasure Drop Toast (.sm-got) & Shared 21-Item Dex Dialog (dialog.sm-dex)
+ * ========================================================================== */
+.sm-got {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 980;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 10px 32px 10px 12px;
+  border-radius: 16px;
+  background: var(--story-card);
+  color: var(--story-ink);
+  border: 2px solid var(--story-gold);
+  box-shadow: 0 10px 28px rgba(15, 10, 6, 0.28);
+  font-family: var(--story-font-sans);
+}
+
+.sm-got img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.sm-got small,
+.sm-got b {
+  display: block;
+}
+
+.sm-got small {
+  color: var(--story-accent);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.sm-got b {
+  font-size: 15px;
+  margin: 2px 0 5px;
+}
+
+.sm-got div button {
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 28px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--story-border);
+  background: var(--story-tint);
+  color: var(--story-ink);
+  cursor: pointer;
+}
+
+.sm-got .sm-x {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  border: 0;
+  background: none;
+  color: var(--story-ink-muted);
+  font-size: 19px;
+  line-height: 1;
+  padding: 5px;
+  cursor: pointer;
+}
+
+@media (max-width: 959px) {
+  .sm-got {
+    top: 10px;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 24px);
+    padding: 8px 30px 8px 10px;
+  }
+  .sm-got img {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+dialog.sm-dex {
+  width: min(620px, calc(100vw - 24px));
+  max-height: min(82vh, 740px);
+  padding: 0 18px 18px;
+  border: 2px solid var(--story-frame);
+  border-radius: 18px;
+  background: var(--story-card);
+  color: var(--story-ink);
+  font-family: var(--story-font-sans);
+  box-shadow: 0 16px 48px rgba(15, 10, 6, 0.42);
+  z-index: 1100;
+}
+
+dialog.sm-dex::backdrop {
+  background: rgba(15, 10, 6, 0.52);
+}
+
+.sm-dh {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--story-card);
+  padding: 12px 0 6px;
+  font-size: 17px;
+  border-bottom: 1px solid var(--story-border);
+  margin-bottom: 8px;
+}
+
+.sm-dh button {
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+dialog.sm-dex p {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--story-ink-sub);
+  line-height: 1.5;
+}
+
+dialog.sm-dex ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  dialog.sm-dex ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+dialog.sm-dex li {
+  background: var(--story-bg);
+  border: 1px solid var(--story-border);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+  font-size: 11.8px;
+  line-height: 1.45;
+}
+
+dialog.sm-dex li img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 6px;
+}
+
+dialog.sm-dex li b {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 2px;
+}
+
+dialog.sm-dex li span {
+  color: var(--story-ink-sub);
+}
+
+dialog.sm-dex li.no {
+  background: var(--story-tint);
+  border-style: dashed;
+}
+
+dialog.sm-dex li.no img {
+  filter: brightness(0);
+  opacity: 0.22;
+}
+
+dialog.sm-dex li.no b {
+  color: var(--story-ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-mumu .sm-in,
+  .story-mumu .sm-shadow,
+  .mumu-mood-avatar,
+  .route-leg.active,
+  .map-pin.selected.city .pin-core::after {
+    animation: none !important;
+  }
+  .story-mumu .sm-lift,
+  .map-canvas {
+    transition: none !important;
+  }
 }
