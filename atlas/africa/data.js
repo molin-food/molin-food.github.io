@@ -37,7 +37,7 @@ window.STORY_ATLAS_DATA = {
         "lbl": "國家公園與海島精華"
       },
       {
-        "num": "128 張",
+        "num": "159 張",
         "lbl": "精選實拍風景"
       }
     ]
@@ -783,12 +783,24 @@ window.STORY_ATLAS_DATA = {
           "caption": "清晨熱氣球高空俯瞰塞倫蓋堤金色大草原與吉普車軌"
         },
         {
+          "src": "../../photos_web/202607/IMG_6409-b36b47.webp",
+          "caption": "清晨日出前熱氣球膨脹充氣準備升空與姆姆合影"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_6382-8806f5.webp",
+          "caption": "凌晨 04:30 Nyamara Kopjes 星空下金合歡樹熱氣球集合點"
+        },
+        {
           "src": "../../photos_web/202607/IMG_6052-00502c.webp",
           "caption": "塞倫蓋堤 Hippo Pool 河馬池成群河馬泡水奇觀"
         },
         {
           "src": "../../photos_web/202607/IMG_6582-7fe368.webp",
           "caption": "熱氣球安全降落後的草原戶外香檳慶祝早餐"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_6589-f1ddbc.webp",
+          "caption": "Miracle Experience 熱氣球慶祝香檳與新鮮果汁早點"
         },
         {
           "src": "../../photos_web/202607/IMG_6390-dc362d.webp",
@@ -833,6 +845,14 @@ window.STORY_ATLAS_DATA = {
         {
           "src": "../../photos_web/202607/IMG_6076-bd849f.webp",
           "caption": "塞倫蓋堤 Hippo Pool 河馬池成群河馬泡水奇景"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_7052-a58fc2.webp",
+          "caption": "塞倫蓋堤南部土丘上乘涼歇息的非洲獅群"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_7033-6b0251.webp",
+          "caption": "塞倫蓋堤南部金黃枯草叢中慵懶趴臥的母獅"
         }
       ],
       "metrics": [
@@ -902,6 +922,10 @@ window.STORY_ATLAS_DATA = {
           "caption": "恩戈羅恩戈羅保護區大門與山林步道"
         },
         {
+          "src": "../../photos_web/202607/IMG_7082-454319.webp",
+          "caption": "人類演化搖籃「奧杜威峽谷」巨型古人類頭骨紀念碑"
+        },
+        {
           "src": "../../photos_web/202607/IMG_7463-53d06e.webp",
           "caption": "Ngoitokitok Picnic Area 火山湖畔野餐區"
         },
@@ -958,12 +982,20 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "離開恩戈羅恩戈羅看見大門口上百台吉普車在排隊入園太震撼！沿途停靠曼雅拉湖觀景台與寶石館吃點心游泳，進到塔蘭吉雷滿眼都是巨型猴麵包樹和大象！",
       "photos": [
         {
+          "src": "../../photos_web/202607/IMG_8074-7444a2.webp",
+          "caption": "塔蘭吉雷國家公園成群千年巨型猴麵包樹與紅土蟻丘"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_7935-67a41c.webp",
+          "caption": "塔蘭吉雷草原灌木叢中現身的一對迷你犬羚（Dik-Dik）"
+        },
+        {
           "src": "../../photos_web/202607/IMG_7752-a0c6ce.webp",
           "caption": "塔蘭吉雷國家公園入口地標與非洲紅土景觀"
         },
         {
           "src": "../../photos_web/202607/IMG_7735-98b7f5.webp",
-          "caption": "Lake Manyara Viewpoint 俯瞰曼雅拉湖與裂谷斷崖"
+          "caption": "曼雅拉湖國家公園與東非大裂谷斷崖展望"
         },
         {
           "src": "../../photos_web/202607/IMG_7662-c41109.webp",
@@ -976,6 +1008,10 @@ window.STORY_ATLAS_DATA = {
         {
           "src": "../../photos_web/202607/IMG_7746-80b6b4.webp",
           "caption": "塔蘭吉雷國家公園 Entrance Gate 大門留影"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_7807-35c892.webp",
+          "caption": "塔蘭吉雷園區粗壯猴麵包樹樹幹與大象雕像近影"
         },
         {
           "src": "../../photos_web/202607/IMG_7665-d1a086.webp",
@@ -1218,6 +1254,22 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "抵達模里西斯第一天直接解鎖人生清單！戴上墨鏡從 Bel Ombre 搭直升機飛越珊瑚礁潟湖與莫納山斷崖，下午再衝黑河谷看亞歷山德拉瀑布，帥到沒朋友！",
       "photos": [
         {
+          "src": "../../photos_web/202607/IMG_1366-ece1ac.webp",
+          "caption": "直升機高空直擊莫納山半島與世界奇觀「海底瀑布」沙流斷層"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_1369-fd25c8.webp",
+          "caption": "藍天白雲下俯瞰莫納山全貌與漸層翡翠珊瑚礁海底瀑布"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_1409-b6e031.webp",
+          "caption": "印度洋深藍外海與蒂芬妮藍淺礁交界的海底瀑布水道"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_1397-df6fb7.webp",
+          "caption": "直升機飛越莫納山翠綠山脊與南岸白浪珊瑚礁群"
+        },
+        {
           "src": "../../photos_web/202607/IMG_1342-e176c9.webp",
           "caption": "觀光直升機高空直擊模里西斯西南珊瑚礁與海岸奇觀"
         },
@@ -1341,6 +1393,14 @@ window.STORY_ATLAS_DATA = {
           "caption": "夏瑪爾七色土 Chamarel 火山礦物彩色丘陵"
         },
         {
+          "src": "../../photos_web/202607/IMG_1778-319e9c.webp",
+          "caption": "夏瑪爾瀑布 Chamarel Waterfall 雙股飛瀑直墜火山岩壁"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_1776-bdc089.webp",
+          "caption": "夏瑪爾瀑布觀景台與姆姆打卡合影"
+        },
+        {
           "src": "../../photos_web/202607/IMG_1712-ce12c6.webp",
           "caption": "海上孤立奇岩水晶岩 Crystal Rock"
         },
@@ -1382,7 +1442,7 @@ window.STORY_ATLAS_DATA = {
         },
         {
           "src": "../../photos_web/202607/IMG_1850-06faf3.webp",
-          "caption": "夏瑪爾七色土 Chamarel 奇幻彩色火山丘陵"
+          "caption": "夏瑪爾地質公園悠閒曬太陽的象龜群"
         },
         {
           "src": "../../photos_web/202607/IMG_1687-7b9dd2.webp",
@@ -1545,12 +1605,44 @@ window.STORY_ATLAS_DATA = {
       "mumuNote": "打卡完極北端可愛的紅頂教堂後直奔這次滿意度高達 90 分的聖傑蘭唯逸！多座泳池、專屬管家與超長白沙灘根本像到馬爾地夫，晚上在水上 TAPASAKE 吃黑鱈魚太幸福～",
       "photos": [
         {
+          "src": "../../photos_web/202607/IMG_2225-99731b.webp",
+          "caption": "極北 Cap Malheureux 紅頂教堂（聖母助佑堂）尖塔與白鐘樓"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2259-b62537.webp",
+          "caption": "聖傑蘭唯逸 One&Only 開放式大廳直望印度洋潟湖與金屬球雕塑"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2223-7f20e2.webp",
+          "caption": "藍天白雲與火山岩沙灘映襯下的模里西斯極北紅頂教堂"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2253-75feb5.webp",
+          "caption": "聖傑蘭唯逸度假村熱帶水景中庭與下沉式沙發休憩區"
+        },
+        {
           "src": "../../photos_web/202607/IMG_2256-3e998b.webp",
           "caption": "聖傑蘭唯逸度假酒店熱帶綠意中庭與椰林建築"
         },
         {
           "src": "../../photos_web/202607/IMG_2251-722f94.webp",
           "caption": "One&Only Le Saint Géran 典雅大門抵達"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2371-51abe7.webp",
+          "caption": "聖傑蘭唯逸挑高拱廊大廳與鮮豔熱帶花卉迎賓台"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2269-f48ac5.webp",
+          "caption": "聖傑蘭唯逸茅草斜頂建築與椰林大草坪"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2270-02d00f.webp",
+          "caption": "One&Only Club One 活動中心熱帶棕櫚花園步道"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2272-0bc7cf.webp",
+          "caption": "聖傑蘭唯逸椰林環繞的度假村戶外網球場"
         }
       ],
       "metrics": [
@@ -1612,8 +1704,40 @@ window.STORY_ATLAS_DATA = {
           "caption": "藍海灣 Constance Le Chaland 潔白沙灘與海濱餐廳池畔"
         },
         {
+          "src": "../../photos_web/202607/IMG_2509-2e2612.webp",
+          "caption": "魔鬼角玄武岩海防石屋遺址與遠方山海雲景"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2540-167519.webp",
+          "caption": "Constance Le Chaland 椰林環繞的翡翠主泳池與茅草池畔吧"
+        },
+        {
           "src": "../../photos_web/202607/IMG_2506-b43db6.webp",
           "caption": "Pointe du Diable 魔鬼角海崖歷史遺址"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2816-aa1b09.webp",
+          "caption": "La Cambuse 海灘陽光下的透明漸層印度洋與細白沙岸"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2814-4cb553.webp",
+          "caption": "藍海灣退潮後的清澈淺海珊瑚礁與白浪防波帶"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2572-fdb20c.webp",
+          "caption": "La Cambuse 海灣黃昏粉橘色晚霞與平靜海面"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2564-233aee.webp",
+          "caption": "夕陽微光映照下的藍海灣木麻黃岬角與拍岸海浪"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2510-fe2748.webp",
+          "caption": "魔鬼角外海層雲下悠然航行的白色帆船"
+        },
+        {
+          "src": "../../photos_web/202607/IMG_2672-47e7f1.webp",
+          "caption": "藍海灣靜謐沙灘足跡與漸層湛藍海平線"
         }
       ],
       "metrics": [

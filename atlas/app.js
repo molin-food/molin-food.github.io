@@ -110,9 +110,9 @@
   };
 
   const SPEED_OPTIONS = [
-    { label: "1x", ms: 3400 },
-    { label: "1.5x", ms: 2200 },
-    { label: "2x", ms: 1400 }
+    { label: "1x", ms: 6000 },
+    { label: "1.5x", ms: 4000 },
+    { label: "2x", ms: 2600 }
   ];
 
   const DB = {
@@ -1215,7 +1215,7 @@
         pitch: 42,
         bearing: st.kind === "meal" ? 8 : -5,
         padding: getMapPadding(),
-        duration: 900,
+        duration: 1200,
         essential: true
       });
     }

@@ -1511,7 +1511,7 @@
     ensurePointInView(walker.finalDest);
 
     walker.phase = "leg";
-    walker.speedPxPerSec = clamp(totalDist / 1.45, 130, 320);
+    walker.speedPxPerSec = clamp(totalDist / 2.2, 85, 220);
     if (walker.el) {
       walker.el.classList.remove("perched", "hopping", "paused");
       walker.el.classList.add("walking");
@@ -2368,7 +2368,7 @@
         clearTourPlaybackUI();
         return;
       }
-      const baseDwell = stop && stop.type === "city" ? 1900 : 1050;
+      const baseDwell = stop && stop.type === "city" ? 3600 : 2400;
       const delay = reducedMotion() ? 240 : Math.round(baseDwell / state.tourSpeed);
       walker.dwellTimer = setTimeout(() => {
         walker.dwellTimer = null;
