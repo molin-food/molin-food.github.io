@@ -6037,6 +6037,23 @@ window.STORY_ATLAS_DATA = {
       "img": "assets/landmarks/lm_pisa.webp",
       "caption": "Leaning Tower of Pisa",
       "title": "比薩 · 比薩斜塔"
+    },
+    {
+      "id": "lm-hallstatt",
+      "stopId": "eu-hallstatt",
+      "tripId": "exchange-2025",
+      "x": 58.91,
+      "y": 55.01,
+      "dx": -56,
+      "dy": 22,
+      "w": 84.0,
+      "h": 60.0,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -22,
+      "img": "assets/landmarks/lm_hallstatt.webp",
+      "caption": "Hallstatt",
+      "title": "哈修塔特 · 湖畔尖塔教堂"
     }
   ]
 };
