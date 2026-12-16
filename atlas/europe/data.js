@@ -22,7 +22,7 @@ window.STORY_ATLAS_DATA = {
     "badgesHtml": "<span class=\"pill pill-date\">🗓 2023–2026（共 119 天）</span><span class=\"pill pill-trip\" style=\"background:#C84B31;\">🇮🇹 2023 義大利</span><span class=\"pill pill-trip\" style=\"background:#1E4E79;\">🇬🇧 2024 英蘇</span><span class=\"pill pill-trip\" style=\"background:#D97706;\">🇳🇱 2025 荷比</span><span class=\"pill pill-trip\" style=\"background:#1F6E58;\">🇨🇭 2025 交換</span><span class=\"pill pill-trip\" style=\"background:#7C2D46;\">🇪🇸 2026 東西南歐</span>",
     "title": "歐洲五趟深度全覽｜義大利・英蘇・荷比・歐陸交換・東西南歐",
     "desc": "以典藏羊皮紙畫冊底圖串聯 2023–2026 年橫跨 15 國的五趟歐洲旅程！收錄維也納、威尼斯、曼徹斯特二訪對照、14 座手繪水彩地標、精選實拍與 3.5★ 以上口碑餐廳。",
-    "tourBtnLabel": "▶ 開啟 41 站全覽路線導覽",
+    "tourBtnLabel": "▶ 開啟 44 站全覽路線導覽",
     "kpis": [
       {
         "num": "15 國",
@@ -33,11 +33,11 @@ window.STORY_ATLAS_DATA = {
         "lbl": "累計 119 天歐洲深度遊"
       },
       {
-        "num": "41 站",
+        "num": "44 站",
         "lbl": "跨國城鎮與飛行航段"
       },
       {
-        "num": "458 張",
+        "num": "494 張",
         "lbl": "精選實拍風景"
       }
     ]
@@ -92,7 +92,7 @@ window.STORY_ATLAS_DATA = {
       "dates": "2025/06/04 – 06/14",
       "daysCount": 11,
       "countrySummary": "🇧🇪 比利時・🇳🇱 荷蘭",
-      "routeSummary": "布魯塞爾・魯汶 ➔ 安特衛普 ➔ 海牙・小孩堤防・台夫特 ➔ 阿姆斯特丹・羊角村",
+      "routeSummary": "布魯塞爾・魯汶 ➔ 安特衛普 ➔ 海牙・小孩堤防・台夫特 ➔ 阿姆斯特丹 ➔ 羊角村・贊丹",
       "legendLabel": "2025 荷比 (11日)",
       "badgeMetric": "低地雙國",
       "badgeMetricLbl": "風車運河＋名畫巡禮",
@@ -112,7 +112,7 @@ window.STORY_ATLAS_DATA = {
       "dates": "2025/06/15 – 08/02",
       "daysCount": 49,
       "countrySummary": "🇦🇹 奧・🇩🇪 德・🇨🇿 捷・🇨🇭 瑞・🇫🇷 法・🇮🇹 義",
-      "routeSummary": "維也納 ➔ 哈修塔特・國王湖 ➔ 哈雷基地（往返柏林/布拉格/新天鵝堡） ➔ 少女峰・馬特洪峰 ➔ 威尼斯",
+      "routeSummary": "維也納 ➔ 哈修塔特・國王湖 ➔ 哈雷基地（柏林/布拉格/新天鵝堡） ➔ 瑞士 5 站大環線（琉森・少女峰・伯恩・白朗峰・馬特洪峰） ➔ 威尼斯",
       "legendLabel": "2025 歐陸交換 (49日)",
       "badgeMetric": "6 國 49 天",
       "badgeMetricLbl": "哈雷外科交換＋阿爾卑斯",
@@ -478,366 +478,6 @@ window.STORY_ATLAS_DATA = {
       ]
     },
     {
-      "id": "r-bru-ant",
-      "tripId": "benelux-2025",
-      "order": 1.5,
-      "mode": "road",
-      "path": [
-        [
-          43.2,
-          43.2
-        ],
-        [
-          43.8,
-          42.36
-        ],
-        [
-          43.4,
-          41.4
-        ]
-      ]
-    },
-    {
-      "id": "r-ant-hag",
-      "tripId": "benelux-2025",
-      "order": 2.5,
-      "mode": "road",
-      "path": [
-        [
-          43.4,
-          41.4
-        ],
-        [
-          42.66,
-          40.43
-        ],
-        [
-          43.1,
-          39.3
-        ]
-      ]
-    },
-    {
-      "id": "r-hag-ams",
-      "tripId": "benelux-2025",
-      "order": 3.5,
-      "mode": "road",
-      "path": [
-        [
-          43.1,
-          39.3
-        ],
-        [
-          44.2,
-          38.9
-        ],
-        [
-          44.6,
-          37.8
-        ]
-      ]
-    },
-    {
-      "id": "r-vie-hal",
-      "tripId": "exchange-2025",
-      "order": 1.5,
-      "mode": "road",
-      "path": [
-        [
-          63.2,
-          53.4
-        ],
-        [
-          61.37,
-          55.05
-        ],
-        [
-          58.91,
-          55.01
-        ]
-      ]
-    },
-    {
-      "id": "r-hal-sal",
-      "tripId": "exchange-2025",
-      "order": 2.5,
-      "mode": "road",
-      "path": [
-        [
-          58.91,
-          55.01
-        ],
-        [
-          58.79,
-          54.12
-        ],
-        [
-          57.89,
-          54.14
-        ]
-      ]
-    },
-    {
-      "id": "r-sal-hle",
-      "tripId": "exchange-2025",
-      "order": 3.5,
-      "mode": "road",
-      "path": [
-        [
-          57.89,
-          54.14
-        ],
-        [
-          55.46,
-          48.23
-        ],
-        [
-          55.99,
-          41.87
-        ]
-      ]
-    },
-    {
-      "id": "r-hle-ber",
-      "tripId": "exchange-2025",
-      "order": 4.5,
-      "mode": "road",
-      "path": [
-        [
-          55.99,
-          41.87
-        ],
-        [
-          56.45,
-          39.72
-        ],
-        [
-          58.36,
-          38.63
-        ]
-      ]
-    },
-    {
-      "id": "r-ber-drs",
-      "tripId": "exchange-2025",
-      "order": 5.5,
-      "mode": "road",
-      "path": [
-        [
-          58.36,
-          38.63
-        ],
-        [
-          57.78,
-          41.22
-        ],
-        [
-          58.99,
-          43.58
-        ]
-      ]
-    },
-    {
-      "id": "r-drs-prg",
-      "tripId": "exchange-2025",
-      "order": 6.5,
-      "mode": "road",
-      "path": [
-        [
-          58.99,
-          43.58
-        ],
-        [
-          58.83,
-          45.5
-        ],
-        [
-          60.17,
-          46.89
-        ]
-      ]
-    },
-    {
-      "id": "r-prg-hle",
-      "tripId": "exchange-2025",
-      "order": 7.3,
-      "mode": "road",
-      "path": [
-        [
-          60.17,
-          46.89
-        ],
-        [
-          57.0,
-          45.28
-        ],
-        [
-          55.99,
-          41.87
-        ]
-      ]
-    },
-    {
-      "id": "r-hle-muc",
-      "tripId": "exchange-2025",
-      "order": 7.7,
-      "mode": "road",
-      "path": [
-        [
-          55.99,
-          41.87
-        ],
-        [
-          54.39,
-          47.28
-        ],
-        [
-          55.39,
-          52.83
-        ]
-      ]
-    },
-    {
-      "id": "r-muc-hle",
-      "tripId": "exchange-2025",
-      "order": 8.3,
-      "mode": "road",
-      "path": [
-        [
-          55.39,
-          52.83
-        ],
-        [
-          56.89,
-          47.42
-        ],
-        [
-          55.99,
-          41.87
-        ]
-      ]
-    },
-    {
-      "id": "r-hle-fra",
-      "tripId": "exchange-2025",
-      "order": 8.7,
-      "mode": "road",
-      "path": [
-        [
-          55.99,
-          41.87
-        ],
-        [
-          53.89,
-          44.82
-        ],
-        [
-          50.47,
-          46.0
-        ]
-      ]
-    },
-    {
-      "id": "r-fra-jun",
-      "tripId": "exchange-2025",
-      "order": 9.5,
-      "mode": "road",
-      "path": [
-        [
-          50.47,
-          46.0
-        ],
-        [
-          51.15,
-          51.95
-        ],
-        [
-          49.25,
-          57.63
-        ]
-      ]
-    },
-    {
-      "id": "r-jun-cha",
-      "tripId": "exchange-2025",
-      "order": 10.5,
-      "mode": "road",
-      "path": [
-        [
-          49.25,
-          57.63
-        ],
-        [
-          48.8,
-          59.1
-        ],
-        [
-          47.35,
-          59.59
-        ]
-      ]
-    },
-    {
-      "id": "r-cha-zer",
-      "tripId": "exchange-2025",
-      "order": 11.5,
-      "mode": "road",
-      "path": [
-        [
-          47.35,
-          59.59
-        ],
-        [
-          48.22,
-          60.15
-        ],
-        [
-          48.85,
-          59.33
-        ]
-      ]
-    },
-    {
-      "id": "r-zer-mil",
-      "tripId": "exchange-2025",
-      "order": 12.5,
-      "mode": "road",
-      "path": [
-        [
-          48.85,
-          59.33
-        ],
-        [
-          49.91,
-          61.07
-        ],
-        [
-          51.9,
-          61.5
-        ]
-      ]
-    },
-    {
-      "id": "r-mil-ven",
-      "tripId": "exchange-2025",
-      "order": 13.5,
-      "mode": "road",
-      "path": [
-        [
-          51.9,
-          61.5
-        ],
-        [
-          54.62,
-          61.11
-        ],
-        [
-          57.1,
-          62.3
-        ]
-      ]
-    },
-    {
       "id": "r-vie-ck",
       "tripId": "europe-2026",
       "order": 0.5,
@@ -1054,6 +694,426 @@ window.STORY_ATLAS_DATA = {
         [
           63.8,
           53.8
+        ]
+      ]
+    },
+    {
+      "id": "r-bru-ant",
+      "tripId": "benelux-2025",
+      "order": 1.5,
+      "mode": "road",
+      "path": [
+        [
+          43.2,
+          43.2
+        ],
+        [
+          43.8,
+          42.36
+        ],
+        [
+          43.4,
+          41.4
+        ]
+      ]
+    },
+    {
+      "id": "r-ant-hag",
+      "tripId": "benelux-2025",
+      "order": 2.5,
+      "mode": "road",
+      "path": [
+        [
+          43.4,
+          41.4
+        ],
+        [
+          42.66,
+          40.43
+        ],
+        [
+          43.1,
+          39.3
+        ]
+      ]
+    },
+    {
+      "id": "r-hag-ams",
+      "tripId": "benelux-2025",
+      "order": 3.5,
+      "mode": "road",
+      "path": [
+        [
+          43.1,
+          39.3
+        ],
+        [
+          44.2,
+          38.9
+        ],
+        [
+          44.6,
+          37.8
+        ]
+      ]
+    },
+    {
+      "id": "r-ams-gie",
+      "tripId": "benelux-2025",
+      "order": 4.5,
+      "mode": "road",
+      "path": [
+        [
+          44.6,
+          37.8
+        ],
+        [
+          45.86,
+          37.44
+        ],
+        [
+          46.3,
+          36.2
+        ]
+      ]
+    },
+    {
+      "id": "r-vie-hal",
+      "tripId": "exchange-2025",
+      "order": 1.5,
+      "mode": "road",
+      "path": [
+        [
+          63.2,
+          53.4
+        ],
+        [
+          61.37,
+          55.05
+        ],
+        [
+          58.91,
+          55.01
+        ]
+      ]
+    },
+    {
+      "id": "r-hal-sal",
+      "tripId": "exchange-2025",
+      "order": 2.5,
+      "mode": "road",
+      "path": [
+        [
+          58.91,
+          55.01
+        ],
+        [
+          58.79,
+          54.12
+        ],
+        [
+          57.89,
+          54.14
+        ]
+      ]
+    },
+    {
+      "id": "r-sal-hle",
+      "tripId": "exchange-2025",
+      "order": 3.5,
+      "mode": "road",
+      "path": [
+        [
+          57.89,
+          54.14
+        ],
+        [
+          55.46,
+          48.23
+        ],
+        [
+          55.99,
+          41.87
+        ]
+      ]
+    },
+    {
+      "id": "r-hle-ber",
+      "tripId": "exchange-2025",
+      "order": 4.5,
+      "mode": "road",
+      "path": [
+        [
+          55.99,
+          41.87
+        ],
+        [
+          56.45,
+          39.72
+        ],
+        [
+          58.36,
+          38.63
+        ]
+      ]
+    },
+    {
+      "id": "r-ber-drs",
+      "tripId": "exchange-2025",
+      "order": 5.5,
+      "mode": "road",
+      "path": [
+        [
+          58.36,
+          38.63
+        ],
+        [
+          57.78,
+          41.22
+        ],
+        [
+          58.99,
+          43.58
+        ]
+      ]
+    },
+    {
+      "id": "r-drs-prg",
+      "tripId": "exchange-2025",
+      "order": 6.5,
+      "mode": "road",
+      "path": [
+        [
+          58.99,
+          43.58
+        ],
+        [
+          58.83,
+          45.5
+        ],
+        [
+          60.17,
+          46.89
+        ]
+      ]
+    },
+    {
+      "id": "r-prg-hle",
+      "tripId": "exchange-2025",
+      "order": 7.3,
+      "mode": "road",
+      "path": [
+        [
+          60.17,
+          46.89
+        ],
+        [
+          57.0,
+          45.28
+        ],
+        [
+          55.99,
+          41.87
+        ]
+      ]
+    },
+    {
+      "id": "r-hle-muc",
+      "tripId": "exchange-2025",
+      "order": 7.7,
+      "mode": "road",
+      "path": [
+        [
+          55.99,
+          41.87
+        ],
+        [
+          54.39,
+          47.28
+        ],
+        [
+          55.39,
+          52.83
+        ]
+      ]
+    },
+    {
+      "id": "r-muc-hle",
+      "tripId": "exchange-2025",
+      "order": 8.3,
+      "mode": "road",
+      "path": [
+        [
+          55.39,
+          52.83
+        ],
+        [
+          56.89,
+          47.42
+        ],
+        [
+          55.99,
+          41.87
+        ]
+      ]
+    },
+    {
+      "id": "r-hle-fra",
+      "tripId": "exchange-2025",
+      "order": 8.7,
+      "mode": "road",
+      "path": [
+        [
+          55.99,
+          41.87
+        ],
+        [
+          53.89,
+          44.82
+        ],
+        [
+          50.47,
+          46.0
+        ]
+      ]
+    },
+    {
+      "id": "r-fra-luz",
+      "tripId": "exchange-2025",
+      "order": 9.5,
+      "mode": "road",
+      "path": [
+        [
+          50.47,
+          46.0
+        ],
+        [
+          51.58,
+          51.17
+        ],
+        [
+          50.3,
+          56.3
+        ]
+      ]
+    },
+    {
+      "id": "r-luz-jun",
+      "tripId": "exchange-2025",
+      "order": 10.5,
+      "mode": "road",
+      "path": [
+        [
+          50.3,
+          56.3
+        ],
+        [
+          50.03,
+          57.38
+        ],
+        [
+          49.0,
+          57.8
+        ]
+      ]
+    },
+    {
+      "id": "r-jun-brn",
+      "tripId": "exchange-2025",
+      "order": 11.5,
+      "mode": "road",
+      "path": [
+        [
+          49.0,
+          57.8
+        ],
+        [
+          48.48,
+          57.09
+        ],
+        [
+          47.6,
+          57.1
+        ]
+      ]
+    },
+    {
+      "id": "r-brn-cha",
+      "tripId": "exchange-2025",
+      "order": 12.5,
+      "mode": "road",
+      "path": [
+        [
+          47.6,
+          57.1
+        ],
+        [
+          47.66,
+          58.57
+        ],
+        [
+          46.6,
+          59.6
+        ]
+      ]
+    },
+    {
+      "id": "r-cha-zer",
+      "tripId": "exchange-2025",
+      "order": 13.5,
+      "mode": "road",
+      "path": [
+        [
+          46.6,
+          59.6
+        ],
+        [
+          47.59,
+          60.39
+        ],
+        [
+          48.8,
+          60.0
+        ]
+      ]
+    },
+    {
+      "id": "r-zer-mil",
+      "tripId": "exchange-2025",
+      "order": 14.5,
+      "mode": "road",
+      "path": [
+        [
+          48.8,
+          60.0
+        ],
+        [
+          50.0,
+          61.47
+        ],
+        [
+          51.9,
+          61.5
+        ]
+      ]
+    },
+    {
+      "id": "r-mil-ven",
+      "tripId": "exchange-2025",
+      "order": 15.5,
+      "mode": "road",
+      "path": [
+        [
+          51.9,
+          61.5
+        ],
+        [
+          54.62,
+          61.11
+        ],
+        [
+          57.1,
+          62.3
         ]
       ]
     }
@@ -2552,11 +2612,11 @@ window.STORY_ATLAS_DATA = {
       "type": "city",
       "x": 44.6,
       "y": 37.8,
-      "labelPos": "top",
-      "label": "阿姆斯特丹・羊角村",
-      "title": "阿姆斯特丹・羊角村 & 贊丹風車村",
-      "subtitle": "運河遊船、梵谷美術館、國家博物館、庫勒慕勒、羊角村划船與贊丹積木屋",
-      "date": "6/9–6/13",
+      "labelPos": "left",
+      "label": "阿姆斯特丹",
+      "title": "阿姆斯特丹 Amsterdam｜運河遊船・梵谷・國家博物館",
+      "subtitle": "運河遊船、梵谷美術館、國家博物館、烏特勒支與庫勒慕勒美術館",
+      "date": "6/9–6/12",
       "season": "荷蘭初夏 6 月",
       "weather": "14–22°C · 水鄉晴朗",
       "vibe": "🌷 運河山牆屋 × 羊角村水鄉",
@@ -2616,8 +2676,7 @@ window.STORY_ATLAS_DATA = {
         "6/9 🇳🇱台夫特、阿姆斯特丹遊河：維梅爾故居、林布蘭故居、De 9 Straatjes、阿姆斯特丹地牢",
         "6/10 🇳🇱烏特勒支、阿姆斯特丹：烏特勒支大學博物館、烏特勒支市中央博物館、Body Worlds Amsterdam、de Bijenkorf Amsterdam",
         "6/11 🇳🇱梵谷美術館、國家博物館：梵谷美術館、Albert Cuyp Market、國家博物館、Pieter Cornelisz Hooftstraat 精品大街",
-        "6/12 🇳🇱庫勒慕勒、紅燈區：庫勒慕勒美術館、高費呂韋國家公園、聖胡伯狩獵住宅、Park Paviljoen 遊客中心",
-        "6/13 🇳🇱羊角村、贊丹：羊角村、Houtzaagmolen de Gekroonde Poelenburg、Inntel Hotels Amsterdam Zaandam、紅燈區秘密博物館"
+        "6/12 🇳🇱庫勒慕勒、紅燈區：庫勒慕勒美術館、高費呂韋國家公園、聖胡伯狩獵住宅、Park Paviljoen 遊客中心"
       ],
       "tip": "梵谷與國家博物館務必提早數週預約門票；羊角村建議平日上午抵達避開團體人潮。",
       "badge": "4",
@@ -2666,6 +2725,104 @@ window.STORY_ATLAS_DATA = {
           "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Original%20Pancake&query_place_id=ChIJF7jIu_wJxkcRUwABMkQJQOg",
           "thumb": "../../photos_web/202506/IMG_5742-df0957.webp",
           "note": "荷蘭小鬆餅沒有Masters好吃，比較不脆一點，但價格是1/2-1/3，CP值相當高"
+        }
+      ]
+    },
+    {
+      "id": "eu-giethoorn",
+      "tripId": "benelux-2025",
+      "order": 5,
+      "type": "city",
+      "badge": "5",
+      "x": 46.3,
+      "y": 36.2,
+      "labelPos": "right",
+      "label": "羊角村・贊丹",
+      "title": "羊角村 Giethoorn & 贊丹風車村",
+      "subtitle": "北方威尼斯羊角村電動小船慢遊水鄉，加上贊丹童話綠色積木屋收官",
+      "date": "6/13",
+      "season": "荷蘭初夏 6 月",
+      "weather": "15–22°C · 水鄉晴朗",
+      "vibe": "🛶 羊角村水鄉 × 贊丹積木屋",
+      "mumuPose": "lying",
+      "mumuNote": "終於來到荷比獨立第 5 站羊角村！自己開電動小船穿過蘆葦屋頂與小木橋，午後再逛贊丹綠色積木屋超夢幻～",
+      "photos": [
+        {
+          "src": "../../photos_web/202506/IMG_6546-383aa4.webp",
+          "caption": "羊角村"
+        },
+        {
+          "src": "../../photos_web/202506/IMG_6887-0c35b7.webp",
+          "caption": "Houtzaagmolen de Gekroonde Poelenburg"
+        },
+        {
+          "src": "../../photos_web/202506/IMG_6895-72682c.webp",
+          "caption": "Inntel Hotels Amsterdam Zaandam"
+        },
+        {
+          "src": "../../photos_web/202506/IMG_6659-95ec7e.webp",
+          "caption": "羊角村"
+        },
+        {
+          "src": "../../photos_web/202506/IMG_6788-60e831.webp",
+          "caption": "Houtzaagmolen de Gekroonde Poelenburg"
+        },
+        {
+          "src": "../../photos_web/202506/IMG_6902-12fb3f.webp",
+          "caption": "Inntel Hotels Amsterdam Zaandam"
+        },
+        {
+          "src": "../../photos_web/202506/IMG_6714-a2fa59.webp",
+          "caption": "羊角村"
+        },
+        {
+          "src": "../../photos_web/202506/IMG_6805-f3f3af.webp",
+          "caption": "Houtzaagmolen de Gekroonde Poelenburg"
+        },
+        {
+          "src": "../../photos_web/202506/IMG_6465-d4ed12.webp",
+          "caption": "羊角村"
+        },
+        {
+          "src": "../../photos_web/202506/IMG_6843-d90337.webp",
+          "caption": "Houtzaagmolen de Gekroonde Poelenburg"
+        },
+        {
+          "src": "../../photos_web/202506/IMG_6467-17954e.webp",
+          "caption": "羊角村"
+        },
+        {
+          "src": "../../photos_web/202506/IMG_6844-f07345.webp",
+          "caption": "Houtzaagmolen de Gekroonde Poelenburg"
+        }
+      ],
+      "days": [
+        "6/13 🇳🇱羊角村、贊丹：羊角村、Houtzaagmolen de Gekroonde Poelenburg、Inntel Hotels Amsterdam Zaandam、紅燈區秘密博物館"
+      ],
+      "tip": "羊角村建議平日上午抵達避開團體人潮，租電動小船繞村一圈約 1–1.5 小時最舒服。",
+      "foods": [
+        {
+          "name": "Venice Giethoorn",
+          "rating": 4.3,
+          "shopId": "Venice Giethoorn",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Venice%20Giethoorn",
+          "thumb": "../../photos_web/202506/IMG_6751-5ce15d.webp",
+          "note": "不鏽鋼獨立包裝，Gelato口感絲滑濃郁，水果雪酪酸香十足，完全沒有冰晶感，價格實惠划算"
+        },
+        {
+          "name": "Mary",
+          "rating": 4.3,
+          "shopId": "Mary",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Mary",
+          "note": "15入片巧克力"
+        },
+        {
+          "name": "Brouwerij De Prael",
+          "rating": 3.7,
+          "shopId": "Brouwerij De Prael",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Brouwerij%20De%20Prael&query_place_id=ChIJXbROsrkJxkcR7q2r1JpovrE",
+          "thumb": "../../photos_web/202506/IMG_6930-8d5464.webp",
+          "note": "燉牛肉超像台灣的牛腩飯，不過就是把飯改成薯條，再加上酸菜解膩，整體還不錯吃！價格稍貴一點"
         }
       ]
     },
@@ -3703,22 +3860,23 @@ window.STORY_ATLAS_DATA = {
       ]
     },
     {
-      "id": "eu-jungfrau",
+      "id": "eu-luzern",
       "tripId": "exchange-2025",
       "order": 10,
       "type": "city",
-      "x": 49.25,
-      "y": 57.63,
-      "labelPos": "top",
-      "label": "琉森・少女峰・伯恩",
-      "title": "琉森・石丹峰・少女峰・藍湖 & 伯恩",
-      "subtitle": "科莫湖、盧加諾北上琉森，登上歐洲之巔少女峰、布里恩茲湖與黃金列車",
-      "date": "7/20–7/23",
+      "badge": "10",
+      "x": 50.3,
+      "y": 56.3,
+      "labelPos": "right",
+      "label": "琉森・石丹峰",
+      "title": "琉森・石丹峰・科莫湖 & 盧加諾",
+      "subtitle": "從北義科莫湖與盧加諾北上琉森，走訪卡貝爾橋、垂死獅子像與石丹峰敞篷纜車",
+      "date": "7/20–7/21",
       "season": "瑞士盛夏 7 月",
-      "weather": "0–24°C · 山頂雪白山下晴",
-      "vibe": "🏔️ 歐洲之巔少女峰 × 雙湖城",
-      "mumuPose": "scarf",
-      "mumuNote": "圍上圍巾登上海拔 3,454 公尺的少女峰！下山後一路玩石丹峰敞篷纜車、藍湖與黃金列車，瑞士風景美到不真實！",
+      "weather": "14–25°C · 湖光山色",
+      "vibe": "🌉 卡貝爾橋 × 石丹峰敞篷纜車",
+      "mumuPose": "verygood",
+      "mumuNote": "沿著科莫湖與盧加諾湖進到瑞士琉森！站在卡貝爾木橋看水塔，隔天搭世界首座雙層敞篷纜車登上石丹峰吹山風！",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_6141-6a4d7c.webp",
@@ -3771,12 +3929,9 @@ window.STORY_ATLAS_DATA = {
       ],
       "days": [
         "7/20 🇮🇹科莫湖、🇨🇭盧加諾：Alessandro Volta Statue、Cattedrale di Santa Maria Assunta/ Duomo di Como、科莫湖、盧加諾湖",
-        "7/21 🇨🇭琉森、石丹峰、布里恩茲湖：卡貝爾橋、Rathaus Stadt Luzern、Fritschibrunnen、Grendelstrasse",
-        "7/22 🇨🇭少女峰、雙湖城：Grindelwald Terminal、希爾伯峰、Jungfrau mit Eiger und Mönch-Aletschgletscher-Bietschhorn、Eismeer",
-        "7/23 🇨🇭藍湖、伯恩、黃金列車：格林德瓦、Naturpark Blausee、藍湖、Rosengarten Bern"
+        "7/21 🇨🇭琉森、石丹峰、布里恩茲湖：卡貝爾橋、Rathaus Stadt Luzern、Fritschibrunnen、Grendelstrasse"
       ],
-      "tip": "少女峰山頂終年積雪且氣溫在零度左右，務必準備防風保暖衣物與太陽眼鏡。",
-      "badge": "10",
+      "tip": "石丹峰 CabriO 雙層敞篷纜車頂層風景無遮蔽，建議提早排隊搶上層位置。",
       "foods": [
         {
           "name": "Gelateria Lariana",
@@ -3828,16 +3983,206 @@ window.STORY_ATLAS_DATA = {
       ]
     },
     {
-      "id": "eu-chamonix",
+      "id": "eu-jungfrau",
       "tripId": "exchange-2025",
       "order": 11,
       "type": "city",
-      "x": 47.35,
-      "y": 59.59,
+      "badge": "11",
+      "x": 49.0,
+      "y": 57.8,
+      "labelPos": "top",
+      "label": "少女峰・雙湖城",
+      "title": "少女峰 Jungfraujoch & 雙湖城 Interlaken",
+      "subtitle": "艾格快線直奔歐洲之巔 3,454m 少女峰、阿萊奇冰川、冰宮與布里恩茲／圖恩雙湖城",
+      "date": "7/22",
+      "season": "瑞士阿爾卑斯 7 月",
+      "weather": "0–18°C · 雪峰豔陽",
+      "vibe": "🏔️ 歐洲之巔少女峰 × 阿萊奇冰川",
+      "mumuPose": "scarf",
+      "mumuNote": "圍上圍巾登上海拔 3,454 公尺的少女峰！站在斯芬克斯天文台看綿延的阿萊奇大冰川真的震撼到失語！",
+      "photos": [
+        {
+          "src": "../../photos_web/202507/IMG_7261-131973.webp",
+          "caption": "Grindelwald Terminal"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_7468-ea600b.webp",
+          "caption": "Jungfrau mit Eiger und Mönch-Aletschgletscher-Bietschhorn"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_7475-adbb51.webp",
+          "caption": "Eismeer"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_7489-081d8f.webp",
+          "caption": "Jungfrau - Top of Europe"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_7554-612493.webp",
+          "caption": "Ice Palace Jungfraujoch"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_7699-6f332f.webp",
+          "caption": "Jungfraujoch Plateau"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8066-b28b83.webp",
+          "caption": "Sitzstufen an der Aare"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_7282-f8ae1d.webp",
+          "caption": "Grindelwald Terminal"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_7324-dcf599.webp",
+          "caption": "Jungfrau mit Eiger und Mönch-Aletschgletscher-Bietschhorn"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_7494-6cc963.webp",
+          "caption": "Jungfrau - Top of Europe"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_7547-1c2b8a.webp",
+          "caption": "Ice Palace Jungfraujoch"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8055-34fc43.webp",
+          "caption": "Sitzstufen an der Aare"
+        }
+      ],
+      "days": [
+        "7/22 🇨🇭少女峰、雙湖城：Grindelwald Terminal、希爾伯峰、Jungfrau mit Eiger und Mönch-Aletschgletscher-Bietschhorn、Eismeer"
+      ],
+      "tip": "少女峰山頂終年積雪且氣溫在零度左右，務必準備防風保暖衣物與太陽眼鏡。",
+      "foods": [
+        {
+          "name": "Restaurant Bollywood",
+          "rating": 3.5,
+          "shopId": "Restaurant Bollywood",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurant%20Bollywood&query_place_id=ChIJO40yknafj0cRmX58fjN1Kew",
+          "thumb": "../../photos_web/202507/IMG_7703-60f9d9.webp",
+          "note": "附在門票中的餐食，不過因為人潮眾多，有分時段，用餐時間比較趕"
+        },
+        {
+          "name": "Panoramic Viewpoint - Harder Kulm",
+          "rating": 4.0,
+          "shopId": "Panoramic Viewpoint - Harder Kulm",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Panorama-Restaurant%20Harder%20Kulm&query_place_id=ChIJ85Cdrbukj0cRMTlaqhD6rCI",
+          "thumb": "../../photos_web/202507/IMG_8082-8edf3c.webp",
+          "note": "位置絕佳的景觀餐廳，可以看到少女群峰和雙湖城全景，餐點也比想像中還要更不錯些！"
+        }
+      ]
+    },
+    {
+      "id": "eu-bern",
+      "tripId": "exchange-2025",
+      "order": 12,
+      "type": "city",
+      "badge": "12",
+      "x": 47.6,
+      "y": 57.1,
       "labelPos": "left",
-      "label": "日內瓦・安希・白朗峰",
+      "label": "藍湖・伯恩・黃金列車",
+      "title": "藍湖 Blausee・伯恩老城 & 黃金列車",
+      "subtitle": "祖母綠秘境藍湖、玫瑰園俯瞰伯恩紅瓦老城、愛因斯坦故居與黃金景觀列車",
+      "date": "7/23",
+      "season": "瑞士盛夏 7 月",
+      "weather": "15–24°C · 晴朗山谷",
+      "vibe": "🚂 黃金列車 × 伯恩鐘樓老城",
+      "mumuPose": "notbad",
+      "mumuNote": "一早去如寶石般清澈的藍湖，中午在伯恩逛愛因斯坦故居與鐘樓，傍晚搭黃金列車一路看牧場湖景往西行！",
+      "photos": [
+        {
+          "src": "../../photos_web/202507/IMG_7599-ac1716.webp",
+          "caption": "格林德瓦"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8388-2e7959.webp",
+          "caption": "藍湖"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8511-e4abd3.webp",
+          "caption": "BearPark"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8572-5a7de3.webp",
+          "caption": "聯邦宮"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8621-521de0.webp",
+          "caption": "伯爾尼大教堂"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8676-56c044.webp",
+          "caption": "Zweisimmen"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8752-cca80d.webp",
+          "caption": "黃金快車"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8807-17b3bb.webp",
+          "caption": "萊芒湖"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_7199-5360aa.webp",
+          "caption": "格林德瓦"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8421-081bfe.webp",
+          "caption": "藍湖"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8517-4c6339.webp",
+          "caption": "BearPark"
+        },
+        {
+          "src": "../../photos_web/202507/IMG_8694-622e86.webp",
+          "caption": "Zweisimmen"
+        }
+      ],
+      "days": [
+        "7/23 🇨🇭藍湖、伯恩、黃金列車：格林德瓦、Naturpark Blausee、藍湖、Rosengarten Bern"
+      ],
+      "tip": "伯恩玫瑰園（Rosengarten）是俯瞰阿勒河U型大彎與老城全景的最佳免費觀景點。",
+      "foods": [
+        {
+          "name": "Gelateria Eiswerkstatt",
+          "rating": 4.3,
+          "shopId": "Gelateria Eiswerkstatt",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Gelateria%20Eiswerkstatt&query_place_id=ChIJ86YkqN45jkcRRrQXCd1bnb8",
+          "thumb": "../../photos_web/202507/IMG_8523-6817f4.webp",
+          "note": "在伯恩吃到比較好吃的Gelato店，店員會相當用心得乘裝Gelato，兩桶放一個冰櫃，口感絲滑，濃郁不膩！"
+        },
+        {
+          "name": "Restaurant Steinhalle",
+          "rating": 4.2,
+          "shopId": "Restaurant Steinhalle",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Restaurant%20Steinhalle&query_place_id=ChIJj5tXiMU5jkcRWoOpAjNeCc4",
+          "thumb": "../../photos_web/202507/IMG_8605-5efc73.webp",
+          "note": "主廚 Markus Arnold 擅長結合高端食材與創新技法，打造融合地中海、亞洲與瑞士本地風味的精緻料理"
+        },
+        {
+          "name": "Confiserie Tschirren AG",
+          "rating": 4.0,
+          "shopId": "Confiserie Tschirren AG",
+          "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Confiserie%20Tschirren%20AG&query_place_id=ChIJJ2lk98M5jkcRzgjLbL9vCso",
+          "note": "伯恩老城知名的百年巧克力與甜點名店，1919年創立，主打手工製作的瑞士巧克力、Chöpfli（巧克力帽）等傳統點心。店內風格典雅，是結合傳統與創意的甜點殿堂，整體風格偏甜，生巧…"
+        }
+      ]
+    },
+    {
+      "id": "eu-chamonix",
+      "tripId": "exchange-2025",
+      "order": 13,
+      "type": "city",
+      "badge": "13",
+      "x": 46.6,
+      "y": 59.6,
+      "labelPos": "left",
+      "label": "西庸・日內瓦・白朗峰",
       "title": "西庸城堡・日內瓦・安希 & 夏夢尼白朗峰",
-      "subtitle": "冰河3000、雷夢湖沃韋、法國小威尼斯安希與南針峰仰望白朗峰",
+      "subtitle": "雷夢湖西庸城堡、冰河3000、日內瓦大噴泉、法國小威尼斯安希與南針峰仰望白朗峰",
       "date": "7/24–7/26",
       "season": "法瑞邊境盛夏 7 月",
       "weather": "8–25°C · 高山澄澈",
@@ -3900,7 +4245,6 @@ window.STORY_ATLAS_DATA = {
         "7/26 🇫🇷夏夢尼、白朗峰：南針鋒登山纜車、南針峰、Le Pas dans le Vide、Plan de l'Aiguille"
       ],
       "tip": "夏夢尼南針峰纜車視天氣開放，建議安排早上第一班上山雲霧最少。",
-      "badge": "11",
       "foods": [
         {
           "name": "Babette’s Sandwiches",
@@ -3952,14 +4296,15 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "eu-zermatt",
       "tripId": "exchange-2025",
-      "order": 12,
+      "order": 14,
       "type": "city",
-      "x": 48.85,
-      "y": 59.33,
+      "badge": "14",
+      "x": 48.8,
+      "y": 60.0,
       "labelPos": "bottom",
       "label": "策馬特・馬特洪峰",
       "title": "策馬特・馬特洪峰 & 冰河列車",
-      "subtitle": "無車山城策馬特、利菲爾湖馬特洪峰倒影，搭乘景觀冰河列車赴北義",
+      "subtitle": "無車山城策馬特、利菲爾湖馬特洪峰倒影，搭乘景觀冰河列車赴貝林佐納與北義",
       "date": "7/27–7/28",
       "season": "瑞士阿爾卑斯 7 月",
       "weather": "6–21°C · 晴朗山谷",
@@ -4021,7 +4366,6 @@ window.STORY_ATLAS_DATA = {
         "7/28 🇨🇭冰河列車、瑪基歐里湖：Glacier Express、貝林佐納三座要塞及防衛牆和集鎮、Castello di Montebello、Sasso Corbaro Castle"
       ],
       "tip": "策馬特為無車環保小鎮，需在 Visp 轉乘紅色齒軌火車入山；早晨 8 點前湖面最平靜。",
-      "badge": "12",
       "foods": [
         {
           "name": "Restaurant Chez Max Julen",
@@ -4071,7 +4415,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "eu-milan-verona",
       "tripId": "exchange-2025",
-      "order": 13,
+      "order": 15,
       "type": "city",
       "x": 51.9,
       "y": 61.5,
@@ -4140,7 +4484,7 @@ window.STORY_ATLAS_DATA = {
         "7/30 🇮🇹維羅納：米蘭大教堂、老城堡、斯卡利傑羅橋、Palazzo Barbieri - Comune di Verona"
       ],
       "tip": "米蘭大教堂登頂建議選電梯票並避開正午豔陽；《最後的晚餐》需數月前搶票。",
-      "badge": "13",
+      "badge": "15",
       "foods": [
         {
           "name": "Canaletto Bistrot",
@@ -4194,7 +4538,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "eu-venice-2",
       "tripId": "exchange-2025",
-      "order": 14,
+      "order": 16,
       "type": "city",
       "x": 57.1,
       "y": 62.3,
@@ -4263,7 +4607,7 @@ window.STORY_ATLAS_DATA = {
         "8/1 🇮🇹威尼斯-羅馬-🇹🇼台北：羅馬Fiumicino機場"
       ],
       "tip": "從帕多瓦搭區域火車到威尼斯聖露西亞車站僅約 30 分鐘，銜接非常順暢。",
-      "badge": "14",
+      "badge": "16",
       "foods": [
         {
           "name": "佩德羅基咖啡館",
@@ -5512,11 +5856,11 @@ window.STORY_ATLAS_DATA = {
       "stopId": "eu-jungfrau",
       "tripId": "exchange-2025",
       "x": 49.0,
-      "y": 57.5,
-      "dx": -56,
-      "dy": -28,
-      "w": 96.0,
-      "h": 70.4,
+      "y": 57.8,
+      "dx": -68,
+      "dy": -42,
+      "w": 112.0,
+      "h": 82.1,
       "scale": 1.0,
       "mumuDx": 0,
       "mumuDy": -24,
@@ -5528,12 +5872,12 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-matterhorn",
       "stopId": "eu-zermatt",
       "tripId": "exchange-2025",
-      "x": 49.0,
-      "y": 59.8,
-      "dx": -58,
-      "dy": 34,
-      "w": 88.0,
-      "h": 77.3,
+      "x": 48.8,
+      "y": 60.0,
+      "dx": -64,
+      "dy": 42,
+      "w": 104.0,
+      "h": 91.4,
       "scale": 1.0,
       "mumuDx": 0,
       "mumuDy": -22,
@@ -5659,6 +6003,40 @@ window.STORY_ATLAS_DATA = {
       "img": "assets/landmarks/lm_colosseum.webp",
       "caption": "Colosseum",
       "title": "羅馬 · 羅馬競技場"
+    },
+    {
+      "id": "lm-pompeii",
+      "stopId": "eu-pompei",
+      "tripId": "italy-2023",
+      "x": 60.4,
+      "y": 76.7,
+      "dx": 56,
+      "dy": 26,
+      "w": 86.0,
+      "h": 60.8,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -22,
+      "img": "assets/landmarks/lm_pompeii.webp",
+      "caption": "Pompeii",
+      "title": "龐貝古城 · 維蘇威火山遺跡"
+    },
+    {
+      "id": "lm-pisa",
+      "stopId": "eu-firenze",
+      "tripId": "italy-2023",
+      "x": 55.0,
+      "y": 67.1,
+      "dx": -54,
+      "dy": 10,
+      "w": 68.0,
+      "h": 107.4,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -24,
+      "img": "assets/landmarks/lm_pisa.webp",
+      "caption": "Leaning Tower of Pisa",
+      "title": "比薩 · 比薩斜塔"
     }
   ]
 };
