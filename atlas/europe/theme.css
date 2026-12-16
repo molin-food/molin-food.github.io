@@ -154,12 +154,22 @@ body {
   border-color: #c84b31;
 }
 
+/* 歐洲站點密集：預設隱藏中文站名膠囊，僅於滑鼠移入或點選／姆姆抵達時顯示 */
 .pin-label {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
   background: rgba(250, 242, 225, 0.96);
   color: #2b1d12;
   border: 1px solid #b5925d;
   border-radius: 6px;
   box-shadow: 0 2px 7px rgba(48, 30, 14, 0.14);
+}
+
+.map-pin:hover .pin-label,
+.map-pin:focus-visible .pin-label,
+.map-pin.selected .pin-label {
+  opacity: 1;
 }
 
 .map-pin.selected .pin-label {
