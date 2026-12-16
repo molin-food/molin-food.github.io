@@ -280,7 +280,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-nap-pom",
       "tripId": "italy-2023",
-      "order": 1,
+      "order": 1.5,
       "mode": "road",
       "path": [
         [
@@ -300,7 +300,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-pom-rom",
       "tripId": "italy-2023",
-      "order": 2,
+      "order": 2.5,
       "mode": "road",
       "path": [
         [
@@ -320,7 +320,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-rom-fir",
       "tripId": "italy-2023",
-      "order": 3,
+      "order": 3.5,
       "mode": "road",
       "path": [
         [
@@ -340,7 +340,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-fir-ven",
       "tripId": "italy-2023",
-      "order": 4,
+      "order": 4.5,
       "mode": "road",
       "path": [
         [
@@ -360,7 +360,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-lon-oxb",
       "tripId": "uk-2024",
-      "order": 1,
+      "order": 1.5,
       "mode": "road",
       "path": [
         [
@@ -380,7 +380,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-oxb-chd",
       "tripId": "uk-2024",
-      "order": 2,
+      "order": 2.5,
       "mode": "road",
       "path": [
         [
@@ -400,7 +400,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-chd-man",
       "tripId": "uk-2024",
-      "order": 3,
+      "order": 3.5,
       "mode": "road",
       "path": [
         [
@@ -420,7 +420,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-man-edi",
       "tripId": "uk-2024",
-      "order": 4,
+      "order": 4.5,
       "mode": "road",
       "path": [
         [
@@ -440,7 +440,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-edi-hig",
       "tripId": "uk-2024",
-      "order": 5,
+      "order": 5.5,
       "mode": "road",
       "path": [
         [
@@ -460,7 +460,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-hig-gla",
       "tripId": "uk-2024",
-      "order": 6,
+      "order": 6.5,
       "mode": "road",
       "path": [
         [
@@ -480,7 +480,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-bru-ant",
       "tripId": "benelux-2025",
-      "order": 1,
+      "order": 1.5,
       "mode": "road",
       "path": [
         [
@@ -500,7 +500,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-ant-hag",
       "tripId": "benelux-2025",
-      "order": 2,
+      "order": 2.5,
       "mode": "road",
       "path": [
         [
@@ -520,7 +520,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-hag-ams",
       "tripId": "benelux-2025",
-      "order": 3,
+      "order": 3.5,
       "mode": "road",
       "path": [
         [
@@ -540,7 +540,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-vie-hal",
       "tripId": "exchange-2025",
-      "order": 1,
+      "order": 1.5,
       "mode": "road",
       "path": [
         [
@@ -560,7 +560,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-hal-sal",
       "tripId": "exchange-2025",
-      "order": 2,
+      "order": 2.5,
       "mode": "road",
       "path": [
         [
@@ -580,7 +580,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-sal-hle",
       "tripId": "exchange-2025",
-      "order": 3,
+      "order": 3.5,
       "mode": "road",
       "path": [
         [
@@ -600,7 +600,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-hle-ber",
       "tripId": "exchange-2025",
-      "order": 4,
+      "order": 4.5,
       "mode": "road",
       "path": [
         [
@@ -620,7 +620,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-ber-drs",
       "tripId": "exchange-2025",
-      "order": 5,
+      "order": 5.5,
       "mode": "road",
       "path": [
         [
@@ -640,7 +640,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-drs-prg",
       "tripId": "exchange-2025",
-      "order": 6,
+      "order": 6.5,
       "mode": "road",
       "path": [
         [
@@ -660,7 +660,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-prg-hle",
       "tripId": "exchange-2025",
-      "order": 7,
+      "order": 7.3,
       "mode": "road",
       "path": [
         [
@@ -680,7 +680,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-hle-muc",
       "tripId": "exchange-2025",
-      "order": 8,
+      "order": 7.7,
       "mode": "road",
       "path": [
         [
@@ -700,7 +700,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-muc-hle",
       "tripId": "exchange-2025",
-      "order": 9,
+      "order": 8.3,
       "mode": "road",
       "path": [
         [
@@ -720,7 +720,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-hle-fra",
       "tripId": "exchange-2025",
-      "order": 10,
+      "order": 8.7,
       "mode": "road",
       "path": [
         [
@@ -740,7 +740,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-fra-jun",
       "tripId": "exchange-2025",
-      "order": 11,
+      "order": 9.5,
       "mode": "road",
       "path": [
         [
@@ -760,7 +760,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-jun-cha",
       "tripId": "exchange-2025",
-      "order": 12,
+      "order": 10.5,
       "mode": "road",
       "path": [
         [
@@ -780,7 +780,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-cha-zer",
       "tripId": "exchange-2025",
-      "order": 13,
+      "order": 11.5,
       "mode": "road",
       "path": [
         [
@@ -800,7 +800,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-zer-mil",
       "tripId": "exchange-2025",
-      "order": 14,
+      "order": 12.5,
       "mode": "road",
       "path": [
         [
@@ -820,7 +820,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-mil-ven",
       "tripId": "exchange-2025",
-      "order": 15,
+      "order": 13.5,
       "mode": "road",
       "path": [
         [
@@ -840,7 +840,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-vie-ck",
       "tripId": "europe-2026",
-      "order": 1,
+      "order": 0.5,
       "mode": "road",
       "path": [
         [
@@ -860,7 +860,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-ck-vie",
       "tripId": "europe-2026",
-      "order": 2,
+      "order": 1.5,
       "mode": "road",
       "path": [
         [
@@ -880,7 +880,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-vie-bts",
       "tripId": "europe-2026",
-      "order": 3,
+      "order": 2.5,
       "mode": "road",
       "path": [
         [
@@ -900,7 +900,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-bts-bud",
       "tripId": "europe-2026",
-      "order": 4,
+      "order": 3.5,
       "mode": "road",
       "path": [
         [
@@ -920,7 +920,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-bud-slo",
       "tripId": "europe-2026",
-      "order": 5,
+      "order": 4.5,
       "mode": "road",
       "path": [
         [
@@ -940,7 +940,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-slo-grz",
       "tripId": "europe-2026",
-      "order": 6,
+      "order": 5.5,
       "mode": "road",
       "path": [
         [
@@ -960,7 +960,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-grz-vie",
       "tripId": "europe-2026",
-      "order": 7,
+      "order": 6.5,
       "mode": "road",
       "path": [
         [
@@ -980,7 +980,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-vie-man",
       "tripId": "europe-2026",
-      "order": 8,
+      "order": 7.0,
       "mode": "flight",
       "path": [
         [
@@ -1000,7 +1000,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-man-bio",
       "tripId": "europe-2026",
-      "order": 9,
+      "order": 9.0,
       "mode": "flight",
       "path": [
         [
@@ -1020,7 +1020,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-bio-bcn",
       "tripId": "europe-2026",
-      "order": 10,
+      "order": 10.5,
       "mode": "road",
       "path": [
         [
@@ -1040,7 +1040,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "r-bcn-vie",
       "tripId": "europe-2026",
-      "order": 11,
+      "order": 12.0,
       "mode": "flight",
       "path": [
         [
@@ -5182,7 +5182,8 @@ window.STORY_ATLAS_DATA = {
           "thumb": "../../photos_web/202609/IMG_4195-76ff2a.webp",
           "note": "午間套餐CP值相當高的巴斯克傳統料理餐廳。伊比利豬不用特別講熟度，上來就是大概7-9分熟，相當道地！"
         }
-      ]
+      ],
+      "routeId": "r-man-bio"
     },
     {
       "id": "eu-bilbao",
