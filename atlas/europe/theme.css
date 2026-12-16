@@ -124,7 +124,10 @@ body {
 }
 
 .map-landmark .landmark-art {
-  filter: drop-shadow(0 3px 6px rgba(48, 30, 14, 0.22));
+  filter: contrast(1.06) saturate(1.10)
+          drop-shadow(0 0 2px #fffaf0)
+          drop-shadow(0 0 5px rgba(255, 250, 240, 0.92))
+          drop-shadow(0 4px 8px rgba(43, 29, 18, 0.34));
 }
 
 .landmark-caption {
