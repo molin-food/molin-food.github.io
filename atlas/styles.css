@@ -1983,6 +1983,130 @@ body.pure-mode #restore-ui-btn {
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.32));
 }
 
+/* 8 方向走路姆姆（旅遊日記／自動導覽專用，對齊主站與互動地圖） */
+.mumu-walker {
+  pointer-events: none;
+  z-index: 14;
+}
+
+.mw-wrap {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.mw-shadow {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 2px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(24, 16, 10, 0.36), transparent 72%);
+  pointer-events: none;
+}
+
+.mw-lift {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+}
+
+.mumu-walker.perched .mw-lift {
+  transform: translateY(-10px);
+}
+
+.mw-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 92%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.mw-f {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.32));
+}
+
+.mw-f.on {
+  opacity: 1;
+}
+
+@keyframes mwWad {
+  0%, 100% { transform: rotate(-5deg) scale(1.03, 0.96); }
+  25%, 75% { transform: translateY(-5%) scale(0.985, 1.02); }
+  50% { transform: rotate(5deg) scale(1.03, 0.96); }
+}
+
+@keyframes mwHop {
+  0%, 100% { transform: scale(1.05, 0.93); }
+  45% { transform: translateY(-18%) scale(0.97, 1.04); }
+}
+
+@keyframes mwShadowHop {
+  0%, 100% { transform: scale(1.04, 1); opacity: 0.9; }
+  45% { transform: scale(0.76, 0.85); opacity: 0.55; }
+}
+
+.mumu-walker.walking .mw-in {
+  animation: mwWad 0.48s ease-in-out infinite;
+}
+
+.mumu-walker.hopping .mw-in {
+  animation: mwHop 0.78s cubic-bezier(0.28, 0.84, 0.42, 1) 0.12s infinite;
+}
+
+.mumu-walker.hopping .mw-shadow {
+  animation: mwShadowHop 0.78s ease-in-out 0.12s infinite;
+}
+
+.mw-bubble {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 205px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, bottom 0.24s ease;
+  margin-bottom: 0;
+}
+
+.mumu-walker.perched .mw-bubble {
+  bottom: calc(100% + 14px);
+}
+
+.mumu-walker.talk .mw-bubble {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mumu-walker.walking .mw-in,
+  .mumu-walker.hopping .mw-in,
+  .mumu-walker.hopping .mw-shadow {
+    animation: none !important;
+  }
+  .mw-lift {
+    transition: none;
+  }
+}
+
 /* ============================================================================
  * 照片放大燈箱 (#lb — 100% 相容 admin.js 刪除按鈕)
  * ============================================================================ */

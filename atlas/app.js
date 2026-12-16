@@ -131,6 +131,22 @@
   let routePinMarkers = [];
   let mumuMarker = null;
 
+  const TURN_DIRS = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"];
+  const MUMU_TURN_BASE = (typeof window.ATLAS_BASE === "string" ? window.ATLAS_BASE : "./") + "assets/mumu/turn/";
+  let mumuTurnReady = null;
+  const mumuWalker = {
+    marker: null,
+    el: null,
+    inEl: null,
+    bubbleEl: null,
+    frames: [],
+    rafId: null,
+    lngLat: null,
+    face: 0,
+    hurry: false,
+    walking: false
+  };
+
   /* ==========================================================================
    * 基礎工具與旗幟圖片渲染（修正 Windows 國旗顯示為字母問題）
    * ========================================================================== */
@@ -941,7 +957,166 @@
     });
   }
 
+  function ensureMumuTurnLoaded() {
+    if (mumuTurnReady) return mumuTurnReady;
+    const loader = Promise.all(TURN_DIRS.map(dir => new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = resolve;
+      im.onerror = reject;
+      im.src = MUMU_TURN_BASE + "mumu_" + dir + ".webp";
+    }))).catch(() => { mumuTurnReady = null; });
+    mumuTurnReady = Promise.race([loader, new Promise(resolve => setTimeout(resolve, 4000))]);
+    return mumuTurnReady;
+  }
+
+  function setWalkerFace(idx) {
+    const k = ((idx % 8) + 8) % 8;
+    mumuWalker.face = k;
+    mumuWalker.frames.forEach((im, i) => im.classList.toggle("on", i === k));
+  }
+
+  function stopMumuWalk(removeMarker) {
+    if (mumuWalker.rafId) {
+      cancelAnimationFrame(mumuWalker.rafId);
+      mumuWalker.rafId = null;
+    }
+    mumuWalker.walking = false;
+    mumuWalker.hurry = false;
+    if (mumuWalker.el) mumuWalker.el.classList.remove("walking");
+    if (removeMarker) {
+      if (mumuWalker.marker) {
+        mumuWalker.marker.remove();
+        mumuWalker.marker = null;
+      }
+      mumuWalker.el = null;
+      mumuWalker.inEl = null;
+      mumuWalker.bubbleEl = null;
+      mumuWalker.frames = [];
+      mumuWalker.lngLat = null;
+    }
+  }
+
+  function mountMumuWalker(lng, lat) {
+    if (!map || state.webglFailed) return null;
+    if (mumuMarker) {
+      mumuMarker.remove();
+      mumuMarker = null;
+    }
+    if (!mumuWalker.marker) {
+      const el = document.createElement("div");
+      el.className = "mumu-walker";
+      el.innerHTML =
+        `<div class="mw-wrap">` +
+        `<div class="mw-shadow"></div>` +
+        `<div class="mw-lift"><div class="mw-in">` +
+        TURN_DIRS.map((d, i) => `<img class="mw-f${i === 0 ? " on" : ""}" src="${esc(MUMU_TURN_BASE + "mumu_" + d + ".webp")}" alt="姆姆" draggable="false" />`).join("") +
+        `</div></div>` +
+        `<div class="mumu-bubble mw-bubble"></div>` +
+        `</div>`;
+      mumuWalker.el = el;
+      mumuWalker.inEl = el.querySelector(".mw-in");
+      mumuWalker.bubbleEl = el.querySelector(".mw-bubble");
+      mumuWalker.frames = Array.from(el.querySelectorAll(".mw-f"));
+      mumuWalker.inEl?.addEventListener("click", ev => {
+        ev.stopPropagation();
+        if (mumuWalker.walking) mumuWalker.hurry = true;
+      });
+      mumuWalker.marker = new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -10] })
+        .setLngLat([lng, lat])
+        .addTo(map);
+    } else {
+      mumuWalker.marker.setLngLat([lng, lat]);
+    }
+    mumuWalker.lngLat = [lng, lat];
+    return mumuWalker.marker;
+  }
+
+  function showMumuWalkerAt(lng, lat, bubbleText) {
+    stopMumuWalk(false);
+    if (!map || state.webglFailed || typeof lng !== "number" || typeof lat !== "number" || Number.isNaN(lng) || Number.isNaN(lat)) return;
+    if (!mountMumuWalker(lng, lat)) return;
+    setWalkerFace(0);
+    mumuWalker.el.classList.remove("walking");
+    mumuWalker.el.classList.add("perched", "hopping");
+    const txt = String(bubbleText || "").trim();
+    if (mumuWalker.bubbleEl) {
+      mumuWalker.bubbleEl.innerHTML = txt ? flagHtml(txt) : "";
+    }
+    mumuWalker.el.classList.toggle("talk", Boolean(txt));
+  }
+
+  function walkMumuTo(fromLngLat, toLngLat, bubbleText, opts) {
+    if (!map || state.webglFailed || !Array.isArray(toLngLat)) return;
+    const [toLng, toLat] = toLngLat;
+    if (typeof toLng !== "number" || typeof toLat !== "number" || Number.isNaN(toLng) || Number.isNaN(toLat)) return;
+
+    const calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const hasFrom = Array.isArray(fromLngLat) && typeof fromLngLat[0] === "number" && typeof fromLngLat[1] === "number";
+    const dist = hasFrom ? havKm(fromLngLat[1], fromLngLat[0], toLat, toLng) : 0;
+
+    if (calm || !hasFrom || dist < 0.01) {
+      ensureMumuTurnLoaded();
+      showMumuWalkerAt(toLng, toLat, bubbleText);
+      return;
+    }
+
+    stopMumuWalk(false);
+    if (!mountMumuWalker(fromLngLat[0], fromLngLat[1])) return;
+
+    const lift = dist > 500 ? 4.2 : (dist > 60 ? 0.25 : 0.004);
+    const arcPts = buildArcPoints(fromLngLat, toLngLat, 32, lift);
+    const speedMs = SPEED_OPTIONS[state.tourSpeedIdx] ? SPEED_OPTIONS[state.tourSpeedIdx].ms : 6000;
+    const dur = state.tourPlaying ? Math.max(850, Math.min(2000, Math.round(speedMs * 0.34))) : 1350;
+
+    mumuWalker.walking = true;
+    mumuWalker.hurry = false;
+    mumuWalker.el.classList.remove("perched", "hopping");
+    mumuWalker.el.classList.add("walking");
+    const walkTip = opts && opts.shortTitle ? `🐾 前往 ${opts.shortTitle}` : "";
+    if (mumuWalker.bubbleEl) mumuWalker.bubbleEl.innerHTML = walkTip ? flagHtml(walkTip) : "";
+    mumuWalker.el.classList.toggle("talk", Boolean(walkTip));
+
+    const sampleArc = t => {
+      const f = Math.max(0, Math.min(1, t)) * (arcPts.length - 1);
+      const i0 = Math.min(arcPts.length - 2, Math.floor(f));
+      const frac = f - i0;
+      const a = arcPts[i0], b = arcPts[i0 + 1];
+      return [a[0] + (b[0] - a[0]) * frac, a[1] + (b[1] - a[1]) * frac];
+    };
+
+    ensureMumuTurnLoaded().then(() => {
+      if (!mumuWalker.walking) return;
+      let prev = 0, p = 0;
+      const step = ts => {
+        if (!mumuWalker.walking || !mumuWalker.marker) return;
+        const dt = prev ? Math.min(80, ts - prev) : 0;
+        prev = ts;
+        p = Math.min(1, p + (dt / dur) * (mumuWalker.hurry ? 4 : 1));
+        const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        const cur = sampleArc(eased);
+        const nxt = sampleArc(Math.min(1, eased + 0.03));
+        try {
+          const pa = map.project(cur);
+          const pb = map.project(nxt);
+          const dx = pb.x - pa.x, dy = pb.y - pa.y;
+          if (Math.hypot(dx, dy) > 0.3) {
+            setWalkerFace(Math.round(((Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360) / 45) % 8);
+          }
+        } catch (_) {}
+        mumuWalker.marker.setLngLat(cur);
+        mumuWalker.lngLat = cur;
+        if (p < 1) {
+          mumuWalker.rafId = requestAnimationFrame(step);
+        } else {
+          showMumuWalkerAt(toLng, toLat, bubbleText);
+        }
+      };
+      mumuWalker.rafId = requestAnimationFrame(step);
+    });
+  }
+
   function hideMumu() {
+    stopMumuWalk(true);
     if (mumuMarker) {
       mumuMarker.remove();
       mumuMarker = null;
@@ -1061,6 +1236,7 @@
    * ========================================================================== */
   function clearRoute() {
     pauseTour();
+    stopMumuWalk(true);
     if (state.travelerRaf) {
       cancelAnimationFrame(state.travelerRaf);
       state.travelerRaf = null;
@@ -1220,7 +1396,10 @@
       });
     }
 
-    showMumu(st.lng, st.lat, st.mumuKey, st.bubbleText || st.title);
+    const startLngLat = (mumuWalker.marker && mumuWalker.lngLat)
+      ? mumuWalker.lngLat
+      : (prevStop && typeof prevStop.lng === "number" && typeof prevStop.lat === "number" ? [prevStop.lng, prevStop.lat] : null);
+    walkMumuTo(startLngLat, [st.lng, st.lat], st.bubbleText || st.title, { shortTitle: st.title });
     updateTourUI();
 
     document.querySelectorAll("[data-tour-idx]").forEach(el => {
