@@ -83,7 +83,9 @@
       pitch: 28,
       bearing: 0,
       mumu: "arthur",
-      medallionLngLat: [11.0, 48.5]
+      medallionLngLat: [11.0, 48.5],
+      storyUrl: BASE + "atlas/europe/",
+      storyLabel: "🗺️ 開啟歐洲手繪互動地圖 ↗"
     },
     {
       id: "north-america",

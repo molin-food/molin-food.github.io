@@ -1,0 +1,261 @@
+/* ============================================================================
+ * 歐洲主題皮膚：典藏美術畫冊 / 文藝復興燙金風（Renaissance Grand Tour Parchment）
+ * (atlas/europe/theme.css)
+ * - 搭配共用的 atlas/story-engine.css 結構，客製五趟歐洲經典高對比配色
+ * ============================================================================ */
+
+:root {
+  --story-bg: #efe2c6;
+  --story-card: #faf2e1;
+  --story-tint: #ead8b5;
+  --story-ink: #2b1d12;
+  --story-ink-sub: #543d29;
+  --story-ink-muted: #7b6047;
+  --story-accent: #1e4e79;
+  --story-accent-2: #7c2d46;
+  --story-forest: #1f6e58;
+  --story-gold: #c27d2e;
+  --story-gold-bright: #e9b252;
+  --story-border: #cbb184;
+  --story-frame: #6b4725;
+  --story-font-serif: "Playfair Display", "Noto Serif TC", Georgia, serif;
+  --story-font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --trip-1: #c84b31;
+  --trip-2: #1e4e79;
+  --trip-3: #d97706;
+  --trip-4: #1f6e58;
+  --trip-5: #7c2d46;
+}
+
+body {
+  background-color: var(--story-bg);
+  background-image: radial-gradient(circle at 20% 15%, rgba(255, 248, 230, 0.55) 0%, transparent 55%),
+                    linear-gradient(180deg, #f3e8d0 0%, #ead8b4 100%);
+  color: var(--story-ink);
+}
+
+.framed-box,
+.map-panel {
+  background: var(--story-card);
+  border: 1.5px solid var(--story-frame);
+  outline: 1px solid rgba(194, 125, 46, 0.58);
+  outline-offset: -5px;
+  border-radius: 14px;
+  box-shadow: 0 8px 26px rgba(56, 36, 16, 0.14), inset 0 0 24px rgba(194, 125, 46, 0.08);
+}
+
+.brand-seal {
+  background: radial-gradient(circle at 32% 30%, #275e8f, #13314d);
+  border: 2px solid #f0cf88;
+  color: #fffaf0;
+  box-shadow: 0 3px 10px rgba(19, 49, 77, 0.34);
+}
+
+.highway-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #6b4725;
+  border: 1px solid #c27d2e;
+  color: #fff6e2;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.filter-btn.active {
+  background: #53361b;
+  border-color: #53361b;
+  color: #fffaf0;
+  box-shadow: 0 2px 8px rgba(56, 36, 16, 0.22);
+}
+
+.filter-btn.trip-btn.active {
+  background: var(--trip-btn-color, var(--story-accent));
+  border-color: transparent;
+  color: #fffdf8;
+  box-shadow: 0 2px 8px rgba(56, 36, 16, 0.24);
+}
+
+.trip-mini-btn.primary {
+  background: var(--trip-card-color, var(--story-accent));
+  color: #fffdf8;
+  border-color: transparent;
+}
+
+.tl-pill.visited {
+  border-color: #d6b274;
+  background: #f5e6c8;
+  color: #5a3818;
+}
+
+.tl-pill.active {
+  background: var(--tl-color, #1e4e79);
+  border-color: transparent;
+  color: #fffdf8;
+}
+
+.tour-btn,
+.start-tour-btn {
+  background: linear-gradient(135deg, #1e4e79 0%, #133452 100%);
+  border: 1px solid #0e263c;
+  color: #fffaf0;
+  box-shadow: 0 4px 12px rgba(19, 52, 82, 0.24);
+}
+
+.tour-btn:hover,
+.start-tour-btn:hover {
+  background: linear-gradient(135deg, #255d8f 0%, #174064 100%);
+}
+
+.tour-btn.playing {
+  background: linear-gradient(135deg, #7c2d46 0%, #5a1e31 100%);
+  border-color: #5a1e31;
+}
+
+/* Map Stage, Pins & Watercolor Landmarks */
+.map-stage {
+  background: #b8cfd3;
+  border: 1.5px solid #8a643d;
+  box-shadow: inset 0 0 0 1px rgba(107, 71, 37, 0.12);
+}
+
+.map-landmark .landmark-art {
+  filter: drop-shadow(0 3px 6px rgba(48, 30, 14, 0.22));
+}
+
+.landmark-caption {
+  fill: #3b2412;
+  stroke: rgba(250, 242, 225, 0.94);
+  stroke-width: 3.4px;
+}
+
+.map-pin.city .pin-core {
+  border: 1.6px solid #fff8ea;
+}
+
+.map-pin.transport .pin-core {
+  background: rgba(56, 36, 18, 0.92);
+  border: 1.2px solid #f5deb0;
+  color: #fff6e2;
+}
+
+.map-pin.selected .pin-core {
+  box-shadow: 0 0 0 2px #fff8ea, 0 0 0 3.6px #3b2412, 0 4px 12px rgba(48, 30, 14, 0.28);
+}
+
+.map-pin.selected.city .pin-core::after {
+  border-color: #c84b31;
+}
+
+.pin-label {
+  background: rgba(250, 242, 225, 0.96);
+  color: #2b1d12;
+  border: 1px solid #b5925d;
+  border-radius: 6px;
+  box-shadow: 0 2px 7px rgba(48, 30, 14, 0.14);
+}
+
+.map-pin.selected .pin-label {
+  background: #3b2412;
+  color: #fff8ea;
+  border-color: #3b2412;
+}
+
+.leg-swatch {
+  border: 1.5px solid #fff8ea;
+}
+
+.leg-swatch-transport {
+  background: #382412;
+  border-color: #c27d2e;
+}
+
+.pure-exit-btn {
+  background: rgba(56, 36, 18, 0.88);
+  border: 1px solid rgba(240, 207, 136, 0.55);
+  color: #fff8ea;
+}
+
+.pure-exit-btn:hover {
+  background: #2b1d12;
+}
+
+.pill-tag {
+  background: rgba(30, 78, 121, 0.10);
+  color: #163d60;
+  border: 1px solid rgba(30, 78, 121, 0.26);
+}
+
+.day-item {
+  border-left: 3.5px solid var(--day-accent, var(--story-accent));
+}
+
+.trip-card {
+  border-left: 4px solid var(--trip-card-color, var(--story-accent));
+}
+
+.mumu-mood-card {
+  background: linear-gradient(135deg, #fffaf0 0%, #f3e6ca 100%);
+  border: 1px solid #d5ba8a;
+  border-left: 3.5px solid var(--story-accent);
+}
+
+.mumu-pose-pill {
+  background: #53361b;
+  color: #fffaf0;
+}
+
+.mumu-pose-tag {
+  background: rgba(30, 78, 121, 0.10);
+  color: #163d60;
+  border: 1px solid rgba(30, 78, 121, 0.24);
+}
+
+.food-star-pill {
+  background: #fef0c7;
+  color: #8a4b08;
+  border: 1px solid #eab354;
+}
+
+.food-link-chip {
+  background: #fffaf0;
+  border: 1px solid #cbb184;
+  color: #6b4725;
+}
+
+.food-link-chip:hover {
+  background: #f5e6c8;
+  border-color: #7c2d46;
+  color: #5a1e31;
+}
+
+.tip-box {
+  background: #f6ead2;
+  border: 1px solid #d6bc8c;
+  border-left: 3.5px solid #1e4e79;
+}
+
+@media (max-width: 640px) {
+  .map-zoom-ctrls {
+    bottom: 6px;
+    right: 6px;
+    flex-direction: row;
+    gap: 3px;
+  }
+  .map-zoom-ctrls .zoom-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    border-radius: 6px;
+  }
+  .map-zoom-ctrls .zoom-btn.reset {
+    width: auto;
+    height: 24px;
+    padding: 0 6px;
+    font-size: 10.5px;
+  }
+}
