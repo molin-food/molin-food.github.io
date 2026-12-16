@@ -1,4 +1,4 @@
-/* 歐洲五趟互動旅遊地圖資料檔 (典藏羊皮紙・14 座手繪水彩地標・零低分負評・零價格・零私人資訊) */
+/* 歐洲五趟互動旅遊地圖資料檔 (典藏羊皮紙・23 座手繪水彩地標・零低分負評・零價格・零私人資訊) */
 window.STORY_ATLAS_DATA = {
   "id": "europe",
   "title": "歐洲五趟互動旅遊地圖",
@@ -21,7 +21,7 @@ window.STORY_ATLAS_DATA = {
   "overview": {
     "badgesHtml": "<span class=\"pill pill-date\">🗓 2023–2026（共 119 天）</span><span class=\"pill pill-trip\" style=\"background:#C84B31;\">🇮🇹 2023 義大利</span><span class=\"pill pill-trip\" style=\"background:#1E4E79;\">🇬🇧 2024 英蘇</span><span class=\"pill pill-trip\" style=\"background:#D97706;\">🇳🇱 2025 荷比</span><span class=\"pill pill-trip\" style=\"background:#1F6E58;\">🇨🇭 2025 交換</span><span class=\"pill pill-trip\" style=\"background:#7C2D46;\">🇪🇸 2026 東西南歐</span>",
     "title": "歐洲五趟深度全覽｜義大利・英蘇・荷比・歐陸交換・東西南歐",
-    "desc": "以典藏羊皮紙畫冊底圖串聯 2023–2026 年橫跨 15 國的五趟歐洲旅程！收錄維也納、威尼斯、曼徹斯特二訪對照、14 座手繪水彩地標、精選實拍與 3.5★ 以上口碑餐廳。",
+    "desc": "以典藏羊皮紙畫冊底圖串聯 2023–2026 年橫跨 15 國的五趟歐洲旅程！收錄維也納、威尼斯、曼徹斯特二訪對照、23 座手繪水彩地標、精選實拍與 3.5★ 以上口碑餐廳。",
     "tourBtnLabel": "▶ 開啟 44 站全覽路線導覽",
     "kpis": [
       {
@@ -6054,6 +6054,108 @@ window.STORY_ATLAS_DATA = {
       "img": "assets/landmarks/lm_hallstatt.webp",
       "caption": "Hallstatt",
       "title": "哈修塔特 · 湖畔尖塔教堂"
+    },
+    {
+      "id": "lm-manchester",
+      "stopId": "eu-manchester-1",
+      "tripId": "uk-2024",
+      "x": 32.4,
+      "y": 34.0,
+      "dx": -58,
+      "dy": -14,
+      "w": 84.0,
+      "h": 59.4,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -22,
+      "img": "assets/landmarks/lm_manchester.webp",
+      "caption": "Manchester",
+      "title": "曼徹斯特 · 工業革命蒸汽火車頭"
+    },
+    {
+      "id": "lm-edinburgh",
+      "stopId": "eu-edinburgh",
+      "tripId": "uk-2024",
+      "x": 30.5,
+      "y": 25.8,
+      "dx": 54,
+      "dy": -22,
+      "w": 84.0,
+      "h": 58.4,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -22,
+      "img": "assets/landmarks/lm_edinburgh.webp",
+      "caption": "Edinburgh Castle",
+      "title": "愛丁堡 · 火山岩上愛丁堡城堡"
+    },
+    {
+      "id": "lm-cheddar",
+      "stopId": "eu-cheddar",
+      "tripId": "uk-2024",
+      "x": 31.5,
+      "y": 41.6,
+      "dx": -54,
+      "dy": 28,
+      "w": 76.0,
+      "h": 51.0,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -22,
+      "img": "assets/landmarks/lm_cheddar.webp",
+      "caption": "Cheddar Cheese",
+      "title": "切達 · 百年傳統切達起司"
+    },
+    {
+      "id": "lm-brussels",
+      "stopId": "eu-brussels",
+      "tripId": "benelux-2025",
+      "x": 43.2,
+      "y": 43.2,
+      "dx": -54,
+      "dy": 28,
+      "w": 76.0,
+      "h": 72.9,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -22,
+      "img": "assets/landmarks/lm_brussels.webp",
+      "caption": "Brussels Chocolate",
+      "title": "布魯塞爾 · 比利時手工夾心巧克力"
+    },
+    {
+      "id": "lm-giethoorn",
+      "stopId": "eu-giethoorn",
+      "tripId": "benelux-2025",
+      "x": 46.3,
+      "y": 36.2,
+      "dx": 58,
+      "dy": -24,
+      "w": 84.0,
+      "h": 60.0,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -22,
+      "img": "assets/landmarks/lm_giethoorn.webp",
+      "caption": "Giethoorn",
+      "title": "羊角村 · 蘆葦屋與運河木橋"
+    },
+    {
+      "id": "lm-bled",
+      "stopId": "eu-slovenia",
+      "tripId": "europe-2026",
+      "x": 60.39,
+      "y": 60.01,
+      "dx": 54,
+      "dy": 28,
+      "w": 82.0,
+      "h": 58.0,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -22,
+      "img": "assets/landmarks/lm_bled.webp",
+      "caption": "Lake Bled",
+      "title": "布萊德湖 · 湖心島聖母升天教堂"
     }
   ]
 };
