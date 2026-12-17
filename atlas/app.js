@@ -993,11 +993,13 @@
       mumuWalker.bubbleEl = null;
       mumuWalker.frames = [];
       mumuWalker.lngLat = null;
+      MumuDex.setCompanionHiddenForMap(false);
     }
   }
 
   function mountMumuWalker(lng, lat) {
     if (!map || state.webglFailed) return null;
+    MumuDex.setCompanionHiddenForMap(true);
     if (mumuMarker) {
       mumuMarker.remove();
       mumuMarker = null;
@@ -1057,6 +1059,7 @@
     if (calm || !hasFrom || dist < 0.01) {
       ensureMumuTurnLoaded();
       showMumuWalkerAt(toLng, toLat, bubbleText);
+      if (opts && typeof opts.onArrive === "function") opts.onArrive();
       return;
     }
 
@@ -1109,11 +1112,363 @@
           mumuWalker.rafId = requestAnimationFrame(step);
         } else {
           showMumuWalkerAt(toLng, toLat, bubbleText);
+          if (opts && typeof opts.onArrive === "function") opts.onArrive();
         }
       };
       mumuWalker.rafId = requestAnimationFrame(step);
     });
   }
+
+  /* ==========================================================================
+   * 左下角陪伴姆姆 & 21 款寶物圖鑑收集系統 (與主站/互動地圖共用 mumu_stickers_v1)
+   * ========================================================================== */
+  const MumuDex = (() => {
+    const STICKER_BASE = (typeof window.ATLAS_BASE === "string" ? window.ATLAS_BASE : "./") + "assets/mumu/";
+    const DEX = {
+      front:     ["mumu_01_front_sticker_256.png",     "探險家姆姆",   "準備出發囉！",                         "第一次和姆姆在地圖上走到目的地"],
+      lying:     ["mumu_02_lying_sticker_256.png",     "悠閒躺躺姆",   "慢旅步調最舒服，先躺平再逛！",         "跟姆姆走完一天韓國、港星泰或馬爾地夫行程"],
+      hippo:     ["mumu_03_hippo_sticker_256.png",     "河馬探險姆",   "非洲大草原與野生動物我來了！",         "跟姆姆走完一天非洲行程"],
+      arab:      ["mumu_04_arab_sticker_256.png",      "沙漠旅人姆",   "沙漠陽光刺眼，記得防曬！",             "逛逛沙漠國家或埃及摩洛哥行程"],
+      santa:     ["mumu_05_santa_sticker_256.png",     "冬日節慶姆",   "聖誕快樂！逛街喝熱飲最適合～",         "12 月的旅行裡，或是聖誕節前後來逛逛"],
+      darkface:  ["mumu_06_darkface_sticker_256.png",  "眼神死姆姆",   "這家口味跟我不太合拍…參考看看就好",   "走日記路線或看店時，踩到不到 3.5★ 的雷"],
+      battle:    ["mumu_07_battle_sticker_256.png",    "熱血出發姆",   "抽抽抽——！",                           "抽三次「今天吃什麼」或隨機探索"],
+      arthur:    ["mumu_08_arthur_sticker_256.png",    "亞瑟騎士姆",   "穿梭歐洲古城與文藝復興殿堂！",         "跟姆姆走完一天歐洲行程"],
+      ninja:     ["mumu_09_ninja_sticker_256.png",     "和風忍者姆",   "潛行日本巷弄與古剎神社中～",           "跟姆姆走完一天日本行程"],
+      scarf:     ["mumu_10_scarf_sticker_256.png",     "圍巾保暖姆",   "冷風警報，圍巾圍緊一點！",             "跟姆姆走完一天 1 月或 2 月的行程"],
+      notbad:    ["mumu_11_notbad_sticker_256.png",    "覺得不錯姆",   "水準在線！這家可以收進口袋名單",       "走到一家 3.5～4.4★ 的店"],
+      verygood:  ["mumu_12_verygood_sticker_256.png",  "覺得很好姆",   "大推！吃完很滿意！",                   "走到一家 4.5★ 以上的店"],
+      excellent: ["mumu_13_excellent_sticker_256.png", "覺得優秀姆",   "滿分級神店！一定要再回訪！",           "走到三家不同的 4.5★ 以上的店"],
+      warrior:   ["mumu_14_warrior_sticker_256.png",   "安地斯戰士姆", "翻山越嶺也要看這片世界級奇景！",       "跟姆姆走完一天山區或南美行程"],
+      peek:      ["mumu_15_peek_sticker_256.png",      "偷看探頭姆",   "巷口好像飄來熟悉的香味…",             "跟姆姆走完一天台灣行程"],
+      boss:      ["mumu_16_boss_sticker_256.png",      "墨鏡大爺姆",   "今天氣場全開，直接進場享受！",         "跟姆姆走完一天美國或加拿大行程"],
+      repair:    ["mumu_17_repair_sticker_256.png",    "維修工程姆",   "敲敲打打…馬上就好！",                 "請搜尋助手排一份行程"],
+      back:      ["mumu_18_back_sticker_256.png",      "轉身掰掰姆",   "我先去休息囉，想我再按左下角的 🐹",   "把姆姆收起來，再叫回來"],
+      sleep:     ["mumu_19_sleep_sticker_256.png",     "眼罩睡覺姆",   "夜深了…呼嚕呼嚕",                   "夜深人靜的時候再來"],
+      egg:       ["mumu_20_egg_sticker_256.png",       "抱蛋發呆姆",   "咦？什麼都沒找到…",                   "有時候，什麼都找不到也是一種收穫"],
+      eggfront:  ["mumu_21_eggfront_sticker_256.png",  "彩蛋姆姆",     "撿到一顆彩蛋！",                       "多點姆姆幾下，聽聽彩蛋推薦"]
+    };
+    const KEYS = Object.keys(DEX);
+    const BAG_KEY = "mumu_stickers_v1";
+    const HIDE_KEY = "mumu_hidden_v1";
+    const TIPS = [
+      "點左側的「旅遊日記」再按自動導覽，姆姆就會帶你用走的逛景點喔！",
+      "轉動 3D 地球或點下方傳送門，可切換不同國家的畫冊主題。",
+      "點一下「📖 寶物圖鑑」，看看已經收集了幾隻姆姆！",
+      " 彩蛋小秘密：試著在深夜或 12 月來逛逛，會有意想不到的姆姆出現！"
+    ];
+    let bag = null;
+    let queue = [];
+    let showing = false;
+    let root = null;
+    let bub = null;
+    let txt = null;
+    let img = null;
+    let backBtn = null;
+    let hideTimer = null;
+    let tipIdx = 0;
+    let hiddenForMap = false;
+
+    function load() {
+      if (bag) return bag;
+      try { bag = JSON.parse(localStorage.getItem(BAG_KEY)); } catch (_) {}
+      if (!bag || typeof bag !== "object") bag = {};
+      if (!bag.got || typeof bag.got !== "object") bag.got = {};
+      if (!Array.isArray(bag.top)) bag.top = [];
+      bag.draws = Number(bag.draws) || 0;
+      return bag;
+    }
+
+    function save() {
+      try { localStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch (_) {}
+    }
+
+    function total() {
+      const g = load().got;
+      return KEYS.filter(k => g[k]).length;
+    }
+
+    function greet() {
+      const h = new Date().getHours();
+      return (h < 5 ? "夜深了，" : h < 11 ? "早安！" : h < 14 ? "午安！" : h < 18 ? "下午好，" : "晚上好，");
+    }
+
+    function setCompanionImg(k) {
+      if (!root || !img) return;
+      const isBack = k === "back";
+      img.src = MUMU_TURN_BASE + (isBack ? "mumu_back.webp" : "mumu_front.webp");
+      const anim = (k === "darkface" || k === "repair" || k === "battle") ? "shake" : (k === "back" || k === "sleep") ? "" : "hop";
+      root.classList.remove("shake", "hop");
+      void root.offsetWidth;
+      if (anim) root.classList.add(anim);
+    }
+
+    function say(k, text, ms) {
+      if (!root || !txt || !bub) return;
+      setCompanionImg(k);
+      txt.innerHTML = "";
+      const nm = document.createElement("span");
+      nm.className = "mm-name";
+      nm.textContent = "姆姆";
+      txt.appendChild(nm);
+      txt.appendChild(document.createTextNode(text || (DEX[k] && DEX[k][2]) || "準備出發囉！"));
+      const bk = document.createElement("button");
+      bk.type = "button";
+      bk.className = "mm-book";
+      bk.textContent = `📖 寶物圖鑑 ${total()}／${KEYS.length}`;
+      bk.addEventListener("click", openBook);
+      txt.appendChild(bk);
+      bub.hidden = false;
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => { if (bub) bub.hidden = true; }, ms || 4800);
+    }
+
+    function dropNext() {
+      const q = queue.shift();
+      showing = !!q;
+      if (!q) return;
+      const k = q[0];
+      const info = DEX[k];
+      if (!info) { dropNext(); return; }
+      const d = document.createElement("div");
+      d.className = "mm-got";
+      d.setAttribute("role", "status");
+      d.innerHTML = `<img alt=""><div><small></small><b></b><button type="button">看圖鑑</button></div><button type="button" class="mm-x" aria-label="關閉">×</button>`;
+      const im = d.querySelector("img");
+      const fromEl = (mumuWalker.inEl && mumuWalker.marker) ? mumuWalker.inEl : img;
+      const from = fromEl ? fromEl.getBoundingClientRect() : null;
+      let t = 0;
+      d.querySelector("small").textContent = `獲得寶物　${q[1]}／${KEYS.length}`;
+      d.querySelector("b").textContent = `${info[1]}！`;
+      function end() {
+        clearTimeout(t);
+        if (!d.parentNode) return;
+        d.remove();
+        setTimeout(dropNext, 250);
+      }
+      d.querySelector("div button").addEventListener("click", () => { queue = []; end(); openBook(); });
+      d.querySelector(".mm-x").addEventListener("click", end);
+      im.onload = im.onerror = () => {
+        im.onload = im.onerror = null;
+        document.body.appendChild(d);
+        const calm = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        if (im.animate && from && !calm) {
+          const to = im.getBoundingClientRect();
+          const x = from.left + from.width / 2 - to.left - to.width / 2;
+          const y = from.top + from.height / 2 - to.top - to.height / 2;
+          im.animate([
+            { transform: `translate(${x}px,${y}px) scale(.2)`, opacity: 0 },
+            { transform: `translate(${x * 0.9}px,${y - 70}px) scale(1) rotate(-12deg)`, opacity: 1, offset: 0.35, easing: "ease-in" },
+            { transform: "translate(0,0) scale(1.12) rotate(6deg)", offset: 0.85 },
+            { transform: "none" }
+          ], { duration: 1050, easing: "ease-out" });
+        }
+        t = setTimeout(end, queue.length ? 3500 : 5200);
+      };
+      im.src = STICKER_BASE + info[0];
+    }
+
+    function collect(k) {
+      if (!DEX[k] || load().got[k]) return;
+      if (root && root.style.display === "none") return;
+      bag.got[k] = new Date().toISOString().slice(0, 10);
+      save();
+      queue.push([k, total()]);
+      gaTrack("mumu_sticker", { sticker: k, total: total() });
+      if (!showing) dropNext();
+    }
+
+    function reach(name, score, low) {
+      collect("front");
+      if (typeof score !== "number" || !score) {
+        if (low) collect("darkface");
+        return;
+      }
+      if (score < 3.5) collect("darkface");
+      else if (score < 4.5) collect("notbad");
+      else {
+        if (load().top.length < 3 && name && bag.top.indexOf(name) < 0) {
+          bag.top.push(name);
+          save();
+        }
+        collect("verygood");
+        if (bag.top.length >= 3) collect("excellent");
+      }
+    }
+
+    function tourDone(trip, regionId) {
+      collect("front");
+      const title = (trip && trip.title) || "";
+      const country = (trip && trip.country) || "";
+      const dates = (trip && trip.days || []).map(d => d.date || "").join(" ");
+      if (regionId === "japan" || /日本|東京|大阪|京都|北海道|沖繩/.test(title + country)) collect("ninja");
+      if (regionId === "europe" || /歐洲|法|義|德|英|瑞|奧|捷|西/.test(title + country)) collect("arthur");
+      if (regionId === "africa" || /非洲|埃及|摩洛哥|肯亞|坦尚尼亞/.test(title + country)) collect("hippo");
+      if (regionId === "north-america" || /美|加|紐約|洛杉磯|舊金山/.test(title + country)) collect("boss");
+      if (regionId === "taiwan" || /台灣|臺灣|台北|台南|高雄|花蓮|宜蘭/.test(title + country)) collect("peek");
+      if (regionId === "asia" || /韓國|香港|新加坡|泰國|馬爾地夫/.test(title + country)) collect("lying");
+      if (regionId === "south-america" || /南美|秘魯|智利|阿根廷|巴西|玻利維亞|山/.test(title + country)) collect("warrior");
+      if (/埃及|摩洛哥|約旦|杜拜|沙漠|阿塔卡馬/.test(title + country)) collect("arab");
+      if (/(?:^|\D)12[-\/]/.test(dates) || new Date().getMonth() === 11) collect("santa");
+      if (/(?:^|\D)0?[12][-\/]/.test(dates)) collect("scarf");
+    }
+
+    function openBook() {
+      const d = document.createElement("dialog");
+      const g = load().got;
+      const n = total();
+      d.className = "mm-dex";
+      d.setAttribute("aria-label", "姆姆寶物圖鑑");
+      if (!d.showModal) return;
+      d.innerHTML =
+        `<div class="mm-dh"><b>姆姆寶物圖鑑 ${n}／${KEYS.length}</b><button type="button" aria-label="關閉圖鑑">×</button></div>` +
+        `<p>${n === KEYS.length ? "全部收集完成！你是姆姆最好的旅伴。" : "在 3D 地球儀跟姆姆走日記路線、逛美食或使用搜尋助手，就會撿到寶物。"} 紀錄與主站共用。</p><ul></ul>`;
+      const ul = d.querySelector("ul");
+      KEYS.forEach(k => {
+        const info = DEX[k];
+        const li = document.createElement("li");
+        const im = document.createElement("img");
+        const b = document.createElement("b");
+        const sp = document.createElement("span");
+        if (!g[k]) li.className = "no";
+        im.loading = "lazy";
+        im.alt = g[k] ? info[1] : "還沒拿到";
+        im.src = STICKER_BASE + info[0];
+        im.draggable = false;
+        b.textContent = g[k] ? info[1] : "？？？";
+        sp.textContent = g[k] ? info[2] : info[3];
+        li.appendChild(im);
+        li.appendChild(b);
+        li.appendChild(sp);
+        ul.appendChild(li);
+      });
+      d.addEventListener("click", e => { if (e.target === d || e.target.closest(".mm-dh button")) d.close(); });
+      d.addEventListener("close", () => d.remove());
+      document.body.appendChild(d);
+      d.showModal();
+      gaTrack("mumu_book", { total: n });
+    }
+
+    function ensureBackBtn() {
+      if (!backBtn) {
+        backBtn = document.createElement("button");
+        backBtn.id = "mumu-back-btn";
+        backBtn.type = "button";
+        backBtn.textContent = "🐹";
+        backBtn.title = "叫姆姆出來";
+        backBtn.setAttribute("aria-label", "叫姆姆出來");
+        backBtn.style.display = "none";
+        backBtn.addEventListener("click", () => {
+          try { localStorage.removeItem(HIDE_KEY); } catch (_) {}
+          backBtn.style.display = "none";
+          if (root) root.style.display = "";
+          say("front", "我回來了！" + TIPS[0], 5000);
+          setTimeout(() => collect("back"), 800);
+        });
+        document.body.appendChild(backBtn);
+      }
+      return backBtn;
+    }
+
+    function hideCompanion() {
+      try { localStorage.setItem(HIDE_KEY, "1"); } catch (_) {}
+      say("back", DEX.back[2], 1400);
+      setTimeout(() => {
+        if (root) root.style.display = "none";
+        ensureBackBtn().style.display = "";
+      }, 1300);
+    }
+
+    function setCompanionHiddenForMap(hidden) {
+      hiddenForMap = !!hidden;
+      if (root) root.style.visibility = hiddenForMap ? "hidden" : "";
+      if (hiddenForMap && bub) bub.hidden = true;
+    }
+
+    function init() {
+      if (root) return;
+      root = document.createElement("div");
+      root.id = "mumu-companion";
+      root.setAttribute("role", "complementary");
+      root.setAttribute("aria-label", "姆姆小助手");
+
+      img = document.createElement("img");
+      img.className = "mm-img";
+      img.decoding = "async";
+      img.alt = "姆姆";
+      img.draggable = false;
+      img.setAttribute("role", "button");
+      img.tabIndex = 0;
+
+      bub = document.createElement("div");
+      bub.className = "mm-bub";
+      bub.hidden = true;
+      txt = document.createElement("div");
+      txt.setAttribute("aria-live", "polite");
+      const xBtn = document.createElement("button");
+      xBtn.type = "button";
+      xBtn.className = "mm-x";
+      xBtn.textContent = "×";
+      xBtn.title = "收起姆姆";
+      xBtn.setAttribute("aria-label", "收起姆姆");
+      xBtn.addEventListener("click", hideCompanion);
+      bub.appendChild(txt);
+      bub.appendChild(xBtn);
+
+      const onTap = () => {
+        const line = TIPS[tipIdx % TIPS.length];
+        tipIdx++;
+        if (line.charAt(0) === " ") {
+          say("eggfront", line.slice(1), 6200);
+          collect("eggfront");
+        } else {
+          say("front", line, 6000);
+        }
+      };
+      img.addEventListener("click", onTap);
+      img.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(); } });
+
+      root.appendChild(img);
+      root.appendChild(bub);
+      document.body.appendChild(root);
+
+      let isHidden = false;
+      try { isHidden = localStorage.getItem(HIDE_KEY) === "1"; } catch (_) {}
+      if (isHidden) {
+        setCompanionImg("front");
+        root.style.display = "none";
+        ensureBackBtn().style.display = "";
+      } else {
+        say("front", greet() + TIPS[0], 5200);
+        tipIdx = 1;
+        setTimeout(() => {
+          const h = new Date().getHours();
+          if (h >= 23 || h < 5) collect("sleep");
+          if (new Date().getMonth() === 11) collect("santa");
+        }, 6000);
+      }
+    }
+
+    return {
+      init,
+      say,
+      collect,
+      reach,
+      tourDone,
+      openBook,
+      onDraw() {
+        const b = load();
+        b.draws = (b.draws || 0) + 1;
+        save();
+        if (b.draws >= 3) collect("battle");
+      },
+      onRegion(regionId) {
+        if (hiddenForMap) return;
+        const rg = REGION_BY_ID[regionId];
+        if (rg && rg.id !== "global") say("front", `${rg.flag} 來到${rg.name}！點開「旅遊日記」讓姆姆帶你走～`, 4200);
+      },
+      setCompanionHiddenForMap
+    };
+  })();
 
   function hideMumu() {
     stopMumuWalk(true);
@@ -1121,11 +1476,13 @@
       mumuMarker.remove();
       mumuMarker = null;
     }
+    MumuDex.setCompanionHiddenForMap(false);
   }
 
   function showMumu(lng, lat, mumuKey, bubbleText) {
     hideMumu();
     if (!map || state.webglFailed || typeof lng !== "number" || typeof lat !== "number" || Number.isNaN(lng) || Number.isNaN(lat)) return;
+    MumuDex.setCompanionHiddenForMap(true);
     const st = MUMU_STICKERS[mumuKey] || MUMU_STICKERS.front;
     const el = document.createElement("div");
     el.className = "mumu-marker";
@@ -1399,7 +1756,20 @@
     const startLngLat = (mumuWalker.marker && mumuWalker.lngLat)
       ? mumuWalker.lngLat
       : (prevStop && typeof prevStop.lng === "number" && typeof prevStop.lat === "number" ? [prevStop.lng, prevStop.lat] : null);
-    walkMumuTo(startLngLat, [st.lng, st.lat], st.bubbleText || st.title, { shortTitle: st.title });
+    walkMumuTo(startLngLat, [st.lng, st.lat], st.bubbleText || st.title, {
+      shortTitle: st.title,
+      onArrive: () => {
+        if (st.shopId && DB.shopById[st.shopId]) {
+          const sr = DB.shopById[st.shopId];
+          MumuDex.reach(sr.name, sr.rating, sr.low);
+        } else {
+          MumuDex.collect("front");
+        }
+        if (clamped >= state.tourStops.length - 1) {
+          MumuDex.tourDone(state.activeTrip, state.region);
+        }
+      }
+    });
     updateTourUI();
 
     document.querySelectorAll("[data-tour-idx]").forEach(el => {
@@ -2311,6 +2681,7 @@
       const mkKey = CFG.pickMumuForRestaurant(shop, state.region);
       const stars = shop.rating ? `★${Number(shop.rating).toFixed(1)}` : "";
       showMumu(shop.lng, shop.lat, mkKey, `${shop.name} ${stars}`);
+      MumuDex.reach(shop.name, shop.rating, shop.low);
     }
 
     const rg = REGION_BY_ID[state.region] || REGION_BY_ID.global;
@@ -3494,6 +3865,7 @@
     renderPortalDock();
     applyThemeVisuals(state.region);
     renderPanel();
+    MumuDex.init();
     initMap();
     loadAllDataScripts();
   }
