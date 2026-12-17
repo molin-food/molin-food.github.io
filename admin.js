@@ -81,9 +81,9 @@
   // ---- 面板 ----
   var box = document.createElement("div");
   box.id = "adm";
-  box.innerHTML = '<button type="button" class="adm-t" aria-expanded="false">🛠 後台｜照片 <b>0</b>｜店／景點 <b class="pc">0</b></button>' +
+  box.innerHTML = '<button type="button" class="adm-t" aria-expanded="false">🛠 後台｜照片 <b>0</b>｜店／景點 <b class="pc">0</b>｜價位 <b class="rc">0</b></button>' +
     '<div class="adm-b" hidden>' +
-    "<p>點照片右上角的 × 標成「已刪」，再點一次取消；放大檢視左上角也有按鈕（鍵盤按 X）。店卡片、日記景點右上角的 × ＝整家店／整個景點刪掉（重複的店用這個）。累積好了按「產生結果」，把文字貼給 Claude 套用。</p>" +
+    "<p>點照片右上角的 × 標成「已刪」，再點一次取消；放大檢視左上角也有按鈕（鍵盤按 X）。店卡片、日記景點右上角的 × ＝整家店／整個景點刪掉（重複的店用這個）；店卡片右上角的「$」下拉＝手動改這家店的每人價位（橘色＝已改、還沒套用）。累積好了按「產生結果」，把文字貼給 Claude 套用。</p>" +
     '<input type="search" class="adm-q" placeholder="找店名／景點（朋友回報時用）" aria-label="找店名或景點">' +
     '<div class="adm-r"></div>' +
     '<div class="adm-act"><button type="button" data-a="list">已刪清單</button><button type="button" data-a="gen" class="main">產生結果</button></div>' +
@@ -145,7 +145,50 @@
   }, true);
   new MutationObserver(function () { decorate(); }).observe(document.body, { childList: true, subtree: true });
   decorate();
+  // ---- 手動改店家價位（2026-12-17）：店卡片右上角「$」下拉 → 「價位｜店名＠分類｜300-600」→ place_admin_apply.py → shop_price_overrides.txt ----
+  var RKEY = "price_admin_v1";
+  function rload() { try { return JSON.parse(localStorage.getItem(RKEY) || "{}") || {}; } catch (e) { return null; } }
+  var pr = rload() || {};                               // shop id → {name, cat, band, old}
+  function rsave() { try { localStorage.setItem(RKEY, JSON.stringify(pr)); } catch (e) {} }
+  var BANDS = window.PRICE_BANDS || [], PK = window.priceKey || function () { return ""; };
+  var rapplied = 0;      // 重建後網站的價位已經是指定的 → 套用過了，從清單拿掉
+  Object.keys(pr).forEach(function (id) { var o = SHOP[id], e = pr[id]; if (!o || o.name !== e.name || (PK(o.cost) || "清除") === e.band) { delete pr[id]; rapplied++; } });
+  if (rapplied) rsave();
+  function rcount() { return Object.keys(pr).length; }
+  window.addEventListener("storage", function (e) { if (e.key === RKEY) { pr = rload() || pr; paint(); } });
+  css.textContent += ".pr-s{display:block;margin-top:4px;height:26px;max-width:100%;border:1px solid #ccc;border-radius:999px;background:rgba(255,255,255,.92);color:#333;font:600 12px system-ui,sans-serif;padding:0 6px;cursor:pointer}" +
+    ".pr-s.set{background:#f08c00;border-color:#f08c00;color:#fff}";
+  function priceSel(el) {
+    var id = el.getAttribute("data-id"), o = SHOP[id];
+    var ct = el.querySelector(".card-title");
+    if (!o || !ct || ct.querySelector(".pr-s")) return;
+    var cur = PK(o.cost), s = document.createElement("select");
+    s.className = "pr-s"; s.title = "手動改這家店的價位（每人，後台）"; s.setAttribute("data-pid", id);
+    s.innerHTML = '<option value="">$ ' + (cur ? (BANDS.filter(function (b) { return b[0] === cur; })[0] || [0, cur])[1] : "未標價") + "</option>" +
+      BANDS.map(function (b) { return '<option value="' + b[0] + '">→ ' + b[1] + "</option>"; }).join("") +
+      (cur ? '<option value="清除">→ 不標價／改回自動</option>' : "");
+    ct.appendChild(s);
+    rpaintOne(s);
+  }
+  function rpaintOne(s) {
+    var e = pr[s.getAttribute("data-pid")];
+    s.value = e ? e.band : ""; s.classList.toggle("set", !!e);
+  }
+  new MutationObserver(function () { document.querySelectorAll('.card[data-id]').forEach(priceSel); }).observe(document.body, { childList: true, subtree: true });
+  document.querySelectorAll('.card[data-id]').forEach(priceSel);
+  ["click", "mousedown", "pointerdown"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (e.target.closest && e.target.closest(".pr-s")) e.stopPropagation(); }, true);
+  });
+  document.addEventListener("change", function (e) {
+    var s = e.target.closest && e.target.closest(".pr-s"); if (!s) return;
+    var id = s.getAttribute("data-pid"), o = SHOP[id];
+    pr = rload() || pr;
+    if (!s.value || s.value === PK(o.cost)) delete pr[id];
+    else pr[id] = { name: o.name, cat: o.category || "", band: s.value, old: PK(o.cost) };
+    rsave(); paint();
+  }, true);
   function ppaint() {
+    document.querySelectorAll(".pr-s").forEach(rpaintOne);
     var ks = Object.keys(pdel);
     pdyn.textContent = ks.length ? (function () {
       var sel = ks.map(function (k) { var e = pdel[k]; return e.kind === "shop" ? '.card[data-id="' + cssStr(e.id) + '"]' : '.d-spot[data-spot="' + cssStr(e.id) + '"]'; });
@@ -155,6 +198,7 @@
         sel.map(function (s) { return s + " > .pl-x"; }).join(",") + "{background:#e03131}";
     })() : "";
     box.querySelector(".adm-t .pc").textContent = pcount();
+    box.querySelector(".adm-t .rc").textContent = rcount();
   }
   function paint() {
     ppaint();
@@ -238,11 +282,16 @@
   function showList() {
     var its = items(), ps = pitems();
     ov.setAttribute("data-v", "list");
-    ov.innerHTML = '<div class="in"><header><b>已刪 ' + its.length + " 張照片、" + ps.length + " 個店／景點（還沒套用）</b><button type=\"button\" data-a=\"close\">關閉</button></header>" +
+    ov.innerHTML = '<div class="in"><header><b>已刪 ' + its.length + " 張照片、" + ps.length + " 個店／景點、改價位 " + rcount() + " 家（還沒套用）</b><button type=\"button\" data-a=\"close\">關閉</button></header>" +
       ps.map(function (p) {
         var e = p.e;
         return '<div class="it"><div>' + (e.kind === "shop" ? "🍴 " : "📍 ") + esc(e.name) + "<br><small>整" + (e.kind === "shop" ? "家店・" + esc(e.cat) : "個景點・" + esc(e.tt || e.trip)) + "</small></div>" +
           '<button type="button" data-a="pundo" data-k="' + esc(p.k) + '">取消</button></div>';
+      }).join("") +
+      Object.keys(pr).map(function (id) {
+        var e = pr[id], lab = function (k) { return k === "清除" ? "不標價" : k ? (BANDS.filter(function (b) { return b[0] === k; })[0] || [0, k])[1] : "未標價"; };
+        return '<div class="it"><div>💰 ' + esc(e.name) + "<br><small>每人 " + esc(lab(e.old)) + " → <b>" + esc(lab(e.band)) + "</b>・" + esc(e.cat) + "</small></div>" +
+          '<button type="button" data-a="rundo" data-k="' + esc(id) + '">取消</button></div>';
       }).join("") +
       (its.length ? its.map(function (it) {
         return '<div class="it"><button type="button" class="th" data-f="' + esc(it.f) + '" aria-label="放大"><img loading="lazy" src="' + esc(it.e.t) + '" alt=""></button>' +
@@ -250,15 +299,22 @@
           (it.stem ? " · " + esc(it.stem) : "") + "</small></div>" +
           '<button type="button" data-a="undo" data-f="' + esc(it.f) + '">取消</button></div>';
       }).join("") + '<div class="adm-act" style="margin-top:10px"><button type="button" data-a="gen" class="main">產生結果</button><button type="button" data-a="clear">全部取消</button></div>'
-        : (ps.length ? '<div class="adm-act" style="margin-top:10px"><button type="button" data-a="gen" class="main">產生結果</button></div>' : "<p>還沒有標成已刪的照片、店或景點。</p>")) + "</div>";
+        : (ps.length || rcount() ? '<div class="adm-act" style="margin-top:10px"><button type="button" data-a="gen" class="main">產生結果</button></div>' : "<p>還沒有標成已刪的照片、店、景點或改過的價位。</p>")) + "</div>";
     ov.hidden = false;
   }
   function genText() {
-    var t = genPhotoText(), ps = pitems();
-    if (!ps.length) return count() ? t : "";
-    var pl = ["# 後台刪掉整家店／整個景點 " + ps.length + " 個（_tools/place_admin_apply.py 套用）"];
-    ps.forEach(function (p) { var e = p.e; pl.push(e.kind === "shop" ? "刪店｜" + e.name + "＠" + e.cat : "刪景點｜" + e.trip + "｜" + e.name); });
-    return (count() ? t + "\n" : "") + pl.join("\n");
+    var t = genPhotoText(), ps = pitems(), out = [];
+    if (count()) out.push(t);
+    if (ps.length) {
+      out.push("# 後台刪掉整家店／整個景點 " + ps.length + " 個（_tools/place_admin_apply.py 套用）");
+      ps.forEach(function (p) { var e = p.e; out.push(e.kind === "shop" ? "刪店｜" + e.name + "＠" + e.cat : "刪景點｜" + e.trip + "｜" + e.name); });
+    }
+    var rs = Object.keys(pr).map(function (id) { return pr[id]; }).sort(function (a, b) { return a.name.localeCompare(b.name, "zh-Hant"); });
+    if (rs.length) {
+      out.push("# 後台手動改價位 " + rs.length + " 家（每人；_tools/place_admin_apply.py 套用）");
+      rs.forEach(function (e) { out.push("價位｜" + e.name + "＠" + e.cat + "｜" + e.band + (e.old ? "" : "")); });
+    }
+    return out.join("\n");
   }
   function genPhotoText() {
     var its = items(), groups = [], bad = [], cur = null, n = 0;
@@ -276,8 +332,8 @@
   function showOut() {
     ov.setAttribute("data-v", "out");
     ov.innerHTML = '<div class="in"><header><b>把下面的文字全部複製，貼到對話裡給 Claude</b><button type="button" data-a="close">關閉</button></header>' +
-      (count() + pcount() ? '<textarea readonly></textarea><div class="adm-act" style="margin-top:8px"><button type="button" data-a="copy" class="main">複製</button></div>' +
-        "<p><small>Claude 套用後重新整理這頁，已經下架的照片、店、景點會自動從清單移除。</small></p>" : "<p>還沒有標成已刪的照片、店或景點。</p>") + "</div>";
+      (count() + pcount() + rcount() ? '<textarea readonly></textarea><div class="adm-act" style="margin-top:8px"><button type="button" data-a="copy" class="main">複製</button></div>' +
+        "<p><small>Claude 套用後重新整理這頁，已經下架的照片、店、景點會自動從清單移除。</small></p>" : "<p>還沒有標成已刪的照片、店、景點或改過的價位。</p>") + "</div>";
     var ta = ov.querySelector("textarea");
     if (ta) ta.value = genText();
     ov.hidden = false;
@@ -289,9 +345,10 @@
     var a = b.getAttribute("data-a"), f = b.getAttribute("data-f");
     if (a === "close") ov.hidden = true;
     else if (a === "undo") { del = load() || del; delete del[f]; save(); paint(); }
+    else if (a === "rundo") { pr = rload() || pr; delete pr[b.getAttribute("data-k")]; rsave(); paint(); if (ov.getAttribute("data-v") === "list") showList(); }
     else if (a === "pundo") { pdel = pload() || pdel; delete pdel[b.getAttribute("data-k")]; psave(); paint(); }
     else if (a === "gen") showOut();
-    else if (a === "clear") { if (confirm("把 " + count() + " 張照片、" + pcount() + " 個店／景點全部取消刪除？")) { del = {}; save(); pdel = {}; psave(); paint(); } }
+    else if (a === "clear") { if (confirm("把 " + count() + " 張照片、" + pcount() + " 個店／景點、" + rcount() + " 筆價位全部取消？")) { del = {}; save(); pdel = {}; psave(); pr = {}; rsave(); paint(); } }
     else if (a === "copy") {
       var ta = ov.querySelector("textarea");
       var ok = function () { b.textContent = "已複製"; };

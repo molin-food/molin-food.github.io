@@ -157,6 +157,7 @@
   }
   .chips.cats { padding-top: 4px; }
   .chips.cats:empty, .chips.areas:empty { display: none; }
+  .chips.prices .lbl { flex: none; align-self: center; font-size: .78rem; color: var(--muted); }
   .chips.cats .chip { font-size: .82rem; padding: 4px 10px; }
   .more { display: block; width: 100%; margin-top: 14px; padding: 10px; border-radius: 12px; cursor: pointer;
     border: 1px dashed var(--line); background: transparent; color: var(--accent); font: inherit; font-weight: 600; }
@@ -425,6 +426,7 @@
       <div class="chips" id="chips" role="group" aria-label="料理大類"></div>
       <div class="chips cats" id="cats" role="group" aria-label="細分類"></div>
       <div class="chips areas" id="areas" role="group" aria-label="地區篩選"></div>
+      <div class="chips areas prices" id="prices" role="group" aria-label="價位篩選（每人）"></div>
     </div>
     <div class="list" id="list"></div>
     <div class="list" id="diary"></div>
@@ -615,7 +617,19 @@ window.PhotoUI = (function () {
   }
   var PAGE = 60;
   var DATA = (window.RESTAURANTS || []).slice().sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
-  var state = { group: "全部", cat: "全部", area: "全部", q: "", openId: null, limit: PAGE };
+  var state = { group: "全部", cat: "全部", area: "全部", price: "全部", q: "", openId: null, limit: PAGE };
+  // 價位（每人）級距：和 build.py 的 EDGES 同一套；r.cost 是「約NT$300-600/人」這種字串（2026-12-17）
+  var PRICES = [["50以下", "50 以下"], ["50-100", "50-100"], ["100-300", "100-300"], ["300-600", "300-600"],
+    ["600-1000", "600-1,000"], ["1000-3000", "1,000-3,000"], ["3000以上", "3,000 以上"]];
+  function priceKey(cost) {
+    var s = String(cost || "").replace(/,/g, "");
+    if (!s) return "";
+    if (/50以下|NT\$0-50\//.test(s)) return "50以下";
+    if (/3000以上/.test(s)) return "3000以上";
+    var m = s.match(/NT\$(\d+)-(\d+)/);
+    return m ? m[1] + "-" + m[2] : "";
+  }
+  window.priceKey = priceKey; window.PRICE_BANDS = PRICES;
   var current = [];
 
   function esc(s) {
@@ -758,6 +772,7 @@ window.PhotoUI = (function () {
       if (state.group !== "全部" && groupOf(r) !== state.group) return false;
       if (state.cat !== "全部" && r.category !== state.cat) return false;
       if (state.area !== "全部" && r.area !== state.area) return false;
+      if (state.price !== "全部" && priceKey(r.cost) !== state.price) return false;
       if (!q) return true;
       var gx = gInfo(r);
       var hay = [r.name, r.category, groupOf(r), r.region, r.summary, r.address, r.cost || "", gx && gx.d >= 0.5 ? "私房" : "", gx && gx.d <= -0.5 ? "比google低" : ""].concat(r.info || []);
@@ -800,6 +815,14 @@ window.PhotoUI = (function () {
     var ah = areaChip("全部", "全部地區", base.length);
     areas.forEach(function (a) { ah += areaChip(a, a, ac[a]); });
     document.getElementById("areas").innerHTML = areas.length > 1 ? ah : "";
+    // 價位按鈕（每人）：數量依目前選的大類／細分類／地區計算；選了價位後切換大類仍保留
+    var pc = {}, pbase = base.filter(function (r) { return state.area === "全部" || r.area === state.area; });
+    pbase.forEach(function (r) { var k = priceKey(r.cost); if (k) pc[k] = (pc[k] || 0) + 1; });
+    var ph = '<span class="lbl">💰 每人</span><button class="chip" data-price="全部" aria-pressed="' + (state.price === "全部") + '">全部價位</button>';
+    PRICES.forEach(function (b) {
+      if (pc[b[0]] || state.price === b[0]) ph += '<button class="chip" data-price="' + b[0] + '" aria-pressed="' + (state.price === b[0]) + '">' + esc(b[1]) + '<span class="n">' + (pc[b[0]] || 0) + "</span></button>";
+    });
+    document.getElementById("prices").innerHTML = Object.keys(pc).length || state.price !== "全部" ? ph : "";
     function areaChip(value, label, n) {
       return '<button class="chip" data-area="' + esc(value) + '" aria-pressed="' + (state.area === value) + '">' +
         esc(label) + '<span class="n">' + n + "</span></button>";
@@ -919,7 +942,7 @@ window.PhotoUI = (function () {
     e.preventDefault();
     var id = a.getAttribute("data-id");
     if (!document.querySelector('.card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]')) {
-      state.group = "全部"; state.cat = "全部"; state.area = "全部"; state.q = "";
+      state.group = "全部"; state.cat = "全部"; state.area = "全部"; state.price = "全部"; state.q = "";
       document.getElementById("search").value = ""; render(false);
     }
     state.openId = null; openCard(id, false);
@@ -927,7 +950,7 @@ window.PhotoUI = (function () {
 
   function nearOff() { if (!state.near) return; state.near = null; document.getElementById("nearMsg").textContent = ""; }
   function nearOn(lat, lng) {
-    state.near = { lat: lat, lng: lng }; state.group = "全部"; state.cat = "全部"; state.area = "全部"; state.q = "";
+    state.near = { lat: lat, lng: lng }; state.group = "全部"; state.cat = "全部"; state.area = "全部"; state.price = "全部"; state.q = "";
     document.getElementById("search").value = ""; state.limit = PAGE; render(true);
     gaTrack("nearby_click", { results: current.length, km: state.nearKm });
   }
@@ -979,7 +1002,7 @@ window.PhotoUI = (function () {
   function inWhere(r, w) { return w.charAt(0) === "a" ? r.area === w.slice(2) : districtOf(r) === w.slice(2); }
   function drawPool() {
     if (drawWhere) return drawBase().filter(function (r) { return inWhere(r, drawWhere); });
-    var noFilter = !state.near && state.group === "全部" && state.cat === "全部" && state.area === "全部" && !state.q.trim();
+    var noFilter = !state.near && state.group === "全部" && state.cat === "全部" && state.area === "全部" && state.price === "全部" && !state.q.trim();
     return current.filter(function (r) {
       return drawable(r) && (!noFilter || (r.area && !r.region && !FOREIGN_AREA.test(r.area)));
     });
@@ -1103,6 +1126,10 @@ window.PhotoUI = (function () {
   document.getElementById("areas").addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b) return; nearOff();
     state.area = b.getAttribute("data-area"); state.limit = PAGE; render(true);
+  });
+  document.getElementById("prices").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return; nearOff();
+    state.price = b.getAttribute("data-price"); state.limit = PAGE; render(true);
   });
   document.getElementById("search").addEventListener("input", function (e) {
     nearOff(); state.q = e.target.value; state.limit = PAGE; render(true);
@@ -1504,7 +1531,7 @@ window.PhotoUI = (function () {
   map.on("zoomend", drawArrows);
 
   function gotoShop(id) {   // 從日記跳到美食地圖，打開那家店的完整食評
-    state.group = "全部"; state.cat = "全部"; state.area = "全部"; state.q = ""; state.openId = null;
+    state.group = "全部"; state.cat = "全部"; state.area = "全部"; state.price = "全部"; state.q = ""; state.openId = null;
     document.getElementById("search").value = "";
     setMode("food"); openCard(id, true);
     var card = document.querySelector('.card[data-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]');
