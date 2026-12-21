@@ -5063,14 +5063,14 @@ window.STORY_ATLAS_DATA = {
       "y": 31.8,
       "dx": -62,
       "dy": -12,
-      "w": 84,
-      "h": 76,
+      "w": 92,
+      "h": 42,
       "scale": 1.0,
       "mumuDx": 0,
-      "mumuDy": -24,
+      "mumuDy": -18,
       "img": "assets/landmarks/hakodate.webp",
       "caption": "Hakodate",
-      "title": "函館山夜景・洞爺湖"
+      "title": "函館山百萬夜景"
     },
     {
       "id": "lm-nagoya",
