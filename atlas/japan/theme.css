@@ -1,0 +1,284 @@
+/* ============================================================================
+ * 日本主題皮膚：和風極簡和紙風（Japanese Washi & Indigo Minimalist）
+ * (atlas/japan/theme.css)
+ * - 純淨和紙米白 #FAF8F4、藍染靛藍 #1E3A5F、朱印紅 #C93B2B 細線排版
+ * - 密集區（關西京阪奈／東京首都圈）預設隱藏中文標籤膠囊，hover／抵達時顯示
+ * ============================================================================ */
+
+:root {
+  --story-bg: #faf8f4;
+  --story-card: #ffffff;
+  --story-tint: #f1ede4;
+  --story-ink: #1a2433;
+  --story-ink-sub: #3b4a5e;
+  --story-ink-muted: #64748b;
+  --story-accent: #1e3a5f;
+  --story-accent-2: #c93b2b;
+  --story-forest: #2d6a4f;
+  --story-gold: #c93b2b;
+  --story-gold-bright: #e06c58;
+  --story-border: #d8d1c5;
+  --story-frame: #1e3a5f;
+  --story-font-serif: "Playfair Display", "Noto Serif TC", Georgia, serif;
+  --story-font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+body {
+  background-color: var(--story-bg);
+  background-image: radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.8) 0%, transparent 55%),
+                    linear-gradient(180deg, #faf8f4 0%, #f3efe6 100%);
+  color: var(--story-ink);
+}
+
+.framed-box,
+.map-panel {
+  background: var(--story-card);
+  border: 1.5px solid var(--story-frame);
+  outline: 1px solid rgba(201, 59, 43, 0.28);
+  outline-offset: -5px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(26, 36, 51, 0.08), inset 0 0 20px rgba(30, 58, 95, 0.03);
+}
+
+.brand-seal {
+  background: radial-gradient(circle at 32% 30%, #d94a38, #a9281a);
+  border: 2px solid #f7e8d0;
+  color: #fffaf0;
+  box-shadow: 0 3px 10px rgba(169, 40, 26, 0.28);
+}
+
+.highway-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #1e3a5f;
+  border: 1px solid #c93b2b;
+  color: #faf8f4;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.filter-btn.active {
+  background: #1e3a5f;
+  border-color: #1e3a5f;
+  color: #fffaf0;
+  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.22);
+}
+
+/* 10 趟日本行程按鈕較多：桌面版允許優雅換行並微調間距，避免 1440px 寬度被裁切 */
+@media (min-width: 900px) {
+  .filter-bar {
+    flex-wrap: wrap;
+    max-width: 780px;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+  .filter-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+
+.filter-btn.trip-btn.active {
+  background: var(--trip-btn-color, var(--story-accent));
+  border-color: transparent;
+  color: #fffdf8;
+  box-shadow: 0 2px 8px rgba(26, 36, 51, 0.22);
+}
+
+.trip-mini-btn.primary {
+  background: var(--trip-card-color, var(--story-accent));
+  color: #fffdf8;
+  border-color: transparent;
+}
+
+.tl-pill.visited {
+  border-color: #b8c6d8;
+  background: #eef3f8;
+  color: #1e3a5f;
+}
+
+.tl-pill.active {
+  background: var(--tl-color, #1e3a5f);
+  border-color: transparent;
+  color: #fffdf8;
+}
+
+.tour-btn,
+.start-tour-btn {
+  background: linear-gradient(135deg, #1e3a5f 0%, #142842 100%);
+  border: 1px solid #0e1d30;
+  color: #fffaf0;
+  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.22);
+}
+
+.tour-btn:hover,
+.start-tour-btn:hover {
+  background: linear-gradient(135deg, #274a77 0%, #193253 100%);
+}
+
+.tour-btn.playing {
+  background: linear-gradient(135deg, #c93b2b 0%, #9b2619 100%);
+  border-color: #821e13;
+}
+
+/* Map Stage, Pins & Watercolor Landmarks */
+.map-stage {
+  background: #e4ecf2;
+  border: 1.5px solid #1e3a5f;
+  box-shadow: inset 0 0 0 1px rgba(30, 58, 95, 0.12);
+}
+
+.map-landmark .landmark-art {
+  filter: contrast(1.06) saturate(1.10)
+          drop-shadow(0 0 2px #fffaf0)
+          drop-shadow(0 0 5px rgba(255, 250, 240, 0.94))
+          drop-shadow(0 4px 8px rgba(26, 36, 51, 0.28));
+}
+
+.landmark-caption {
+  fill: #1e3a5f;
+  stroke: rgba(250, 248, 244, 0.96);
+  stroke-width: 3.4px;
+}
+
+.map-pin.city .pin-core {
+  border: 1.6px solid #faf8f4;
+}
+
+.map-pin.transport .pin-core {
+  background: rgba(30, 58, 95, 0.92);
+  border: 1.2px solid #f7e8d0;
+  color: #faf8f4;
+}
+
+.map-pin.selected .pin-core {
+  box-shadow: 0 0 0 2px #faf8f4, 0 0 0 3.6px #c93b2b, 0 4px 12px rgba(26, 36, 51, 0.26);
+}
+
+.map-pin.selected.city .pin-core::after {
+  border-color: #c93b2b;
+}
+
+/* 日本關西／首都圈站點極密集：預設隱藏中文站名膠囊，僅於滑鼠移入或點選／姆姆抵達時顯示 */
+.pin-label {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  background: rgba(250, 248, 244, 0.97);
+  color: #1a2433;
+  border: 1px solid #1e3a5f;
+  border-radius: 6px;
+  box-shadow: 0 2px 7px rgba(26, 36, 51, 0.14);
+}
+
+.map-pin:hover .pin-label,
+.map-pin:focus-visible .pin-label,
+.map-pin.selected .pin-label {
+  opacity: 1;
+}
+
+.map-pin.selected .pin-label {
+  background: #1e3a5f;
+  color: #faf8f4;
+  border-color: #1e3a5f;
+}
+
+.leg-swatch {
+  border: 1.5px solid #faf8f4;
+}
+
+.leg-swatch-transport {
+  background: #1e3a5f;
+  border-color: #c93b2b;
+}
+
+.pure-exit-btn {
+  background: rgba(30, 58, 95, 0.9);
+  border: 1px solid rgba(250, 248, 244, 0.55);
+  color: #faf8f4;
+}
+
+.pure-exit-btn:hover {
+  background: #142842;
+}
+
+.pill-tag {
+  background: rgba(30, 58, 95, 0.08);
+  color: #1e3a5f;
+  border: 1px solid rgba(30, 58, 95, 0.24);
+}
+
+.day-item {
+  border-left: 3.5px solid var(--day-accent, var(--story-accent));
+}
+
+.trip-card {
+  border-left: 4px solid var(--trip-card-color, var(--story-accent));
+}
+
+.mumu-mood-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f4efe6 100%);
+  border: 1px solid #d8d1c5;
+  border-left: 3.5px solid var(--story-accent-2);
+}
+
+.mumu-pose-pill {
+  background: #1e3a5f;
+  color: #faf8f4;
+}
+
+.mumu-pose-tag {
+  background: rgba(201, 59, 43, 0.08);
+  color: #a9281a;
+  border: 1px solid rgba(201, 59, 43, 0.24);
+}
+
+.food-star-pill {
+  background: #fef0c7;
+  color: #8a4b08;
+  border: 1px solid #eab354;
+}
+
+.food-link-chip {
+  background: #faf8f4;
+  border: 1px solid #d8d1c5;
+  color: #1e3a5f;
+}
+
+.food-link-chip:hover {
+  background: #eef3f8;
+  border-color: #c93b2b;
+  color: #a9281a;
+}
+
+.tip-box {
+  background: #f4f1ea;
+  border: 1px solid #d8d1c5;
+  border-left: 3.5px solid #1e3a5f;
+}
+
+@media (max-width: 640px) {
+  .map-zoom-ctrls {
+    bottom: 6px;
+    right: 6px;
+    flex-direction: row;
+    gap: 3px;
+  }
+  .map-zoom-ctrls .zoom-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    border-radius: 6px;
+  }
+  .map-zoom-ctrls .zoom-btn.reset {
+    width: auto;
+    height: 24px;
+    padding: 0 6px;
+    font-size: 10.5px;
+  }
+}
