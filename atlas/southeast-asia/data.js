@@ -58,9 +58,9 @@ window.STORY_ATLAS_DATA = {
       "badgeMetricLbl": "水上屋＋星耀獅城",
       "summary": "春節連假從印度洋馬爾地夫芭環礁 Anantara Kihavah 水上別墅與 SEA 海底餐廳出發，返抵新加坡暢遊星耀樟宜、魚尾獅濱海灣與聖淘沙環球影城。",
       "camera": {
-        "cx": 86.0,
-        "cy": 84.5,
-        "scale": 2.35
+        "cx": 11.0,
+        "cy": 67.0,
+        "scale": 1.95
       }
     },
     {
@@ -78,7 +78,7 @@ window.STORY_ATLAS_DATA = {
       "badgeMetricLbl": "海島・古都・泰京",
       "summary": "從芭達雅真理寺與沙美島跳島火舞玩到世界遺產大城王朝遺跡，再回到曼谷朝聖大皇宮、玉佛寺、鄭王廟與恰圖恰市集。",
       "camera": {
-        "cx": 44.5,
+        "cx": 54.22,
         "cy": 55.5,
         "scale": 2.45
       }
@@ -98,7 +98,7 @@ window.STORY_ATLAS_DATA = {
       "badgeMetricLbl": "船麵・按摩・臥佛寺",
       "summary": "7 月非洲行前後於曼谷停留充電！大啖 Thong Smith 船麵與榮泰米粉湯、逛 EmSphere 與 Terminal 21，並搭地鐵前往臥佛寺巡禮。",
       "camera": {
-        "cx": 44.5,
+        "cx": 54.22,
         "cy": 54.5,
         "scale": 2.8
       }
@@ -118,7 +118,7 @@ window.STORY_ATLAS_DATA = {
       "badgeMetricLbl": "佛寺慢旅＋週末市集",
       "summary": "10 月獨立飛往泰北清邁兩天一夜！漫步柴迪隆寺、帕邢寺與塔佩門，傍晚散步湄卡運河，隔天一早逛超好拍的 Jing Jai Market 農夫文創市集。",
       "camera": {
-        "cx": 39.8,
+        "cx": 49.52,
         "cy": 27.5,
         "scale": 2.6
       }
@@ -208,16 +208,16 @@ window.STORY_ATLAS_DATA = {
       "mode": "flight",
       "path": [
         [
-          76.0,
-          81.7
+          7.8,
+          46.5
         ],
         [
-          80.2,
-          80.2
+          10.4,
+          55.0
         ],
         [
-          84.5,
-          82.0
+          12.2,
+          64.0
         ]
       ]
     },
@@ -228,16 +228,16 @@ window.STORY_ATLAS_DATA = {
       "mode": "flight",
       "path": [
         [
-          84.5,
-          82.0
+          12.2,
+          64.0
         ],
         [
-          90.2,
-          80.8
+          14.2,
+          72.5
         ],
         [
-          96.0,
-          82.5
+          15.7,
+          80.5
         ]
       ]
     },
@@ -248,16 +248,16 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          96.0,
-          82.5
+          15.7,
+          80.5
         ],
         [
-          93.1,
-          85.4
+          12.8,
+          83.4
         ],
         [
-          90.2,
-          87.8
+          9.9,
+          86.0
         ]
       ]
     },
@@ -268,16 +268,16 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          90.2,
-          87.8
+          9.9,
+          86.0
         ],
         [
-          89.0,
-          90.0
+          8.7,
+          88.2
         ],
         [
-          87.8,
-          92.2
+          7.5,
+          90.4
         ]
       ]
     },
@@ -288,16 +288,16 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          87.8,
-          92.2
+          7.5,
+          90.4
         ],
         [
-          92.8,
-          88.2
+          12.5,
+          86.5
         ],
         [
-          96.0,
-          82.5
+          15.7,
+          80.5
         ]
       ]
     },
@@ -308,15 +308,15 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          45.8,
+          55.52,
           58.6
         ],
         [
-          46.8,
+          56.52,
           59.4
         ],
         [
-          47.6,
+          57.32,
           60.6
         ]
       ]
@@ -328,15 +328,15 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          47.6,
+          57.32,
           60.6
         ],
         [
-          45.0,
+          54.72,
           55.2
         ],
         [
-          43.2,
+          52.92,
           50.2
         ]
       ]
@@ -348,15 +348,15 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          43.2,
+          52.92,
           50.2
         ],
         [
-          43.0,
+          52.72,
           52.3
         ],
         [
-          43.3,
+          53.02,
           54.6
         ]
       ]
@@ -368,8 +368,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "mv-sg-2025",
       "order": 1,
       "type": "city",
-      "x": 76.0,
-      "y": 81.7,
+      "x": 7.8,
+      "y": 46.5,
       "labelPos": "right",
       "label": "馬爾地夫・芭環礁",
       "title": "馬爾地夫 Anantara Kihavah（芭環礁水上屋）",
@@ -503,8 +503,8 @@ window.STORY_ATLAS_DATA = {
       "order": 2,
       "type": "transport",
       "icon": "✈",
-      "x": 84.5,
-      "y": 82.0,
+      "x": 12.2,
+      "y": 64.0,
       "labelPos": "top",
       "label": "馬列 ✈ 新加坡",
       "title": "印度洋 ✈ 新加坡樟宜",
@@ -538,8 +538,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "mv-sg-2025",
       "order": 3,
       "type": "city",
-      "x": 96.0,
-      "y": 82.5,
+      "x": 15.7,
+      "y": 80.5,
       "labelPos": "left",
       "label": "新加坡・星耀樟宜",
       "title": "新加坡樟宜機場・星耀樟宜",
@@ -610,8 +610,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "mv-sg-2025",
       "order": 4,
       "type": "city",
-      "x": 90.2,
-      "y": 87.8,
+      "x": 9.9,
+      "y": 86.0,
       "labelPos": "top",
       "label": "濱海灣・魚尾獅",
       "title": "新加坡濱海灣・魚尾獅公園・克拉克碼頭",
@@ -700,8 +700,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "mv-sg-2025",
       "order": 5,
       "type": "city",
-      "x": 87.8,
-      "y": 92.2,
+      "x": 7.5,
+      "y": 90.4,
       "labelPos": "left",
       "label": "聖淘沙・環球影城",
       "title": "聖淘沙・新加坡環球影城・S.E.A. 海洋館",
@@ -782,7 +782,7 @@ window.STORY_ATLAS_DATA = {
       "tripId": "thailand-2026",
       "order": 1,
       "type": "city",
-      "x": 45.8,
+      "x": 55.52,
       "y": 58.6,
       "labelPos": "left",
       "label": "芭達雅",
@@ -881,7 +881,7 @@ window.STORY_ATLAS_DATA = {
       "tripId": "thailand-2026",
       "order": 2,
       "type": "city",
-      "x": 47.6,
+      "x": 57.32,
       "y": 60.6,
       "labelPos": "right",
       "label": "沙美島",
@@ -990,7 +990,7 @@ window.STORY_ATLAS_DATA = {
       "tripId": "thailand-2026",
       "order": 3,
       "type": "city",
-      "x": 43.2,
+      "x": 52.92,
       "y": 50.2,
       "labelPos": "left",
       "label": "大城王朝遺跡",
@@ -1083,7 +1083,7 @@ window.STORY_ATLAS_DATA = {
       "type": "city",
       "dualVisitGroup": "bangkok",
       "dualVisitLabel": "2026/02 曼谷經典",
-      "x": 43.3,
+      "x": 53.02,
       "y": 54.6,
       "labelPos": "left",
       "label": "曼谷（2月經典）",
@@ -1197,7 +1197,7 @@ window.STORY_ATLAS_DATA = {
       "type": "city",
       "dualVisitGroup": "bangkok",
       "dualVisitLabel": "2026/07 曼谷停留",
-      "x": 44.3,
+      "x": 54.02,
       "y": 54.0,
       "labelPos": "right",
       "label": "曼谷（7月轉機）",
@@ -1350,7 +1350,7 @@ window.STORY_ATLAS_DATA = {
       "tripId": "chiangmai-2026-10",
       "order": 1,
       "type": "city",
-      "x": 39.2,
+      "x": 48.92,
       "y": 26.8,
       "labelPos": "left",
       "label": "清邁古城",
@@ -1430,7 +1430,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-chiangmai",
       "stopId": "sea-th-chiangmai",
       "tripId": "chiangmai-2026-10",
-      "x": 39.2,
+      "x": 48.92,
       "y": 26.8,
       "dx": 56,
       "dy": -8,
@@ -1447,7 +1447,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-ayutthaya",
       "stopId": "sea-th-ayutthaya",
       "tripId": "thailand-2026",
-      "x": 43.2,
+      "x": 52.92,
       "y": 50.2,
       "dx": -64,
       "dy": -18,
@@ -1464,7 +1464,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-bkk-palace",
       "stopId": "sea-th-bkk-1",
       "tripId": "thailand-2026",
-      "x": 43.3,
+      "x": 53.02,
       "y": 54.6,
       "dx": 60,
       "dy": -4,
@@ -1481,7 +1481,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-bkk-bts",
       "stopId": "sea-th-bkk-2",
       "tripId": "bangkok-2026-07",
-      "x": 44.3,
+      "x": 54.02,
       "y": 54.0,
       "dx": 62,
       "dy": -46,
@@ -1498,7 +1498,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-pattaya",
       "stopId": "sea-th-pattaya",
       "tripId": "thailand-2026",
-      "x": 45.8,
+      "x": 55.52,
       "y": 58.6,
       "dx": -56,
       "dy": 38,
@@ -1515,7 +1515,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-samet",
       "stopId": "sea-th-samet",
       "tripId": "thailand-2026",
-      "x": 47.6,
+      "x": 57.32,
       "y": 60.6,
       "dx": 58,
       "dy": 22,
@@ -1532,7 +1532,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-angkor",
       "stopId": "sea-th-bkk-1",
       "tripId": "thailand-2026",
-      "x": 54.5,
+      "x": 64.22,
       "y": 56.5,
       "dx": 0,
       "dy": 0,
@@ -1549,10 +1549,10 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-maldives",
       "stopId": "sea-mv-kihavah",
       "tripId": "mv-sg-2025",
-      "x": 76.0,
-      "y": 81.7,
+      "x": 7.8,
+      "y": 46.5,
       "dx": 0,
-      "dy": 52,
+      "dy": 48,
       "w": 76.0,
       "h": 50.0,
       "scale": 1.0,
@@ -1566,10 +1566,10 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-changi",
       "stopId": "sea-sg-changi",
       "tripId": "mv-sg-2025",
-      "x": 96.0,
-      "y": 82.5,
-      "dx": -18,
-      "dy": -36,
+      "x": 15.7,
+      "y": 80.5,
+      "dx": -12,
+      "dy": -34,
       "w": 68.0,
       "h": 46.0,
       "scale": 1.0,
@@ -1583,10 +1583,10 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-merlion",
       "stopId": "sea-sg-marina",
       "tripId": "mv-sg-2025",
-      "x": 90.2,
-      "y": 87.8,
+      "x": 9.9,
+      "y": 86.0,
       "dx": 42,
-      "dy": 22,
+      "dy": 18,
       "w": 68.0,
       "h": 46.0,
       "scale": 1.0,
@@ -1600,9 +1600,9 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-sentosa",
       "stopId": "sea-sg-sentosa",
       "tripId": "mv-sg-2025",
-      "x": 87.8,
-      "y": 92.2,
-      "dx": -36,
+      "x": 7.5,
+      "y": 90.4,
+      "dx": -24,
       "dy": 18,
       "w": 68.0,
       "h": 46.0,
