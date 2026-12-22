@@ -19,14 +19,14 @@ window.STORY_ATLAS_DATA = {
     "transportBadgeLabel": "跨海航段"
   },
   "overview": {
-    "badgesHtml": "<span class=\"pill pill-date\">🗓 2025/01 · 2026/02 · 2026/07–10</span><span class=\"pill pill-trip\" style=\"background:#0F766E;\">🏝️ 2025 馬爾地夫＆新加坡 9日</span><span class=\"pill pill-trip\" style=\"background:#D97706;\">👑 2026 曼谷芭達雅沙美大城 8日</span><span class=\"pill pill-trip\" style=\"background:#B91C1C;\">🏮 2026 曼谷清邁停留 6日</span>",
+    "badgesHtml": "<span class=\"pill pill-date\">🗓 2025/01 · 2026/02 · 2026/07 · 2026/10</span><span class=\"pill pill-trip\" style=\"background:#0F766E;\">🏝️ 2025 馬新 9日</span><span class=\"pill pill-trip\" style=\"background:#D97706;\">👑 2026 曼芭沙大城 8日</span><span class=\"pill pill-trip\" style=\"background:#B91C1C;\">🛕 2026/07 曼谷 4日</span><span class=\"pill pill-trip\" style=\"background:#7C3AED;\">🏮 2026/10 清邁 2日</span>",
     "title": "泰國・新加坡・馬爾地夫・吳哥窟｜熱帶都會與海島旅程全覽（23 天精華）",
     "desc": "以熱帶亮白都會旅誌版面串聯 2025 馬爾地夫水上屋＆新加坡濱海灣、2026 芭達雅沙美島大城與曼谷雙訪、2026 清邁蘭納古城，並附柬埔寨吳哥窟足跡地標！",
     "tourBtnLabel": "▶ 開啟 11 站全覽路線導覽",
     "kpis": [
       {
-        "num": "3 趟",
-        "lbl": "馬新・泰南・泰北"
+        "num": "4 趟",
+        "lbl": "馬新・泰南・曼谷・清邁"
       },
       {
         "num": "23 天",
@@ -58,9 +58,9 @@ window.STORY_ATLAS_DATA = {
       "badgeMetricLbl": "水上屋＋星耀獅城",
       "summary": "春節連假從印度洋馬爾地夫芭環礁 Anantara Kihavah 水上別墅與 SEA 海底餐廳出發，返抵新加坡暢遊星耀樟宜、魚尾獅濱海灣與聖淘沙環球影城。",
       "camera": {
-        "cx": 50.0,
-        "cy": 80.0,
-        "scale": 1.35
+        "cx": 86.0,
+        "cy": 84.5,
+        "scale": 2.35
       }
     },
     {
@@ -84,23 +84,43 @@ window.STORY_ATLAS_DATA = {
       }
     },
     {
-      "id": "thailand-transit-2026",
-      "name": "2026 泰國停留（曼谷・清邁，6 天）",
-      "shortName": "2026 曼谷清邁",
+      "id": "bangkok-2026-07",
+      "name": "2026/07 曼谷停留（非洲前後 4 天）",
+      "shortName": "2026/07 曼谷",
       "flag": "🇹🇭",
       "color": "#B91C1C",
-      "dates": "2026/07 & 2026/10",
-      "daysCount": 6,
-      "countrySummary": "🇹🇭 曼谷（二訪）・清邁古城",
-      "routeSummary": "曼谷臥佛寺・EM 區（非洲前後）✈ 清邁柴迪隆寺・帕邢寺・Jing Jai Market",
-      "legendLabel": "2026 曼谷清邁 (6日)",
-      "badgeMetric": "🏮 曼谷×清邁",
-      "badgeMetricLbl": "都會美食＋蘭納古城",
-      "summary": "7 月非洲行前後於曼谷停留大啖船麵與臥佛寺巡禮，10 月歐洲返台後再飛清邁漫步柴迪隆寺、帕邢寺與週末文創市集。",
+      "dates": "2026/07/01–02 & 07/20–21",
+      "daysCount": 4,
+      "countrySummary": "🇹🇭 曼谷（二訪）",
+      "routeSummary": "EM 區 EmQuartier・EmSphere ➔ Terminal 21・臥佛寺",
+      "legendLabel": "2026/07 曼谷停留 (4日)",
+      "badgeMetric": "🛕 曼谷二訪",
+      "badgeMetricLbl": "船麵・按摩・臥佛寺",
+      "summary": "7 月非洲行前後於曼谷停留充電！大啖 Thong Smith 船麵與榮泰米粉湯、逛 EmSphere 與 Terminal 21，並搭地鐵前往臥佛寺巡禮。",
       "camera": {
-        "cx": 41.5,
-        "cy": 41.0,
-        "scale": 1.75
+        "cx": 44.5,
+        "cy": 54.5,
+        "scale": 2.8
+      }
+    },
+    {
+      "id": "chiangmai-2026-10",
+      "name": "2026/10 清邁古城（獨立行程 2 天）",
+      "shortName": "2026/10 清邁",
+      "flag": "🇹🇭",
+      "color": "#7C3AED",
+      "dates": "2026/10/02 – 10/03",
+      "daysCount": 2,
+      "countrySummary": "🇹🇭 清邁古城・尼曼區",
+      "routeSummary": "尼曼區・湄卡運河 ➔ 塔佩門・柴迪隆寺・帕邢寺 ➔ Jing Jai Market",
+      "legendLabel": "2026/10 清邁古城 (2日)",
+      "badgeMetric": "🏮 蘭納古城",
+      "badgeMetricLbl": "佛寺慢旅＋週末市集",
+      "summary": "10 月獨立飛往泰北清邁兩天一夜！漫步柴迪隆寺、帕邢寺與塔佩門，傍晚散步湄卡運河，隔天一早逛超好拍的 Jing Jai Market 農夫文創市集。",
+      "camera": {
+        "cx": 39.8,
+        "cy": 27.5,
+        "scale": 2.6
       }
     }
   ],
@@ -188,15 +208,15 @@ window.STORY_ATLAS_DATA = {
       "mode": "flight",
       "path": [
         [
-          7.6,
-          72.5
+          76.0,
+          81.7
         ],
         [
-          30.0,
-          77.5
+          80.2,
+          80.2
         ],
         [
-          52.0,
+          84.5,
           82.0
         ]
       ]
@@ -208,12 +228,12 @@ window.STORY_ATLAS_DATA = {
       "mode": "flight",
       "path": [
         [
-          52.0,
+          84.5,
           82.0
         ],
         [
-          74.0,
-          82.2
+          90.2,
+          80.8
         ],
         [
           96.0,
@@ -340,26 +360,6 @@ window.STORY_ATLAS_DATA = {
           54.6
         ]
       ]
-    },
-    {
-      "id": "r-bkk-cnx",
-      "tripId": "thailand-transit-2026",
-      "order": 1.5,
-      "mode": "flight",
-      "path": [
-        [
-          44.3,
-          54.0
-        ],
-        [
-          41.2,
-          40.5
-        ],
-        [
-          39.2,
-          26.8
-        ]
-      ]
     }
   ],
   "stops": [
@@ -368,8 +368,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "mv-sg-2025",
       "order": 1,
       "type": "city",
-      "x": 7.6,
-      "y": 72.5,
+      "x": 76.0,
+      "y": 81.7,
       "labelPos": "right",
       "label": "馬爾地夫・芭環礁",
       "title": "馬爾地夫 Anantara Kihavah（芭環礁水上屋）",
@@ -503,7 +503,7 @@ window.STORY_ATLAS_DATA = {
       "order": 2,
       "type": "transport",
       "icon": "✈",
-      "x": 52.0,
+      "x": 84.5,
       "y": 82.0,
       "labelPos": "top",
       "label": "馬列 ✈ 新加坡",
@@ -1192,7 +1192,7 @@ window.STORY_ATLAS_DATA = {
     },
     {
       "id": "sea-th-bkk-2",
-      "tripId": "thailand-transit-2026",
+      "tripId": "bangkok-2026-07",
       "order": 1,
       "type": "city",
       "dualVisitGroup": "bangkok",
@@ -1347,8 +1347,8 @@ window.STORY_ATLAS_DATA = {
     },
     {
       "id": "sea-th-chiangmai",
-      "tripId": "thailand-transit-2026",
-      "order": 2,
+      "tripId": "chiangmai-2026-10",
+      "order": 1,
       "type": "city",
       "x": 39.2,
       "y": 26.8,
@@ -1413,7 +1413,7 @@ window.STORY_ATLAS_DATA = {
         "10/3 清邁：Jing Jai Market：Jing Jai Market Chiang Mai、瑪雅百貨、One Nimman、Mae Kha Canal"
       ],
       "tip": "Jing Jai Market 週末早市 06:30–13:00 最熱鬧，建議一早先逛農夫市集再吃泰北咖哩麵 Khao Soi。",
-      "badge": "2",
+      "badge": "1",
       "foods": [
         {
           "name": "烤山尼曼 泰北咖哩麵",
@@ -1429,7 +1429,7 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "lm-chiangmai",
       "stopId": "sea-th-chiangmai",
-      "tripId": "thailand-transit-2026",
+      "tripId": "chiangmai-2026-10",
       "x": 39.2,
       "y": 26.8,
       "dx": 56,
@@ -1466,13 +1466,13 @@ window.STORY_ATLAS_DATA = {
       "tripId": "thailand-2026",
       "x": 43.3,
       "y": 54.6,
-      "dx": -76,
-      "dy": 8,
+      "dx": 60,
+      "dy": -4,
       "w": 82.0,
       "h": 82.0,
       "scale": 1.0,
-      "mumuDx": -10,
-      "mumuDy": -20,
+      "mumuDx": 0,
+      "mumuDy": -22,
       "img": "assets/landmarks/lm_03_bangkok_palace.webp",
       "caption": "Grand Palace & Wat Arun",
       "title": "曼谷 · 大皇宮與鄭王廟"
@@ -1480,11 +1480,11 @@ window.STORY_ATLAS_DATA = {
     {
       "id": "lm-bkk-bts",
       "stopId": "sea-th-bkk-2",
-      "tripId": "thailand-transit-2026",
+      "tripId": "bangkok-2026-07",
       "x": 44.3,
       "y": 54.0,
-      "dx": 60,
-      "dy": -20,
+      "dx": 62,
+      "dy": -46,
       "w": 72.0,
       "h": 48.0,
       "scale": 1.0,
@@ -1500,8 +1500,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "thailand-2026",
       "x": 45.8,
       "y": 58.6,
-      "dx": -46,
-      "dy": 48,
+      "dx": -56,
+      "dy": 38,
       "w": 82.0,
       "h": 78.0,
       "scale": 1.0,
@@ -1549,10 +1549,10 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-maldives",
       "stopId": "sea-mv-kihavah",
       "tripId": "mv-sg-2025",
-      "x": 7.6,
-      "y": 72.5,
-      "dx": 14,
-      "dy": 56,
+      "x": 76.0,
+      "y": 81.7,
+      "dx": 0,
+      "dy": 52,
       "w": 76.0,
       "h": 50.0,
       "scale": 1.0,
