@@ -49,7 +49,7 @@ window.STORY_ATLAS_DATA = {
       "badgeMetricLbl": "港都・古都・美食城",
       "summary": "深度走訪韓國嶺南三大城！從釜山甘川洞文化村與五六島出發，北上新羅古都慶州瞻星臺，再西進大邱暢遊 83 塔與壽城池並大啖橋村炸雞與巨松燉排骨，末日搭 KTX 返釜山。",
       "camera": {
-        "cx": 60.0,
+        "cx": 72.63,
         "cy": 66.0,
         "scale": 2.45
       }
@@ -69,7 +69,7 @@ window.STORY_ATLAS_DATA = {
       "badgeMetricLbl": "明洞夜市・南山夜景",
       "summary": "美加東返程於仁川轉機不浪費一分一秒！傍晚搭巴士進明洞逛街、乘南山纜車登首爾塔賞夜景，再吃黃金牧場韓牛燒烤，隔日上午自仁川搭機返台。",
       "camera": {
-        "cx": 37.0,
+        "cx": 49.63,
         "cy": 24.0,
         "scale": 2.7
       }
@@ -165,15 +165,15 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          60.5,
+          73.13,
           74.2
         ],
         [
-          61.8,
+          74.43,
           74.55
         ],
         [
-          63.1,
+          75.73,
           73.8
         ]
       ]
@@ -185,15 +185,15 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          63.1,
+          75.73,
           73.8
         ],
         [
-          63.6,
+          76.23,
           66.2
         ],
         [
-          63.36,
+          75.99,
           58.65
         ]
       ]
@@ -205,15 +205,15 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          63.36,
+          75.99,
           58.65
         ],
         [
-          59.9,
+          72.53,
           57.9
         ],
         [
-          56.49,
+          69.12,
           58.26
         ]
       ]
@@ -225,15 +225,15 @@ window.STORY_ATLAS_DATA = {
       "mode": "rail",
       "path": [
         [
-          56.49,
+          69.12,
           58.26
         ],
         [
-          57.6,
+          70.23,
           62.5
         ],
         [
-          59.1,
+          71.73,
           66.3
         ]
       ]
@@ -245,15 +245,15 @@ window.STORY_ATLAS_DATA = {
       "mode": "rail",
       "path": [
         [
-          59.1,
+          71.73,
           66.3
         ],
         [
-          59.8,
+          72.43,
           70.3
         ],
         [
-          60.5,
+          73.13,
           74.2
         ]
       ]
@@ -265,15 +265,15 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          34.11,
+          46.74,
           24.79
         ],
         [
-          36.9,
+          49.53,
           23.1
         ],
         [
-          39.84,
+          52.47,
           22.74
         ]
       ]
@@ -285,15 +285,15 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          39.84,
+          52.47,
           22.74
         ],
         [
-          37.1,
+          49.73,
           25.4
         ],
         [
-          34.11,
+          46.74,
           26.85
         ]
       ]
@@ -426,7 +426,7 @@ window.STORY_ATLAS_DATA = {
       "order": 1,
       "type": "city",
       "badge": "1",
-      "x": 60.5,
+      "x": 73.13,
       "y": 74.2,
       "label": "釜山・甘川＆南浦",
       "labelPos": "left",
@@ -524,7 +524,7 @@ window.STORY_ATLAS_DATA = {
       "order": 2,
       "type": "city",
       "badge": "2",
-      "x": 63.1,
+      "x": 75.73,
       "y": 73.8,
       "label": "釜山・五六島",
       "labelPos": "bottom",
@@ -597,7 +597,7 @@ window.STORY_ATLAS_DATA = {
       "order": 3,
       "type": "city",
       "badge": "3",
-      "x": 63.36,
+      "x": 75.99,
       "y": 58.65,
       "label": "慶州",
       "labelPos": "top",
@@ -666,7 +666,7 @@ window.STORY_ATLAS_DATA = {
       "order": 4,
       "type": "city",
       "badge": "4",
-      "x": 56.49,
+      "x": 69.12,
       "y": 58.26,
       "label": "大邱",
       "labelPos": "bottom",
@@ -789,7 +789,7 @@ window.STORY_ATLAS_DATA = {
       "order": 5,
       "type": "transport",
       "badge": "🚄",
-      "x": 59.1,
+      "x": 71.73,
       "y": 66.3,
       "label": "東大邱–龜浦 KTX 返釜山",
       "labelPos": "right",
@@ -824,7 +824,7 @@ window.STORY_ATLAS_DATA = {
       "order": 6,
       "type": "transport",
       "badge": "✈",
-      "x": 34.11,
+      "x": 46.74,
       "y": 24.79,
       "label": "仁川國際機場",
       "labelPos": "bottom",
@@ -859,7 +859,7 @@ window.STORY_ATLAS_DATA = {
       "order": 7,
       "type": "city",
       "badge": "6",
-      "x": 39.84,
+      "x": 52.47,
       "y": 22.74,
       "label": "首爾・明洞＆南山",
       "labelPos": "right",
@@ -936,7 +936,7 @@ window.STORY_ATLAS_DATA = {
       "order": 8,
       "type": "transport",
       "badge": "✈",
-      "x": 34.11,
+      "x": 46.74,
       "y": 26.85,
       "label": "仁川機場返台",
       "labelPos": "left",
@@ -1440,7 +1440,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-incheon",
       "stopId": "kr-incheon-in",
       "tripId": "seoul-2023",
-      "x": 34.11,
+      "x": 46.74,
       "y": 24.79,
       "dx": -118,
       "dy": -14,
@@ -1457,7 +1457,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-seoul",
       "stopId": "kr-seoul-myeongdong",
       "tripId": "seoul-2023",
-      "x": 39.84,
+      "x": 52.47,
       "y": 22.74,
       "dx": 82,
       "dy": -62,
@@ -1474,7 +1474,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-daegu",
       "stopId": "kr-daegu",
       "tripId": "busan-2023",
-      "x": 56.49,
+      "x": 69.12,
       "y": 58.26,
       "dx": -102,
       "dy": -42,
@@ -1491,7 +1491,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-gyeongju",
       "stopId": "kr-gyeongju",
       "tripId": "busan-2023",
-      "x": 63.36,
+      "x": 75.99,
       "y": 58.65,
       "dx": 96,
       "dy": -22,
@@ -1508,7 +1508,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-gamcheon",
       "stopId": "kr-busan-city",
       "tripId": "busan-2023",
-      "x": 60.5,
+      "x": 73.13,
       "y": 74.2,
       "dx": -98,
       "dy": 48,
@@ -1525,7 +1525,7 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-oryukdo",
       "stopId": "kr-busan-oryukdo",
       "tripId": "busan-2023",
-      "x": 63.1,
+      "x": 75.73,
       "y": 73.8,
       "dx": 104,
       "dy": 22,
