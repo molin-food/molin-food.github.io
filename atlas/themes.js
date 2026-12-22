@@ -135,12 +135,28 @@
       storyLabel: "🗺️ 開啟非洲手繪互動地圖 ↗"
     },
     {
+      id: "southeast-asia",
+      name: "東南亞",
+      flag: "🌴",
+      theme: "southeast-asia",
+      badge: "🏝️ 熱帶都會旅誌",
+      subtitle: "泰國曼谷芭達雅沙美大城清邁、新加坡、馬爾地夫與吳哥窟",
+      center: [101.5, 11.5],
+      zoom: 3.95,
+      pitch: 24,
+      bearing: 0,
+      mumu: "lying",
+      medallionLngLat: [100.8, 13.5],
+      storyUrl: BASE + "atlas/southeast-asia/",
+      storyLabel: "🗺️ 開啟東南亞手繪互動地圖 ↗"
+    },
+    {
       id: "other-asia",
       name: "其他亞洲",
       flag: "🌏",
       theme: "other-asia",
       badge: "🪷 絲路茶館漫旅",
-      subtitle: "韓國、泰國、新加坡、香港與馬爾地夫島嶼度假",
+      subtitle: "韓國、香港與亞洲其他精選城市",
       center: [109.5, 19.5],
       zoom: 3.35,
       pitch: 22,
@@ -194,6 +210,13 @@
     if (lat >= -36.5 && lat <= 34.0 && lng >= -20.0 && lng <= 65.0) {
       return "africa";
     }
+    // 東南亞與馬爾地夫（泰國、柬埔寨、新加坡、馬爾地夫）
+    const inMaldives = lat >= -1.0 && lat <= 7.5 && lng >= 72.4 && lng <= 73.9;
+    const inSingapore = lat >= 1.1 && lat <= 1.5 && lng >= 103.5 && lng <= 104.1;
+    const inMainlandSEA = lat >= 5.5 && lat <= 20.6 && lng >= 97.3 && lng <= 107.8;
+    if (inMaldives || inSingapore || inMainlandSEA || /泰國|曼谷|清邁|芭達雅|沙美|大城|新加坡|柬埔寨|吳哥|馬爾地夫|🇹🇭|🇸🇬|🇰🇭|🇲🇻/.test(metaText)) {
+      return "southeast-asia";
+    }
     return "other-asia";
   }
 
@@ -206,6 +229,7 @@
     if (/^(北美|北美洲|美西|美東|美國|加拿大)$/.test(s)) return "north-america";
     if (/^(南美|南美洲)$/.test(s)) return "south-america";
     if (/^(非洲|肯亞|坦尚尼亞)$/.test(s)) return "africa";
+    if (/^(東南亞|泰國|曼谷|清邁|新加坡|馬爾地夫|柬埔寨)$/.test(s)) return "southeast-asia";
     if (/^(其他亞洲|韓國)$/.test(s)) return "other-asia";
     for (let i = 0; i < TWO_STEP_CATALOG.length; i++) {
       const cat = TWO_STEP_CATALOG[i];
@@ -240,6 +264,7 @@
       else if (/英國|義|奧|德|瑞|法|西|捷|🇬🇧|🇮🇹|🇫🇷|🇪🇸|🇨🇭/.test(meta)) found.add("europe");
       else if (/美|加|🇺🇸|🇨🇦/.test(meta)) found.add("north-america");
       else if (/非|肯亞|坦尚尼亞|🇰🇪|🇹🇿/.test(meta)) found.add("africa");
+      else if (/泰|新加坡|柬埔寨|馬爾地夫|🇹🇭|🇸🇬|🇰🇭|🇲🇻/.test(meta)) found.add("southeast-asia");
       else found.add("other-asia");
     }
     return Array.from(found);
@@ -262,6 +287,7 @@
     "north-america": ["boss", "front", "santa", "excellent"],
     "south-america": ["warrior", "scarf", "arab", "battle"],
     "africa":        ["hippo", "warrior", "battle", "arab"],
+    "southeast-asia":["lying", "verygood", "excellent", "boss"],
     "other-asia":    ["lying", "front", "verygood", "peek"],
     "global":        ["front", "battle", "verygood", "boss"]
   };
@@ -386,6 +412,21 @@
       naturalEarthOpacity: 0.45, naturalEarthSat: -0.20,
       routeDone: "#c27d2e", routeActive: "#b8431b", routeGlow: "#f0b454",
       pinAccent: "#b8431b", pinSecondary: "#3d5a3c"
+    },
+    "southeast-asia": {
+      skyColor: "#d8ecf2", horizonColor: "#f7fafc", fogColor: "#eef4f7",
+      background: "#f4f7f9",
+      landResidential: "#eaeef2",
+      park: "#c7e6dc", wood: "#b0d9cb", grass: "#d5ebe3", sand: "#f2e7ce",
+      water: "#95c7d4", waterway: "#82b7c7",
+      roadMinor: "#ffffff", roadSecondary: "#f3e5c4", roadPrimary: "#ebbc74", roadMotorway: "#d97706",
+      roadCasing: "#94a3b8",
+      building: "#dfe5ec", buildingOutline: "#cbd5e1",
+      boundaryMajor: "#0f766e", boundaryMinor: "#64748b",
+      labelColor: "#0f172a", labelHalo: "#ffffff",
+      naturalEarthOpacity: 0.30, naturalEarthSat: -0.25,
+      routeDone: "#0f766e", routeActive: "#d97706", routeGlow: "#fbbf24",
+      pinAccent: "#d97706", pinSecondary: "#0f766e"
     },
     "other-asia": {
       skyColor: "#d3e3e4", horizonColor: "#f7efe4", fogColor: "#efe7dc",
@@ -634,11 +675,29 @@
       ]
     },
     {
+      id: "southeast-asia",
+      name: "東南亞",
+      flag: "🌴",
+      plannerRegion: "@東南亞",
+      fallbackCities: ["曼谷", "清邁", "芭達雅", "沙美島", "新加坡", "馬爾地夫"],
+      subregions: [
+        { name: "泰國", plannerToken: "@泰國", box: [5.5, 20.6, 97.3, 105.6] }
+      ],
+      cities: [
+        { name: "曼谷", box: [13.4, 14.1, 100.3, 101.0] },
+        { name: "清邁", box: [18.5, 19.1, 98.7, 99.3] },
+        { name: "芭達雅", box: [12.7, 13.1, 100.7, 101.1] },
+        { name: "沙美島", box: [12.4, 12.7, 101.3, 101.6] },
+        { name: "新加坡", box: [1.1, 1.5, 103.5, 104.1] },
+        { name: "馬爾地夫", box: [-1.0, 7.5, 72.4, 73.9] }
+      ]
+    },
+    {
       id: "other-asia",
       name: "其他亞洲",
       flag: "🌏",
       plannerRegion: "@其他亞洲",
-      fallbackCities: ["首爾", "釜山", "濟州島", "曼谷", "香港", "新加坡", "馬爾地夫"],
+      fallbackCities: ["首爾", "釜山", "濟州島", "香港"],
       subregions: [
         { name: "韓國", plannerToken: "@韓國", box: [33.0, 38.7, 124.5, 129.65] }
       ],
@@ -646,10 +705,7 @@
         { name: "首爾", box: [37.3, 37.8, 126.7, 127.3] },
         { name: "釜山", box: [34.9, 35.4, 128.8, 129.4] },
         { name: "濟州島", box: [33.0, 33.7, 126.1, 127.0] },
-        { name: "曼谷", box: [13.4, 14.1, 100.3, 101.0] },
-        { name: "香港", box: [22.1, 22.6, 113.8, 114.5] },
-        { name: "新加坡", box: [1.1, 1.5, 103.5, 104.1] },
-        { name: "馬爾地夫", box: [-1.0, 7.5, 72.4, 73.9] }
+        { name: "香港", box: [22.1, 22.6, 113.8, 114.5] }
       ]
     }
   ];
