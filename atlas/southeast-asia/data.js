@@ -58,9 +58,9 @@ window.STORY_ATLAS_DATA = {
       "badgeMetricLbl": "水上屋＋星耀獅城",
       "summary": "春節連假從印度洋馬爾地夫芭環礁 Anantara Kihavah 水上別墅與 SEA 海底餐廳出發，返抵新加坡暢遊星耀樟宜、魚尾獅濱海灣與聖淘沙環球影城。",
       "camera": {
-        "cx": 11.0,
-        "cy": 67.0,
-        "scale": 1.95
+        "cx": 13.5,
+        "cy": 58.0,
+        "scale": 1.55
       }
     },
     {
@@ -208,16 +208,16 @@ window.STORY_ATLAS_DATA = {
       "mode": "flight",
       "path": [
         [
-          7.8,
+          8.5,
+          36.5
+        ],
+        [
+          11.8,
           46.5
         ],
         [
-          10.4,
-          55.0
-        ],
-        [
-          12.2,
-          64.0
+          14.8,
+          56.5
         ]
       ]
     },
@@ -228,16 +228,16 @@ window.STORY_ATLAS_DATA = {
       "mode": "flight",
       "path": [
         [
-          12.2,
-          64.0
+          14.8,
+          56.5
         ],
         [
-          14.2,
-          72.5
+          18.0,
+          66.5
         ],
         [
-          15.7,
-          80.5
+          20.7,
+          76.0
         ]
       ]
     },
@@ -248,16 +248,16 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          15.7,
-          80.5
+          20.7,
+          76.0
+        ],
+        [
+          16.8,
+          79.8
         ],
         [
           12.8,
-          83.4
-        ],
-        [
-          9.9,
-          86.0
+          83.0
         ]
       ]
     },
@@ -268,16 +268,16 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          9.9,
+          12.8,
+          83.0
+        ],
+        [
+          11.1,
           86.0
         ],
         [
-          8.7,
-          88.2
-        ],
-        [
-          7.5,
-          90.4
+          9.4,
+          88.8
         ]
       ]
     },
@@ -288,16 +288,16 @@ window.STORY_ATLAS_DATA = {
       "mode": "road",
       "path": [
         [
-          7.5,
-          90.4
+          9.4,
+          88.8
         ],
         [
-          12.5,
-          86.5
+          16.5,
+          83.5
         ],
         [
-          15.7,
-          80.5
+          20.7,
+          76.0
         ]
       ]
     },
@@ -368,8 +368,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "mv-sg-2025",
       "order": 1,
       "type": "city",
-      "x": 7.8,
-      "y": 46.5,
+      "x": 8.5,
+      "y": 36.5,
       "labelPos": "right",
       "label": "馬爾地夫・芭環礁",
       "title": "馬爾地夫 Anantara Kihavah（芭環礁水上屋）",
@@ -503,8 +503,8 @@ window.STORY_ATLAS_DATA = {
       "order": 2,
       "type": "transport",
       "icon": "✈",
-      "x": 12.2,
-      "y": 64.0,
+      "x": 14.8,
+      "y": 56.5,
       "labelPos": "top",
       "label": "馬列 ✈ 新加坡",
       "title": "印度洋 ✈ 新加坡樟宜",
@@ -538,8 +538,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "mv-sg-2025",
       "order": 3,
       "type": "city",
-      "x": 15.7,
-      "y": 80.5,
+      "x": 20.7,
+      "y": 76.0,
       "labelPos": "left",
       "label": "新加坡・星耀樟宜",
       "title": "新加坡樟宜機場・星耀樟宜",
@@ -610,8 +610,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "mv-sg-2025",
       "order": 4,
       "type": "city",
-      "x": 9.9,
-      "y": 86.0,
+      "x": 12.8,
+      "y": 83.0,
       "labelPos": "top",
       "label": "濱海灣・魚尾獅",
       "title": "新加坡濱海灣・魚尾獅公園・克拉克碼頭",
@@ -700,8 +700,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "mv-sg-2025",
       "order": 5,
       "type": "city",
-      "x": 7.5,
-      "y": 90.4,
+      "x": 9.4,
+      "y": 88.8,
       "labelPos": "left",
       "label": "聖淘沙・環球影城",
       "title": "聖淘沙・新加坡環球影城・S.E.A. 海洋館",
@@ -1549,10 +1549,10 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-maldives",
       "stopId": "sea-mv-kihavah",
       "tripId": "mv-sg-2025",
-      "x": 7.8,
-      "y": 46.5,
+      "x": 8.5,
+      "y": 36.5,
       "dx": 0,
-      "dy": 48,
+      "dy": 52,
       "w": 76.0,
       "h": 50.0,
       "scale": 1.0,
@@ -1566,10 +1566,10 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-changi",
       "stopId": "sea-sg-changi",
       "tripId": "mv-sg-2025",
-      "x": 15.7,
-      "y": 80.5,
-      "dx": -12,
-      "dy": -34,
+      "x": 20.7,
+      "y": 76.0,
+      "dx": -16,
+      "dy": -38,
       "w": 68.0,
       "h": 46.0,
       "scale": 1.0,
@@ -1583,10 +1583,10 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-merlion",
       "stopId": "sea-sg-marina",
       "tripId": "mv-sg-2025",
-      "x": 9.9,
-      "y": 86.0,
-      "dx": 42,
-      "dy": 18,
+      "x": 12.8,
+      "y": 83.0,
+      "dx": 52,
+      "dy": 20,
       "w": 68.0,
       "h": 46.0,
       "scale": 1.0,
@@ -1600,10 +1600,10 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-sentosa",
       "stopId": "sea-sg-sentosa",
       "tripId": "mv-sg-2025",
-      "x": 7.5,
-      "y": 90.4,
-      "dx": -24,
-      "dy": 18,
+      "x": 9.4,
+      "y": 88.8,
+      "dx": -28,
+      "dy": 20,
       "w": 68.0,
       "h": 46.0,
       "scale": 1.0,
