@@ -1,4 +1,4 @@
-/* 日本十趟互動旅遊地圖資料檔 (和風和紙・15 座地標・零低分負評・零價格・零私人資訊) */
+/* 日本十趟互動旅遊地圖資料檔 (和風和紙・17 座地標・零低分負評・零價格・零私人資訊) */
 window.STORY_ATLAS_DATA = {
   "id": "japan",
   "title": "日本十趟互動旅遊地圖",
@@ -864,8 +864,8 @@ window.STORY_ATLAS_DATA = {
           73.97
         ],
         [
-          42.3,
-          76.4
+          43.2,
+          75.0
         ]
       ]
     },
@@ -4273,8 +4273,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "kyoto-2025-11",
       "order": 31,
       "type": "city",
-      "x": 42.3,
-      "y": 76.4,
+      "x": 43.2,
+      "y": 75.0,
       "labelPos": "bottom",
       "label": "宇治・嵐山",
       "title": "平等院・醍醐寺・嵐山祐齋亭・常寂光寺",
@@ -5044,7 +5044,7 @@ window.STORY_ATLAS_DATA = {
       "tripId": "hokkaido-2023-07",
       "x": 74.7,
       "y": 20.9,
-      "dx": 52,
+      "dx": 62,
       "dy": -16,
       "w": 84,
       "h": 76,
@@ -5129,8 +5129,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "kansai-2024-01",
       "x": 58.1,
       "y": 74.2,
-      "dx": -12,
-      "dy": -66,
+      "dx": -16,
+      "dy": -118,
       "w": 86,
       "h": 76,
       "scale": 1.0,
@@ -5163,8 +5163,8 @@ window.STORY_ATLAS_DATA = {
       "tripId": "kyoto-2025-11",
       "x": 44.0,
       "y": 74.7,
-      "dx": -34,
-      "dy": -64,
+      "dx": -44,
+      "dy": -68,
       "w": 78,
       "h": 78,
       "scale": 1.0,
@@ -5246,10 +5246,10 @@ window.STORY_ATLAS_DATA = {
       "id": "lm-kumamoto",
       "stopId": "jp-2402-kagoshima",
       "tripId": "kyushu-2024-02",
-      "x": 19.8,
-      "y": 86.0,
-      "dx": 56,
-      "dy": 6,
+      "x": 19.6,
+      "y": 81.2,
+      "dx": 48,
+      "dy": -6,
       "w": 76,
       "h": 76,
       "scale": 1.0,
@@ -5278,20 +5278,54 @@ window.STORY_ATLAS_DATA = {
     },
     {
       "id": "lm-okinawa",
-      "stopId": "jp-2607-junglia",
-      "tripId": "okinawa-2026-07",
-      "x": 20.6,
-      "y": 37.3,
-      "dx": 82,
-      "dy": 14,
-      "w": 78,
-      "h": 78,
+      "stopId": "jp-2406-naha",
+      "tripId": "okinawa-2024-06",
+      "x": 17.0,
+      "y": 47.6,
+      "dx": -44,
+      "dy": -56,
+      "w": 64,
+      "h": 58,
       "scale": 1.0,
       "mumuDx": 0,
       "mumuDy": -22,
       "img": "assets/landmarks/okinawa.webp",
-      "caption": "Okinawa",
-      "title": "沖繩美麗海・首里城"
+      "caption": "Shuri Castle",
+      "title": "沖繩首里城"
+    },
+    {
+      "id": "lm-kouri",
+      "stopId": "jp-2607-junglia",
+      "tripId": "okinawa-2026-07",
+      "x": 20.6,
+      "y": 37.3,
+      "dx": 68,
+      "dy": -10,
+      "w": 76,
+      "h": 66,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -20,
+      "img": "assets/landmarks/kouri.webp",
+      "caption": "Kouri Bridge",
+      "title": "沖繩古宇利大橋"
+    },
+    {
+      "id": "lm-gyokusendo",
+      "stopId": "jp-2406-naha",
+      "tripId": "okinawa-2024-06",
+      "x": 17.0,
+      "y": 47.6,
+      "dx": 96,
+      "dy": -8,
+      "w": 68,
+      "h": 58,
+      "scale": 1.0,
+      "mumuDx": 0,
+      "mumuDy": -20,
+      "img": "assets/landmarks/gyokusendo.webp",
+      "caption": "Gyokusendo Cave",
+      "title": "沖繩玉泉洞鐘乳石洞"
     }
   ]
 };
