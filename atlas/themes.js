@@ -135,6 +135,22 @@
       storyLabel: "🗺️ 開啟非洲手繪互動地圖 ↗"
     },
     {
+      id: "hk-macau",
+      name: "港澳",
+      flag: "🇭🇰",
+      theme: "hk-macau",
+      badge: "🏙️ 亮白維港旅誌",
+      subtitle: "2025 香港 3 日深度行、維多利亞港、太平山、沙田馬場與澳門大三巴威尼斯人",
+      center: [113.92, 22.30],
+      zoom: 9.2,
+      pitch: 30,
+      bearing: 0,
+      mumu: "excellent",
+      medallionLngLat: [114.16, 22.29],
+      storyUrl: BASE + "atlas/hk-macau/",
+      storyLabel: "🗺️ 開啟港澳手繪互動地圖 ↗"
+    },
+    {
       id: "other-asia",
       name: "其他亞洲",
       flag: "🌏",
@@ -193,6 +209,10 @@
     // 非洲（含模里西斯 57.5°E）
     if (lat >= -36.5 && lat <= 34.0 && lng >= -20.0 && lng <= 65.0) {
       return "africa";
+    }
+    // 港澳（香港、澳門）
+    if ((lat >= 22.05 && lat <= 22.58 && lng >= 113.46 && lng <= 114.42) || /香港|澳門|🇭🇰|🇲🇴/.test(metaText)) {
+      return "hk-macau";
     }
     return "other-asia";
   }
@@ -262,6 +282,7 @@
     "north-america": ["boss", "front", "santa", "excellent"],
     "south-america": ["warrior", "scarf", "arab", "battle"],
     "africa":        ["hippo", "warrior", "battle", "arab"],
+    "hk-macau":      ["excellent", "verygood", "peek", "boss"],
     "other-asia":    ["lying", "front", "verygood", "peek"],
     "global":        ["front", "battle", "verygood", "boss"]
   };
@@ -401,6 +422,21 @@
       naturalEarthOpacity: 0.35, naturalEarthSat: -0.22,
       routeDone: "#0f766e", routeActive: "#d9534f", routeGlow: "#e8a84c",
       pinAccent: "#c94a44", pinSecondary: "#0f766e"
+    },
+    "hk-macau": {
+      skyColor: "#d7e7f0", horizonColor: "#f8fafc", fogColor: "#f1f5f9",
+      background: "#f3f5f8",
+      landResidential: "#eaeef3",
+      park: "#cce3d8", wood: "#b4d4c5", grass: "#d9ebe2", sand: "#efe7d6",
+      water: "#9cc2d4", waterway: "#86b3c8",
+      roadMinor: "#ffffff", roadSecondary: "#e2e8f0", roadPrimary: "#cbd5e1", roadMotorway: "#c84b31",
+      roadCasing: "#94a3b8",
+      building: "#dde3eb", buildingOutline: "#cbd5e1",
+      boundaryMajor: "#1b3b5a", boundaryMinor: "#64748b",
+      labelColor: "#0f172a", labelHalo: "#ffffff",
+      naturalEarthOpacity: 0.28, naturalEarthSat: -0.25,
+      routeDone: "#1b3b5a", routeActive: "#c84b31", routeGlow: "#3b82f6",
+      pinAccent: "#c84b31", pinSecondary: "#1b3b5a"
     }
   };
 
