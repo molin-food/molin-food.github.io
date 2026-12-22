@@ -72,6 +72,22 @@
       medallionLngLat: [137.8, 36.2]
     },
     {
+      id: "korea",
+      name: "韓國",
+      flag: "🇰🇷",
+      theme: "korea",
+      badge: "🏯 都會亮白韓風",
+      subtitle: "釜山・慶州・大邱・首爾夜遊與濟州島牛島三趟深度導覽",
+      center: [127.8, 35.8],
+      zoom: 5.75,
+      pitch: 32,
+      bearing: 0,
+      mumu: "front",
+      medallionLngLat: [127.8, 36.3],
+      storyUrl: BASE + "atlas/korea/",
+      storyLabel: "🗺️ 開啟韓國手繪互動地圖 ↗"
+    },
+    {
       id: "europe",
       name: "歐洲",
       flag: "🇪🇺",
@@ -162,7 +178,7 @@
     const metaText = extraMeta ? String(extraMeta) : "";
     // 先依明確國別標籤判斷韓國，避免落入日本矩形邊界
     if (/韓國|首爾|釜山|濟州|慶州|大邱|🇰🇷/.test(metaText) && !/🇯🇵|日本|東京|大阪|京都|沖繩/.test(metaText)) {
-      return "other-asia";
+      return "korea";
     }
     // 台灣（含澎湖、金門、馬祖、蘭嶼綠島）
     if (lat >= 21.5 && lat <= 26.5 && lng >= 118.0 && lng <= 122.6) {
@@ -170,7 +186,7 @@
     }
     // 南韓（半島 + 濟州島精確排除，避免被日本涵蓋）
     if (lat >= 33.0 && lat <= 38.7 && lng >= 124.5 && lng <= 129.65) {
-      return "other-asia";
+      return "korea";
     }
     // 日本（沖繩群島 + 本州九州四國北海道）
     const inOkinawa = lat >= 24.0 && lat <= 29.2 && lng > 122.6 && lng <= 131.6;
@@ -206,7 +222,8 @@
     if (/^(北美|北美洲|美西|美東|美國|加拿大)$/.test(s)) return "north-america";
     if (/^(南美|南美洲)$/.test(s)) return "south-america";
     if (/^(非洲|肯亞|坦尚尼亞)$/.test(s)) return "africa";
-    if (/^(其他亞洲|韓國)$/.test(s)) return "other-asia";
+    if (/^(韓國|首爾|釜山|濟州|慶州|大邱)$/.test(s)) return "korea";
+    if (/^(其他亞洲)$/.test(s)) return "other-asia";
     for (let i = 0; i < TWO_STEP_CATALOG.length; i++) {
       const cat = TWO_STEP_CATALOG[i];
       if (cat.cities.some(c => c.name === s) || cat.subregions.some(sr => sr.name === s)) {
@@ -237,6 +254,7 @@
     }
     if (!found.size) {
       if (/日本|東京|京都|大阪|沖繩|九州|北海道|🇯🇵/.test(meta)) found.add("japan");
+      else if (/韓國|首爾|釜山|濟州|慶州|大邱|🇰🇷/.test(meta)) found.add("korea");
       else if (/英國|義|奧|德|瑞|法|西|捷|🇬🇧|🇮🇹|🇫🇷|🇪🇸|🇨🇭/.test(meta)) found.add("europe");
       else if (/美|加|🇺🇸|🇨🇦/.test(meta)) found.add("north-america");
       else if (/非|肯亞|坦尚尼亞|🇰🇪|🇹🇿/.test(meta)) found.add("africa");
@@ -258,6 +276,7 @@
   const REGION_SPOT_MUMU = {
     "taiwan":        ["peek", "verygood", "front", "lying"],
     "japan":         ["ninja", "excellent", "peek", "scarf"],
+    "korea":         ["front", "verygood", "excellent", "santa"],
     "europe":        ["arthur", "santa", "boss", "verygood"],
     "north-america": ["boss", "front", "santa", "excellent"],
     "south-america": ["warrior", "scarf", "arab", "battle"],
@@ -386,6 +405,21 @@
       naturalEarthOpacity: 0.45, naturalEarthSat: -0.20,
       routeDone: "#c27d2e", routeActive: "#b8431b", routeGlow: "#f0b454",
       pinAccent: "#b8431b", pinSecondary: "#3d5a3c"
+    },
+    "korea": {
+      skyColor: "#d5e5f7", horizonColor: "#f8fafd", fogColor: "#f0f5fa",
+      background: "#f4f6f9",
+      landResidential: "#eaeff5",
+      park: "#cce6cf", wood: "#b3d7b8", grass: "#d7ecd7", sand: "#f2ead4",
+      water: "#95bde4", waterway: "#7faadc",
+      roadMinor: "#ffffff", roadSecondary: "#f7e6b7", roadPrimary: "#f7cc77", roadMotorway: "#ee8845",
+      roadCasing: "#b0bac8",
+      building: "#dde4ee", buildingOutline: "#b9c4d4",
+      boundaryMajor: "#1e4e79", boundaryMinor: "#93a5c2",
+      labelColor: "#0f172a", labelHalo: "#ffffff",
+      naturalEarthOpacity: 0.25, naturalEarthSat: -0.10,
+      routeDone: "#1e4e79", routeActive: "#c93b2b", routeGlow: "#60a5fa",
+      pinAccent: "#c93b2b", pinSecondary: "#1e4e79"
     },
     "other-asia": {
       skyColor: "#d3e3e4", horizonColor: "#f7efe4", fogColor: "#efe7dc",
@@ -634,18 +668,28 @@
       ]
     },
     {
+      id: "korea",
+      name: "韓國",
+      flag: "🇰🇷",
+      plannerRegion: "@韓國",
+      fallbackCities: ["釜山", "慶州", "大邱", "首爾", "濟州島"],
+      subregions: [],
+      cities: [
+        { name: "首爾", box: [37.3, 37.8, 126.7, 127.3] },
+        { name: "釜山", box: [34.9, 35.4, 128.8, 129.4] },
+        { name: "慶州", box: [35.7, 36.0, 129.1, 129.4] },
+        { name: "大邱", box: [35.7, 36.0, 128.4, 128.8] },
+        { name: "濟州島", box: [33.0, 33.7, 126.1, 127.0] }
+      ]
+    },
+    {
       id: "other-asia",
       name: "其他亞洲",
       flag: "🌏",
       plannerRegion: "@其他亞洲",
-      fallbackCities: ["首爾", "釜山", "濟州島", "曼谷", "香港", "新加坡", "馬爾地夫"],
-      subregions: [
-        { name: "韓國", plannerToken: "@韓國", box: [33.0, 38.7, 124.5, 129.65] }
-      ],
+      fallbackCities: ["曼谷", "香港", "新加坡", "馬爾地夫"],
+      subregions: [],
       cities: [
-        { name: "首爾", box: [37.3, 37.8, 126.7, 127.3] },
-        { name: "釜山", box: [34.9, 35.4, 128.8, 129.4] },
-        { name: "濟州島", box: [33.0, 33.7, 126.1, 127.0] },
         { name: "曼谷", box: [13.4, 14.1, 100.3, 101.0] },
         { name: "香港", box: [22.1, 22.6, 113.8, 114.5] },
         { name: "新加坡", box: [1.1, 1.5, 103.5, 104.1] },
