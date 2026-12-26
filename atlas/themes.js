@@ -55,7 +55,8 @@
       pitch: 34,
       bearing: -4,
       mumu: "peek",
-      medallionLngLat: [121.5, 23.8]
+      medallionLngLat: [121.6, 23.8],
+      medallionOffset: [58, 22]
     },
     {
       id: "japan",
@@ -69,7 +70,8 @@
       pitch: 34,
       bearing: -6,
       mumu: "ninja",
-      medallionLngLat: [137.8, 36.2],
+      medallionLngLat: [138.2, 36.0],
+      medallionOffset: [78, -6],
       storyUrl: BASE + "atlas/japan/",
       storyLabel: "🗺️ 開啟日本手繪互動地圖 ↗"
     },
@@ -86,6 +88,7 @@
       bearing: 0,
       mumu: "front",
       medallionLngLat: [127.8, 36.3],
+      medallionOffset: [2, -48],
       storyUrl: BASE + "atlas/korea/",
       storyLabel: "🗺️ 開啟韓國手繪互動地圖 ↗"
     },
@@ -101,7 +104,8 @@
       pitch: 30,
       bearing: 0,
       mumu: "excellent",
-      medallionLngLat: [114.16, 22.29],
+      medallionLngLat: [114.0, 22.3],
+      medallionOffset: [-42, -6],
       storyUrl: BASE + "atlas/hk-macau/",
       storyLabel: "🗺️ 開啟港澳手繪互動地圖 ↗"
     },
@@ -117,7 +121,8 @@
       pitch: 24,
       bearing: 0,
       mumu: "lying",
-      medallionLngLat: [100.8, 13.5],
+      medallionLngLat: [101.2, 12.8],
+      medallionOffset: [-18, 34],
       storyUrl: BASE + "atlas/southeast-asia/",
       storyLabel: "🗺️ 開啟東南亞手繪互動地圖 ↗"
     },
@@ -181,6 +186,7 @@
       bearing: 0,
       mumu: "hippo",
       medallionLngLat: [36.5, -3.5],
+      medallionOffset: [0, 8],
       storyUrl: BASE + "atlas/africa/",
       storyLabel: "🗺️ 開啟非洲手繪互動地圖 ↗"
     },
@@ -196,7 +202,8 @@
       pitch: 28,
       bearing: 0,
       mumu: "arab",
-      medallionLngLat: [55.27, 25.20]
+      medallionLngLat: [55.27, 25.20],
+      medallionOffset: [-14, -18]
     }
   ];
 

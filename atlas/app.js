@@ -40,6 +40,11 @@
   const PF_LIKES = ["拉麵", "燒肉", "壽司", "鰻魚", "海鮮", "蕎麥麵", "烏龍麵", "牛排", "火鍋", "咖啡", "抹茶", "甜點"];
   const PF_PREFS = [["nature", "自然風景"], ["heritage", "建築古蹟"], ["fun", "娛樂玩樂"], ["museum", "博物館藝文"], ["market", "市場小吃"], ["view", "觀景夜景"]];
   const LV_TXT = ["0 不排", "1 很少", "2 少一點", "3 一般", "4 多一點", "5 只排"];
+  const PRICES = [
+    ["50以下", "50 以下"], ["50-100", "50-100"], ["100-300", "100-300"],
+    ["300-600", "300-600"], ["600-1000", "600-1,000"],
+    ["1000-3000", "1,000-3,000"], ["3000以上", "3,000 以上"]
+  ];
   const MODE_LABELS = { all: "全部", food: "美食", diary: "旅遊日記", planner: "搜尋助手", pure: "純賞地圖" };
   const ASSISTANT_LABELS = { plan: "排行程", spots: "景點推薦", food: "美食推薦" };
   function gaTrack(name, params) {
@@ -63,6 +68,8 @@
     foodGroup: "全部",
     foodCat: "全部",
     foodArea: "全部",
+    foodPrice: "全部",
+    foodOpenOnly: false,
     foodMinStar: 0,
     foodLimit: 60,
     searchTimer: null,
@@ -263,6 +270,54 @@
     if (r.mapsUrl) return r.mapsUrl;
     const q = r.name + (r.address ? " " + r.address : "");
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  }
+
+  function priceKey(cost) {
+    const s = String(cost || "").replace(/,/g, "");
+    if (!s) return "";
+    if (/50以下|NT\$0-50\//.test(s)) return "50以下";
+    if (/3000以上/.test(s)) return "3000以上";
+    const m = s.match(/NT\$(\d+)-(\d+)/);
+    return m ? `${m[1]}-${m[2]}` : "";
+  }
+
+  function hm(m) {
+    const norm = ((m % 1440) + 1440) % 1440;
+    return `${String(Math.floor(norm / 60)).padStart(2, "0")}:${String(norm % 60).padStart(2, "0")}`;
+  }
+
+  // 回傳 { open: true/false/null, until: "21:00" }；null＝沒有營業時間資料
+  function openNow(r, now) {
+    if (!r || r.closed) return { open: false };
+    const H = window.HOURS;
+    const w = H && H.shop && H.shop[r.id];
+    if (!Array.isArray(w) || w.length < 2) return { open: null };
+    const dt = now || new Date();
+    const t = dt.getHours() * 60 + dt.getMinutes();
+    const dow = dt.getDay();
+    const o = w[0];
+    let c = w[1];
+    if (c <= o) c += 1440;
+    const off = Array.isArray(w[3]) ? w[3] : [];
+    if (t >= o && t < c && off.indexOf(dow) < 0) {
+      return { open: true, until: c >= 1440 && o <= 0 ? "" : hm(c) };
+    }
+    if (c > 1440 && t + 1440 < c && off.indexOf((dow + 6) % 7) < 0) {
+      return { open: true, until: hm(c) };
+    }
+    return { open: false };
+  }
+
+  function openBadgeHtml(r, now) {
+    if (!r || r.closed) return "";
+    const st = openNow(r, now);
+    if (st.open === true) {
+      return `<span class="open-badge is-open">🟢 營業中${st.until ? `（到 ${esc(st.until)}）` : ""}</span>`;
+    }
+    if (st.open === false) {
+      return `<span class="open-badge is-closed">休息中</span>`;
+    }
+    return "";
   }
 
   function formatHours(id, isSpot) {
@@ -934,6 +989,7 @@
       const subLabel = rg.id === "south-america"
         ? "13站 360° 預覽"
         : (state.dataLoaded ? `${st.restaurants}店 · ${st.spots}點` : "載入中…");
+      el.dataset.regionId = rg.id;
       el.innerHTML = `
         <span class="globe-medallion-inner">
           <img class="medallion-avatar" src="${esc(sticker.src)}" alt="${esc(sticker.label)}" />
@@ -947,7 +1003,7 @@
         ev.stopPropagation();
         selectRegion(rg.id, { source: "globe_medallion" });
       });
-      const marker = new maplibregl.Marker({ element: el, anchor: "center" })
+      const marker = new maplibregl.Marker({ element: el, anchor: "center", offset: rg.medallionOffset || [0, 0] })
         .setLngLat(rg.medallionLngLat)
         .addTo(map);
       medallionMarkers.push(marker);
@@ -1530,13 +1586,15 @@
   /* ==========================================================================
    * GeoJSON 資料過濾與地圖點位（零初始雜點）
    * ========================================================================== */
-  function matchFoodFilter(r, rgId) {
+  function matchFoodFilter(r, rgId, now) {
     if (rgId !== "global" && r._region !== rgId) return false;
     if (state.activeSubFilter && !matchesSubFilter(r, state.activeSubFilter)) return false;
     if (state.foodGroup !== "全部" && groupOf(r) !== state.foodGroup) return false;
     if (state.foodCat !== "全部" && r.category !== state.foodCat) return false;
     if (state.foodArea !== "全部" && r.area !== state.foodArea) return false;
+    if (state.foodPrice !== "全部" && priceKey(r.cost) !== state.foodPrice) return false;
     if (state.foodMinStar > 0 && (r.rating || r.score || 0) < state.foodMinStar) return false;
+    if (state.foodOpenOnly && openNow(r, now).open !== true) return false;
     const q = state.foodSearch.trim().toLowerCase();
     if (!q) return true;
     const hay = [r.name, r.category, groupOf(r), r.region, r.area, r.summary, r.address, r.cost || ""].concat(r.info || []);
@@ -1575,10 +1633,12 @@
     }
 
     const subKey = state.activeSubFilter ? state.activeSubFilter.name : "";
-    const cacheKey = `${rg}|${state.mode}|${subKey}|${state.foodGroup}|${state.foodCat}|${state.foodArea}|${state.foodMinStar}|${state.foodSearch}`;
+    const openKey = state.foodOpenOnly ? "open_" + Math.floor(Date.now() / 60000) : "all";
+    const cacheKey = `${rg}|${state.mode}|${subKey}|${state.foodGroup}|${state.foodCat}|${state.foodArea}|${state.foodPrice}|${openKey}|${state.foodMinStar}|${state.foodSearch}`;
     let fc = state.geoCache[cacheKey];
     if (!fc) {
-      const filteredShops = DB.restaurants.filter(r => r._hasCoord && (state.mode === "food" ? matchFoodFilter(r, rg) : (rg === "global" || r._region === rg) && (!state.activeSubFilter || matchesSubFilter(r, state.activeSubFilter))));
+      const now = new Date();
+      const filteredShops = DB.restaurants.filter(r => r._hasCoord && (state.mode === "food" ? matchFoodFilter(r, rg, now) : (rg === "global" || r._region === rg) && (!state.activeSubFilter || matchesSubFilter(r, state.activeSubFilter))));
       fc = {
         type: "FeatureCollection",
         features: filteredShops.map(r => ({
@@ -1880,6 +1940,8 @@
     state.foodGroup = "全部";
     state.foodCat = "全部";
     state.foodArea = "全部";
+    state.foodPrice = "全部";
+    state.foodOpenOnly = false;
     state.foodLimit = 60;
 
     // 若使用者切換大範圍且還沒送出搜尋，同步預設選中該大範圍
@@ -2508,6 +2570,7 @@
     const mk = MUMU_STICKERS[CFG.pickMumuForRestaurant(r, state.region)];
     const photos = PhotoUI.shop(r);
     const hrs = formatHours(r.id, false);
+    const openBadge = openBadgeHtml(r, new Date());
     const photoStrip = PhotoUI.strip("shop:" + r.id, photos, r.name);
     const notes = (r.info || []).map(n => `<p class="note">${esc(n)}</p>`).join("");
     let items = (r.visits || []).map(visitHtml).join("");
@@ -2524,7 +2587,7 @@
       <div class="detail">
         <div class="detail-mumu-tag">
           <img src="${esc(mk.src)}" alt="${esc(mk.label)}" />
-          <span><strong>${esc(mk.label)}：</strong>${esc(mk.quote)}${hrs ? `<br><small>🕒 ${esc(hrs)}</small>` : ""}</span>
+          <span><strong>${esc(mk.label)}：</strong>${esc(mk.quote)}${(openBadge || hrs) ? `<br>${openBadge}${hrs ? ` <small>🕒 ${esc(hrs)}</small>` : ""}` : ""}</span>
         </div>
         ${photoStrip}
         ${notes}
@@ -2539,7 +2602,8 @@
     const countEl = document.getElementById("panel-count");
     if (!wrap) return;
 
-    const matched = DB.restaurants.filter(r => matchFoodFilter(r, rg.id));
+    const now = new Date();
+    const matched = DB.restaurants.filter(r => matchFoodFilter(r, rg.id, now));
     if (countEl) countEl.textContent = `共 ${matched.length} 家`;
 
     // 若使用者剛從別處選了一家店，確保它即使超出目前分頁也能顯示在頂端或展開
@@ -2562,6 +2626,7 @@
         : `<div class="card-emoji">${emojiOf(r)}</div>`;
       const isOpen = state.selectedShopId === r.id;
       const nv = (r.visits || []).length;
+      const openBadge = openBadgeHtml(r, now);
       const meta = [r.category, r.region, fmtDate(r.visitDate), nv > 1 ? `造訪 ${nv} 次` : "", r.cost || "",
         r.closed ? "已歇業" : "", !r._hasCoord ? "尚未定位" : ""].filter(Boolean).map(esc).join(" · ");
       return `
@@ -2570,14 +2635,14 @@
             ${headIcon}
             <div style="flex:1;min-width:0;">
               <div class="card-title"><span>${esc(r.name)}</span><span class="star-badge">${esc(shopStar(r))}</span></div>
-              <div class="card-meta">${meta}</div>
+              <div class="card-meta">${openBadge ? `${openBadge} ` : ""}${meta}</div>
             </div>
           </div>
           ${r.summary ? `<p class="card-snippet">${esc(r.summary)}</p>` : (r.low && !isOpen ? `<p class="card-snippet" style="opacity:.72">3.5★ 以下不公開詳細評語</p>` : "")}
           ${isOpen ? renderShopDetailInner(r) : ""}
         </article>
       `;
-    }).join("") || `<p class="empty">${state.dataLoaded ? "沒有符合條件的餐廳，試著換個關鍵字或星等。" : "正在載入餐廳資料庫…"}</p>`;
+    }).join("") || `<p class="empty">${state.dataLoaded ? (state.foodOpenOnly ? "目前時段沒有確認營業中的符合餐廳，試著關閉「🟢 營業中」或放寬篩選條件。" : "沒有符合條件的餐廳，試著換個關鍵字或星等。") : "正在載入餐廳資料庫…"}</p>`;
 
     const moreBtn = matched.length > state.foodLimit
       ? `<button id="btn-food-more" class="btn-secondary" type="button" style="width:100%;justify-content:center;margin-top:4px;">顯示更多（還有 ${matched.length - state.foodLimit} 家）</button>`
@@ -2622,9 +2687,36 @@
     const cats = Object.keys(cc).sort((a, b) => cc[b] - cc[a]);
 
     // 地區細分
+    const inCat = inGroup.filter(r => state.foodCat === "全部" || r.category === state.foodCat);
     const ac = {};
-    inGroup.filter(r => state.foodCat === "全部" || r.category === state.foodCat).forEach(r => { if (r.area) ac[r.area] = (ac[r.area] || 0) + 1; });
+    inCat.forEach(r => { if (r.area) ac[r.area] = (ac[r.area] || 0) + 1; });
     const areas = Object.keys(ac).sort((a, b) => ac[b] - ac[a]);
+
+    // 價位與目前營業中家數
+    const now = new Date();
+    const inArea = inCat.filter(r => state.foodArea === "全部" || r.area === state.foodArea);
+    const pc = {};
+    inArea.forEach(r => { const k = priceKey(r.cost); if (k) pc[k] = (pc[k] || 0) + 1; });
+    const qLower = state.foodSearch.trim().toLowerCase();
+    const openCnt = inArea.filter(r => {
+      if (state.foodPrice !== "全部" && priceKey(r.cost) !== state.foodPrice) return false;
+      if (state.foodMinStar > 0 && (r.rating || r.score || 0) < state.foodMinStar) return false;
+      if (qLower) {
+        const hay = [r.name, r.category, groupOf(r), r.region, r.area, r.summary, r.address, r.cost || ""].concat(r.info || []);
+        (r.visits || []).forEach(v => {
+          if (v.cost) hay.push(v.cost);
+          (v.lines || []).forEach(l => { if (l.t === "dish") hay.push(l.name); });
+        });
+        if (!hay.join(" ").toLowerCase().includes(qLower)) return false;
+      }
+      return openNow(r, now).open === true;
+    }).length;
+    const priceChipsHtml = (Object.keys(pc).length > 0 || state.foodPrice !== "全部")
+      ? `<span class="chip-lbl">💰 每人</span>` +
+        `<button type="button" class="chip ${state.foodPrice === "全部" ? "active" : ""}" data-fprice="全部">全部價位</button>` +
+        PRICES.filter(([k]) => pc[k] || state.foodPrice === k)
+          .map(([k, lbl]) => `<button type="button" class="chip ${state.foodPrice === k ? "active" : ""}" data-fprice="${esc(k)}">${esc(lbl)}<span class="n">${pc[k] || 0}</span></button>`).join("")
+      : "";
 
     const step1QuickJump = rg.id === "global" ? `
       <div class="step-box">
@@ -2640,7 +2732,8 @@
       ${state.storyReturn ? `<a class="btn-primary" href="${esc(state.storyReturn.url)}" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-bottom:10px;text-decoration:none;background:linear-gradient(135deg,#c04d29,#963719);color:#fffdf8;">${esc(state.storyReturn.label)}（原站點）</a>` : ""}
       <input id="food-search-inp" class="search-input" type="search" placeholder="搜尋店名、品項、分類或評論關鍵字…" value="${esc(state.foodSearch)}" aria-label="搜尋餐廳" />
       ${step1QuickJump}
-      <div class="chip-row" aria-label="評分篩選">
+      <div class="chip-row" aria-label="營業與評分篩選">
+        <button type="button" class="chip open-chip ${state.foodOpenOnly ? "active" : ""}" data-open-only="1" aria-pressed="${state.foodOpenOnly}">🟢 營業中<span class="n">${openCnt}</span></button>
         ${[[0, "全部星等"], [4.5, "★4.5+ 神店"], [4.0, "★4.0+ 推薦"], [3.5, "★3.5+"]].map(([v, lbl]) =>
           `<button type="button" class="chip ${state.foodMinStar === v ? "active" : ""}" data-star="${v}">${lbl}</button>`).join("")}
       </div>
@@ -2660,6 +2753,7 @@
             areas.map(a => `<button type="button" class="chip ${state.foodArea === a ? "active" : ""}" data-farea="${esc(a)}">${esc(a)}<span class="n">${ac[a]}</span></button>`).join("")
           : ""}
       </div>
+      <div class="chip-row chip-row-price" aria-label="價位篩選（每人）">${priceChipsHtml}</div>
       <div id="food-results-wrap"></div>
     `;
 
@@ -2682,6 +2776,20 @@
     inp?.addEventListener("compositionend", () => { state.imeComposing = false; triggerSearch(); });
     inp?.addEventListener("input", () => { if (!state.imeComposing) triggerSearch(); });
 
+    body.querySelector("[data-open-only]")?.addEventListener("click", () => {
+      state.foodOpenOnly = !state.foodOpenOnly;
+      state.foodLimit = 60;
+      gaTrack("food_filter_open", { active: state.foodOpenOnly, region: rg.id });
+      renderPanel();
+      refreshMapData();
+    });
+    body.querySelectorAll("[data-fprice]").forEach(b => b.addEventListener("click", () => {
+      state.foodPrice = b.dataset.fprice;
+      state.foodLimit = 60;
+      gaTrack("food_filter_price", { price: state.foodPrice, region: rg.id });
+      renderPanel();
+      refreshMapData();
+    }));
     body.querySelectorAll("[data-star]").forEach(b => b.addEventListener("click", () => {
       state.foodMinStar = Number(b.dataset.star); state.foodLimit = 60; renderPanel(); refreshMapData();
     }));
