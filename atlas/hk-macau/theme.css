@@ -1,0 +1,283 @@
+/* ============================================================================
+ * 港澳主題皮膚：紐約亮白都會雜誌風（Editorial Light Modern · 高密度維港調校）
+ * (atlas/hk-macau/theme.css)
+ * - 完整覆蓋共用的 atlas/story-engine.css 暖黃羊皮紙與棕金復古配色，不改動共用檔案
+ * ============================================================================ */
+
+:root {
+  --story-bg: #f3f5f8;
+  --story-card: #ffffff;
+  --story-tint: #eef2f6;
+  --story-ink: #0f172a;
+  --story-ink-sub: #334155;
+  --story-ink-muted: #64748b;
+  --story-accent: #1b3b5a;
+  --story-accent-2: #c84b31;
+  --story-forest: #0f766e;
+  --story-gold: #3b82f6;
+  --story-gold-bright: #0f172a;
+  --story-border: #dce3ec;
+  --story-frame: #cbd5e1;
+  --story-font-serif: "Playfair Display", "Noto Serif TC", Georgia, serif;
+  --story-font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --trip-1: #1b3b5a;
+  --trip-2: #c84b31;
+  --trip-3: #0f766e;
+}
+
+.paper-grain,
+.map-corner {
+  display: none !important;
+}
+
+body {
+  background-color: var(--story-bg);
+  background-image: linear-gradient(180deg, #f6f8fb 0%, #eef2f7 100%);
+  color: var(--story-ink);
+}
+
+.framed-box,
+.map-panel {
+  background: #ffffff;
+  border: 1px solid #dde4ee;
+  outline: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.brand-seal {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f172a 0%, #1b3b5a 100%);
+  border: 1.5px solid #e2e8f0;
+  color: #f8fafc;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+
+.brand-title {
+  letter-spacing: -0.015em;
+  color: #0f172a;
+}
+
+.highway-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #1b3b5a;
+  border: none;
+  color: #f8fafc;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-pill,
+.filter-btn,
+.nav-btn,
+.speed-btn,
+.trip-mini-btn,
+.dual-tab {
+  background: #ffffff;
+  border: 1px solid #d8e1ec;
+  color: #334155;
+}
+
+.home-pill:hover,
+.filter-btn:hover,
+.nav-btn:hover:not(:disabled),
+.dual-tab:hover {
+  background: #f1f5f9;
+  border-color: #0f172a;
+  color: #0f172a;
+}
+
+.filter-btn.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+}
+
+.filter-btn.trip-btn.active {
+  background: var(--trip-btn-color, var(--story-accent));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+}
+
+.trip-mini-btn.primary {
+  background: var(--trip-card-color, var(--story-accent));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.timeline-strip,
+.tour-bar {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.tl-pill {
+  background: #ffffff;
+  border: 1px solid #dce3ec;
+  color: #334155;
+}
+
+.tl-pill:hover {
+  border-color: #0f172a;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.tl-pill.visited {
+  border-color: #93c5fd;
+  background: #eff6ff;
+  color: #1b3b5a;
+}
+
+.tl-pill.active {
+  background: var(--tl-color, #0f172a);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+}
+
+.tour-btn,
+.start-tour-btn {
+  background: #0f172a;
+  border: 1px solid #0f172a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+
+.tour-btn:hover,
+.start-tour-btn:hover {
+  background: #1e293b;
+  border-color: #1e293b;
+}
+
+.tour-btn.playing {
+  background: #1b3b5a;
+  border-color: #1b3b5a;
+}
+
+.tour-track {
+  background: rgba(15, 23, 42, 0.1);
+}
+
+/* Map Stage, Pins & Watercolor Landmarks */
+.map-stage {
+  background: #dcebf2;
+  border: 1px solid #d5dfeb;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+/* 暖白貼紙輪廓光暈 + 自然投影 */
+.map-landmark .landmark-art {
+  filter:
+    contrast(1.05)
+    saturate(1.08)
+    drop-shadow(1px 0 0 #fffaf0)
+    drop-shadow(-1px 0 0 #fffaf0)
+    drop-shadow(0 1px 0 #fffaf0)
+    drop-shadow(0 -1px 0 #fffaf0)
+    drop-shadow(0 4px 8px rgba(15, 23, 42, 0.22));
+}
+
+.landmark-caption {
+  fill: #0f172a;
+  stroke: rgba(255, 255, 255, 0.96);
+  stroke-width: 3.5px;
+}
+
+/* 港九高密度圓標尺寸 (18px 精巧圓標) */
+.map-pin.city .pin-core {
+  width: 18px;
+  height: 18px;
+  font-size: 9.5px;
+  font-family: var(--story-font-sans);
+  letter-spacing: -0.2px;
+  border: 1.6px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.24);
+}
+
+.map-pin.spot .pin-core {
+  width: 14px;
+  height: 14px;
+  font-size: 8.5px;
+  border: 1.4px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+}
+
+.map-pin.transport .pin-core {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1.2px solid #ffffff;
+  color: #f8fafc;
+}
+
+.map-pin.selected .pin-core {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #0f172a, 0 4px 12px rgba(15, 23, 42, 0.24);
+}
+
+.map-pin.selected.city .pin-core::after {
+  border-color: #0f172a;
+}
+
+/* 密集區預設隱藏站點中文膠囊，hover / focus / selected 時淡入顯示 */
+.pin-label {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10);
+}
+
+.map-pin:hover .pin-label,
+.map-pin:focus-visible .pin-label,
+.map-pin.selected .pin-label {
+  opacity: 1;
+}
+
+.map-pin.selected .pin-label {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.zoom-btn {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.10);
+}
+
+.zoom-btn:hover {
+  background: #ffffff;
+  border-color: #0f172a;
+}
+
+.map-tooltip {
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.leg-swatch {
+  border: 1.5px solid #ffffff;
+}
+
+.leg-swatch-transport {
+  background: #0f172a;
+  border: 1.5px solid #ffffff;
+}
+
+.leg-swatch-dual {
+  background: linear-gradient(135deg, #1b3b5a 50%, #c84b31 50%);
+}
