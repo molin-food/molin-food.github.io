@@ -1203,7 +1203,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "Cremia",
           "rating": 4.9,
-          "shopId": "Cremia"
+          "shopId": "Cremia北海道冰淇淋之神"
         }
       ]
     },
@@ -1284,7 +1284,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "Cremia",
           "rating": 4.9,
-          "shopId": "Cremia"
+          "shopId": "Cremia北海道冰淇淋之神"
         },
         {
           "name": "Hakodate Morning Market Square",
@@ -2024,7 +2024,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "嵐山菓寮",
           "rating": 4.8,
-          "shopId": "嵐山菓寮",
+          "shopId": "嵐山菓寮（Akogareya）",
           "note": "總評：令人一吃就上癮的超級軟Q糰子！"
         },
         {
@@ -2141,7 +2141,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "中村藤吉本店 宇治本店",
           "rating": 4.8,
-          "shopId": "中村藤吉本店 宇治本店",
+          "shopId": "中村藤吉本店",
           "note": "總評：到宇治一定要朝聖的抹茶神店！配帕菲相當完美，是令人難忘的滋味！"
         },
         {
@@ -2235,7 +2235,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "伊藤久右衛門",
           "rating": 4.5,
-          "shopId": "伊藤久右衛門"
+          "shopId": "伊藤久右衛門 京都站前店"
         },
         {
           "name": "箱根山景酒店",
@@ -3202,7 +3202,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "Kirimugiya Jinroku",
           "rating": 4.9,
-          "shopId": "Kirimugiya Jinroku"
+          "shopId": "切麦や 甚六"
         }
       ],
       "dualVisitGroup": "tokyo",
@@ -3396,7 +3396,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "Moriyata",
           "rating": 4.7,
-          "shopId": "Moriyata",
+          "shopId": "Moritaya - Kiyamachi",
           "note": "總評：第一個訂位的會有包廂，全程代煮。關西壽喜燒加糖讓醬更加鹹甜交融，完全不死鹹超好吃！",
           "thumb": "../../photos_web/202502/20250206_022524357_iOS-d8b63f.webp"
         },
@@ -3432,7 +3432,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "麵屋豬一",
           "rating": 4.8,
-          "shopId": "麵屋豬一",
+          "shopId": "麵屋豬一｜日本",
           "note": "總評：供應兩種（黑/白）醬油湯頭，都相當厲害，但白醬油又更加有特色和別具風味些，是吃過最好吃的醬油拉麵之一。"
         }
       ],
@@ -4346,7 +4346,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "伊藤久右衛門",
           "rating": 4.0,
-          "shopId": "伊藤久右衛門",
+          "shopId": "伊藤久右衛門｜日本",
           "note": "總評：內用⭐️3.7，零食⭐️4.3，抹茶芭菲真的是輸中村藤吉不少，難怪大家都去排中村藤吉，但零食還是相當好吃且價格較為平易近人！"
         },
         {
@@ -4503,7 +4503,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "Kirimugiya Jinroku",
           "rating": 4.9,
-          "shopId": "Kirimugiya Jinroku",
+          "shopId": "切麦や 甚六",
           "note": "總評：已經四年四訪了開始多開發冷烏龍系列，天婦羅雞肉和溏心蛋必加點。"
         },
         {
@@ -5024,7 +5024,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "燒肉 もとぶ牧場 國際通店",
           "rating": 4.3,
-          "shopId": "燒肉 もとぶ牧場 國際通店",
+          "shopId": "燒肉本部牧場 國際通店",
           "note": "總評：主打沖繩A5和牛，肉質高級，但要自己烤，吃多還是會有一些膩感。",
           "thumb": "../../photos_web/202607/IMG_6733-b55dc2.webp"
         },

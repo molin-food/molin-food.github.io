@@ -592,7 +592,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "松發肉骨茶",
           "rating": 4.5,
-          "shopId": "松發肉骨茶",
+          "shopId": "松發肉骨茶｜新加坡",
           "mapsUrl": "https://www.google.com/maps/search/?api=1&query=松發肉骨茶",
           "note": "比台灣分店好吃太多，肉又多又甜又多汁，湯辣得相當過癮，真的還是有厲害之處的！"
         },

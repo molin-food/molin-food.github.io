@@ -3527,7 +3527,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "Camondas Schokoladen Kontor an der Frauenkirche",
           "rating": 4.2,
-          "shopId": "Camondas Schokoladen Kontor an der Frauenkirche",
+          "shopId": "CAMONDAS Schokoladen-Kontor an der Frauenkirche",
           "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Camondas%20Schokoladen%20Kontor%20an%20der%20Frauenkirche"
         }
       ]
@@ -4393,7 +4393,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "Confiserie Sprüngli",
           "rating": 4.6,
-          "shopId": "Confiserie Sprüngli",
+          "shopId": "Confiserie Sprüngli｜歐洲暑期",
           "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Confiserie%20Spr%C3%BCngli&query_place_id=ChIJ9xNNx_c1j0cRYga5LU16d0A"
         },
         {

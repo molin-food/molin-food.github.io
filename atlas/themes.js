@@ -1,8 +1,8 @@
 /* ============================================================================
  * 美食地圖 3D 地球與多區域主題設定 (atlas/themes.js)
  * - 16 款姆姆貼圖對應與情境挑圖
- * - 全球 & 七大區域（含南美預覽）鏡頭參數與座標分區
- * - 區域專屬 MapLibre 向量地圖即時換膚（羊皮紙 / 文藝復興 / 日式和紙 / 現代摩登 / 台味復古 / 草原探險 / 亞洲漫旅）
+ * - 全球 & 十大區域（含南美預覽）鏡頭參數與座標分區
+ * - 區域專屬 MapLibre 向量地圖即時換膚（羊皮紙 / 文藝復興 / 日式和紙 / 韓風都會 / 維港旅誌 / 熱帶都會 / 現代摩登 / 台味復古 / 草原探險 / 亞洲秘境）
  * ============================================================================ */
 (function () {
   "use strict";
@@ -90,6 +90,38 @@
       storyLabel: "🗺️ 開啟韓國手繪互動地圖 ↗"
     },
     {
+      id: "hk-macau",
+      name: "港澳",
+      flag: "🇭🇰",
+      theme: "hk-macau",
+      badge: "🏙️ 亮白維港旅誌",
+      subtitle: "2025 香港 3 日深度行、維多利亞港、太平山、沙田馬場與澳門大三巴威尼斯人",
+      center: [113.92, 22.30],
+      zoom: 9.2,
+      pitch: 30,
+      bearing: 0,
+      mumu: "excellent",
+      medallionLngLat: [114.16, 22.29],
+      storyUrl: BASE + "atlas/hk-macau/",
+      storyLabel: "🗺️ 開啟港澳手繪互動地圖 ↗"
+    },
+    {
+      id: "southeast-asia",
+      name: "東南亞",
+      flag: "🌴",
+      theme: "southeast-asia",
+      badge: "🏝️ 熱帶都會旅誌",
+      subtitle: "泰國曼谷芭達雅沙美大城清邁、新加坡、馬爾地夫與吳哥窟",
+      center: [101.5, 11.5],
+      zoom: 3.95,
+      pitch: 24,
+      bearing: 0,
+      mumu: "lying",
+      medallionLngLat: [100.8, 13.5],
+      storyUrl: BASE + "atlas/southeast-asia/",
+      storyLabel: "🗺️ 開啟東南亞手繪互動地圖 ↗"
+    },
+    {
       id: "europe",
       name: "歐洲",
       flag: "🇪🇺",
@@ -153,34 +185,18 @@
       storyLabel: "🗺️ 開啟非洲手繪互動地圖 ↗"
     },
     {
-      id: "hk-macau",
-      name: "港澳",
-      flag: "🇭🇰",
-      theme: "hk-macau",
-      badge: "🏙️ 亮白維港旅誌",
-      subtitle: "2025 香港 3 日深度行、維多利亞港、太平山、沙田馬場與澳門大三巴威尼斯人",
-      center: [113.92, 22.30],
-      zoom: 9.2,
-      pitch: 30,
-      bearing: 0,
-      mumu: "excellent",
-      medallionLngLat: [114.16, 22.29],
-      storyUrl: BASE + "atlas/hk-macau/",
-      storyLabel: "🗺️ 開啟港澳手繪互動地圖 ↗"
-    },
-    {
       id: "other-asia",
-      name: "其他亞洲",
-      flag: "🌏",
+      name: "中東・其他",
+      flag: "🇦🇪",
       theme: "other-asia",
-      badge: "🪷 絲路茶館漫旅",
-      subtitle: "韓國、泰國、新加坡、香港與馬爾地夫島嶼度假",
-      center: [109.5, 19.5],
-      zoom: 3.35,
-      pitch: 22,
+      badge: "🏜️ 沙漠奢華與亞洲秘境",
+      subtitle: "阿聯酋杜拜・阿布達比・沙迦與亞洲其他精選足跡",
+      center: [55.1, 25.0],
+      zoom: 7.2,
+      pitch: 28,
       bearing: 0,
-      mumu: "lying",
-      medallionLngLat: [106.5, 14.5]
+      mumu: "arab",
+      medallionLngLat: [55.27, 25.20]
     }
   ];
 
@@ -212,6 +228,14 @@
     if (inOkinawa || inJapanMain) {
       return "japan";
     }
+    // 港澳（香港、澳門）
+    if ((lat >= 22.05 && lat <= 22.58 && lng >= 113.46 && lng <= 114.42) || /香港|澳門|🇭🇰|🇲🇴/.test(metaText)) {
+      return "hk-macau";
+    }
+    // 阿聯酋／中東（杜拜、阿布達比、沙迦，務必放在非洲判斷前避免誤分進非洲）
+    if ((lat >= 22.0 && lat <= 26.5 && lng >= 51.0 && lng <= 56.6) || /阿聯酋|杜拜|阿布達比|沙迦|中東|🇦🇪/.test(metaText)) {
+      return "other-asia";
+    }
     // 歐洲（含冰島、英國、西班牙、希臘）
     if (lat >= 34.0 && lat <= 72.0 && lng >= -12.5 && lng <= 42.0) {
       return "europe";
@@ -228,9 +252,12 @@
     if (lat >= -36.5 && lat <= 34.0 && lng >= -20.0 && lng <= 65.0) {
       return "africa";
     }
-    // 港澳（香港、澳門）
-    if ((lat >= 22.05 && lat <= 22.58 && lng >= 113.46 && lng <= 114.42) || /香港|澳門|🇭🇰|🇲🇴/.test(metaText)) {
-      return "hk-macau";
+    // 東南亞與馬爾地夫（泰國、柬埔寨、新加坡、馬爾地夫）
+    const inMaldives = lat >= -1.0 && lat <= 7.5 && lng >= 72.4 && lng <= 73.9;
+    const inSingapore = lat >= 1.1 && lat <= 1.5 && lng >= 103.5 && lng <= 104.1;
+    const inMainlandSEA = lat >= 5.5 && lat <= 20.6 && lng >= 97.3 && lng <= 107.8;
+    if (inMaldives || inSingapore || inMainlandSEA || /泰國|曼谷|清邁|芭達雅|沙美|大城|新加坡|柬埔寨|吳哥|馬爾地夫|🇹🇭|🇸🇬|🇰🇭|🇲🇻/.test(metaText)) {
+      return "southeast-asia";
     }
     return "other-asia";
   }
@@ -245,7 +272,9 @@
     if (/^(南美|南美洲)$/.test(s)) return "south-america";
     if (/^(非洲|肯亞|坦尚尼亞)$/.test(s)) return "africa";
     if (/^(韓國|首爾|釜山|濟州|慶州|大邱)$/.test(s)) return "korea";
-    if (/^(其他亞洲)$/.test(s)) return "other-asia";
+    if (/^(港澳|香港|澳門)$/.test(s)) return "hk-macau";
+    if (/^(東南亞|泰國|曼谷|清邁|芭達雅|沙美島|新加坡|馬爾地夫|柬埔寨)$/.test(s)) return "southeast-asia";
+    if (/^(其他亞洲|中東・其他|中東|阿聯酋|杜拜|阿布達比|沙迦)$/.test(s)) return "other-asia";
     for (let i = 0; i < TWO_STEP_CATALOG.length; i++) {
       const cat = TWO_STEP_CATALOG[i];
       if (cat.cities.some(c => c.name === s) || cat.subregions.some(sr => sr.name === s)) {
@@ -277,9 +306,12 @@
     if (!found.size) {
       if (/日本|東京|京都|大阪|沖繩|九州|北海道|🇯🇵/.test(meta)) found.add("japan");
       else if (/韓國|首爾|釜山|濟州|慶州|大邱|🇰🇷/.test(meta)) found.add("korea");
+      else if (/香港|澳門|🇭🇰|🇲🇴/.test(meta)) found.add("hk-macau");
+      else if (/阿聯酋|杜拜|阿布達比|沙迦|🇦🇪/.test(meta)) found.add("other-asia");
       else if (/英國|義|奧|德|瑞|法|西|捷|🇬🇧|🇮🇹|🇫🇷|🇪🇸|🇨🇭/.test(meta)) found.add("europe");
       else if (/美|加|🇺🇸|🇨🇦/.test(meta)) found.add("north-america");
       else if (/非|肯亞|坦尚尼亞|🇰🇪|🇹🇿/.test(meta)) found.add("africa");
+      else if (/泰|新加坡|柬埔寨|馬爾地夫|🇹🇭|🇸🇬|🇰🇭|🇲🇻/.test(meta)) found.add("southeast-asia");
       else found.add("other-asia");
     }
     return Array.from(found);
@@ -299,12 +331,13 @@
     "taiwan":        ["peek", "verygood", "front", "lying"],
     "japan":         ["ninja", "excellent", "peek", "scarf"],
     "korea":         ["front", "verygood", "excellent", "santa"],
+    "hk-macau":      ["excellent", "verygood", "peek", "boss"],
+    "southeast-asia":["lying", "verygood", "excellent", "boss"],
     "europe":        ["arthur", "santa", "boss", "verygood"],
     "north-america": ["boss", "front", "santa", "excellent"],
     "south-america": ["warrior", "scarf", "arab", "battle"],
     "africa":        ["hippo", "warrior", "battle", "arab"],
-    "hk-macau":      ["excellent", "verygood", "peek", "boss"],
-    "other-asia":    ["lying", "front", "verygood", "peek"],
+    "other-asia":    ["arab", "boss", "front", "verygood"],
     "global":        ["front", "battle", "verygood", "boss"]
   };
 
@@ -443,6 +476,21 @@
       naturalEarthOpacity: 0.25, naturalEarthSat: -0.10,
       routeDone: "#1e4e79", routeActive: "#c93b2b", routeGlow: "#60a5fa",
       pinAccent: "#c93b2b", pinSecondary: "#1e4e79"
+    },
+    "southeast-asia": {
+      skyColor: "#d8ecf2", horizonColor: "#f7fafc", fogColor: "#eef4f7",
+      background: "#f4f7f9",
+      landResidential: "#eaeef2",
+      park: "#c7e6dc", wood: "#b0d9cb", grass: "#d5ebe3", sand: "#f2e7ce",
+      water: "#95c7d4", waterway: "#82b7c7",
+      roadMinor: "#ffffff", roadSecondary: "#f3e5c4", roadPrimary: "#ebbc74", roadMotorway: "#d97706",
+      roadCasing: "#94a3b8",
+      building: "#dfe5ec", buildingOutline: "#cbd5e1",
+      boundaryMajor: "#0f766e", boundaryMinor: "#64748b",
+      labelColor: "#0f172a", labelHalo: "#ffffff",
+      naturalEarthOpacity: 0.30, naturalEarthSat: -0.25,
+      routeDone: "#0f766e", routeActive: "#d97706", routeGlow: "#fbbf24",
+      pinAccent: "#d97706", pinSecondary: "#0f766e"
     },
     "other-asia": {
       skyColor: "#d3e3e4", horizonColor: "#f7efe4", fogColor: "#efe7dc",
@@ -721,17 +769,44 @@
       ]
     },
     {
-      id: "other-asia",
-      name: "其他亞洲",
-      flag: "🌏",
+      id: "hk-macau",
+      name: "港澳",
+      flag: "🇭🇰",
       plannerRegion: "@其他亞洲",
-      fallbackCities: ["曼谷", "香港", "新加坡", "馬爾地夫"],
+      fallbackCities: ["香港"],
       subregions: [],
       cities: [
+        { name: "香港", box: [22.1, 22.6, 113.8, 114.5] }
+      ]
+    },
+    {
+      id: "southeast-asia",
+      name: "東南亞",
+      flag: "🌴",
+      plannerRegion: "@其他亞洲",
+      fallbackCities: ["曼谷", "清邁", "芭達雅", "沙美島", "新加坡", "馬爾地夫"],
+      subregions: [
+        { name: "泰國", plannerToken: "@泰國", box: [5.5, 20.6, 97.3, 105.6] }
+      ],
+      cities: [
         { name: "曼谷", box: [13.4, 14.1, 100.3, 101.0] },
-        { name: "香港", box: [22.1, 22.6, 113.8, 114.5] },
+        { name: "清邁", box: [18.5, 19.1, 98.7, 99.3] },
+        { name: "芭達雅", box: [12.7, 13.1, 100.7, 101.1] },
+        { name: "沙美島", box: [12.4, 12.7, 101.3, 101.6] },
         { name: "新加坡", box: [1.1, 1.5, 103.5, 104.1] },
         { name: "馬爾地夫", box: [-1.0, 7.5, 72.4, 73.9] }
+      ]
+    },
+    {
+      id: "other-asia",
+      name: "中東・其他",
+      flag: "🇦🇪",
+      plannerRegion: "@其他亞洲",
+      fallbackCities: ["杜拜", "阿布達比"],
+      subregions: [],
+      cities: [
+        { name: "杜拜", box: [24.8, 25.4, 55.0, 55.6] },
+        { name: "阿布達比", box: [24.2, 24.6, 54.2, 54.8] }
       ]
     }
   ];

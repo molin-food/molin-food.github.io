@@ -28,6 +28,12 @@
     { name: "非洲", groups: ["非洲"], region: "非洲" },
     { name: "其他亞洲", groups: ["其他亞洲"], region: "其他亞洲" }
   ];
+  function destGroupForRegion(rg) {
+    if (!rg) return null;
+    if (rg.id === "north-america") return DEST_G.find(g => g.name === "北美洲");
+    if (["korea", "hk-macau", "southeast-asia", "other-asia"].includes(rg.id)) return DEST_G.find(g => g.name === "其他亞洲");
+    return DEST_G.find(g => g.name === rg.name) || null;
+  }
   const PF_WHO = ["朋友／家人", "情侶", "親子", "長輩"];
   const PF_PACE = ["悠閒", "適中", "緊湊"];
   const PF_THEMES = [["leaf", "楓葉"], ["sakura", "櫻花"], ["onsen", "溫泉"], ["night", "夜景"], ["shop", "購物"]];
@@ -1877,7 +1883,7 @@
     state.foodLimit = 60;
 
     // 若使用者切換大範圍且還沒送出搜尋，同步預設選中該大範圍
-    const step1Match = DEST_G.find(g => g.name === rg.name || (rg.id === "north-america" && g.name === "北美洲"));
+    const step1Match = destGroupForRegion(rg);
     if (step1Match && state.assistantForm.groups.length <= 1 && state.assistantForm.cities.length === 0) {
       state.assistantForm.groups = [step1Match.name];
     }
@@ -2119,9 +2125,42 @@
     return `<a class="btn-primary" href="${esc(rg.storyUrl)}" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-bottom:10px;text-decoration:none;background:linear-gradient(135deg,#c04d29,#963719);color:#fffdf8;">${esc(rg.storyLabel || `🗺️ 開啟${rg.name}手繪互動地圖 ↗`)}</a>`;
   }
 
+  function storyShelfHtml() {
+    const reg = Array.isArray(window.ATLAS_REGISTRY) ? window.ATLAS_REGISTRY : [];
+    if (!reg.length) return REGIONS.filter(r => r.storyUrl).map(storyCtaHtml).join("");
+    const resolveUrl = typeof window.resolveAtlasUrl === "function"
+      ? window.resolveAtlasUrl
+      : (e, p) => (e.external ? e.path : p + e.path);
+    const resolveCover = typeof window.resolveAtlasCover === "function"
+      ? window.resolveAtlasCover
+      : (e, p) => (p + e.cover);
+
+    const cards = reg.map(entry => {
+      const href = resolveUrl(entry, BASE);
+      const cover = resolveCover(entry, BASE);
+      const extAttrs = entry.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+      const coverClass = entry.external ? "story-shelf-cover is-sticker" : "story-shelf-cover";
+      return `
+        <a class="story-shelf-card" href="${esc(href)}"${extAttrs} data-story-id="${esc(entry.id)}" title="${esc(entry.name + "｜" + (entry.subtitle || ""))}">
+          <div class="${coverClass}">
+            <img src="${esc(cover)}" alt="${esc(entry.name)}" loading="lazy" />
+            <span class="story-shelf-badge">${esc(entry.tripsLabel || "")}</span>
+          </div>
+          <div class="story-shelf-info">
+            <span class="story-shelf-title">${flagHtml(entry.flag)} ${esc(entry.name)}${entry.external ? " ↗" : ""}</span>
+          </div>
+        </a>
+      `;
+    }).join("");
+
+    return `
+      <div class="section-label" style="margin-top:4px;"><span>🎨 手繪互動地圖畫冊（${reg.length} 區）</span></div>
+      <div class="story-shelf" role="list" aria-label="手繪互動地圖畫冊">${cards}</div>
+    `;
+  }
+
   function renderGlobalAllView(body, st) {
     const mumu = MUMU_STICKERS.front;
-    const storyLinksHtml = REGIONS.filter(r => r.storyUrl).map(storyCtaHtml).join("");
     const regionCards = REGIONS.filter(r => r.id !== "global").map(r => {
       const rs = DB.regionStats[r.id] || { restaurants: 0, spots: 0, richTrips: 0 };
       const mk = MUMU_STICKERS[r.mumu] || mumu;
@@ -2165,7 +2204,7 @@
         <button id="btn-go-sa" class="btn-primary" type="button" style="flex:1;">🌎 體驗南美 360° 預覽</button>
         <button id="btn-go-planner" class="btn-secondary" type="button">🧭 開啟搜尋助手</button>
       </div>
-      ${storyLinksHtml}
+      ${storyShelfHtml()}
 
       <div class="section-label"><span>📍 點擊任一區域切換地圖風格</span></div>
       ${regionCards}
@@ -3839,7 +3878,7 @@
       if (qRegion && REGION_BY_ID[qRegion]) {
         state.region = qRegion;
         state.spinActive = qRegion === "global";
-        const step1Match = DEST_G.find(g => g.name === REGION_BY_ID[qRegion].name || (qRegion === "north-america" && g.name === "北美洲"));
+        const step1Match = destGroupForRegion(REGION_BY_ID[qRegion]);
         if (step1Match) state.assistantForm.groups = [step1Match.name];
       }
       if (qShop || qTrip) {

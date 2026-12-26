@@ -1204,7 +1204,7 @@ window.STORY_ATLAS_DATA = {
         {
           "name": "濟州橘子 Sorbet",
           "rating": 4.5,
-          "shopId": "橘子Sorbet",
+          "shopId": "橘子Sorbet ₩4000",
           "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%EC%84%9C%EA%B7%80%ED%8F%AC%20%EA%B0%90%EA%B7%A4%20%EC%86%8C%EB%A5%B4%EB%B2%A0",
           "thumb": "",
           "note": "正房瀑布旁現打濟州柑橘冰沙，酸甜冰涼超消暑。"
