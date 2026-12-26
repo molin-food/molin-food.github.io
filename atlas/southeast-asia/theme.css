@@ -1,0 +1,329 @@
+/* ============================================================================
+ * 東南亞主題皮膚：熱帶亮白都會旅誌風（Editorial Tropical Light Modern）
+ * (atlas/southeast-asia/theme.css)
+ * - 純淨亮白畫廊紙底、熱帶翡翠綠 #0F766E、暹羅琥珀金 #D97706、蘭納朱砂紅 #B91C1C
+ * - 密集區（曼谷大城、沙美島與新加坡／馬爾地夫 Inset）預設隱藏中文站名膠囊，hover／點選時顯示
+ * ============================================================================ */
+
+:root {
+  --story-bg: #f3f6f8;
+  --story-card: #ffffff;
+  --story-tint: #eef3f5;
+  --story-ink: #0f172a;
+  --story-ink-sub: #334155;
+  --story-ink-muted: #64748b;
+  --story-accent: #0f766e;
+  --story-accent-2: #d97706;
+  --story-forest: #0f766e;
+  --story-gold: #d97706;
+  --story-gold-bright: #0f172a;
+  --story-border: #dce4ea;
+  --story-frame: #cbd5e1;
+  --story-font-serif: "Playfair Display", "Noto Serif TC", Georgia, serif;
+  --story-font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --trip-1: #0f766e;
+  --trip-2: #d97706;
+  --trip-3: #b91c1c;
+  --trip-4: #7c3aed;
+}
+
+.paper-grain,
+.map-corner {
+  display: none !important;
+}
+
+body {
+  background-color: var(--story-bg);
+  background-image: linear-gradient(180deg, #f7fafb 0%, #edf3f5 100%);
+  color: var(--story-ink);
+}
+
+.framed-box,
+.map-panel {
+  background: #ffffff;
+  border: 1px solid #dce5eb;
+  outline: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.brand-seal {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+  border: 1.5px solid #ccfbf1;
+  color: #f8fafc;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.24);
+}
+
+.brand-title {
+  letter-spacing: -0.015em;
+  color: #0f172a;
+}
+
+.highway-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #0f172a;
+  border: none;
+  color: #f8fafc;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-pill,
+.filter-btn,
+.nav-btn,
+.speed-btn,
+.trip-mini-btn,
+.dual-tab {
+  background: #ffffff;
+  border: 1px solid #d8e2e8;
+  color: #334155;
+}
+
+.home-pill:hover,
+.filter-btn:hover,
+.nav-btn:hover:not(:disabled),
+.dual-tab:hover {
+  background: #f1f5f9;
+  border-color: #0f766e;
+  color: #0f172a;
+}
+
+.filter-btn.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+}
+
+.filter-btn.trip-btn.active {
+  background: var(--trip-btn-color, var(--story-accent));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+}
+
+.trip-mini-btn.primary {
+  background: var(--trip-card-color, var(--story-accent));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.timeline-strip,
+.tour-bar {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.tl-pill {
+  background: #ffffff;
+  border: 1px solid #dce3ec;
+  color: #334155;
+}
+
+.tl-pill:hover {
+  border-color: #0f766e;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.tl-pill.visited {
+  border-color: #99f6e4;
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.tl-pill.active {
+  background: var(--tl-color, #0f766e);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+}
+
+.tour-btn,
+.start-tour-btn {
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+  border: 1px solid #0d4f4b;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.24);
+}
+
+.tour-btn:hover,
+.start-tour-btn:hover {
+  background: linear-gradient(135deg, #115e59 0%, #134e4a 100%);
+}
+
+.tour-btn.playing {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+  border-color: #991b1b;
+}
+
+/* Map Stage, Pins & Watercolor Landmarks */
+.map-stage {
+  background: #dce8f0;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+.map-landmark .landmark-art {
+  filter: contrast(1.06) saturate(1.10)
+          drop-shadow(0 0 2px #fffaf0)
+          drop-shadow(0 0 5px rgba(255, 250, 240, 0.94))
+          drop-shadow(0 4px 8px rgba(15, 23, 42, 0.26));
+}
+
+.landmark-caption {
+  fill: #1e293b;
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 3.4px;
+}
+
+.map-pin.city .pin-core {
+  border: 1.6px solid #ffffff;
+}
+
+.map-pin.transport .pin-core {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1.2px solid #f8fafc;
+  color: #f8fafc;
+}
+
+.map-pin.selected .pin-core {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.6px #0f172a, 0 4px 12px rgba(15, 23, 42, 0.28);
+}
+
+.map-pin.selected.city .pin-core::after {
+  border-color: #d97706;
+}
+
+/* 東南亞站點密集：預設隱藏中文站名膠囊，僅於滑鼠移入或點選／姆姆抵達時顯示 */
+.pin-label {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.14);
+}
+
+.map-pin:hover .pin-label,
+.map-pin:focus-visible .pin-label,
+.map-pin.selected .pin-label {
+  opacity: 1;
+}
+
+.map-pin.selected .pin-label {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.leg-swatch {
+  border: 1.5px solid #ffffff;
+}
+
+.leg-swatch-transport {
+  background: #0f172a;
+  border-color: #94a3b8;
+}
+
+.pure-exit-btn {
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.pure-exit-btn:hover {
+  background: #0f172a;
+}
+
+.pill-tag {
+  background: rgba(15, 118, 110, 0.10);
+  color: #0f766e;
+  border: 1px solid rgba(15, 118, 110, 0.26);
+}
+
+.day-item {
+  border-left: 3.5px solid var(--day-accent, var(--story-accent));
+}
+
+.trip-card {
+  border-left: 4px solid var(--trip-card-color, var(--story-accent));
+}
+
+.mumu-mood-card {
+  background: linear-gradient(135deg, #f8fafc 0%, #ecfeff 100%);
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid var(--story-accent);
+}
+
+.mumu-pose-pill {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.mumu-pose-tag {
+  background: rgba(15, 118, 110, 0.10);
+  color: #0f766e;
+  border: 1px solid rgba(15, 118, 110, 0.24);
+}
+
+.food-star-pill {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b;
+}
+
+.food-link-chip {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f766e;
+}
+
+.food-link-chip:hover {
+  background: #f0fdfa;
+  border-color: #0f766e;
+  color: #115e59;
+}
+
+.tip-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 3.5px solid #d97706;
+}
+
+/* 右下角為新加坡插圖框，將縮放控制改置右上角避開重疊 */
+.map-zoom-ctrls {
+  top: 10px;
+  right: 10px;
+  bottom: auto;
+}
+
+@media (max-width: 640px) {
+  .map-zoom-ctrls {
+    bottom: 6px;
+    right: 6px;
+    flex-direction: row;
+    gap: 3px;
+  }
+  .map-zoom-ctrls .zoom-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    border-radius: 6px;
+  }
+  .map-zoom-ctrls .zoom-btn.reset {
+    width: auto;
+    height: 24px;
+    padding: 0 6px;
+    font-size: 10.5px;
+  }
+}
