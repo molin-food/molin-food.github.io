@@ -69,7 +69,9 @@
       pitch: 34,
       bearing: -6,
       mumu: "ninja",
-      medallionLngLat: [137.8, 36.2]
+      medallionLngLat: [137.8, 36.2],
+      storyUrl: BASE + "atlas/japan/",
+      storyLabel: "🗺️ 開啟日本手繪互動地圖 ↗"
     },
     {
       id: "europe",
