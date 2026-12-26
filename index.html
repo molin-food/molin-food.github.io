@@ -375,6 +375,45 @@
   @media (max-width: 540px) {
     .rank-summary { min-height: 44px; padding: 10px 12px; }
   }
+  .atlas-bar {
+    flex: none; padding: 0 20px 8px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px;
+  }
+  .atlas-globe-btn {
+    flex: none; display: inline-flex; align-items: center; gap: 5px;
+    min-height: 36px; padding: 6px 13px; border-radius: 999px;
+    border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+    font-size: .84rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+    transition: background .15s, color .15s;
+  }
+  .atlas-globe-btn:hover { background: var(--accent); color: #fff; }
+  .atlas-nav {
+    flex: 1 1 200px; min-width: 0; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--panel); overflow: hidden;
+  }
+  .atlas-summary {
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 36px; padding: 6px 12px; cursor: pointer; user-select: none;
+    font-size: .84rem; font-weight: 700; color: var(--ink);
+  }
+  .atlas-summary::-webkit-details-marker { display: none; }
+  .atlas-summary:hover { background: var(--accent-soft); }
+  .atlas-nav[open] .rank-arrow { transform: rotate(180deg); }
+  .atlas-links {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 12px 11px;
+    border-top: 1px dashed var(--line); font-size: .8rem;
+  }
+  .atlas-links a {
+    display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font-size: .8rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .atlas-links a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .atlas-links a small { font-weight: 400; color: var(--muted); font-size: .74rem; }
+  .atlas-nav[open] { flex-basis: 100%; }
+  @media (max-width: 540px) {
+    .atlas-globe-btn, .atlas-summary { min-height: 40px; }
+  }
 </style>
 </head>
 <body>
@@ -389,6 +428,16 @@
       </div>
       <p id="count"></p>
     </header>
+    <nav class="atlas-bar" aria-label="3D 地球儀與手繪互動地圖">
+      <a class="atlas-globe-btn" id="atlasGlobeBtn" href="globe/">🌍 3D 地球儀</a>
+      <details class="atlas-nav" id="atlasNav">
+        <summary class="atlas-summary">
+          <span>🎨 手繪旅遊地圖（8 區）</span>
+          <span class="rank-arrow" aria-hidden="true">▾</span>
+        </summary>
+        <div class="atlas-links" id="atlas-links"></div>
+      </details>
+    </nav>
     <!-- SLOT:RANKING_NAV_START -->
     <nav class="rank-bar" aria-label="各縣市排行榜">
       <details class="rank-nav">
@@ -509,6 +558,7 @@ if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) document.write
 </script>
 <script>if (!window.PHOTOS) document.write('<script src="photos.public.js"><\/script>');</script>
 <script src="analytics.js"></script>
+<script src="atlas/registry.js"></script>
 <script src="mumu.js" defer></script>
 <script>
 // 照片：photos.js（_tools/photo_match.py 產生）→ 店家卡片、地圖小卡、日記景點／餐點的縮圖；點了放大，可左右切換（手機可滑）
@@ -1993,6 +2043,34 @@ window.PhotoUI = (function () {
   });
 
   render(true);
+  (function initAtlasNav() {
+    var reg = window.ATLAS_REGISTRY;
+    var box = document.getElementById("atlas-links");
+    var summary = document.querySelector("#atlasNav .atlas-summary span");
+    if (Array.isArray(reg) && reg.length && box) {
+      if (summary) summary.textContent = "🎨 手繪旅遊地圖（" + reg.length + " 區）";
+      var resolveUrl = typeof window.resolveAtlasUrl === "function"
+        ? window.resolveAtlasUrl
+        : function (e) { return e.path; };
+      box.innerHTML = reg.map(function (entry) {
+        var href = resolveUrl(entry, "");
+        var ext = entry.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return '<a href="' + esc(href) + '"' + ext + ' data-atlas-id="' + esc(entry.id) + '">' +
+          esc(entry.flag || "🗺️") + " " + esc(entry.name) + (entry.external ? " ↗" : "") +
+          (entry.tripsLabel ? " <small>" + esc(entry.tripsLabel) + "</small>" : "") + "</a>";
+      }).join("");
+      box.addEventListener("click", function (e) {
+        var a = e.target.closest("a[data-atlas-id]");
+        if (a) gaTrack("atlas_nav_click", { aida_stage: "interest", source: "main_index", target: a.getAttribute("data-atlas-id") });
+      });
+    }
+    var gBtn = document.getElementById("atlasGlobeBtn");
+    if (gBtn) {
+      gBtn.addEventListener("click", function () {
+        gaTrack("atlas_nav_click", { aida_stage: "interest", source: "main_index", target: "globe" });
+      });
+    }
+  })();
   setTimeout(function () { map.invalidateSize(); }, 100);
   window.addEventListener("load", function () { setTimeout(function () { needDiary(function () {}); }, 2500); });
   // 給姆姆（mumu.js）用：目前地圖畫面裡、符合篩選的店，以及營業狀態

@@ -2448,6 +2448,101 @@
   });
 
   /* ==========================================================================
+   * 共用互動地圖切換選單（讀取 atlas/registry.js）
+   * ========================================================================== */
+  function mountAtlasSwitcher() {
+    const reg = window.ATLAS_REGISTRY;
+    if (!Array.isArray(reg) || !reg.length) return;
+    const host = document.querySelector(".nav-home-pills");
+    if (!host || host.querySelector(".atlas-switcher")) return;
+
+    const resolveUrl = typeof window.resolveAtlasUrl === "function"
+      ? window.resolveAtlasUrl
+      : (e, p) => (e.external ? e.path : p + e.path);
+
+    const wrap = document.createElement("div");
+    wrap.className = "atlas-switcher";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "home-pill atlas-switcher-btn";
+    btn.setAttribute("aria-haspopup", "menu");
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = '🗺️ 切換地圖 <span class="atlas-switcher-caret" aria-hidden="true">▾</span>';
+
+    const menu = document.createElement("div");
+    menu.className = "atlas-switcher-menu";
+    menu.setAttribute("role", "menu");
+    menu.hidden = true;
+
+    reg.forEach(entry => {
+      const a = document.createElement("a");
+      const isCur = entry.id === CFG.id;
+      a.className = "atlas-switcher-item" + (isCur ? " active" : "");
+      a.setAttribute("role", "menuitem");
+      if (isCur) a.setAttribute("aria-current", "page");
+      a.href = resolveUrl(entry, "../../");
+      if (entry.external) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      }
+      a.innerHTML = `
+        <span class="atlas-switcher-flag">${esc(entry.flag || "🗺️")}</span>
+        <span class="atlas-switcher-text">
+          <strong>${esc(entry.name)}${entry.external ? " ↗" : ""}</strong>
+          <small>${esc(entry.tripsLabel || "")}</small>
+        </span>
+        ${isCur ? '<span class="atlas-switcher-now">目前</span>' : ""}
+      `;
+      a.addEventListener("click", () => {
+        if (!isCur) {
+          gaTrack("story_atlas_switch", { from: CFG.id, to: entry.id, external: Boolean(entry.external) });
+        }
+        closeMenu();
+      });
+      menu.appendChild(a);
+    });
+
+    function setOpen(open) {
+      menu.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      wrap.classList.toggle("open", open);
+      if (open) {
+        menu.style.left = "";
+        menu.style.right = "";
+        const bRect = btn.getBoundingClientRect();
+        const mWidth = Math.min(280, window.innerWidth - 24);
+        if (bRect.left + mWidth > window.innerWidth - 12 && bRect.right - mWidth >= 12) {
+          menu.style.left = "auto";
+          menu.style.right = "0";
+        } else if (bRect.right - mWidth < 12) {
+          menu.style.left = "0";
+          menu.style.right = "auto";
+        }
+      }
+    }
+    function closeMenu() { setOpen(false); }
+
+    btn.addEventListener("click", ev => {
+      ev.stopPropagation();
+      setOpen(menu.hidden);
+    });
+    document.addEventListener("click", ev => {
+      if (!menu.hidden && !wrap.contains(ev.target)) closeMenu();
+    });
+    document.addEventListener("keydown", ev => {
+      if (ev.key === "Escape" && !menu.hidden) {
+        closeMenu();
+        btn.focus();
+      }
+    });
+
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+    host.appendChild(wrap);
+  }
+
+  /* ==========================================================================
    * Boot
    * ========================================================================== */
   function boot() {
@@ -2466,6 +2561,7 @@
     renderPins();
     mountStoryMumu();
     mountStoryDexBtn();
+    mountAtlasSwitcher();
 
     if (mapStage && !document.getElementById("pureExitBtn")) {
       const pureBtn = document.createElement("button");
