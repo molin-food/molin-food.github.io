@@ -4,5 +4,6 @@ Allow: /templates/*.css
 Allow: /templates/*.js
 Disallow: /templates/*.html
 Disallow: /tests/
+Disallow: /atlas/*/*-offline-line.html
 
 Sitemap: https://molin-food.github.io/sitemap.xml
