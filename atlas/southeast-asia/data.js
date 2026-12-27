@@ -19,21 +19,21 @@ window.STORY_ATLAS_DATA = {
     "transportBadgeLabel": "跨海航段"
   },
   "overview": {
-    "badgesHtml": "<span class=\"pill pill-date\">🗓 2025/01 · 2026/02 · 2026/07 · 2026/10</span><span class=\"pill pill-trip\" style=\"background:#0F766E;\">🏝️ 2025 馬新 9日</span><span class=\"pill pill-trip\" style=\"background:#D97706;\">👑 2026 曼芭沙大城 8日</span><span class=\"pill pill-trip\" style=\"background:#B91C1C;\">🛕 2026/07 曼谷 4日</span><span class=\"pill pill-trip\" style=\"background:#7C3AED;\">🏮 2026/10 清邁 2日</span>",
+    "badgesHtml": "<span class=\"pill pill-date\">🗓 2025/01 · 2026/02 · 2026/07 · 2026/10</span><span class=\"pill pill-trip\" style=\"background:#0F766E;\">🏝️ 2025 馬新 9日</span><span class=\"pill pill-trip\" style=\"background:#D97706;\">👑 2026 曼芭沙大城 8日</span><span class=\"pill pill-trip\" style=\"background:#B91C1C;\">🛕 2026/07 曼谷 4日</span><span class=\"pill pill-trip\" style=\"background:#7C3AED;\">🏮 2026/10 清邁 2日</span><span class=\"pill pill-trip\" style=\"background:#B45309;\">🇰🇭 吳哥窟足跡</span>",
     "title": "泰國・新加坡・馬爾地夫・吳哥窟｜熱帶都會與海島旅程全覽（23 天精華）",
-    "desc": "以熱帶亮白都會旅誌版面串聯 2025 馬爾地夫水上屋＆新加坡濱海灣、2026 芭達雅沙美島大城與曼谷雙訪、2026 清邁蘭納古城，並附柬埔寨吳哥窟足跡地標！",
-    "tourBtnLabel": "▶ 開啟 11 站全覽路線導覽",
+    "desc": "以熱帶亮白都會旅誌版面串聯 2025 馬爾地夫水上屋＆新加坡濱海灣、2026 芭達雅沙美島大城與曼谷雙訪、2026 清邁蘭納古城，並收錄柬埔寨吳哥窟過往足跡站點！",
+    "tourBtnLabel": "▶ 開啟 12 站全覽路線導覽",
     "kpis": [
       {
-        "num": "4 趟",
-        "lbl": "馬新・泰南・曼谷・清邁"
+        "num": "5 輯",
+        "lbl": "馬新・泰南・曼谷・清邁・吳哥"
       },
       {
         "num": "23 天",
         "lbl": "海島・古城・都會"
       },
       {
-        "num": "11 站",
+        "num": "12 站",
         "lbl": "雙 Inset 與往返動線"
       },
       {
@@ -121,6 +121,26 @@ window.STORY_ATLAS_DATA = {
         "cx": 49.52,
         "cy": 27.5,
         "scale": 2.6
+      }
+    },
+    {
+      "id": "cambodia-archive",
+      "name": "柬埔寨・吳哥窟（過往足跡補錄）",
+      "shortName": "吳哥窟",
+      "flag": "🇰🇭",
+      "color": "#B45309",
+      "dates": "過往足跡（無日期）",
+      "daysCount": 0,
+      "countrySummary": "🇰🇭 柬埔寨・暹粒",
+      "routeSummary": "吳哥窟 ➔ 塔布蘢寺 ➔ 變身塔",
+      "legendLabel": "吳哥窟過往足跡 (3景點)",
+      "badgeMetric": "3 大古蹟",
+      "badgeMetricLbl": "世界文化遺產",
+      "summary": "早年造訪柬埔寨暹粒吳哥考古公園的經典足跡補錄，包含吳哥窟、巨樹盤根的塔布蘢寺與紅磚金字塔變身塔。",
+      "camera": {
+        "cx": 64.22,
+        "cy": 56.5,
+        "scale": 2.8
       }
     }
   ],
@@ -1423,6 +1443,34 @@ window.STORY_ATLAS_DATA = {
           "note": "曾獲得米其林必比登推薦，整體口味不錯，有室外座位和室內座位（有冷氣），屬於觀光客友善且品質穩定的一餐，CP值不錯。"
         }
       ]
+    },
+    {
+      "id": "sea-kh-angkor",
+      "tripId": "cambodia-archive",
+      "order": 1,
+      "type": "city",
+      "x": 64.22,
+      "y": 56.5,
+      "labelPos": "top",
+      "label": "吳哥窟",
+      "title": "柬埔寨・吳哥窟（過往足跡）",
+      "subtitle": "暹粒吳哥遺址群｜吳哥窟・塔布蘢寺・變身塔",
+      "date": "過往足跡（無日期）",
+      "tag": "世界文化遺產",
+      "season": "過往足跡",
+      "vibe": "高棉石刻・叢林古寺",
+      "diaryTripId": "wd-vis-19",
+      "mumuPose": "warrior",
+      "mumuNote": "走進叢林裡的千年石雕王朝，每一座塔都很有歷史氛圍！",
+      "badge": "1",
+      "photos": [],
+      "foods": [],
+      "days": [
+        "吳哥窟（Angkor Wat）：Krong Siem Reap，柬埔寨最具代表性的千年高棉古蹟群。",
+        "塔布蘢寺（Ta Prohm）：巨型樹根盤踞石殿的經典叢林遺跡場景。",
+        "變身塔（Pre Rup）：位於 Angkor Archaeological Park 的紅磚金字塔式神廟。"
+      ],
+      "tip": "本輯為早年過往足跡補錄（無逐日日期與實拍照），點上方「📖 看這趟完整逐日遊記」即可在 3D 地球儀查看 3 處景點座標。"
     }
   ],
   "landmarks": [
@@ -1530,8 +1578,8 @@ window.STORY_ATLAS_DATA = {
     },
     {
       "id": "lm-angkor",
-      "stopId": "sea-th-bkk-1",
-      "tripId": "thailand-2026",
+      "stopId": "sea-kh-angkor",
+      "tripId": "cambodia-archive",
       "x": 64.22,
       "y": 56.5,
       "dx": 0,
