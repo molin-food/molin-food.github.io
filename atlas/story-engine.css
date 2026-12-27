@@ -1403,6 +1403,29 @@ body.pure-mode .landmark-caption,
   color: var(--story-ink-sub);
 }
 
+.stop-diary-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 77, 41, 0.38);
+  background: linear-gradient(135deg, #fffaf0, #f5e6c8);
+  color: #8e3217;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(34, 24, 15, 0.1);
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.stop-diary-cta:hover {
+  background: linear-gradient(135deg, #fffdf7, #eed8ae);
+  border-color: var(--story-accent);
+  transform: translateY(-1px);
+}
+
 /* Climate Strip */
 .climate-strip {
   display: flex;

@@ -28,11 +28,16 @@
       return CFG.mumuBase.endsWith("/") ? CFG.mumuBase : CFG.mumuBase + "/";
     }
     const sample = MUMU_SPRITES.front || "";
-    const slash = sample.lastIndexOf("/");
-    return slash >= 0 ? sample.slice(0, slash + 1) : "../../assets/mumu/";
+    if (sample && !/^data:/i.test(sample)) {
+      const slash = sample.lastIndexOf("/");
+      if (slash >= 0) return sample.slice(0, slash + 1);
+    }
+    return "../../assets/mumu/";
   })();
   const TURN_DIR = MUMU_DIR + "turn/";
-  const FRONT_PHOTO = TURN_DIR + "mumu_front.webp";
+  const TURN_SPRITES = CFG.turnSprites && typeof CFG.turnSprites === "object" ? CFG.turnSprites : null;
+  const turnImgUrl = dir => (TURN_SPRITES && TURN_SPRITES[dir]) || (TURN_DIR + "mumu_" + dir + ".webp");
+  const FRONT_PHOTO = turnImgUrl("front");
   const TURN_DIRS = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"];
   const BAG_KEY = "mumu_stickers_v1";
   const SPEEDS = [1, 1.5, 2];
@@ -183,8 +188,9 @@
   }
 
   function stickerImgUrl(key) {
+    if (MUMU_SPRITES[key]) return MUMU_SPRITES[key];
     if (S[key]) return MUMU_DIR + S[key][0];
-    return MUMU_SPRITES[key] || FRONT_PHOTO;
+    return FRONT_PHOTO;
   }
 
   /* ==========================================================================
@@ -881,7 +887,7 @@
   function hydrateTurnFrames() {
     if (!walker.frames.length) return;
     walker.frames.forEach((im, idx) => {
-      const url = TURN_DIR + "mumu_" + TURN_DIRS[idx] + ".webp";
+      const url = turnImgUrl(TURN_DIRS[idx]);
       if (im.getAttribute("src") !== url) im.src = url;
     });
   }
@@ -897,7 +903,7 @@
           const im = new Image();
           im.onload = resolve;
           im.onerror = reject;
-          im.src = TURN_DIR + "mumu_" + dir + ".webp";
+          im.src = turnImgUrl(dir);
         }))
       ).then(() => {
         turnLoaded = true;
@@ -916,7 +922,7 @@
     walker.face = k;
     if (!walker.frames.length) return;
     if (!walker.frames[k].getAttribute("src")) {
-      walker.frames[k].src = TURN_DIR + "mumu_" + TURN_DIRS[k] + ".webp";
+      walker.frames[k].src = turnImgUrl(TURN_DIRS[k]);
     }
     walker.frames.forEach((im, i) => {
       im.classList.toggle("on", i === k);
@@ -1893,6 +1899,10 @@
         </div>
       </div>` : "";
 
+    const diaryId = s.diaryTripId || (window.resolveDiaryTripId ? window.resolveDiaryTripId(CFG.id, s.tripId, s.id) : "");
+    const diaryHref = diaryId
+      ? `${CFG.globeBase || "../../globe/"}?region=${encodeURIComponent(CFG.id)}&trip=${encodeURIComponent(diaryId)}&fromStory=${encodeURIComponent(CFG.id)}&fromTrip=${encodeURIComponent(state.tripFilter)}&fromStop=${encodeURIComponent(s.id)}`
+      : "";
     const tipBlock = s.tip ? `<div class="tip-box"><strong>✨ 路線亮點與小彩蛋：</strong>${esc(s.tip)}</div>` : "";
 
     return `
@@ -1915,6 +1925,7 @@
         </div>
         <h2 class="card-title">${s.type === "transport" ? esc(s.icon || "") + " " : ""}${esc(s.title)}</h2>
         <div class="card-subtitle">${esc(s.subtitle)}</div>
+        ${diaryHref ? `<a class="stop-diary-cta" href="${esc(diaryHref)}">📖 看這趟完整逐日遊記</a>` : ""}
       </div>
       <div class="climate-strip">
         ${s.season ? `<span class="climate-chip">🗓 ${esc(s.season)}</span>` : ""}

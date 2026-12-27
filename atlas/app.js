@@ -70,6 +70,9 @@
     foodArea: "全部",
     foodPrice: "全部",
     foodOpenOnly: false,
+    foodNear: null,
+    foodNearKm: 0,
+    nearMsg: "",
     foodMinStar: 0,
     foodLimit: 60,
     searchTimer: null,
@@ -320,6 +323,255 @@
     return "";
   }
 
+  // ---- 我的評分 vs Google 評分 / 附近・現在有開・4★+ / 抽籤機 ----
+  const NEAR_MIN = 4.0;
+  const NEAR_STEPS = [1.5, 3, 5, 10, 20];
+  const NEAR_WANT = 8;
+  let meMarker = null;
+  let drawRecent = [];
+  let drawPickId = "";
+  let drawSpinTok = 0;
+
+  function shopScore(r) {
+    if (!r) return 0;
+    if (typeof r.rating === "number") return r.rating;
+    const m = r.tier && String(r.tier).match(/(\d(?:\.\d)?)\s*[-～~]\s*(\d(?:\.\d)?)/);
+    if (m) return (parseFloat(m[1]) + parseFloat(m[2])) / 2;
+    return (r.tier && /^\d(\.\d)?$/.test(r.tier)) ? parseFloat(r.tier) : (Number(r.score) || 0);
+  }
+
+  function gInfo(r) {
+    const H = window.HOURS;
+    const e = H && H.g && H.g[r.id];
+    if (!e) return null;
+    const go = H.go;
+    const mine = shopScore(r);
+    const d = (typeof go === "number" && mine && (e[1] || 0) >= 20)
+      ? Math.round((mine - e[0] - go) * 10) / 10
+      : 0;
+    return { g: e[0], n: e[1] || 0, d };
+  }
+
+  function gapHtml(r, short) {
+    const x = gInfo(r);
+    if (!x) return "";
+    const g = `Google ★${x.g.toFixed(1)}${short ? "" : `（${x.n.toLocaleString()} 則）`}`;
+    if (x.d >= 0.5) {
+      return `<span class="gap up" title="扣掉我平常和 Google 的差距後，我給的分數還比 Google 高 ${x.d.toFixed(1)}">💎 私房 +${x.d.toFixed(1)}</span> ${esc(g)}`;
+    }
+    if (x.d <= -0.5) {
+      return `<span class="gap down" title="扣掉我平常和 Google 的差距後，我給的分數比 Google 低 ${(-x.d).toFixed(1)}">🤔 比 Google 低 ${(-x.d).toFixed(1)}</span> ${esc(g)}`;
+    }
+    return `<span class="gap-g">${esc(g)}</span>`;
+  }
+
+  function nearMetaHtml(r) {
+    if (!state.foodNear || r._km == null) return "";
+    const d = r._km < 1 ? `${Math.round(r._km * 1000 / 10) * 10} m` : `${r._km.toFixed(1)} km`;
+    const o = r._open && r._open.open
+      ? `<span class="near-open">營業中${r._open.until ? `（到 ${esc(r._open.until)}）` : ""}</span>`
+      : `<span class="near-unk">營業時間未確認</span>`;
+    return `<span class="near-dist">${d}</span> · ${o} · `;
+  }
+
+  function computeNearRows(now) {
+    if (!state.foodNear) return [];
+    const me = state.foodNear;
+    const dt = now || new Date();
+    const pool = [];
+    DB.restaurants.forEach(r => {
+      if (r.closed || !r._hasCoord || shopScore(r) < NEAR_MIN) return;
+      const st = openNow(r, dt);
+      if (st.open === false) return;
+      r._km = havKm(me.lat, me.lng, r.lat, r.lng);
+      r._open = st;
+      if (r._km <= NEAR_STEPS[NEAR_STEPS.length - 1]) pool.push(r);
+    });
+    let km = NEAR_STEPS[0];
+    let rows = [];
+    for (let i = 0; i < NEAR_STEPS.length; i++) {
+      km = NEAR_STEPS[i];
+      rows = pool.filter(r => r._km <= km);
+      if (rows.length >= NEAR_WANT) break;
+    }
+    rows.sort((a, b) => {
+      const ka = a._open && a._open.open ? 0 : 1;
+      const kb = b._open && b._open.open ? 0 : 1;
+      return ka - kb || a._km - b._km;
+    });
+    state.foodNearKm = km;
+    return rows;
+  }
+
+  function updateMeMarker() {
+    if (!map || state.webglFailed || !window.maplibregl) return;
+    if (!state.foodNear) {
+      if (meMarker) { meMarker.remove(); meMarker = null; }
+      return;
+    }
+    if (!meMarker) {
+      const el = document.createElement("div");
+      el.className = "me-dot";
+      el.innerHTML = '<div class="me-dot-inner" title="目前定位"></div>';
+      meMarker = new maplibregl.Marker({ element: el, anchor: "center" });
+    }
+    meMarker.setLngLat([state.foodNear.lng, state.foodNear.lat]).addTo(map);
+  }
+
+  function nearOff() {
+    if (!state.foodNear && !state.nearMsg) return;
+    state.foodNear = null;
+    state.foodNearKm = 0;
+    state.nearMsg = "";
+    updateMeMarker();
+  }
+
+  function activateNearbyAt(lat, lng, options) {
+    stopSpin();
+    state.foodNear = { lat, lng };
+    state.nearMsg = "";
+    state.foodLimit = 60;
+    if (state.mode !== "food") {
+      state.mode = "food";
+      document.body.classList.remove("pure-mode");
+      updateModeButtons();
+    }
+    updateMeMarker();
+    if (map && !state.webglFailed && !(options && options.skipFly)) {
+      map.flyTo({ center: [lng, lat], zoom: 14, pitch: 28, padding: getMapPadding(), duration: 950, essential: true });
+    }
+    renderPanel();
+    refreshMapData();
+  }
+
+  function requestNearby(rg) {
+    if (!navigator.geolocation) {
+      state.nearMsg = "這個瀏覽器不支援 GPS 定位功能。";
+      renderPanel();
+      return;
+    }
+    state.nearMsg = "正在取得定位…";
+    renderPanel();
+    navigator.geolocation.getCurrentPosition(pos => {
+      gaTrack("food_filter_near", { region: (rg && rg.id) || state.region });
+      activateNearbyAt(pos.coords.latitude, pos.coords.longitude);
+    }, err => {
+      state.foodNear = null;
+      state.nearMsg = err && err.code === 1
+        ? "尚未允許定位權限，請到瀏覽器設定開啟後再試一次。"
+        : "暫時無法取得定位，請稍後再試。";
+      updateMeMarker();
+      renderPanel();
+    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+  }
+
+  function applyNearHash() {
+    const m = /^#near=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(location.hash || "");
+    if (!m) return false;
+    const lat = Number(m[1]);
+    const lng = Number(m[2]);
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return false;
+    activateNearbyAt(lat, lng);
+    return true;
+  }
+
+  function foodSearchHaystack(r) {
+    const hay = [r.name, r.category, groupOf(r), r.region, r.area, r.summary, r.address, r.cost || ""].concat(r.info || []);
+    const gi = gInfo(r);
+    if (gi && gi.d >= 0.5) hay.push("私房");
+    if (gi && gi.d <= -0.5) hay.push("比google低 名氣大於實力");
+    (r.visits || []).forEach(v => {
+      if (v.cost) hay.push(v.cost);
+      (v.lines || []).forEach(l => { if (l.t === "dish") hay.push(l.name); });
+    });
+    return hay.join(" ").toLowerCase();
+  }
+
+  function shortShopName(n) {
+    const s = String(n || "");
+    const parts = s.length > 18 ? s.split(/\s*[\/｜|]\s*|\s+-\s+/) : null;
+    return (parts && parts[0]) || s;
+  }
+
+  function drawPickOne(pool) {
+    let fresh = pool.filter(r => drawRecent.indexOf(r.id) < 0);
+    if (!fresh.length) { drawRecent = []; fresh = pool; }
+    let tot = 0;
+    const weights = fresh.map(r => {
+      const s = Math.max(0.1, Math.min(5, shopScore(r)) - 3);
+      const w = s * s;
+      tot += w;
+      return w;
+    });
+    let x = Math.random() * tot;
+    for (let i = 0; i < fresh.length; i++) {
+      x -= weights[i];
+      if (x <= 0) return fresh[i];
+    }
+    return fresh[fresh.length - 1];
+  }
+
+  function drawLabelHtml(r) {
+    const meta = [shopStar(r), r.category, r.region || r.area, r.cost || "", state.foodNear && r._km != null ? `${r._km.toFixed(1)} km` : ""]
+      .filter(Boolean).map(esc).join(" · ");
+    return `${esc(shortShopName(r.name))}<small>${meta}</small>`;
+  }
+
+  function runGlobeDraw(rg) {
+    const box = document.getElementById("globe-draw-box");
+    if (!box) return;
+    const now = new Date();
+    const base = state.foodNear
+      ? computeNearRows(now)
+      : DB.restaurants.filter(r => matchFoodFilter(r, rg.id, now));
+    const pool = base.filter(r => !r.closed && !r.low && shopScore(r) >= 3.5);
+    box.hidden = false;
+    drawSpinTok++;
+    const tok = drawSpinTok;
+    if (!pool.length) {
+      box.className = "globe-drawbox";
+      box.innerHTML = `<div class="dname">這個範圍沒有 3.5★ 以上、還有營業的店<small>換個分類、價位或區域再抽</small></div><button type="button" data-gd="x" aria-label="關閉">×</button>`;
+      return;
+    }
+    const pick = drawPickOne(pool);
+    drawPickId = pick.id;
+    drawRecent.push(pick.id);
+    if (drawRecent.length > 8) drawRecent.shift();
+    if (MumuDex && typeof MumuDex.onDraw === "function") MumuDex.onDraw();
+
+    const finish = () => {
+      if (tok !== drawSpinTok) return;
+      const curBox = document.getElementById("globe-draw-box");
+      if (!curBox) return;
+      curBox.className = "globe-drawbox";
+      curBox.innerHTML = `<div class="dname">🎉 ${drawLabelHtml(pick)}</div><button type="button" class="go" data-gd="go">看這家</button><button type="button" data-gd="again">再抽一次</button><button type="button" data-gd="x" aria-label="關閉">×</button>`;
+      curBox.dataset.id = pick.id;
+      if (MumuDex && typeof MumuDex.say === "function") {
+        MumuDex.say("battle", `抽到了「${shortShopName(pick.name)}」！`, 3600);
+      }
+      gaTrack("globe_draw_click", { pool: pool.length, region: rg.id });
+    };
+
+    const reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (reduce || pool.length < 2) {
+      finish();
+      return;
+    }
+    box.className = "globe-drawbox rolling";
+    let n = 0;
+    const steps = 14;
+    const spin = () => {
+      if (tok !== drawSpinTok) return;
+      const curBox = document.getElementById("globe-draw-box");
+      if (!curBox) return;
+      const sample = pool[Math.floor(Math.random() * pool.length)];
+      curBox.innerHTML = `<div class="dname">🎲 ${esc(shortShopName(sample.name))}<small>從目前 ${pool.length} 家精選店裡抽籤…</small></div>`;
+      if (++n < steps) setTimeout(spin, 40 + n * 9);
+      else finish();
+    };
+    spin();
+  }
+
   function formatHours(id, isSpot) {
     const H = window.HOURS;
     if (!H) return "";
@@ -536,6 +788,8 @@
         return;
       }
     }
+
+    if (applyNearHash()) return;
 
     renderPanel();
     refreshMapData();
@@ -1597,12 +1851,7 @@
     if (state.foodOpenOnly && openNow(r, now).open !== true) return false;
     const q = state.foodSearch.trim().toLowerCase();
     if (!q) return true;
-    const hay = [r.name, r.category, groupOf(r), r.region, r.area, r.summary, r.address, r.cost || ""].concat(r.info || []);
-    (r.visits || []).forEach(v => {
-      if (v.cost) hay.push(v.cost);
-      (v.lines || []).forEach(l => { if (l.t === "dish") hay.push(l.name); });
-    });
-    return hay.join(" ").toLowerCase().includes(q);
+    return foodSearchHaystack(r).includes(q);
   }
 
   function refreshMapData() {
@@ -1615,12 +1864,13 @@
     });
 
     // 隱藏散點藍色圓圈，所有景點改由精準寶石標記或篩選呈現
+    updateMeMarker();
     const sSrc = map.getSource("spots-src");
     if (sSrc) sSrc.setData({ type: "FeatureCollection", features: [] });
     setVis(["spots-clusters", "spots-cluster-count", "spots-unclustered"], false);
 
     const needRestaurants = !inRouteFocus && (
-      (state.mode === "food" && (rg !== "global" || !!state.foodSearch || !!state.activeSubFilter || !!state.selectedShopId)) ||
+      (state.mode === "food" && (rg !== "global" || !!state.foodSearch || !!state.activeSubFilter || !!state.selectedShopId || !!state.foodNear)) ||
       (state.mode === "all" && rg !== "global" && (!!state.activeSubFilter || !!state.selectedShopId)) ||
       (state.mode === "pure" && rg !== "global" && !!state.activeSubFilter)
     );
@@ -1634,11 +1884,14 @@
 
     const subKey = state.activeSubFilter ? state.activeSubFilter.name : "";
     const openKey = state.foodOpenOnly ? "open_" + Math.floor(Date.now() / 60000) : "all";
-    const cacheKey = `${rg}|${state.mode}|${subKey}|${state.foodGroup}|${state.foodCat}|${state.foodArea}|${state.foodPrice}|${openKey}|${state.foodMinStar}|${state.foodSearch}`;
+    const nearKey = state.foodNear ? `near_${state.foodNear.lat.toFixed(4)},${state.foodNear.lng.toFixed(4)}_${Math.floor(Date.now() / 60000)}` : "";
+    const cacheKey = `${rg}|${state.mode}|${subKey}|${state.foodGroup}|${state.foodCat}|${state.foodArea}|${state.foodPrice}|${openKey}|${nearKey}|${state.foodMinStar}|${state.foodSearch}`;
     let fc = state.geoCache[cacheKey];
     if (!fc) {
       const now = new Date();
-      const filteredShops = DB.restaurants.filter(r => r._hasCoord && (state.mode === "food" ? matchFoodFilter(r, rg, now) : (rg === "global" || r._region === rg) && (!state.activeSubFilter || matchesSubFilter(r, state.activeSubFilter))));
+      const filteredShops = (state.mode === "food" && state.foodNear)
+        ? computeNearRows(now)
+        : DB.restaurants.filter(r => r._hasCoord && (state.mode === "food" ? matchFoodFilter(r, rg, now) : (rg === "global" || r._region === rg) && (!state.activeSubFilter || matchesSubFilter(r, state.activeSubFilter))));
       fc = {
         type: "FeatureCollection",
         features: filteredShops.map(r => ({
@@ -1647,7 +1900,7 @@
           geometry: { type: "Point", coordinates: [r.lng, r.lat] }
         }))
       };
-      if (!state.foodSearch) state.geoCache[cacheKey] = fc;
+      if (!state.foodSearch && !state.foodNear) state.geoCache[cacheKey] = fc;
     }
 
     if (rSrc) rSrc.setData(fc);
@@ -1942,6 +2195,7 @@
     state.foodArea = "全部";
     state.foodPrice = "全部";
     state.foodOpenOnly = false;
+    nearOff();
     state.foodLimit = 60;
 
     // 若使用者切換大範圍且還沒送出搜尋，同步預設選中該大範圍
@@ -2571,6 +2825,7 @@
     const photos = PhotoUI.shop(r);
     const hrs = formatHours(r.id, false);
     const openBadge = openBadgeHtml(r, new Date());
+    const gap = gapHtml(r, false);
     const photoStrip = PhotoUI.strip("shop:" + r.id, photos, r.name);
     const notes = (r.info || []).map(n => `<p class="note">${esc(n)}</p>`).join("");
     let items = (r.visits || []).map(visitHtml).join("");
@@ -2587,7 +2842,7 @@
       <div class="detail">
         <div class="detail-mumu-tag">
           <img src="${esc(mk.src)}" alt="${esc(mk.label)}" />
-          <span><strong>${esc(mk.label)}：</strong>${esc(mk.quote)}${(openBadge || hrs) ? `<br>${openBadge}${hrs ? ` <small>🕒 ${esc(hrs)}</small>` : ""}` : ""}</span>
+          <span><strong>${esc(mk.label)}：</strong>${esc(mk.quote)}${(openBadge || hrs) ? `<br>${openBadge}${hrs ? ` <small>🕒 ${esc(hrs)}</small>` : ""}` : ""}${gap ? `<div class="gapline">${gap}</div>` : ""}</span>
         </div>
         ${photoStrip}
         ${notes}
@@ -2603,8 +2858,14 @@
     if (!wrap) return;
 
     const now = new Date();
-    const matched = DB.restaurants.filter(r => matchFoodFilter(r, rg.id, now));
-    if (countEl) countEl.textContent = `共 ${matched.length} 家`;
+    const matched = state.foodNear
+      ? computeNearRows(now)
+      : DB.restaurants.filter(r => matchFoodFilter(r, rg.id, now));
+    if (countEl) {
+      countEl.textContent = state.foodNear
+        ? `${state.foodNearKm} km 內・${matched.length} 家`
+        : `共 ${matched.length} 家`;
+    }
 
     // 若使用者剛從別處選了一家店，確保它即使超出目前分頁也能顯示在頂端或展開
     let displayList = matched.slice(0, state.foodLimit);
@@ -2626,7 +2887,9 @@
         : `<div class="card-emoji">${emojiOf(r)}</div>`;
       const isOpen = state.selectedShopId === r.id;
       const nv = (r.visits || []).length;
-      const openBadge = openBadgeHtml(r, now);
+      const openBadge = state.foodNear ? "" : openBadgeHtml(r, now);
+      const nearMeta = state.foodNear ? nearMetaHtml(r) : "";
+      const gap = gapHtml(r, true);
       const meta = [r.category, r.region, fmtDate(r.visitDate), nv > 1 ? `造訪 ${nv} 次` : "", r.cost || "",
         r.closed ? "已歇業" : "", !r._hasCoord ? "尚未定位" : ""].filter(Boolean).map(esc).join(" · ");
       return `
@@ -2635,14 +2898,15 @@
             ${headIcon}
             <div style="flex:1;min-width:0;">
               <div class="card-title"><span>${esc(r.name)}</span><span class="star-badge">${esc(shopStar(r))}</span></div>
-              <div class="card-meta">${openBadge ? `${openBadge} ` : ""}${meta}</div>
+              <div class="card-meta">${nearMeta}${openBadge ? `${openBadge} ` : ""}${meta}</div>
+              ${gap ? `<div class="gapline">${gap}</div>` : ""}
             </div>
           </div>
           ${r.summary ? `<p class="card-snippet">${esc(r.summary)}</p>` : (r.low && !isOpen ? `<p class="card-snippet" style="opacity:.72">3.5★ 以下不公開詳細評語</p>` : "")}
           ${isOpen ? renderShopDetailInner(r) : ""}
         </article>
       `;
-    }).join("") || `<p class="empty">${state.dataLoaded ? (state.foodOpenOnly ? "目前時段沒有確認營業中的符合餐廳，試著關閉「🟢 營業中」或放寬篩選條件。" : "沒有符合條件的餐廳，試著換個關鍵字或星等。") : "正在載入餐廳資料庫…"}</p>`;
+    }).join("") || `<p class="empty">${state.dataLoaded ? (state.foodNear ? "20 km 內沒有目前營業中（或未確認公休）的 4★+ 餐廳，點一次「📍 附近」可取消定位篩選。" : state.foodOpenOnly ? "目前時段沒有確認營業中的符合餐廳，試著關閉「🟢 營業中」或放寬篩選條件。" : "沒有符合條件的餐廳，試著換個關鍵字或星等。") : "正在載入餐廳資料庫…"}</p>`;
 
     const moreBtn = matched.length > state.foodLimit
       ? `<button id="btn-food-more" class="btn-secondary" type="button" style="width:100%;justify-content:center;margin-top:4px;">顯示更多（還有 ${matched.length - state.foodLimit} 家）</button>`
@@ -2701,14 +2965,7 @@
     const openCnt = inArea.filter(r => {
       if (state.foodPrice !== "全部" && priceKey(r.cost) !== state.foodPrice) return false;
       if (state.foodMinStar > 0 && (r.rating || r.score || 0) < state.foodMinStar) return false;
-      if (qLower) {
-        const hay = [r.name, r.category, groupOf(r), r.region, r.area, r.summary, r.address, r.cost || ""].concat(r.info || []);
-        (r.visits || []).forEach(v => {
-          if (v.cost) hay.push(v.cost);
-          (v.lines || []).forEach(l => { if (l.t === "dish") hay.push(l.name); });
-        });
-        if (!hay.join(" ").toLowerCase().includes(qLower)) return false;
-      }
+      if (qLower && !foodSearchHaystack(r).includes(qLower)) return false;
       return openNow(r, now).open === true;
     }).length;
     const priceChipsHtml = (Object.keys(pc).length > 0 || state.foodPrice !== "全部")
@@ -2730,7 +2987,13 @@
     body.innerHTML = `
       ${loadingBannerHtml()}
       ${state.storyReturn ? `<a class="btn-primary" href="${esc(state.storyReturn.url)}" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-bottom:10px;text-decoration:none;background:linear-gradient(135deg,#c04d29,#963719);color:#fffdf8;">${esc(state.storyReturn.label)}（原站點）</a>` : ""}
-      <input id="food-search-inp" class="search-input" type="search" placeholder="搜尋店名、品項、分類或評論關鍵字…" value="${esc(state.foodSearch)}" aria-label="搜尋餐廳" />
+      <input id="food-search-inp" class="search-input" type="search" placeholder="搜尋店名、品項、分類、私房或評論…" value="${esc(state.foodSearch)}" aria-label="搜尋餐廳" />
+      <div class="food-quickbar">
+        <button id="btn-food-near" type="button" class="chip near-chip ${state.foodNear ? "active" : ""}" aria-pressed="${Boolean(state.foodNear)}">📍 附近・現在有開・4★+</button>
+        <button id="btn-food-draw" type="button" class="chip draw-chip">🎲 今天吃什麼</button>
+      </div>
+      ${state.nearMsg ? `<p class="near-msg" role="status">${esc(state.nearMsg)}</p>` : ""}
+      <div id="globe-draw-box" class="globe-drawbox" hidden></div>
       ${step1QuickJump}
       <div class="chip-row" aria-label="營業與評分篩選">
         <button type="button" class="chip open-chip ${state.foodOpenOnly ? "active" : ""}" data-open-only="1" aria-pressed="${state.foodOpenOnly}">🟢 營業中<span class="n">${openCnt}</span></button>
@@ -2766,7 +3029,13 @@
     const triggerSearch = () => {
       clearTimeout(state.searchTimer);
       state.searchTimer = setTimeout(() => {
-        state.foodSearch = (inp?.value || "").trim();
+        const val = (inp?.value || "").trim();
+        if (state.foodNear) {
+          nearOff();
+          const nb = body.querySelector("#btn-food-near");
+          if (nb) { nb.classList.remove("active"); nb.setAttribute("aria-pressed", "false"); }
+        }
+        state.foodSearch = val;
         state.foodLimit = 60;
         renderFoodResultsOnly(rg);
         refreshMapData();
@@ -2776,7 +3045,35 @@
     inp?.addEventListener("compositionend", () => { state.imeComposing = false; triggerSearch(); });
     inp?.addEventListener("input", () => { if (!state.imeComposing) triggerSearch(); });
 
+    body.querySelector("#btn-food-near")?.addEventListener("click", () => {
+      if (state.foodNear) {
+        nearOff();
+        if (location.hash.startsWith("#near=")) {
+          try { history.replaceState(null, "", location.pathname + location.search); } catch (_) {}
+        }
+        renderPanel();
+        refreshMapData();
+      } else {
+        requestNearby(rg);
+      }
+    });
+    body.querySelector("#btn-food-draw")?.addEventListener("click", () => runGlobeDraw(rg));
+    body.querySelector("#globe-draw-box")?.addEventListener("click", ev => {
+      const b = ev.target.closest("button[data-gd]");
+      if (!b) return;
+      const act = b.dataset.gd;
+      const box = body.querySelector("#globe-draw-box");
+      if (act === "again") runGlobeDraw(rg);
+      else if (act === "x") { drawSpinTok++; if (box) box.hidden = true; }
+      else if (act === "go") {
+        const id = (box && box.dataset.id) || drawPickId;
+        const shop = id && DB.shopById[id];
+        if (shop) selectRestaurant(shop, false);
+      }
+    });
+
     body.querySelector("[data-open-only]")?.addEventListener("click", () => {
+      nearOff();
       state.foodOpenOnly = !state.foodOpenOnly;
       state.foodLimit = 60;
       gaTrack("food_filter_open", { active: state.foodOpenOnly, region: rg.id });
@@ -2784,6 +3081,7 @@
       refreshMapData();
     });
     body.querySelectorAll("[data-fprice]").forEach(b => b.addEventListener("click", () => {
+      nearOff();
       state.foodPrice = b.dataset.fprice;
       state.foodLimit = 60;
       gaTrack("food_filter_price", { price: state.foodPrice, region: rg.id });
@@ -2791,15 +3089,19 @@
       refreshMapData();
     }));
     body.querySelectorAll("[data-star]").forEach(b => b.addEventListener("click", () => {
+      nearOff();
       state.foodMinStar = Number(b.dataset.star); state.foodLimit = 60; renderPanel(); refreshMapData();
     }));
     body.querySelectorAll("[data-fgroup]").forEach(b => b.addEventListener("click", () => {
+      nearOff();
       state.foodGroup = b.dataset.fgroup; state.foodCat = "全部"; state.foodArea = "全部"; state.foodLimit = 60; renderPanel(); refreshMapData();
     }));
     body.querySelectorAll("[data-fcat]").forEach(b => b.addEventListener("click", () => {
+      nearOff();
       state.foodCat = b.dataset.fcat; state.foodArea = "全部"; state.foodLimit = 60; renderPanel(); refreshMapData();
     }));
     body.querySelectorAll("[data-farea]").forEach(b => b.addEventListener("click", () => {
+      nearOff();
       state.foodArea = b.dataset.farea; state.foodLimit = 60; renderPanel(); refreshMapData();
     }));
   }
@@ -3134,7 +3436,21 @@
       }).join("");
     }
 
+    const storyHits = window.findStoryTripsByDiaryId ? window.findStoryTripsByDiaryId(trip.id) : [];
+    const storyLinksHtml = storyHits.length ? `
+      <div class="trip-story-links" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        ${storyHits.map(hit => {
+          const href = (window.resolveAtlasUrl ? window.resolveAtlasUrl(hit, BASE) : (BASE + hit.path)) + "#trip=" + encodeURIComponent(hit.storyTripId);
+          const lbl = hit.label
+            ? `🎨 用${hit.name}手繪地圖重溫「${hit.label}」 ↗`
+            : `🎨 用${hit.name}手繪地圖重溫這趟行程 ↗`;
+          return `<a class="btn-secondary trip-story-btn" href="${esc(href)}" data-story-atlas="${esc(hit.atlasId)}" data-story-trip="${esc(hit.storyTripId)}" style="flex:1 1 auto;text-align:center;text-decoration:none;background:linear-gradient(135deg,#fffaf0,#f5e6c8);border-color:rgba(192,77,41,0.4);color:#8e3217;font-weight:700;">${esc(lbl)}</a>`;
+        }).join("")}
+      </div>` : "";
+
     body.innerHTML = `
+      ${state.storyReturn ? `<a class="btn-primary" href="${esc(state.storyReturn.url)}" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-bottom:8px;text-decoration:none;background:linear-gradient(135deg,#c04d29,#963719);color:#fffdf8;">${esc(state.storyReturn.label)}（原站點）</a>` : ""}
+      ${storyLinksHtml}
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
         <button id="btn-back-trips" class="btn-secondary" type="button">⬅ 返回旅程清單</button>
         ${mapStops.length ? `<button id="btn-trip-tour" class="btn-primary" type="button">▶ 自動導覽這段路線</button>` : ""}
@@ -3142,6 +3458,16 @@
       ${trip.total && dayFilter !== -1 ? `<div class="detail-box" style="padding:8px 11px;font-size:12px;"><strong>💰 總花費參考：</strong>${esc(trip.total)}</div>` : ""}
       ${bodyContentHtml || `<div class="day-guide-card">${mapStops.map((s, idx) => `<div class="stop-item" data-tour-idx="${idx}"><div class="stop-badge spot">${idx + 1}</div><div><strong>${esc(s.title)}</strong></div></div>`).join("")}</div>`}
     `;
+
+    body.querySelectorAll(".trip-story-btn").forEach(a => {
+      a.addEventListener("click", () => {
+        gaTrack("diary_to_story_click", {
+          diary_trip_id: trip.id,
+          atlas_id: a.dataset.storyAtlas || "",
+          story_trip_id: a.dataset.storyTrip || ""
+        });
+      });
+    });
 
     body.querySelector("#btn-back-trips")?.addEventListener("click", () => {
       state.activeTrip = null;
@@ -3968,6 +4294,7 @@
       }
     });
     window.addEventListener("popstate", () => { if (state.backTo) restoreFromBackBar(); });
+    window.addEventListener("hashchange", () => { if (state.dataLoaded) applyNearHash(); });
   }
 
   function boot() {
