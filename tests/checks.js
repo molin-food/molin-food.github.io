@@ -173,6 +173,22 @@
     return e.length ? e.slice(0, 5) : null;
   };
 
+  CH.foodSearch = function (res, c, ctx) {      // 前幾名的符合原因要對、符合程度由高到低、不該出現的店沒出現、打字建議的家數＝實際家數
+    var e = [], x = c.expect || {}, r = res.results, FS = window.FoodSearch, q = r.req.keywords[0], last = 0;
+    r.shops.forEach(function (s, i) {
+      var m = FS.match(s, q);
+      if (!m || !m.lv) { e.push("沒有完全符合卻列出：" + s.name); return; }
+      if (m.lv < last) e.push("排序錯：" + s.name); last = m.lv;
+      if (x.why && i < (x.top || 5) && !x.why.test(s.why)) e.push("前幾名原因不對：" + s.name + "｜" + s.why);
+      if (x.not && x.not.test(s.name)) e.push("不該出現：" + s.name);
+    });
+    if (x.more && !r.more.length) e.push("沒有其他相關結果");
+    r.more.forEach(function (s) { if (r.shops.indexOf(s) >= 0) e.push("重複列在其他相關：" + s.name); });
+    var pool = window.Planner.shopPool(r.req);
+    if (FS.count(q, pool) !== r.totalShops) e.push("建議家數 " + FS.count(q, pool) + " ≠ 結果 " + r.totalShops);
+    return e.length ? e.slice(0, 5) : null;
+  };
+
   CH.dawn = function (res, c) {      // 清晨景點（逆富士、日出）：只在「清晨」、前一天有過夜提示、清晨那天沒有跨區移動
     var e = [], x = (c.expect || {}).dawn || {};
     if (!need(res, e)) return e;

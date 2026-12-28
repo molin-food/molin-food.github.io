@@ -199,6 +199,22 @@
   .chips.pchips { flex-wrap: wrap; overflow-x: visible; padding: 2px 0; }
   #pf-cities { display: block; }
   .chips.pchips .chip { font-size: .84rem; padding: 4px 11px; }
+  .fbox { position: relative; }
+  .fsug { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.16); overflow: hidden; }
+  .fsug[hidden], .fmode[hidden] { display: none; }
+  .fsug button { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 12px; border: 0; background: none; color: var(--ink); font: inherit; font-size: .9rem; text-align: left; cursor: pointer; }
+  .fsug button.on, .fsug button:hover { background: var(--line); }
+  .fsug button span { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+  .ftags { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .ftags:empty { display: none; }
+  .ftags button { border: 0; border-radius: 999px; padding: 5px 12px; background: var(--accent); color: #fff; font: inherit; font-size: .84rem; cursor: pointer; }
+  .fmode { display: inline-flex; margin-top: 8px; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .fmode button { border: 0; padding: 5px 13px; background: var(--panel); color: var(--ink); font: inherit; font-size: .82rem; cursor: pointer; }
+  .fmode button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .meta.hitwhy { color: var(--accent); font-weight: 600; }
+  .loose-h { margin: 16px 2px 8px; font-size: .84rem; color: var(--muted); }
+  .p-loose { margin-top: 12px; }
+  .p-loose summary { cursor: pointer; font-size: .88rem; color: var(--muted); padding: 6px 0; }
   .pf-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
   .pf-btns .pgo { margin: 0; }
   .pgo.alt { background: var(--panel); color: var(--ink); border: 1px solid var(--line); }
@@ -508,7 +524,11 @@
         <div class="pf pf-for" data-for="plan"><label for="pf-hotel">住哪間飯店（有填才推薦那間飯店的餐廳）</label><input type="text" id="pf-hotel" placeholder="例如：星のや沖繩、礁溪老爺酒店"></div>
         <div class="pf pf-row pf-for" data-for="plan food"><div><label for="pf-stars">餐廳幾顆星以上</label><select id="pf-stars"><option value="3.5">3.5 星以上（建議）</option><option value="4">4 星以上</option><option value="4.3">4.3 星以上</option><option value="4.5">4.5 星以上</option><option value="-1">不限</option></select></div>
           <div><label for="pf-budget">每人每餐預算上限</label><select id="pf-budget"><option value="0">不限</option><option value="300">NT$300 內</option><option value="600">NT$600 內</option><option value="1000">NT$1,000 內</option><option value="3000">NT$3,000 內</option></select></div></div>
-        <div class="pf pf-for" data-for="plan food"><label>想吃什麼（可多選）</label><div class="chips pchips" id="pf-likes"></div></div>
+        <div class="pf pf-for" data-for="plan food"><label for="pf-food">想吃什麼（可多選；也可以直接打字，例如：雞白湯拉麵）</label>
+          <div class="fbox"><input type="text" id="pf-food" placeholder="打幾個字會跳出建議，按 Enter 加入" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="pf-sug" enterkeyhint="done"><div class="fsug" id="pf-sug" role="listbox" hidden></div></div>
+          <div class="ftags" id="pf-tags"></div>
+          <div class="chips pchips" id="pf-likes"></div>
+          <div class="fmode" id="pf-fmode" role="group" aria-label="選了好幾項時" hidden><button type="button" data-fm="any" aria-pressed="true">其中一種就好</button><button type="button" data-fm="all" aria-pressed="false">同一家店都要有</button></div></div>
         <div class="pf"><label for="pf-avoid">想避開（填地名＝整個城市／地區都不排；填其他字＝名稱含這個字的景點和店不排；用逗號分隔）</label><input type="text" id="pf-avoid" placeholder="例如：威尼斯, 洛杉磯, 清水寺"></div>
         <div class="pf"><label for="pq" id="pq-l">補充說明（可不填；也可以直接用一句話描述需求）</label><textarea id="pq" rows="2" placeholder="例如：11/26-11/30 京都大阪楓葉，早上下午都只要一個景點"></textarea></div>
         <div class="pf-btns"><button type="button" id="pgo" class="pgo">幫我規劃行程</button><button type="button" id="pclear" class="pgo alt">清除</button></div>
@@ -551,6 +571,7 @@ if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !/[?&]public
 <script src="metro.js"></script>
 <script src="hours.js"></script>
 <script src="meal_overrides.js"></script>
+<script src="food_search.js"></script>
 <script src="planner.js"></script>
 <script>
 // 照片清單：本機（localhost）讀完整的 photos.js；上線版（GitHub Pages）讀只含人工看過照片的 photos.public.js（_tools/make_public_photos.py 產生）
@@ -816,24 +837,22 @@ window.PhotoUI = (function () {
   }
 
   function filtered() {
+    found = { more: [], hits: null };
     if (state.near) return nearRows();
-    var q = state.q.trim().toLowerCase();
-    return DATA.filter(function (r) {
+    var rows = DATA.filter(function (r) {
       if (state.group !== "全部" && groupOf(r) !== state.group) return false;
       if (state.cat !== "全部" && r.category !== state.cat) return false;
       if (state.area !== "全部" && r.area !== state.area) return false;
-      if (state.price !== "全部" && priceKey(r.cost) !== state.price) return false;
-      if (!q) return true;
-      var gx = gInfo(r);
-      var hay = [r.name, r.category, groupOf(r), r.region, r.summary, r.address, r.cost || "", gx && gx.d >= 0.5 ? "私房" : "", gx && gx.d <= -0.5 ? "比google低" : ""].concat(r.info || []);
-      (r.visits || []).forEach(function (v) {
-        if (v.cost) hay.push(v.cost);
-        (v.lines || []).forEach(function (l) { if (l.t === "dish") hay.push(l.name); });
-      });
-      hay = hay.join(" ").toLowerCase();
-      return hay.indexOf(q) !== -1;
+      return state.price === "全部" || priceKey(r.cost) === state.price;
     });
+    if (!state.q.trim()) return rows;
+    var rk = FoodSearch.rank(rows, [state.q]);      // 每個詞都要符合，依符合程度再依星等排（food_search.js）
+    if (!rk.hits.size && !FoodSearch.parse(state.q).toks.length) return rows;
+    found = { more: rk.more.slice(0, 60), hits: rk.hits };
+    return rk.main;
   }
+  var found = { more: [], hits: null };      // 搜尋的符合原因與「其他相關結果」
+  FoodSearch.extra = function (r) { var gx = gInfo(r); return [r.cost || "", gx && gx.d >= 0.5 ? "私房" : "", gx && gx.d <= -0.5 ? "比google低" : ""].join(" "); };
 
   function renderChips() {
     // 第一排：大類（日式料理、中式料理…）
@@ -884,7 +903,10 @@ window.PhotoUI = (function () {
     if (!rows.length) { el.innerHTML = '<p class="empty">' + (state.near ? "20 km 內沒有現在有開、4★ 以上的店（只算我吃過的店）" : "沒有符合的餐廳") + "</p>"; return; }
     var more = rows.length > state.limit
       ? '<button class="more" id="more">顯示更多（還有 ' + (rows.length - state.limit) + " 家）</button>" : "";
-    el.innerHTML = rows.slice(0, state.limit).map(function (r) {
+    var nMain = rows.length - (state.loose ? found.more.length : 0);
+    if (found.more.length && !state.loose) more += '<button class="more" id="looseBtn">其他相關結果：只符合一部分的 ' + found.more.length + (found.more.length >= 60 ? "+" : "") + " 家</button>";
+    el.innerHTML = (state.loose && !nMain ? '<p class="loose-h">沒有完全符合的店</p>' : "") + rows.slice(0, state.limit).map(function (r, ri) {
+      var why = found.hits ? FoodSearch.whyText(found.hits.get(r)) : "";
       var nv = (r.visits || []).length;
       var meta = [r.category, r.region, fmtDate(r.visitDate), nv > 1 ? "造訪 " + nv + " 次" : "", r.cost || "", r.revisit ? "再訪：" + r.revisit : "",
         r.closed ? "已歇業" : "", typeof r.lat !== "number" ? "尚未定位" : ""].filter(Boolean).map(esc).join(" · ");
@@ -896,9 +918,9 @@ window.PhotoUI = (function () {
       var pl = PhotoUI.shop(r), photos = PhotoUI.strip("shop:" + r.id, pl, r.name);
       var head = pl.length ? '<div class="card-emoji has-photo"><img class="cthumb" loading="lazy" src="' + esc(PhotoUI.thumb(pl)) + '" alt=""><span class="cbadge">' + emojiOf(r) + "</span></div>"
         : '<div class="card-emoji">' + emojiOf(r) + "</div>";
-      return '<article class="card' + (state.openId === r.id ? " open" : "") + '" data-id="' + esc(r.id) + '">' +
+      return (state.loose && ri === nMain ? '<p class="loose-h">其他相關結果（只符合一部分）</p>' : "") + '<article class="card' + (state.openId === r.id ? " open" : "") + '" data-id="' + esc(r.id) + '">' +
         '<div class="card-head">' + head +
-        '<div class="card-title"><h2>' + esc(r.name) + '</h2><div class="meta">' + nearMeta(r) + meta + "</div>" + (gapHtml(r, true) ? '<div class="meta gapline">' + gapHtml(r, true) + "</div>" : "") + "</div>" +
+        '<div class="card-title"><h2>' + esc(r.name) + '</h2><div class="meta">' + nearMeta(r) + meta + "</div>" + (gapHtml(r, true) ? '<div class="meta gapline">' + gapHtml(r, true) + "</div>" : "") + (why ? '<div class="meta hitwhy">🔎 ' + esc(why) + "</div>" : "") + "</div>" +
         '<div class="rating">' + esc(shopStar(r)) + "</div></div>" +
         (r.summary ? '<p class="summary">' + esc(r.summary) + "</p>" : "") +
         '<div class="detail">' + photos + notes + items +
@@ -946,9 +968,13 @@ window.PhotoUI = (function () {
 
   function render(fit) {
     if (fit) stopGuide();      // 換篩選：姆姆不用再帶路
-    var rows = current = filtered();
+    var rows = filtered(), nFull = rows.length;
+    if (!state.q.trim() || state.near) state.loose = false;
+    else if (!nFull && found.more.length) state.loose = true;      // 沒有完全符合的：直接展開相關的
+    if (state.loose) rows = rows.concat(found.more);
+    current = rows;
     document.getElementById("count").textContent = "共 " + DATA.length + " 家餐廳" +
-      (rows.length !== DATA.length ? "，顯示 " + rows.length + " 家" : "");
+      (rows.length !== DATA.length ? (state.loose ? "，符合 " + nFull + " 家＋相關 " + found.more.length + " 家" : "，顯示 " + rows.length + " 家") : "");
     var nb = document.getElementById("nearBtn");
     nb.setAttribute("aria-pressed", state.near ? "true" : "false");
     if (state.near) document.getElementById("nearMsg").textContent = rows.length ? state.nearKm + " km 內 " + rows.length + " 家，依距離排序（再按一次取消）" : "";
@@ -1043,17 +1069,18 @@ window.PhotoUI = (function () {
   function districtOf(r) { var m = /([台臺]北市|新北市)([^\d\s,]{1,3}區)/.exec(r.address || ""); return m ? m[1].replace("臺", "台") + m[2] : ""; }
   function drawable(r) { return !r.closed && !r.low && shopScore(r) >= 3.5; }
   function drawBase() {      // 只套大類／分類／搜尋（不含地區、附近）的店
-    var near = state.near, area = state.area;
+    var near = state.near, area = state.area, keep = found;
     state.near = null; state.area = "全部";
     var rows = filtered().filter(drawable);
-    state.near = near; state.area = area;
+    state.near = near; state.area = area; found = keep;
     return rows;
   }
   function inWhere(r, w) { return w.charAt(0) === "a" ? r.area === w.slice(2) : districtOf(r) === w.slice(2); }
   function drawPool() {
     if (drawWhere) return drawBase().filter(function (r) { return inWhere(r, drawWhere); });
     var noFilter = !state.near && state.group === "全部" && state.cat === "全部" && state.area === "全部" && state.price === "全部" && !state.q.trim();
-    return current.filter(function (r) {
+    var pick = state.loose && current.length > found.more.length ? current.slice(0, current.length - found.more.length) : current;      // 「其他相關結果」展開時不抽它們
+    return pick.filter(function (r) {
       return drawable(r) && (!noFilter || (r.area && !r.region && !FOREIGN_AREA.test(r.area)));
     });
   }
@@ -1182,10 +1209,15 @@ window.PhotoUI = (function () {
     state.price = b.getAttribute("data-price"); state.limit = PAGE; render(true);
   });
   document.getElementById("search").addEventListener("input", function (e) {
-    nearOff(); state.q = e.target.value; state.limit = PAGE; render(true);
+    if (e.isComposing) return;      // 注音還沒選字：等選完再搜
+    nearOff(); state.q = e.target.value; state.limit = PAGE; state.loose = false; render(true);
+  });
+  document.getElementById("search").addEventListener("compositionend", function (e) {
+    nearOff(); state.q = e.target.value; state.limit = PAGE; state.loose = false; render(true);
   });
   document.getElementById("list").addEventListener("click", function (e) {
     if (e.target.id === "more") { state.limit += 120; renderList(current); return; }
+    if (e.target.id === "looseBtn") { state.limit = Math.max(state.limit, current.length + PAGE); state.loose = true; render(false); return; }
     if (e.target.closest("a")) return;
     var c = e.target.closest(".card"); if (c) openCard(c.getAttribute("data-id"), true);
   });
@@ -1639,6 +1671,63 @@ window.PhotoUI = (function () {
   function setChips(id, vals) { document.querySelectorAll("#" + id + " .chip").forEach(function (b) { b.setAttribute("aria-pressed", vals.indexOf(b.getAttribute("data-v")) >= 0 ? "true" : "false"); }); }
   function isoDate(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function nextDate(m, d) { var t = new Date(), y = t.getFullYear(), x = new Date(y, m - 1, d); if (x < new Date(y, t.getMonth(), t.getDate())) x = new Date(y + 1, m - 1, d); return x; }
+  // ---- 想吃什麼：打字框＋建議＋已選的標籤 ----
+  var foodTags = [], sugOn = -1, sugT = 0, sugPool = { k: null, rows: [] };
+  function foodPool() {      // 目前條件（目的地、星等、預算、避開、補充說明的地點）下的店：建議後面的家數才會和結果一致
+    var f = formVals(), k = JSON.stringify([f.cities, f.minStars, f.budget, f.avoid, f.note]);
+    if (sugPool.k !== k) { f.likes = []; f.themes = []; f.prefLv = {}; f.start = f.end = ""; f.days = 0; sugPool = { k: k, rows: window.Planner.shopPool(window.Planner.reqFromForm(f)) }; }
+    return sugPool.rows;
+  }
+  function drawTags() {
+    document.getElementById("pf-tags").innerHTML = foodTags.map(function (t, i) { return '<button type="button" data-rm="' + i + '" aria-label="移除 ' + esc(t) + '">' + esc(t) + " ×</button>"; }).join("");
+    document.getElementById("pf-fmode").hidden = foodTags.length + pressedOf("pf-likes").length < 2;
+  }
+  function addFood(t) {
+    t = String(t || "").trim(); var inp = document.getElementById("pf-food"); inp.value = ""; closeSug();
+    if (!t) return;
+    if (PF_LIKES.indexOf(t) >= 0) document.querySelectorAll("#pf-likes .chip").forEach(function (b) { if (b.getAttribute("data-v") === t) b.setAttribute("aria-pressed", "true"); });
+    else if (foodTags.indexOf(t) < 0) foodTags.push(t);
+    drawTags();
+  }
+  function setFoodMode(m) { document.querySelectorAll("#pf-fmode button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-fm") === m)); }); }
+  function foodMode() { var b = document.querySelector('#pf-fmode button[aria-pressed="true"]'); return b ? b.getAttribute("data-fm") : "any"; }
+  function closeSug() { clearTimeout(sugT); sugOn = -1; var s = document.getElementById("pf-sug"), i = document.getElementById("pf-food"); s.hidden = true; s.innerHTML = ""; i.setAttribute("aria-expanded", "false"); i.removeAttribute("aria-activedescendant"); }
+  function openSug() {
+    var inp = document.getElementById("pf-food"), q = inp.value.trim(), box = document.getElementById("pf-sug"); if (!q) { closeSug(); return; }
+    var rows = foodPool(), L = FoodSearch.suggest(q, rows, 8);
+    if (!L.some(function (x) { return FoodSearch.key(x.label) === FoodSearch.key(q); })) L.push({ label: q, n: FoodSearch.count(q, rows), raw: true });      // 直接用打的字找
+    sugOn = -1; inp.removeAttribute("aria-activedescendant");
+    box.innerHTML = L.map(function (x, i) { return '<button type="button" role="option" tabindex="-1" id="pf-sug-' + i + '" data-t="' + esc(x.label) + '">' + (x.raw ? "找「" + esc(x.label) + "」" : esc(x.label)) + "<span>" + (x.n ? x.n + " 家" : "沒有完全符合的") + "</span></button>"; }).join("");
+    box.hidden = false; inp.setAttribute("aria-expanded", "true"); foodInView();
+  }
+  function foodInView() {      // 手機：地圖黏在上方（42vh），輸入框被蓋住時往回捲
+    if (!window.matchMedia("(max-width: 820px)").matches) return;
+    var d = document.querySelector(".map-wrap").getBoundingClientRect().bottom + 34 - document.getElementById("pf-food").getBoundingClientRect().top;
+    if (d > 0) window.scrollBy(0, -d);
+  }
+  function initFood() {
+    var inp = document.getElementById("pf-food"), box = document.getElementById("pf-sug");
+    var later = function () { clearTimeout(sugT); sugT = setTimeout(openSug, 120); };
+    inp.addEventListener("input", function (e) { if (!e.isComposing) later(); });
+    inp.addEventListener("compositionend", later);
+    inp.addEventListener("focus", function () { setTimeout(foodInView, 350); if (inp.value.trim()) later(); else setTimeout(FoodSearch.warm, 0); });
+    inp.addEventListener("blur", function () { setTimeout(closeSug, 150); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.isComposing || e.keyCode === 229) return;      // 注音選字的 Enter 不算
+      var bs = box.querySelectorAll("button");
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && bs.length) {
+        e.preventDefault(); sugOn = (sugOn + (e.key === "ArrowDown" ? 1 : sugOn < 0 ? 0 : -1) + bs.length) % bs.length;
+        bs.forEach(function (b, i) { b.classList.toggle("on", i === sugOn); }); inp.setAttribute("aria-activedescendant", "pf-sug-" + sugOn);
+      } else if (e.key === "Enter") { e.preventDefault(); addFood(sugOn >= 0 && bs[sugOn] ? bs[sugOn].getAttribute("data-t") : inp.value); }
+      else if (e.key === "Escape") closeSug();
+      else if (e.key === "Backspace" && !inp.value && foodTags.length) { foodTags.pop(); drawTags(); }
+    });
+    box.addEventListener("mousedown", function (e) { e.preventDefault(); });      // 不要讓輸入框先失焦
+    box.addEventListener("click", function (e) { var b = e.target.closest("[data-t]"); if (b) { addFood(b.getAttribute("data-t")); inp.focus(); } });
+    document.getElementById("pf-tags").addEventListener("click", function (e) { var b = e.target.closest("[data-rm]"); if (b) { foodTags.splice(+b.getAttribute("data-rm"), 1); drawTags(); } });
+    document.getElementById("pf-likes").addEventListener("click", function () { setTimeout(drawTags, 0); });
+    document.getElementById("pf-fmode").addEventListener("click", function (e) { var b = e.target.closest("[data-fm]"); if (b) setFoodMode(b.getAttribute("data-fm")); });
+  }
   function fillForm(f) {
     setDest(f.cities || []); setChips("pf-themes", f.themes || []); setChips("pf-who", f.who ? [f.who] : []); setChips("pf-pace", f.pace ? [f.pace] : []); setChips("pf-likes", f.likes || []);
     document.getElementById("pf-start").value = f.start || ""; document.getElementById("pf-end").value = f.end || ""; document.getElementById("pf-days").value = f.days || "";
@@ -1646,11 +1735,11 @@ window.PhotoUI = (function () {
     document.getElementById("pf-breakfast").checked = !!f.breakfast; document.getElementById("pf-late").checked = !!f.late; document.getElementById("pf-dessert").value = f.dessert || (f.tea ? "午餐後" : ""); document.getElementById("pf-hotel").value = f.hotel || "";
     document.getElementById("pf-stars").value = String(f.stars == null ? 3.5 : f.stars); document.getElementById("pf-budget").value = String(f.budget || 0);
     document.getElementById("pf-avoid").value = f.avoid || ""; document.getElementById("pq").value = f.note || "";
-    setPrefs(f.prefs);
+    setPrefs(f.prefs); foodTags = []; document.getElementById("pf-food").value = ""; setFoodMode("any"); drawTags();
   }
   function formVals() {
     var who = pressedOf("pf-who")[0] || "", pace = pressedOf("pf-pace")[0] || "";
-    return { cities: destVals(), themes: pressedOf("pf-themes"), likes: pressedOf("pf-likes"), who: who, pace: pace,
+    return { cities: destVals(), themes: pressedOf("pf-themes"), likes: pressedOf("pf-likes").concat(foodTags), foodMode: foodMode(), who: who, pace: pace,
       start: document.getElementById("pf-start").value, end: document.getElementById("pf-end").value, days: +document.getElementById("pf-days").value || 0,
       people: +document.getElementById("pf-people").value || 0, night: document.getElementById("pf-night").checked,
       breakfast: document.getElementById("pf-breakfast").checked, late: document.getElementById("pf-late").checked, dessert: document.getElementById("pf-dessert").value, hotel: document.getElementById("pf-hotel").value.trim(),
@@ -1680,7 +1769,7 @@ window.PhotoUI = (function () {
     });
     document.getElementById("pf-cities").addEventListener("click", function () { setTimeout(destSummary, 0); });
     document.getElementById("pf-who").innerHTML = chipsHtml(PF_WHO); document.getElementById("pf-pace").innerHTML = chipsHtml(PF_PACE);
-    document.getElementById("pf-themes").innerHTML = chipsHtml(PF_THEMES); document.getElementById("pf-likes").innerHTML = chipsHtml(PF_LIKES);
+    document.getElementById("pf-themes").innerHTML = chipsHtml(PF_THEMES); document.getElementById("pf-likes").innerHTML = chipsHtml(PF_LIKES); initFood();
     var pp = document.getElementById("pf-prefs");
     pp.innerHTML = PF_PREFS.map(function (x) { return '<label class="pslide">' + esc(x[1]) + '<output></output><input type="range" min="0" max="5" step="1" value="3" data-p="' + x[0] + '" aria-label="' + esc(x[1]) + '"></label>'; }).join("");
     pp.addEventListener("input", function (e) { if (e.target.matches("input[type=range]")) prefOut(e.target); });
@@ -1793,8 +1882,9 @@ window.PhotoUI = (function () {
       (it.replaced ? ' <span class="p-rep">［原本的 ' + esc(it.replaced) + " 低於門檻，換成這家］</span>" : "");
   }
   function runPlanner(source, exampleLabel) {
+    addFood(document.getElementById("pf-food").value);      // 打了字還沒按 Enter 就按推薦：也算
     var f = formVals(), out = document.getElementById("pout"), pg = planState.page || "plan";
-    if (!f.cities.length && !f.note && (pg !== "plan" || (!f.days && !f.start))) { out.innerHTML = '<p class="empty">請至少選一個目的地，或在補充說明寫一句話。</p>'; return; }
+    if (!f.cities.length && !f.note && !(pg === "food" && f.likes.length) && (pg !== "plan" || (!f.days && !f.start))) { out.innerHTML = '<p class="empty">請至少選一個目的地，或在補充說明寫一句話。</p>'; return; }
     var res = pg === "spots" ? window.Planner.searchSpotsForm(f) : pg === "food" ? window.Planner.searchShopsForm(f) : window.Planner.runForm(f);
     if (res.intent === "need") { out.innerHTML = '<p class="empty">' + esc(res.text) + "</p>"; return; }
     var reqObj = res.intent === "plan" ? (res.plan && res.plan.req) : res.req;
@@ -1863,12 +1953,14 @@ window.PhotoUI = (function () {
       }).join("") : '<p class="empty">沒有找到符合的景點：試著把拉桿調回 3、拿掉主題，或換個目的地。</p>';
       out.innerHTML = h3;
     } else {
-      var r = res.intent === "shops" ? { shops: res.shops, spots: [] } : res.results, h2 = '<p class="note">' + esc(res.text) + "</p>";
-      if (!r.shops.length && !r.spots.length) h2 += '<p class="empty">沒有找到符合的餐廳：試著降低星等、放寬預算，或換個目的地。</p>';
-      if (r.shops.length) h2 += "<h3 class=\"day-h\">餐廳（依評分）</h3>" + r.shops.map(function (s) {
+      var r = res.intent === "shops" ? { shops: res.shops, more: res.more, spots: [] } : res.results, h2 = '<p class="note">' + esc(res.text) + "</p>";
+      if (!r.shops.length && !r.spots.length) h2 += '<p class="empty">沒有找到完全符合的餐廳：試著降低星等、放寬預算、少打幾個字，或換個目的地。</p>';
+      var asked = reqObj ? reqObj.keywords.length : (r.req && r.req.keywords.length), shopRow = function (s) {
         return '<div class="p-sec"><a class="p-it to-shop" href="#" data-id="' + esc(s.id) + '">' + fx(s.name) + "</a> ★" + (s.est ? "約" : "") + (s.rating || 0).toFixed(1) + ' <span class="p-tag">' + esc([s.category, s.cost].filter(Boolean).join("｜")) + "</span>" +
-          (s.why ? '<div class="p-tag p-why">提到：' + esc(s.why) + "</div>" : "") + "</div>";
-      }).join("");
+          (s.why ? '<div class="p-tag p-why">🔎 ' + esc(s.why) + "</div>" : "") + "</div>";
+      };
+      if (r.shops.length) h2 += "<h3 class=\"day-h\">餐廳（" + (asked ? "依符合程度，再依評分" : "依評分") + "）</h3>" + r.shops.map(shopRow).join("");
+      if (r.more && r.more.length) h2 += '<details class="p-loose"' + (r.shops.length ? "" : " open") + "><summary>其他相關結果：只符合一部分的 " + r.more.length + " 家</summary>" + r.more.map(shopRow).join("") + "</details>";
       if (r.spots.length) h2 += "<h3 class=\"day-h\">景點</h3>" + r.spots.map(function (s) {
         return '<div class="p-sec"><a class="p-it p-spot" data-sid="' + esc(s.id) + '" data-lat="' + s.lat + '" data-lng="' + s.lng + '">' + fx(s.name) + '</a> <span class="p-tag">' + esc((tripOf(s.trip) || {}).title || "") + "</span></div>";
       }).join("");

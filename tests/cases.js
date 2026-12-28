@@ -42,6 +42,12 @@
     C("週一台北", "12/7-12/9 台北", { days: 3 }),
     { name: "搜尋信義區清湯", q: "台灣台北信義區推薦清湯", checks: ["search", "perf"], expect: { district: "信義區", kw: "清湯", minShops: 1, maxShops: 60 } },
     { name: "搜尋大安區牛肉麵", q: "台北大安區牛肉麵", checks: ["search", "perf"], expect: { district: "大安區", kw: "牛肉麵", minShops: 1 } },
+    // 食物搜尋（2026-12-28）：一項裡的詞都要符合，不是中一個就算
+    { name: "搜尋雞白湯拉麵", q: "雞白湯拉麵", checks: ["search", "foodSearch", "perf"], expect: { kw: "雞白湯拉麵", minShops: 10, maxShops: 60, why: /白湯/, top: 5, more: true } },
+    { name: "搜尋台北雞白湯拉麵", q: "推薦台北好吃的雞白湯拉麵", checks: ["search", "foodSearch"], expect: { kw: "雞白湯拉麵", minShops: 5, maxShops: 50, why: /白湯/, top: 5 } },
+    { name: "搜尋味噌拉麵", q: "味噌拉麵", checks: ["search", "foodSearch"], expect: { kw: "味噌拉麵", minShops: 1, maxShops: 30, not: /鰻魚飯專賣店/ } },
+    { name: "搜尋拉麵和和牛", q: "東京拉麵和和牛", checks: ["search"], expect: { kw: "和牛", minShops: 5 } },
+    { name: "搜尋清湯＝清燉", q: "清湯牛肉麵", checks: ["search", "foodSearch"], expect: { kw: "清湯牛肉麵", minShops: 5, maxShops: 40, why: /清燉|清湯/, top: 5 } },
     C("偏好古蹟建築", "京都 3天 多排古蹟建築",
       { days: 3, pref: "heritage", minRatio: 0.3, base: "京都 3天" }, ["prefs"]),
     C("偏好娛樂", "東京 3天 多一點娛樂",
