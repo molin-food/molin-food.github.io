@@ -147,7 +147,7 @@
       name: "南美洲（2027 規劃）",
       flag: "🌎",
       path: "https://molin-food.github.io/south-america-map/",
-      cover: "assets/mumu/mumu_14_warrior_sticker_256.png",
+      cover: "assets/xiaomo/14_mountain.webp",
       tripsLabel: "5 國・13 站",
       subtitle: "巴塔哥尼亞、伊瓜蘇、馬丘比丘與天空之鏡",
       external: true

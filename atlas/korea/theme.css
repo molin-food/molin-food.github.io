@@ -297,18 +297,18 @@ body.pure-mode .map-stage {
   border-left: 4px solid var(--trip-card-color, var(--story-accent));
 }
 
-.mumu-mood-card {
+.mascot-mood-card {
   background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
   border: 1px solid #dce3ec;
   border-left: 3.5px solid var(--story-accent-2);
 }
 
-.mumu-pose-pill {
+.mascot-pose-pill {
   background: #0f172a;
   color: #f8fafc;
 }
 
-.mumu-pose-tag {
+.mascot-pose-tag {
   background: rgba(201, 59, 43, 0.08);
   color: #b91c1c;
   border: 1px solid rgba(201, 59, 43, 0.24);

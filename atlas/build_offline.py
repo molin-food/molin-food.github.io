@@ -40,31 +40,6 @@ TURN_DIRS = [
     "left",
     "front_left",
 ]
-STICKER_FILES = {
-    "front": "mumu_01_front_sticker_256.png",
-    "lying": "mumu_02_lying_sticker_256.png",
-    "hippo": "mumu_03_hippo_sticker_256.png",
-    "arab": "mumu_04_arab_sticker_256.png",
-    "santa": "mumu_05_santa_sticker_256.png",
-    "darkface": "mumu_06_darkface_sticker_256.png",
-    "battle": "mumu_07_battle_sticker_256.png",
-    "arthur": "mumu_08_arthur_sticker_256.png",
-    "ninja": "mumu_09_ninja_sticker_256.png",
-    "scarf": "mumu_10_scarf_sticker_256.png",
-    "notbad": "mumu_11_notbad_sticker_256.png",
-    "verygood": "mumu_12_verygood_sticker_256.png",
-    "excellent": "mumu_13_excellent_sticker_256.png",
-    "warrior": "mumu_14_warrior_sticker_256.png",
-    "peek": "mumu_15_peek_sticker_256.png",
-    "boss": "mumu_16_boss_sticker_256.png",
-    "repair": "mumu_17_repair_sticker_256.png",
-    "back": "mumu_18_back_sticker_256.png",
-    "sleep": "mumu_19_sleep_sticker_256.png",
-    "egg": "mumu_20_egg_sticker_256.png",
-    "eggfront": "mumu_21_eggfront_sticker_256.png",
-}
-
-
 def img_to_data_uri(
     path: Path, max_dim: int, quality: int, preserve_alpha: bool = True, cache: dict | None = None
 ) -> str:
@@ -167,27 +142,20 @@ def build_offline_bundle(
             lm["img"] = img_to_data_uri(resolve_ref(atlas_dir, lm["img"]), 520, 76, True, cache)
             embedded_count += 1
 
-    # Embed mumu sticker sprites (all 21 keys so dex works offline too).
-    sprites = dict(data.get("mumuSprites") or {})
-    mumu_assets = ROOT / "assets" / "mumu"
-    for k, v in list(sprites.items()):
-        if isinstance(v, str) and not v.startswith(("data:", "http")):
-            sprites[k] = img_to_data_uri(resolve_ref(atlas_dir, v), 160, 75, True, cache)
-            embedded_count += 1
-    for k, fname in STICKER_FILES.items():
-        if k not in sprites and (mumu_assets / fname).is_file():
-            sprites[k] = img_to_data_uri(mumu_assets / fname, 160, 75, True, cache)
-            embedded_count += 1
-    data["mumuSprites"] = sprites
-
-    # Embed 8-direction walking Mumu sprites.
-    turn_sprites = {}
-    turn_dir = mumu_assets / "turn"
-    for d in TURN_DIRS:
-        tp = turn_dir / f"mumu_{d}.webp"
-        turn_sprites[d] = img_to_data_uri(tp, 160, 75, True, cache)
+    # Embed mascot stickers and 8-direction walking sprites (character is defined in mascot-skin.js).
+    skin_js = (ROOT / "mascot-skin.js").read_text(encoding="utf-8")
+    sticker_dir = ROOT / re.search(r'\bdir:\s*"([^"]+)"', skin_js).group(1)
+    turn_prefix = re.search(r'\bturn:\s*"([^"]+)"', skin_js).group(1)
+    sprites = {}
+    for k, fname in re.findall(r'^\s*(\w+):\s*\["([^"]+\.webp)"', skin_js, flags=re.M):
+        sprites[k] = img_to_data_uri(sticker_dir / fname, 160, 75, True, cache)
         embedded_count += 1
-    data["turnSprites"] = turn_sprites
+    data["mascotSprites"] = sprites
+    turn_sprites = {}
+    for d in TURN_DIRS:
+        turn_sprites[d] = img_to_data_uri(ROOT / f"{turn_prefix}{d}.webp", 160, 75, True, cache)
+        embedded_count += 1
+    data["mascotTurns"] = turn_sprites
 
     # Embed up to max_photos stop photos & drop food thumbs to stay compact for LINE sharing.
     for stop in data.get("stops") or []:
@@ -222,7 +190,7 @@ def build_offline_bundle(
 
     # Inline favicon using front turn sprite so no relative path remains.
     html = re.sub(
-        r'<link\s+rel="icon"[^>]*href="../../assets/mumu/turn/mumu_front\.webp"[^>]*>',
+        r'<link\s+rel="icon"[^>]*href="../../assets/xiaomo/01_front\.webp"[^>]*>',
         f'<link rel="icon" type="image/webp" href="{turn_sprites["front"]}" />',
         html,
         flags=re.I,
@@ -259,6 +227,12 @@ def build_offline_bundle(
 
     # Inline JS scripts (registry.js, data.js, story-engine.js).
     registry_js = inline_registry_js()
+    html = re.sub(
+        r'<script[^>]*src="[^"]*mascot-skin\.js"[^>]*>\s*</script>',
+        lambda _: f"<script>\n{skin_js}\n</script>",
+        html,
+        count=1,
+    )
     serialized = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     data_js = f"window.STORY_ATLAS_DATA = {serialized};\n"
     engine_js = engine_js_path.read_text(encoding="utf-8")

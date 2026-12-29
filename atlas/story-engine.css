@@ -1,7 +1,7 @@
 /* ============================================================================
  * 大洲互動旅遊地圖標準引擎樣式 (atlas/story-engine.css)
  * - 透過 CSS 變數抽離色彩與字體主題，供北美洲及後續歐洲／日本／非洲畫冊共用
- * - 支援多趟旅程分色疊加、平滑 Pan & Zoom 聚焦、動態 SVG 路徑與立體 8 方向姆姆走路
+ * - 支援多趟旅程分色疊加、平滑 Pan & Zoom 聚焦、動態 SVG 路徑與立體 8 方向小墨走路
  * - 支援 21 款共用寶物圖鑑（防劇透／掉落提示）、實拍照輪播＋燈箱、手機 Bottom Sheet
  * ============================================================================ */
 
@@ -25,7 +25,7 @@
   --trip-2: #c04d29;
   --trip-3: #2b6b4f;
   --pin-inv-scale: 1;
-  --mumu-inv-scale: 1;
+  --mascot-inv-scale: 1;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -1164,7 +1164,7 @@ body.pure-mode .landmark-caption,
 }
 
 /* ==========================================================================
- * Journal Interior: Step Nav, Dual-Visit Switcher, Photo Carousel, Mumu
+ * Journal Interior: Step Nav, Dual-Visit Switcher, Photo Carousel, Mascot
  * ========================================================================== */
 .step-nav {
   display: flex;
@@ -1480,8 +1480,8 @@ body.pure-mode .landmark-caption,
   word-break: break-word;
 }
 
-/* Mumu Contextual Mood Card */
-.mumu-mood-card {
+/* Mascot Contextual Mood Card */
+.mascot-mood-card {
   display: flex;
   align-items: center;
   gap: 11px;
@@ -1492,21 +1492,21 @@ body.pure-mode .landmark-caption,
   box-shadow: 0 3px 10px rgba(105, 72, 26, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 
-.mumu-mood-avatar {
+.mascot-mood-avatar {
   width: 56px;
   height: 56px;
   object-fit: contain;
   flex-shrink: 0;
   filter: drop-shadow(0 3px 5px rgba(42, 29, 18, 0.22));
-  animation: mumuCardFloat 2.8s ease-in-out infinite;
+  animation: mascotCardFloat 2.8s ease-in-out infinite;
 }
 
-@keyframes mumuCardFloat {
+@keyframes mascotCardFloat {
   0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
   50% { transform: translateY(-3px) rotate(1.5deg); }
 }
 
-.mumu-mood-body {
+.mascot-mood-body {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -1514,14 +1514,14 @@ body.pure-mode .landmark-caption,
   gap: 3px;
 }
 
-.mumu-mood-top {
+.mascot-mood-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 5px;
 }
 
-.mumu-pose-pill {
+.mascot-pose-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1533,7 +1533,7 @@ body.pure-mode .landmark-caption,
   font-weight: 800;
 }
 
-.mumu-pose-tag {
+.mascot-pose-tag {
   font-size: 10.5px;
   font-weight: 700;
   color: #7d5214;
@@ -1543,7 +1543,7 @@ body.pure-mode .landmark-caption,
   border-radius: 999px;
 }
 
-.mumu-mood-note {
+.mascot-mood-note {
   font-size: 12px;
   font-weight: 600;
   color: var(--story-ink);
@@ -1583,7 +1583,7 @@ body.pure-mode .landmark-caption,
   border: 1px solid #e0c17f;
 }
 
-.food-mumu {
+.food-mascot {
   width: 38px;
   height: 38px;
   object-fit: contain;
@@ -1678,7 +1678,7 @@ body.pure-mode .landmark-caption,
   color: var(--story-ink);
 }
 
-.mumu-food-tag {
+.mascot-food-tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1694,7 +1694,7 @@ body.pure-mode .landmark-caption,
   white-space: nowrap;
 }
 
-.mumu-food-tag img {
+.mascot-food-tag img {
   width: 20px;
   height: 20px;
   object-fit: contain;
@@ -1714,7 +1714,7 @@ body.pure-mode .landmark-caption,
 }
 
 /* ==========================================================================
- * Overview Dashboard (KPI, Trip Selector Cards, 4x4 Mumu Gallery, Directory)
+ * Overview Dashboard (KPI, Trip Selector Cards, 4x4 Mascot Gallery, Directory)
  * ========================================================================== */
 .kpi-row {
   display: grid;
@@ -1818,14 +1818,14 @@ body.pure-mode .landmark-caption,
   border-color: transparent;
 }
 
-/* 4x4 Mumu Gallery */
-.mumu-gallery {
+/* 4x4 Mascot Gallery */
+.mascot-gallery {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
 }
 
-.mumu-tile {
+.mascot-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1842,20 +1842,20 @@ body.pure-mode .landmark-caption,
   min-width: 0;
 }
 
-.mumu-tile:hover {
+.mascot-tile:hover {
   transform: translateY(-2px);
   border-color: var(--story-gold);
   box-shadow: 0 4px 10px rgba(105, 72, 26, 0.16);
 }
 
-.mumu-tile img {
+.mascot-tile img {
   width: 42px;
   height: 42px;
   object-fit: contain;
   filter: drop-shadow(0 2px 3px rgba(42, 29, 18, 0.18));
 }
 
-.mumu-tile-name {
+.mascot-tile-name {
   font-size: 10.2px;
   font-weight: 700;
   line-height: 1.2;
@@ -1902,7 +1902,7 @@ body.pure-mode .landmark-caption,
   min-width: 0;
 }
 
-.index-mumu {
+.index-mascot {
   width: 24px;
   height: 24px;
   object-fit: contain;
@@ -2025,21 +2025,21 @@ body.pure-mode .landmark-caption,
 }
 
 /* ==========================================================================
- * 3D 8-Direction Mumu Walker (.story-mumu)
+ * 3D 8-Direction Mascot Walker (.story-mascot)
  * ========================================================================== */
-.story-mumu {
+.story-mascot {
   position: absolute;
   z-index: 36;
   width: 58px;
   height: 58px;
-  transform: translate(-50%, -92.8%) scale(var(--mumu-inv-scale, 1));
+  transform: translate(-50%, -92.8%) scale(var(--mascot-inv-scale, 1));
   transform-origin: 50% 92.8%;
   pointer-events: none;
   overflow: visible;
 }
 
-.story-mumu[hidden],
-body.pure-mode .story-mumu {
+.story-mascot[hidden],
+body.pure-mode .story-mascot {
   display: none !important;
 }
 
@@ -2063,7 +2063,7 @@ body.pure-mode .story-mumu {
   pointer-events: none;
 }
 
-.story-mumu.perched .sm-lift {
+.story-mascot.perched .sm-lift {
   transform: translateY(-11px);
 }
 
@@ -2108,20 +2108,20 @@ body.pure-mode .story-mumu {
   45% { transform: scale(0.76, 0.85); opacity: 0.55; }
 }
 
-.story-mumu.walking .sm-in {
+.story-mascot.walking .sm-in {
   animation: smWad 0.5s ease-in-out infinite;
 }
 
-.story-mumu.hopping .sm-in {
+.story-mascot.hopping .sm-in {
   animation: smHop 0.78s cubic-bezier(0.28, 0.84, 0.42, 1) 0.15s infinite;
 }
 
-.story-mumu.hopping .sm-shadow {
+.story-mascot.hopping .sm-shadow {
   animation: smShadowHop 0.78s ease-in-out 0.15s infinite;
 }
 
-.story-mumu.paused .sm-in,
-.story-mumu.paused .sm-shadow {
+.story-mascot.paused .sm-in,
+.story-mascot.paused .sm-shadow {
   animation-play-state: paused !important;
 }
 
@@ -2149,32 +2149,32 @@ body.pure-mode .story-mumu {
   transition: opacity 0.18s ease;
 }
 
-.story-mumu.talk .sm-say {
+.story-mascot.talk .sm-say {
   opacity: 1;
 }
 
-.story-mumu.perched .sm-say {
+.story-mascot.perched .sm-say {
   bottom: calc(100% + 14px);
 }
 
-.story-mumu.bub-below .sm-say {
+.story-mascot.bub-below .sm-say {
   bottom: auto;
   top: calc(100% + 6px);
 }
 
-.story-mumu.bub-align-left .sm-say {
+.story-mascot.bub-align-left .sm-say {
   left: 0;
   transform: none;
 }
 
-.story-mumu.bub-align-right .sm-say {
+.story-mascot.bub-align-right .sm-say {
   left: auto;
   right: 0;
   transform: none;
 }
 
 @media (max-width: 640px) {
-  .story-mumu {
+  .story-mascot {
     width: 46px;
     height: 46px;
   }
@@ -2272,7 +2272,7 @@ body.pure-mode .story-mumu {
   color: var(--story-ink);
 }
 
-.mumu-mood-card.is-unlocked {
+.mascot-mood-card.is-unlocked {
   border-color: var(--story-gold);
   box-shadow: 0 0 0 1px var(--story-gold), 0 4px 14px rgba(24, 16, 10, 0.1);
 }
@@ -2472,14 +2472,14 @@ dialog.sm-dex li.no b {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .story-mumu .sm-in,
-  .story-mumu .sm-shadow,
-  .mumu-mood-avatar,
+  .story-mascot .sm-in,
+  .story-mascot .sm-shadow,
+  .mascot-mood-avatar,
   .route-leg.active,
   .map-pin.selected.city .pin-core::after {
     animation: none !important;
   }
-  .story-mumu .sm-lift,
+  .story-mascot .sm-lift,
   .map-canvas {
     transition: none !important;
   }

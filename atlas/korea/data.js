@@ -95,64 +95,46 @@ window.STORY_ATLAS_DATA = {
       }
     }
   ],
-  "mumuSprites": {
-    "front": "../../assets/mumu/mumu_01_front_sticker_256.png",
-    "lying": "../../assets/mumu/mumu_02_lying_sticker_256.png",
-    "hippo": "../../assets/mumu/mumu_03_hippo_sticker_256.png",
-    "arab": "../../assets/mumu/mumu_04_arab_sticker_256.png",
-    "santa": "../../assets/mumu/mumu_05_santa_sticker_256.png",
-    "darkface": "../../assets/mumu/mumu_06_darkface_sticker_256.png",
-    "battle": "../../assets/mumu/mumu_07_battle_sticker_256.png",
-    "arthur": "../../assets/mumu/mumu_08_arthur_sticker_256.png",
-    "ninja": "../../assets/mumu/mumu_09_ninja_sticker_256.png",
-    "scarf": "../../assets/mumu/mumu_10_scarf_sticker_256.png",
-    "notbad": "../../assets/mumu/mumu_11_notbad_sticker_256.png",
-    "verygood": "../../assets/mumu/mumu_12_verygood_sticker_256.png",
-    "excellent": "../../assets/mumu/mumu_13_excellent_sticker_256.png",
-    "warrior": "../../assets/mumu/mumu_14_warrior_sticker_256.png",
-    "peek": "../../assets/mumu/mumu_15_peek_sticker_256.png",
-    "boss": "../../assets/mumu/mumu_16_boss_sticker_256.png"
-  },
-  "mumuPoseMeta": [
+  "mascotPoseMeta": [
     {
       "key": "front",
-      "name": "探險家姆姆",
+      "name": "出發小墨",
       "badge": "韓國啟程",
       "caption": "拎著行李出發釜山・首爾・濟州島囉！"
     },
     {
       "key": "verygood",
-      "name": "覺得很好姆",
+      "name": "吃光光小墨",
       "badge": "海港＆市場",
       "caption": "五六島海風配東門市場小吃太對味！"
     },
     {
       "key": "notbad",
-      "name": "覺得不錯姆",
+      "name": "蓋章小墨",
       "badge": "新羅古都",
       "caption": "慶州瞻星臺與十元麵包水準在線！"
     },
     {
       "key": "excellent",
-      "name": "覺得優秀姆",
+      "name": "開花小墨",
       "badge": "滿分神店",
       "caption": "大邱橋村炸雞與牛島環島直接給滿分！"
     },
     {
-      "key": "santa",
-      "name": "冬日節慶姆",
+      "key": "xmas",
+      "name": "聖誕樹小墨",
       "badge": "首爾夜景",
       "caption": "明洞燈火配南山首爾塔夜景氣氛拉滿！"
     },
     {
-      "key": "warrior",
-      "name": "安地斯戰士姆",
+      "key": "mountain",
+      "name": "登頂小墨",
       "badge": "火山玄武岩",
       "caption": "正房瀑布與柱狀節理帶鬼斧神工！"
     },
     {
       "key": "boss",
-      "name": "墨鏡大爺姆",
+      "name": "墨鏡小墨",
       "badge": "度假模式",
       "caption": "入住濟州君悅酒店氣場全開！"
     }
@@ -436,8 +418,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初夏 6 月",
       "weather": "21–27°C · 海風微涼",
       "vibe": "🎨 彩色山城 × 港都老街",
-      "mumuPose": "front",
-      "mumuNote": "紅眼班機抵達釜山！先去吃本錢豬肉湯飯暖胃，再走進甘川洞彩色階梯聚落與南浦地下街逛街吃魚糕！",
+      "mascotPose": "front",
+      "mascotNote": "紅眼班機抵達釜山！先去吃本錢豬肉湯飯暖胃，再走進甘川洞彩色階梯聚落與南浦地下街逛街吃魚糕！",
       "photos": [
         {
           "src": "../../photos_web/202306/IMG_2250-60b210.webp",
@@ -534,8 +516,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初夏 6 月",
       "weather": "22–26°C · 海岸晴朗",
       "vibe": "🌊 懸崖海景 × 炭烤牛肋排",
-      "mumuPose": "verygood",
-      "mumuNote": "踩在五六島透明玻璃天空步道上看海浪拍打礁岩，晚上再去海雲台母牛肋排家大口吃韓牛！",
+      "mascotPose": "verygood",
+      "mascotNote": "踩在五六島透明玻璃天空步道上看海浪拍打礁岩，晚上再去海雲台母牛肋排家大口吃韓牛！",
       "photos": [
         {
           "src": "../../photos_web/202306/IMG_2338-8c2124.webp",
@@ -607,8 +589,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初夏 6 月",
       "weather": "22–29°C · 晴朗微風",
       "vibe": "🏛️ 千年古都 × 韓屋甜點",
-      "mumuPose": "notbad",
-      "mumuNote": "在瞻星臺與大陵苑古墳群之間散步超舒服，還有慶州十元麵包跟皇南餅一定要現買現吃！",
+      "mascotPose": "notbad",
+      "mascotNote": "在瞻星臺與大陵苑古墳群之間散步超舒服，還有慶州十元麵包跟皇南餅一定要現買現吃！",
       "photos": [
         {
           "src": "../../photos_web/202306/IMG_2697-464086.webp",
@@ -676,8 +658,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初夏 6 月",
       "weather": "23–31°C · 盆地晴熱",
       "vibe": "🎡 樂園高塔 × 韓式美食之都",
-      "mumuPose": "excellent",
-      "mumuNote": "大邱根本是美食天堂！83 塔與壽城池夜景好浪漫，巨松燉排骨、國一牛骨湯跟橋村炸雞通通滿分級！",
+      "mascotPose": "excellent",
+      "mascotNote": "大邱根本是美食天堂！83 塔與壽城池夜景好浪漫，巨松燉排骨、國一牛骨湯跟橋村炸雞通通滿分級！",
       "photos": [
         {
           "src": "../../photos_web/202306/IMG_2965-a8950e.webp",
@@ -799,8 +781,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初夏 6 月",
       "weather": "24°C · 晴朗",
       "vibe": "🚄 KTX 高鐵 × 圓滿返程",
-      "mumuPose": "lying",
-      "mumuNote": "搭 KTX 從東大邱咻一下回到龜浦與釜山金海機場，帶著滿滿伴手禮搭機回家囉！",
+      "mascotPose": "lying",
+      "mascotNote": "搭 KTX 從東大邱咻一下回到龜浦與釜山金海機場，帶著滿滿伴手禮搭機回家囉！",
       "photos": [],
       "metrics": [
         {
@@ -834,8 +816,8 @@ window.STORY_ATLAS_DATA = {
       "season": "夏末 8 月",
       "weather": "24–28°C · 晴朗夜風",
       "vibe": "✈️ 轉機入境 × 機場巴士進城",
-      "mumuPose": "battle",
-      "mumuNote": "從北美飛回仁川轉機不浪費時間！馬上跳上機場巴士直衝明洞與南山首爾塔夜遊！",
+      "mascotPose": "draw",
+      "mascotNote": "從北美飛回仁川轉機不浪費時間！馬上跳上機場巴士直衝明洞與南山首爾塔夜遊！",
       "photos": [],
       "metrics": [
         {
@@ -869,8 +851,8 @@ window.STORY_ATLAS_DATA = {
       "season": "夏末 8 月",
       "weather": "23–27°C · 清澈夜空",
       "vibe": "🗼 南山纜車 × 明洞夜市韓牛",
-      "mumuPose": "santa",
-      "mumuNote": "晚上搭南山纜車上首爾塔看夜景太浪漫啦！下山再去明洞黃金牧場大吃韓牛燒烤！",
+      "mascotPose": "xmas",
+      "mascotNote": "晚上搭南山纜車上首爾塔看夜景太浪漫啦！下山再去明洞黃金牧場大吃韓牛燒烤！",
       "photos": [
         {
           "src": "../../photos_web/202308/20230828_122123657_iOS-37af17.webp",
@@ -946,8 +928,8 @@ window.STORY_ATLAS_DATA = {
       "season": "夏末 8 月",
       "weather": "25°C · 晴朗",
       "vibe": "✈️ 早班返程 × 圓滿歸國",
-      "mumuPose": "front",
-      "mumuNote": "在仁川君悅充飽電，上午從 T1 搭機回桃園，接續高鐵回花蓮！",
+      "mascotPose": "front",
+      "mascotNote": "在仁川君悅充飽電，上午從 T1 搭機回桃園，接續高鐵回花蓮！",
       "photos": [],
       "metrics": [
         {
@@ -981,8 +963,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "27–32°C · 陽光燦爛",
       "vibe": "🏖️ 果凍海灣 × 黑豬肉燒肉",
-      "mumuPose": "lying",
-      "mumuNote": "濟州島第一站就直奔咸德海水浴場！海水清澈見底像翡翠一樣，晚上還要大吃黑豬肉跟海鮮飯卷！",
+      "mascotPose": "lying",
+      "mascotNote": "濟州島第一站就直奔咸德海水浴場！海水清澈見底像翡翠一樣，晚上還要大吃黑豬肉跟海鮮飯卷！",
       "photos": [],
       "metrics": [
         {
@@ -1033,8 +1015,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "27–31°C · 晴朗",
       "vibe": "🛍️ 傳統市場 × 在地湯飯",
-      "mumuPose": "verygood",
-      "mumuNote": "東門市場跟七星街超好逛！宇進解酒湯與三代豬肉湯飯都是 4.5★ 必吃名店，還有伴手禮一次買齊！",
+      "mascotPose": "verygood",
+      "mascotNote": "東門市場跟七星街超好逛！宇進解酒湯與三代豬肉湯飯都是 4.5★ 必吃名店，還有伴手禮一次買齊！",
       "photos": [],
       "metrics": [
         {
@@ -1094,8 +1076,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "25–29°C · 山區微風",
       "vibe": "🌾 火山口綠坡 × 草原漫步",
-      "mumuPose": "scarf",
-      "mumuNote": "走在山君不離火山口步道上，整片山坡的草浪跟藍天超療癒！",
+      "mascotPose": "winter",
+      "mascotNote": "走在山君不離火山口步道上，整片山坡的草浪跟藍天超療癒！",
       "photos": [
         {
           "src": "../../photos_web/202408/20240816_035551747_iOS-6a2509.webp",
@@ -1154,8 +1136,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "28–31°C · 海岸晴朗",
       "vibe": "🌊 入海瀑布 × 玄武岩柱",
-      "mumuPose": "warrior",
-      "mumuNote": "正房瀑布的水氣撲面而來超消暑！柱狀節理帶的六角形玄武岩配上拍岸海浪超壯觀，還要喝橘子冰！",
+      "mascotPose": "mountain",
+      "mascotNote": "正房瀑布的水氣撲面而來超消暑！柱狀節理帶的六角形玄武岩配上拍岸海浪超壯觀，還要喝橘子冰！",
       "photos": [
         {
           "src": "../../photos_web/202408/20240816_060108979_iOS-eeaaff.webp",
@@ -1239,8 +1221,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "26–30°C · 夜晚微風",
       "vibe": "🏨 都會度假 × 青橘蕎麥麵",
-      "mumuPose": "boss",
-      "mumuNote": "住進超氣派的濟州君悅酒店！晚上逛寶健路步行街，最後一天吃 Acorn Kitchen 青橘蕎麥麵超清爽！",
+      "mascotPose": "boss",
+      "mascotNote": "住進超氣派的濟州君悅酒店！晚上逛寶健路步行街，最後一天吃 Acorn Kitchen 青橘蕎麥麵超清爽！",
       "photos": [
         {
           "src": "../../photos_web/202408/20240816_114736753_iOS-7b8c88.webp",
@@ -1321,8 +1303,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "27–31°C · 海天一色",
       "vibe": "🌋 世界遺產火山口 × 渡輪港",
-      "mumuPose": "peek",
-      "mumuNote": "登頂城山日出峰俯瞰整個火山盆地跟大海超震撼！接著去城山港搭船跳島去牛島囉～",
+      "mascotPose": "peek",
+      "mascotNote": "登頂城山日出峰俯瞰整個火山盆地跟大海超震撼！接著去城山港搭船跳島去牛島囉～",
       "photos": [
         {
           "src": "../../photos_web/202408/20240817_012948389_iOS-abd2ff.webp",
@@ -1389,8 +1371,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "27–30°C · 離島海風",
       "vibe": "🏝️ 離島環島 × 雙色海灘",
-      "mumuPose": "excellent",
-      "mumuNote": "牛島一次收集黑沙灘、東岸鯨窟、珊瑚白沙灘跟牛島燈塔！中午還要吃海味滿滿的牛島炸醬麵！",
+      "mascotPose": "excellent",
+      "mascotNote": "牛島一次收集黑沙灘、東岸鯨窟、珊瑚白沙灘跟牛島燈塔！中午還要吃海味滿滿的牛島炸醬麵！",
       "photos": [
         {
           "src": "../../photos_web/202408/20240817_043939042_iOS-2058ec.webp",
@@ -1447,8 +1429,8 @@ window.STORY_ATLAS_DATA = {
       "w": 116.0,
       "h": 46.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -20,
+      "mascotDx": 0,
+      "mascotDy": -20,
       "img": "assets/landmarks/lm_incheon.webp",
       "caption": "Incheon Airport",
       "title": "仁川 · 仁川國際機場"
@@ -1464,8 +1446,8 @@ window.STORY_ATLAS_DATA = {
       "w": 74.0,
       "h": 100.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_seoul.webp",
       "caption": "N Seoul Tower",
       "title": "首爾 · N 首爾塔"
@@ -1481,8 +1463,8 @@ window.STORY_ATLAS_DATA = {
       "w": 58.0,
       "h": 102.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_daegu.webp",
       "caption": "Daegu 83 Tower",
       "title": "大邱 · 83 塔與 E-World"
@@ -1498,8 +1480,8 @@ window.STORY_ATLAS_DATA = {
       "w": 96.0,
       "h": 83.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_gyeongju.webp",
       "caption": "Gyeongju",
       "title": "慶州 · 瞻星臺與大陵苑"
@@ -1515,8 +1497,8 @@ window.STORY_ATLAS_DATA = {
       "w": 96.0,
       "h": 87.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_gamcheon.webp",
       "caption": "Gamcheon Village",
       "title": "釜山 · 甘川洞文化村"
@@ -1532,8 +1514,8 @@ window.STORY_ATLAS_DATA = {
       "w": 102.0,
       "h": 78.5,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_oryukdo.webp",
       "caption": "Busan Oryukdo",
       "title": "釜山 · 五六島天空步道"
@@ -1549,8 +1531,8 @@ window.STORY_ATLAS_DATA = {
       "w": 102.0,
       "h": 44.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -18,
+      "mascotDx": 0,
+      "mascotDy": -18,
       "img": "assets/landmarks/lm_sangumburi.webp",
       "caption": "Sangumburi",
       "title": "濟州 · 山君不離火山口"
@@ -1566,8 +1548,8 @@ window.STORY_ATLAS_DATA = {
       "w": 108.0,
       "h": 51.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -20,
+      "mascotDx": 0,
+      "mascotDy": -20,
       "img": "assets/landmarks/lm_seongsan_udo.webp",
       "caption": "Seongsan & Udo",
       "title": "濟州 · 城山日出峰與牛島"

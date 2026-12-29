@@ -769,7 +769,7 @@ body.pure-mode .tour-bar {
   gap: 12px;
 }
 
-.atlas-hero-mumu {
+.atlas-hero-mascot {
   width: 60px;
   height: 60px;
   object-fit: contain;
@@ -1295,7 +1295,7 @@ body.pure-mode .tour-bar {
   color: #52606d;
 }
 
-/* 詳情盒 & 姆姆對話卡 */
+/* 詳情盒 & 小墨對話卡 */
 .detail-box {
   background: var(--card);
   border: 1.5px solid var(--border);
@@ -1312,7 +1312,7 @@ body.pure-mode .tour-bar {
   margin-bottom: 8px;
 }
 
-.detail-mumu-tag {
+.detail-mascot-tag {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1323,14 +1323,14 @@ body.pure-mode .tour-bar {
   margin: 8px 0;
 }
 
-.detail-mumu-tag img {
+.detail-mascot-tag img {
   width: 44px;
   height: 44px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
-.detail-mumu-tag span {
+.detail-mascot-tag span {
   font-size: 12px;
   line-height: 1.4;
   color: var(--ink);
@@ -2030,8 +2030,8 @@ body.pure-mode #restore-ui-btn {
 }
 
 /* ============================================================================
- * 地圖自訂標記：洲域徽章、寶石站點、姆姆彈跳貼圖
- * 警告：絕對不在 .globe-medallion / .gem-pin / .mumu-marker 根元素寫 transform/animation！
+ * 地圖自訂標記：洲域徽章、寶石站點、小墨彈跳貼圖
+ * 警告：絕對不在 .globe-medallion / .gem-pin / .mascot-marker 根元素寫 transform/animation！
  * ============================================================================ */
 .flag-img,
 .flag {
@@ -2140,26 +2140,26 @@ body.pure-mode #restore-ui-btn {
   box-shadow: 0 0 0 5px rgba(232, 185, 89, 0.55), 0 6px 14px rgba(0, 0, 0, 0.4);
 }
 
-@keyframes mumuPop {
+@keyframes mascotPop {
   0% { opacity: 0; transform: translateY(18px) scale(0.45); }
   60% { opacity: 1; transform: translateY(-6px) scale(1.08); }
   82% { transform: translateY(2px) scale(0.97); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.mumu-marker {
+.mascot-marker {
   pointer-events: none;
   z-index: 12;
 }
 
-.mumu-inner {
+.mascot-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: mumuPop 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: mascotPop 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.mumu-bubble {
+.mascot-bubble {
   background: var(--panel-solid);
   color: var(--ink);
   border: 1.5px solid var(--border);
@@ -2174,15 +2174,15 @@ body.pure-mode #restore-ui-btn {
   line-height: 1.3;
 }
 
-.mumu-inner img.mumu-sticker-img {
+.mascot-inner img.mascot-sticker-img {
   width: 72px;
   height: 72px;
   object-fit: contain;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.32));
 }
 
-/* 8 方向走路姆姆（旅遊日記／自動導覽專用，對齊主站與互動地圖） */
-.mumu-walker {
+/* 8 方向走路小墨（旅遊日記／自動導覽專用，對齊主站與互動地圖） */
+.mascot-walker {
   pointer-events: none;
   z-index: 14;
 }
@@ -2216,7 +2216,7 @@ body.pure-mode #restore-ui-btn {
   pointer-events: none;
 }
 
-.mumu-walker.perched .mw-lift {
+.mascot-walker.perched .mw-lift {
   transform: translateY(-10px);
 }
 
@@ -2261,15 +2261,15 @@ body.pure-mode #restore-ui-btn {
   45% { transform: scale(0.76, 0.85); opacity: 0.55; }
 }
 
-.mumu-walker.walking .mw-in {
+.mascot-walker.walking .mw-in {
   animation: mwWad 0.48s ease-in-out infinite;
 }
 
-.mumu-walker.hopping .mw-in {
+.mascot-walker.hopping .mw-in {
   animation: mwHop 0.78s cubic-bezier(0.28, 0.84, 0.42, 1) 0.12s infinite;
 }
 
-.mumu-walker.hopping .mw-shadow {
+.mascot-walker.hopping .mw-shadow {
   animation: mwShadowHop 0.78s ease-in-out 0.12s infinite;
 }
 
@@ -2286,18 +2286,18 @@ body.pure-mode #restore-ui-btn {
   margin-bottom: 0;
 }
 
-.mumu-walker.perched .mw-bubble {
+.mascot-walker.perched .mw-bubble {
   bottom: calc(100% + 14px);
 }
 
-.mumu-walker.talk .mw-bubble {
+.mascot-walker.talk .mw-bubble {
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mumu-walker.walking .mw-in,
-  .mumu-walker.hopping .mw-in,
-  .mumu-walker.hopping .mw-shadow {
+  .mascot-walker.walking .mw-in,
+  .mascot-walker.hopping .mw-in,
+  .mascot-walker.hopping .mw-shadow {
     animation: none !important;
   }
   .mw-lift {
@@ -2306,9 +2306,9 @@ body.pure-mode #restore-ui-btn {
 }
 
 /* ============================================================================
- * 左下角陪伴姆姆、掉落寶物卡片與 21 款寶物圖鑑 (mumu_stickers_v1)
+ * 左下角陪伴小墨、掉落寶物卡片與 21 款寶物圖鑑 (mascot_stickers_v1)
  * ============================================================================ */
-#mumu-companion {
+#mascot-companion {
   position: fixed;
   left: 14px;
   bottom: 12px;
@@ -2321,7 +2321,7 @@ body.pure-mode #restore-ui-btn {
   font-family: var(--font-body);
 }
 
-#mumu-companion .mm-img {
+#mascot-companion .mm-img {
   width: 54px;
   height: 54px;
   object-fit: contain;
@@ -2333,11 +2333,11 @@ body.pure-mode #restore-ui-btn {
   transition: transform 0.25s ease;
 }
 
-#mumu-companion .mm-img:hover {
+#mascot-companion .mm-img:hover {
   transform: translateY(-3px);
 }
 
-#mumu-companion.hop .mm-img {
+#mascot-companion.hop .mm-img {
   animation: mwHop 0.62s cubic-bezier(0.28, 0.84, 0.42, 1) 2;
 }
 
@@ -2347,11 +2347,11 @@ body.pure-mode #restore-ui-btn {
   75% { transform: rotate(12deg); }
 }
 
-#mumu-companion.shake .mm-img {
+#mascot-companion.shake .mm-img {
   animation: mmCompanionShake 0.15s linear 4;
 }
 
-#mumu-companion .mm-bub {
+#mascot-companion .mm-bub {
   pointer-events: auto;
   position: relative;
   max-width: 244px;
@@ -2367,14 +2367,14 @@ body.pure-mode #restore-ui-btn {
   transition: opacity 0.22s ease, visibility 0.22s ease;
 }
 
-#mumu-companion .mm-bub[hidden] {
+#mascot-companion .mm-bub[hidden] {
   display: block;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
 
-#mumu-companion .mm-name {
+#mascot-companion .mm-name {
   display: block;
   font-size: 10.5px;
   font-weight: 700;
@@ -2382,7 +2382,7 @@ body.pure-mode #restore-ui-btn {
   margin-bottom: 1px;
 }
 
-#mumu-companion .mm-x {
+#mascot-companion .mm-x {
   position: absolute;
   top: 2px;
   right: 5px;
@@ -2395,7 +2395,7 @@ body.pure-mode #restore-ui-btn {
   line-height: 1.2;
 }
 
-#mumu-companion .mm-book {
+#mascot-companion .mm-book {
   display: block;
   margin-top: 5px;
   border: 0;
@@ -2408,7 +2408,7 @@ body.pure-mode #restore-ui-btn {
   cursor: pointer;
 }
 
-#mumu-back-btn {
+#mascot-back-btn {
   position: fixed;
   left: 14px;
   bottom: 16px;
@@ -2427,8 +2427,8 @@ body.pure-mode #restore-ui-btn {
   justify-content: center;
 }
 
-body.pure-mode #mumu-companion,
-body.pure-mode #mumu-back-btn {
+body.pure-mode #mascot-companion,
+body.pure-mode #mascot-back-btn {
   opacity: 0;
   pointer-events: none;
 }
@@ -2602,23 +2602,23 @@ body.pure-mode #mumu-back-btn {
 }
 
 @media (max-width: 960px) {
-  #mumu-companion {
+  #mascot-companion {
     left: 8px;
     top: 106px;
     bottom: auto;
     flex-direction: row;
     align-items: flex-start;
   }
-  #mumu-companion .mm-img {
+  #mascot-companion .mm-img {
     width: 48px;
     height: 48px;
   }
-  #mumu-companion .mm-bub {
+  #mascot-companion .mm-bub {
     max-width: 175px;
     font-size: 11.5px;
     margin-bottom: 6px;
   }
-  #mumu-back-btn {
+  #mascot-back-btn {
     left: 8px;
     top: 106px;
     bottom: auto;
@@ -2629,8 +2629,8 @@ body.pure-mode #mumu-back-btn {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #mumu-companion.hop .mm-img,
-  #mumu-companion.shake .mm-img {
+  #mascot-companion.hop .mm-img,
+  #mascot-companion.shake .mm-img {
     animation: none !important;
   }
 }

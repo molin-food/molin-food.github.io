@@ -14,7 +14,7 @@ window.STORY_ATLAS_DATA = {
     "cityOnlyLabel": "📍 僅看景點",
     "legendTransport": "✈ 跨區航段",
     "tourTripBtn": "▶ 導覽此段",
-    "mumuGalleryTitle": "🐾 解鎖 16 款日本旅途姆姆造型（點擊跳往站點）",
+    "mascotGalleryTitle": "🐾 解鎖 16 款日本旅途小墨造型（點擊跳往站點）",
     "tripsOverviewTitle": "🧭 2023–2026 十趟日本深度旅程總覽",
     "transportBadgeLabel": "跨區航段"
   },
@@ -244,105 +244,87 @@ window.STORY_ATLAS_DATA = {
       }
     }
   ],
-  "mumuStickers": {
-    "front": "../../assets/mumu/mumu_01_front_sticker_256.png",
-    "lying": "../../assets/mumu/mumu_02_lying_sticker_256.png",
-    "hippo": "../../assets/mumu/mumu_03_hippo_sticker_256.png",
-    "arab": "../../assets/mumu/mumu_04_arab_sticker_256.png",
-    "santa": "../../assets/mumu/mumu_05_santa_sticker_256.png",
-    "darkface": "../../assets/mumu/mumu_06_darkface_sticker_256.png",
-    "battle": "../../assets/mumu/mumu_07_battle_sticker_256.png",
-    "arthur": "../../assets/mumu/mumu_08_arthur_sticker_256.png",
-    "ninja": "../../assets/mumu/mumu_09_ninja_sticker_256.png",
-    "scarf": "../../assets/mumu/mumu_10_scarf_sticker_256.png",
-    "notbad": "../../assets/mumu/mumu_11_notbad_sticker_256.png",
-    "verygood": "../../assets/mumu/mumu_12_verygood_sticker_256.png",
-    "excellent": "../../assets/mumu/mumu_13_excellent_sticker_256.png",
-    "warrior": "../../assets/mumu/mumu_14_warrior_sticker_256.png",
-    "peek": "../../assets/mumu/mumu_15_peek_sticker_256.png",
-    "boss": "../../assets/mumu/mumu_16_boss_sticker_256.png"
-  },
-  "mumuPoseMeta": [
+  "mascotPoseMeta": [
     {
-      "key": "ninja",
-      "name": "和風忍者姆",
+      "key": "japan",
+      "name": "和風小墨",
       "badge": "淺草・京都",
       "target": "jp-2301-tokyo",
       "desc": "潛行東京下町淺草雷門與京都古剎紅葉之間！"
     },
     {
       "key": "front",
-      "name": "探險家姆姆",
+      "name": "出發小墨",
       "badge": "洞爺・太宰府",
       "target": "jp-2307-toya",
       "desc": "背起行囊飛往北海道洞爺湖與九州太宰府出發囉！"
     },
     {
       "key": "verygood",
-      "name": "覺得很好姆",
+      "name": "吃光光小墨",
       "badge": "函館・銀座",
       "target": "jp-2307-hakodate",
       "desc": "函館百萬夜景與銀座米其林拉麵通通給出大好評！"
     },
     {
       "key": "excellent",
-      "name": "覺得優秀姆",
+      "name": "開花小墨",
       "badge": "富良野・紅葉",
       "target": "jp-2307-furano",
       "desc": "富良野紫色薰衣草、美麗海鯨鯊與永觀堂夜楓滿分！"
     },
     {
-      "key": "battle",
-      "name": "熱血出發姆",
+      "key": "draw",
+      "name": "抽籤小墨",
       "badge": "環球・Junglia",
       "target": "jp-2401-osaka",
       "desc": "從大阪環球影城一路玩到沖繩 Junglia 恐龍樂園！"
     },
     {
       "key": "boss",
-      "name": "墨鏡大爺姆",
+      "name": "墨鏡小墨",
       "badge": "橫濱・天王寺",
       "target": "jp-2307-yokohama-1",
       "desc": "站在橫濱 68 樓高空夜景前氣場全開！"
     },
     {
       "key": "notbad",
-      "name": "覺得不錯姆",
+      "name": "蓋章小墨",
       "badge": "名古屋・川越",
       "target": "jp-2307-nagoya",
       "desc": "名古屋金鯱、小江戶川越與北里紀念館水準在線～"
     },
     {
-      "key": "arthur",
-      "name": "騎士巡禮姆",
+      "key": "europe",
+      "name": "古城散步小墨",
       "badge": "姬路白鷺城",
       "target": "jp-2401-kobe-himeji",
       "desc": "仰望雪白宏偉的姬路城天守閣與司馬遼太郎紀念館！"
     },
     {
       "key": "peek",
-      "name": "偷看探頭姆",
+      "name": "蒸籠小墨",
       "badge": "奈良・鎌倉",
       "target": "jp-2401-nara-uji",
       "desc": "探頭看看奈良梅花鹿與江之電鎌倉海岸平交道！"
     },
     {
-      "key": "scarf",
-      "name": "圍巾保暖姆",
+      "key": "winter",
+      "name": "積雪小墨",
       "badge": "河口湖・富士",
       "target": "jp-2401-hakone-fuji",
       "desc": "冬日清晨在河口湖與山中湖看雪頂富士山記得圍暖！"
     },
     {
       "key": "lying",
-      "name": "悠閒躺躺姆",
+      "name": "融化小墨",
       "badge": "江之島・奈良",
       "target": "jp-2401-enoshima-yoko",
       "desc": "在湘南海岸吹海風、奈良春日大社參道放空慢旅～"
     },
     {
-      "key": "warrior",
-      "name": "山岳戰士姆",
+      "key": "mountain",
+      "name": "登頂小墨",
       "badge": "熊本・小諸城",
       "target": "jp-2402-kagoshima",
       "desc": "跨越鹿兒島櫻島、熊本城與長野小諸城古石垣！"
@@ -1006,8 +988,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 1 月",
       "weather": "4–11°C · 冬陽晴朗",
       "vibe": "🗼 東京下町 × 都會夜景",
-      "mumuPose": "ninja",
-      "mumuNote": "從成田搭車直奔上野與淺草雷門夜遊，八天內把晴空塔、秋葉原、台場、銀座、東京鐵塔與新宿澀谷一次走透！",
+      "mascotPose": "japan",
+      "mascotNote": "從成田搭車直奔上野與淺草雷門夜遊，八天內把晴空塔、秋葉原、台場、銀座、東京鐵塔與新宿澀谷一次走透！",
       "photos": [
         {
           "src": "../../photos_web/202301/IMG_8878-cce84a.webp",
@@ -1148,8 +1130,8 @@ window.STORY_ATLAS_DATA = {
       "season": "北海道盛夏 7 月",
       "weather": "18–26°C · 涼爽宜人",
       "vibe": "🌋 火山湖泊 × 溫泉時代村",
-      "mumuPose": "front",
-      "mumuNote": "飛抵新千歲後直奔洞爺湖畔與登別伊達時代村，盛夏的北海道微風吹起來超舒服！",
+      "mascotPose": "front",
+      "mascotNote": "飛抵新千歲後直奔洞爺湖畔與登別伊達時代村，盛夏的北海道微風吹起來超舒服！",
       "photos": [
         {
           "src": "../../photos_web/202307/20230725_051358933_iOS-820e7f.webp",
@@ -1222,8 +1204,8 @@ window.STORY_ATLAS_DATA = {
       "season": "北海道盛夏 7 月",
       "weather": "18–25°C · 海港微風",
       "vibe": "🌃 百萬夜景 × 函館朝市",
-      "mumuPose": "verygood",
-      "mumuNote": "函館山雙弧海灣夜景真的名不虛傳，隔天還搭直升機俯瞰大沼國定公園與昭和新山！",
+      "mascotPose": "verygood",
+      "mascotNote": "函館山雙弧海灣夜景真的名不虛傳，隔天還搭直升機俯瞰大沼國定公園與昭和新山！",
       "photos": [
         {
           "src": "../../photos_web/202307/20230726_021121281_iOS-626428.webp",
@@ -1329,8 +1311,8 @@ window.STORY_ATLAS_DATA = {
       "season": "北海道盛夏 7 月",
       "weather": "20–27°C · 晴空萬里",
       "vibe": "🪻 薰衣草花海 × 美瑛丘陵",
-      "mumuPose": "excellent",
-      "mumuNote": "七月底正是富良野薰衣草與彩色花田最盛開的季節，隨手拍都是明信片！",
+      "mascotPose": "excellent",
+      "mascotNote": "七月底正是富良野薰衣草與彩色花田最盛開的季節，隨手拍都是明信片！",
       "photos": [
         {
           "src": "../../photos_web/202307/20230728_085319834_iOS-9139da.webp",
@@ -1359,8 +1341,8 @@ window.STORY_ATLAS_DATA = {
       "season": "移動日",
       "weather": "高空航線",
       "vibe": "✈ 跨島國內線",
-      "mumuPose": "battle",
-      "mumuNote": "從北國札幌起飛，兩小時內就降落在名古屋吃手羽先啦！",
+      "mascotPose": "draw",
+      "mascotNote": "從北國札幌起飛，兩小時內就降落在名古屋吃手羽先啦！",
       "photos": [
         {
           "src": "../../photos_web/202308/20230801_093909560_iOS-735bc9.webp",
@@ -1411,8 +1393,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 7 月",
       "weather": "28–34°C · 晴朗",
       "vibe": "🏯 金鯱天守 × 名古屋美食",
-      "mumuPose": "notbad",
-      "mumuNote": "在名古屋城拍完金鯱後，立刻衝去吃風來坊與鳥しげ，接著搭新幹線直奔東京！",
+      "mascotPose": "notbad",
+      "mascotNote": "在名古屋城拍完金鯱後，立刻衝去吃風來坊與鳥しげ，接著搭新幹線直奔東京！",
       "photos": [
         {
           "src": "../../photos_web/202308/20230801_093909560_iOS-735bc9.webp",
@@ -1467,8 +1449,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 7 月",
       "weather": "28–33°C · 晴朗",
       "vibe": "🎡 港灣高空 × 都會漫遊",
-      "mumuPose": "boss",
-      "mumuNote": "白天先逛代代木，晚上在橫濱地標塔 68 樓四季亭俯瞰港未來夜景！",
+      "mascotPose": "boss",
+      "mascotNote": "白天先逛代代木，晚上在橫濱地標塔 68 樓四季亭俯瞰港未來夜景！",
       "photos": [
         {
           "src": "../../photos_web/202307/20230730_075033107_iOS-60905d.webp",
@@ -1527,8 +1509,8 @@ window.STORY_ATLAS_DATA = {
       "season": "東京盛夏 8 月",
       "weather": "29–35°C · 盛夏晴朗",
       "vibe": "🍜 銀座名店 × 動漫聖地",
-      "mumuPose": "verygood",
-      "mumuNote": "這趟在銀座八五、Ushigoro.S 與六本木摘了好多口袋神店，也把池袋太陽城逛個過癮！",
+      "mascotPose": "verygood",
+      "mascotNote": "這趟在銀座八五、Ushigoro.S 與六本木摘了好多口袋神店，也把池袋太陽城逛個過癮！",
       "photos": [
         {
           "src": "../../photos_web/202308/20230801_050346450_iOS-1d602f.webp",
@@ -1660,8 +1642,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 1 月",
       "weather": "3–10°C · 晴冷",
       "vibe": "🏰 白鷺名城 × 神戶港夜景",
-      "mumuPose": "arthur",
-      "mumuNote": "親眼看到雪白的姬路城天守閣真的太震撼，晚上回神戶港吃 Mouriya 神戶牛超級滿足！",
+      "mascotPose": "europe",
+      "mascotNote": "親眼看到雪白的姬路城天守閣真的太震撼，晚上回神戶港吃 Mouriya 神戶牛超級滿足！",
       "photos": [
         {
           "src": "../../photos_web/202401/20240110_034043863_iOS-97eca1.webp",
@@ -1802,8 +1784,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 1 月",
       "weather": "4–10°C · 乾爽晴朗",
       "vibe": "🎢 環球影城 × 道頓堀美食",
-      "mumuPose": "battle",
-      "mumuNote": "環球影城衝完瑪利歐與哈利波特，晚上在道頓堀與通天閣一路吃美津の和串炸！",
+      "mascotPose": "draw",
+      "mascotNote": "環球影城衝完瑪利歐與哈利波特，晚上在道頓堀與通天閣一路吃美津の和串炸！",
       "photos": [
         {
           "src": "../../photos_web/202401/20240111_041519745_iOS-aa3529.webp",
@@ -1943,8 +1925,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 1 月",
       "weather": "2–9°C · 清冽冬陽",
       "vibe": "⛩️ 古都名剎 × 嵐山竹林",
-      "mumuPose": "ninja",
-      "mumuNote": "冬天的京都人潮相對少一點，清晨走進嵐山竹林與金閣寺倒影特別寧靜優雅！",
+      "mascotPose": "japan",
+      "mascotNote": "冬天的京都人潮相對少一點，清晨走進嵐山竹林與金閣寺倒影特別寧靜優雅！",
       "photos": [
         {
           "src": "../../photos_web/202401/20240114_055223137_iOS-47dbb3.webp",
@@ -2080,8 +2062,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 1 月",
       "weather": "3–9°C · 晴朗",
       "vibe": "🍵 宇治抹茶 × 奈良大佛",
-      "mumuPose": "peek",
-      "mumuNote": "在中村藤吉本店吃到正宗抹茶甜點，接著去東大寺看超大尊盧舍那佛！",
+      "mascotPose": "peek",
+      "mascotNote": "在中村藤吉本店吃到正宗抹茶甜點，接著去東大寺看超大尊盧舍那佛！",
       "photos": [
         {
           "src": "../../photos_web/202401/20240116_030947020_iOS-12a0c6.webp",
@@ -2176,8 +2158,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 1 月",
       "weather": "-2–8°C · 澄澈見富士",
       "vibe": "🗻 逆富士絕景 × 箱根溫泉",
-      "mumuPose": "scarf",
-      "mumuNote": "冬天的富士山積雪超厚超清晰！在河口湖大石公園看富士山完全無雲遮擋～",
+      "mascotPose": "winter",
+      "mascotNote": "冬天的富士山積雪超厚超清晰！在河口湖大石公園看富士山完全無雲遮擋～",
       "photos": [
         {
           "src": "../../photos_web/202401/20240119_052347347_iOS-7ef8a1.webp",
@@ -2278,8 +2260,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 1 月",
       "weather": "5–12°C · 海風微涼",
       "vibe": "🌊 湘南燈塔 × 橫濱纜車",
-      "mumuPose": "lying",
-      "mumuNote": "從江之島大橋遠望富士山後，搭橫濱空中纜車一路滑進櫻木町港灣！",
+      "mascotPose": "lying",
+      "mascotNote": "從江之島大橋遠望富士山後，搭橫濱空中纜車一路滑進櫻木町港灣！",
       "photos": [
         {
           "src": "../../photos_web/202401/20240120_024250876_iOS-7224fe.webp",
@@ -2409,8 +2391,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 1 月",
       "weather": "4–11°C · 晴朗",
       "vibe": "🏯 皇居導覽 × 草莓評比",
-      "mumuPose": "excellent",
-      "mumuNote": "成功預約進皇居參觀，最後在機場大辦關東關西草莓最強決定戰完美收官！",
+      "mascotPose": "excellent",
+      "mascotNote": "成功預約進皇居參觀，最後在機場大辦關東關西草莓最強決定戰完美收官！",
       "photos": [
         {
           "src": "../../photos_web/202401/20240122_004900414_iOS-428a27.webp",
@@ -2519,8 +2501,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 2 月",
       "weather": "5–12°C · 多雲時晴",
       "vibe": "⛩️ 太宰府梅花 × 博多拉麵",
-      "mumuPose": "front",
-      "mumuNote": "在太宰府參道吃現烤梅枝餅與草莓大福，再去九州國立博物館與九州大學散步！",
+      "mascotPose": "front",
+      "mascotNote": "在太宰府參道吃現烤梅枝餅與草莓大福，再去九州國立博物館與九州大學散步！",
       "photos": [
         {
           "src": "../../photos_web/202401/20240131_050225744_iOS-98b618.webp",
@@ -2636,8 +2618,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 2 月",
       "weather": "7–14°C · 晴朗",
       "vibe": "🌋 維新歷史 × 熊本名城",
-      "mumuPose": "warrior",
-      "mumuNote": "搭新幹線直衝鹿兒島看西鄉隆盛與維新歷史，午後北上熊本看震撼的黑白色熊本城！",
+      "mascotPose": "mountain",
+      "mascotNote": "搭新幹線直衝鹿兒島看西鄉隆盛與維新歷史，午後北上熊本看震撼的黑白色熊本城！",
       "photos": [
         {
           "src": "../../photos_web/202402/20240202_022313993_iOS-0ec8c8.webp",
@@ -2717,8 +2699,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 2 月",
       "weather": "6–13°C · 海港晴朗",
       "vibe": "⛪ 異國港都 × 稻佐山夜景",
-      "mumuPose": "scarf",
-      "mumuNote": "長崎融合和漢洋的街景好迷人！晚上在稻佐山俯瞰閃閃發光的鶴港灣夜景～",
+      "mascotPose": "winter",
+      "mascotNote": "長崎融合和漢洋的街景好迷人！晚上在稻佐山俯瞰閃閃發光的鶴港灣夜景～",
       "photos": [
         {
           "src": "../../photos_web/202402/20240203_013657737_iOS-392cf5.webp",
@@ -2839,8 +2821,8 @@ window.STORY_ATLAS_DATA = {
       "season": "沖繩盛夏 6 月",
       "weather": "26–31°C · 熱帶晴朗",
       "vibe": "🌺 國際通 × 鐘乳石王國",
-      "mumuPose": "front",
-      "mumuNote": "一下飛機就先衝暖暮拉麵與國際通，最後一天去玉泉洞看超壯觀的地下鐘乳石洞！",
+      "mascotPose": "front",
+      "mascotNote": "一下飛機就先衝暖暮拉麵與國際通，最後一天去玉泉洞看超壯觀的地下鐘乳石洞！",
       "photos": [
         {
           "src": "../../photos_web/202406/20240609_101111605_iOS-8f42df.webp",
@@ -2964,8 +2946,8 @@ window.STORY_ATLAS_DATA = {
       "season": "沖繩盛夏 6 月",
       "weather": "26–31°C · 碧海藍天",
       "vibe": "🐋 鯨鯊巨槽 × 翡翠古宇利",
-      "mumuPose": "excellent",
-      "mumuNote": "看著美麗海水族館的黑潮大水槽真的好療癒，古宇利大橋兩側的海水藍到像假的！",
+      "mascotPose": "excellent",
+      "mascotNote": "看著美麗海水族館的黑潮大水槽真的好療癒，古宇利大橋兩側的海水藍到像假的！",
       "photos": [
         {
           "src": "../../photos_web/202406/20240610_061807654_iOS-6cfb71.webp",
@@ -3085,8 +3067,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 2 月",
       "weather": "3–10°C · 晴朗",
       "vibe": "🏛️ 醫學先驅 × 東大赤門",
-      "mumuPose": "notbad",
-      "mumuNote": "特地來拜訪北里柴三郎紀念館與東大醫學博物館，早上還去築地吃狐狸屋牛丼與 Ebisu YORONIKU！",
+      "mascotPose": "notbad",
+      "mascotNote": "特地來拜訪北里柴三郎紀念館與東大醫學博物館，早上還去築地吃狐狸屋牛丼與 Ebisu YORONIKU！",
       "photos": [
         {
           "src": "../../photos_web/202502/20250203_033925726_iOS-3afb18.webp",
@@ -3223,13 +3205,9 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 2 月",
       "weather": "4–11°C · 海風清冽",
       "vibe": "🚃 江之電海岸 × 鎌倉大佛",
-      "mumuPose": "peek",
-      "mumuNote": "在七里濱與鎌倉高校前拍到江之電通過海面的經典畫面，晚上直奔京都！",
+      "mascotPose": "peek",
+      "mascotNote": "在七里濱與鎌倉高校前拍到江之電通過海面的經典畫面，晚上直奔京都！",
       "photos": [
-        {
-          "src": "../../photos_web/202502/20250205_022209571_iOS-517500.webp",
-          "caption": "鶴岡八幡宮"
-        },
         {
           "src": "../../photos_web/202502/20250205_034331160_iOS-22a35e.webp",
           "caption": "鎌倉大佛殿高德院"
@@ -3334,8 +3312,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 2 月",
       "weather": "1–8°C · 微寒冬晴",
       "vibe": "👘 清水寺和服 × 京大校園",
-      "mumuPose": "verygood",
-      "mumuNote": "在京都御苑與京都大學散步後，隔天換上和服逛清水寺、吃麵屋豬一超有氣氛！",
+      "mascotPose": "verygood",
+      "mascotNote": "在京都御苑與京都大學散步後，隔天換上和服逛清水寺、吃麵屋豬一超有氣氛！",
       "photos": [
         {
           "src": "../../photos_web/202502/20250206_045039142_iOS-d9ab77.webp",
@@ -3454,8 +3432,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 2 月",
       "weather": "2–9°C · 晴朗",
       "vibe": "📚 歷史行腳 × 大阪美食",
-      "mumuPose": "arthur",
-      "mumuNote": "最後一天拜訪司馬遼太郎紀念館與大阪緒方洪庵先生像，完成滿滿人文醫學氣息的收尾！",
+      "mascotPose": "europe",
+      "mascotNote": "最後一天拜訪司馬遼太郎紀念館與大阪緒方洪庵先生像，完成滿滿人文醫學氣息的收尾！",
       "photos": [
         {
           "src": "../../photos_web/202502/20250207_223042882_iOS-4432e2.webp",
@@ -3542,8 +3520,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初秋 9 月",
       "weather": "24–32°C · 晴朗微熱",
       "vibe": "🗼 四天王寺 × 通天閣",
-      "mumuPose": "boss",
-      "mumuNote": "從四天王寺一路逛到通天閣與天王寺 MIO，感受大阪下町最道地的熱鬧氛圍。",
+      "mascotPose": "boss",
+      "mascotNote": "從四天王寺一路逛到通天閣與天王寺 MIO，感受大阪下町最道地的熱鬧氛圍。",
       "photos": [
         {
           "src": "../../photos_web/202509/20250904_053842568_iOS-a08bdc.webp",
@@ -3679,8 +3657,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初秋 9 月",
       "weather": "24–31°C · 綠意盎然",
       "vibe": "🦌 春日大社 × 萬燈籠古道",
-      "mumuPose": "lying",
-      "mumuNote": "難得在奈良連住幾天，早晨在沒什麼遊客的春日大社表參道散步超療癒！",
+      "mascotPose": "lying",
+      "mascotNote": "難得在奈良連住幾天，早晨在沒什麼遊客的春日大社表參道散步超療癒！",
       "photos": [
         {
           "src": "../../photos_web/202509/20250904_233018976_iOS-601e9e.webp",
@@ -3805,8 +3783,8 @@ window.STORY_ATLAS_DATA = {
       "season": "深秋紅葉 11–12 月",
       "weather": "6–15°C · 紅葉見頃",
       "vibe": "🍁 永觀堂夜楓 × 三十三間堂",
-      "mumuPose": "excellent",
-      "mumuNote": "把南禪寺水路閣、永觀堂夜楓、東寺五重塔倒影與清水寺全部收進相機裡，美到詞窮！",
+      "mascotPose": "excellent",
+      "mascotNote": "把南禪寺水路閣、永觀堂夜楓、東寺五重塔倒影與清水寺全部收進相機裡，美到詞窮！",
       "photos": [
         {
           "src": "../../photos_web/202511/IMG_5983-060a19.webp",
@@ -3953,8 +3931,8 @@ window.STORY_ATLAS_DATA = {
       "season": "深秋紅葉 11 月",
       "weather": "4–13°C · 山區清涼",
       "vibe": "🚞 楓葉隧道 × 琉璃光院",
-      "mumuPose": "ninja",
-      "mumuNote": "搭叡山電鐵穿過夜楓隧道再去貴船神社，還有琉璃光院漆桌上的楓葉倒影都是年度神景！",
+      "mascotPose": "japan",
+      "mascotNote": "搭叡山電鐵穿過夜楓隧道再去貴船神社，還有琉璃光院漆桌上的楓葉倒影都是年度神景！",
       "photos": [
         {
           "src": "../../photos_web/202511/IMG_6056-09d386.webp",
@@ -4096,8 +4074,8 @@ window.STORY_ATLAS_DATA = {
       "season": "深秋紅葉 11 月",
       "weather": "7–16°C · 秋高氣爽",
       "vibe": "🏮 勝尾寺達摩 × 大阪城",
-      "mumuPose": "battle",
-      "mumuNote": "滿山滿谷的小達摩配上鮮紅楓葉真的太可愛！晚上回梅田吃燒肉與壽喜燒。",
+      "mascotPose": "draw",
+      "mascotNote": "滿山滿谷的小達摩配上鮮紅楓葉真的太可愛！晚上回梅田吃燒肉與壽喜燒。",
       "photos": [
         {
           "src": "../../photos_web/202511/IMG_6374-aa1a6f.webp",
@@ -4194,8 +4172,8 @@ window.STORY_ATLAS_DATA = {
       "season": "深秋紅葉 11 月",
       "weather": "5–13°C · 紅葉絨毯",
       "vibe": "🍂 湖東三山 × 永源寺",
-      "mumuPose": "verygood",
-      "mumuNote": "避開京都市區人潮來到滋賀近江四寺，石階上鋪滿紅黃楓葉就像走進畫裡！",
+      "mascotPose": "verygood",
+      "mascotNote": "避開京都市區人潮來到滋賀近江四寺，石階上鋪滿紅黃楓葉就像走進畫裡！",
       "photos": [
         {
           "src": "../../photos_web/202511/IMG_7297-3ae89e.webp",
@@ -4283,8 +4261,8 @@ window.STORY_ATLAS_DATA = {
       "season": "深秋紅葉 12 月",
       "weather": "5–14°C · 楓紅尾聲",
       "vibe": "🍁 祐齋亭水鏡 × 醍醐寺",
-      "mumuPose": "verygood",
-      "mumuNote": "在嵐山祐齋亭拍到窗景與水鏡楓葉，還有常寂光寺與天龍寺的紅葉地毯為京都之旅劃下句點！",
+      "mascotPose": "verygood",
+      "mascotNote": "在嵐山祐齋亭拍到窗景與水鏡楓葉，還有常寂光寺與天龍寺的紅葉地毯為京都之旅劃下句點！",
       "photos": [
         {
           "src": "../../photos_web/202511/IMG_7769-80ac6c.webp",
@@ -4427,8 +4405,8 @@ window.STORY_ATLAS_DATA = {
       "season": "春季櫻花 4 月",
       "weather": "10–19°C · 春櫻滿開",
       "vibe": "🌸 上野櫻吹雪 × 隅田晴空塔",
-      "mumuPose": "excellent",
-      "mumuNote": "滿開的吉野櫻把上野公園與隅田公園染成粉白一片，在鴨 to 蔥吃完拉麵剛好賞櫻散步！",
+      "mascotPose": "excellent",
+      "mascotNote": "滿開的吉野櫻把上野公園與隅田公園染成粉白一片，在鴨 to 蔥吃完拉麵剛好賞櫻散步！",
       "photos": [
         {
           "src": "../../photos_web/202604/IMG_2794-c7c62b.webp",
@@ -4539,8 +4517,8 @@ window.STORY_ATLAS_DATA = {
       "season": "春季櫻花 4 月",
       "weather": "11–19°C · 晴朗",
       "vibe": "🕰️ 藏造老街 × 時之鐘",
-      "mumuPose": "notbad",
-      "mumuNote": "搭全景窗的 Laview 列車去川越超舒適！走在藏造老街吃抹茶甜點超愜意。",
+      "mascotPose": "notbad",
+      "mascotNote": "搭全景窗的 Laview 列車去川越超舒適！走在藏造老街吃抹茶甜點超愜意。",
       "photos": [
         {
           "src": "../../photos_web/202604/IMG_3383-d39fd7.webp",
@@ -4628,8 +4606,8 @@ window.STORY_ATLAS_DATA = {
       "season": "春季櫻花 4 月",
       "weather": "7–16°C · 高原春陽",
       "vibe": "🏯 小諸古城 × 淺間山雪景",
-      "mumuPose": "warrior",
-      "mumuNote": "長野小諸城懷古園的古石垣搭配盛開的紅枝垂櫻與遠方淺間山殘雪超級壯觀！",
+      "mascotPose": "mountain",
+      "mascotNote": "長野小諸城懷古園的古石垣搭配盛開的紅枝垂櫻與遠方淺間山殘雪超級壯觀！",
       "photos": [
         {
           "src": "../../photos_web/202604/IMG_3625-911b36.webp",
@@ -4710,8 +4688,8 @@ window.STORY_ATLAS_DATA = {
       "season": "春季櫻花 4 月",
       "weather": "6–15°C · 富士山春景",
       "vibe": "🗻 山中湖櫻花 × 忍野八海",
-      "mumuPose": "scarf",
-      "mumuNote": "在山中湖長池親水公園看到超大顆無雲富士山，還去西湖里根場逛茅草屋聚落！",
+      "mascotPose": "winter",
+      "mascotNote": "在山中湖長池親水公園看到超大顆無雲富士山，還去西湖里根場逛茅草屋聚落！",
       "photos": [
         {
           "src": "../../photos_web/202604/IMG_3625-911b36.webp",
@@ -4802,8 +4780,8 @@ window.STORY_ATLAS_DATA = {
       "season": "沖繩盛夏 7 月",
       "weather": "27–33°C · 盛夏陽光",
       "vibe": "🏯 首里城 × 國際通美食",
-      "mumuPose": "peek",
-      "mumuNote": "再次回到沖繩先去首里城東展望台俯瞰那霸市景，最後一天在國際通吃琉家拉麵與燒肉！",
+      "mascotPose": "peek",
+      "mascotNote": "再次回到沖繩先去首里城東展望台俯瞰那霸市景，最後一天在國際通吃琉家拉麵與燒肉！",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_5568-e6b132.webp",
@@ -4907,8 +4885,8 @@ window.STORY_ATLAS_DATA = {
       "season": "沖繩盛夏 7 月",
       "weather": "27–33°C · 晴空碧海",
       "vibe": "🦖 Junglia 樂園 × 海中展望塔",
-      "mumuPose": "battle",
-      "mumuNote": "在 Busena 海中展望塔看熱帶魚，隔天衝進 Junglia 坐熱氣球與 DINOSAUR SAFARI 超刺激！",
+      "mascotPose": "draw",
+      "mascotNote": "在 Busena 海中展望塔看熱帶魚，隔天衝進 Junglia 坐熱氣球與 DINOSAUR SAFARI 超刺激！",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_5568-e6b132.webp",
@@ -5049,8 +5027,8 @@ window.STORY_ATLAS_DATA = {
       "w": 84,
       "h": 76,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/furano.webp",
       "caption": "Furano & Biei",
       "title": "富良野・美瑛薰衣草花田"
@@ -5066,8 +5044,8 @@ window.STORY_ATLAS_DATA = {
       "w": 92,
       "h": 42,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -18,
+      "mascotDx": 0,
+      "mascotDy": -18,
       "img": "assets/landmarks/hakodate.webp",
       "caption": "Hakodate",
       "title": "函館山百萬夜景"
@@ -5083,8 +5061,8 @@ window.STORY_ATLAS_DATA = {
       "w": 80,
       "h": 74,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/nagoya.webp",
       "caption": "Nagoya Castle",
       "title": "名古屋城金鯱天守"
@@ -5100,8 +5078,8 @@ window.STORY_ATLAS_DATA = {
       "w": 90,
       "h": 82,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -26,
+      "mascotDx": 0,
+      "mascotDy": -26,
       "img": "assets/landmarks/tokyo.webp",
       "caption": "Tokyo",
       "title": "東京晴空塔・鐵塔・雷門"
@@ -5117,8 +5095,8 @@ window.STORY_ATLAS_DATA = {
       "w": 80,
       "h": 74,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/kamakura.webp",
       "caption": "Kamakura",
       "title": "鎌倉大佛・江之電"
@@ -5134,8 +5112,8 @@ window.STORY_ATLAS_DATA = {
       "w": 86,
       "h": 76,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/fuji.webp",
       "caption": "Mt. Fuji",
       "title": "富士山・五重塔・櫻楓"
@@ -5151,8 +5129,8 @@ window.STORY_ATLAS_DATA = {
       "w": 76,
       "h": 76,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/omi.webp",
       "caption": "Omi Temples",
       "title": "滋賀近江四寺紅葉"
@@ -5168,8 +5146,8 @@ window.STORY_ATLAS_DATA = {
       "w": 78,
       "h": 78,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/kyoto.webp",
       "caption": "Kyoto",
       "title": "京都清水寺・嵐山紅葉"
@@ -5185,8 +5163,8 @@ window.STORY_ATLAS_DATA = {
       "w": 82,
       "h": 74,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/osaka.webp",
       "caption": "Osaka",
       "title": "大阪城天守・道頓堀"
@@ -5202,8 +5180,8 @@ window.STORY_ATLAS_DATA = {
       "w": 82,
       "h": 74,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/nara.webp",
       "caption": "Nara",
       "title": "奈良東大寺・梅花鹿"
@@ -5219,8 +5197,8 @@ window.STORY_ATLAS_DATA = {
       "w": 76,
       "h": 76,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/himeji.webp",
       "caption": "Himeji & Kobe",
       "title": "姬路城・神戶港"
@@ -5236,8 +5214,8 @@ window.STORY_ATLAS_DATA = {
       "w": 76,
       "h": 76,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/fukuoka.webp",
       "caption": "Fukuoka",
       "title": "福岡太宰府天滿宮"
@@ -5253,8 +5231,8 @@ window.STORY_ATLAS_DATA = {
       "w": 76,
       "h": 76,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/kumamoto.webp",
       "caption": "Kumamoto",
       "title": "熊本城・櫻島火山"
@@ -5270,8 +5248,8 @@ window.STORY_ATLAS_DATA = {
       "w": 76,
       "h": 76,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/nagasaki.webp",
       "caption": "Nagasaki",
       "title": "長崎稻佐山・浦上天主堂"
@@ -5287,8 +5265,8 @@ window.STORY_ATLAS_DATA = {
       "w": 78,
       "h": 78,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/okinawa.webp",
       "caption": "Okinawa",
       "title": "沖繩美麗海・首里城"

@@ -14,7 +14,7 @@ window.STORY_ATLAS_DATA = {
     "cityOnlyLabel": "📍 僅看站點",
     "legendTransport": "✈ 跨區飛行航段",
     "tourTripBtn": "▶ 導覽此段",
-    "mumuGalleryTitle": "🐾 解鎖東南亞旅途姆姆造型（點擊跳往站點）",
+    "mascotGalleryTitle": "🐾 解鎖東南亞旅途小墨造型（點擊跳往站點）",
     "tripsOverviewTitle": "🧭 東南亞與馬爾地夫旅程總覽",
     "transportBadgeLabel": "跨海航段"
   },
@@ -144,77 +144,59 @@ window.STORY_ATLAS_DATA = {
       }
     }
   ],
-  "mumuSprites": {
-    "front": "../../assets/mumu/mumu_01_front_sticker_256.png",
-    "lying": "../../assets/mumu/mumu_02_lying_sticker_256.png",
-    "hippo": "../../assets/mumu/mumu_03_hippo_sticker_256.png",
-    "arab": "../../assets/mumu/mumu_04_arab_sticker_256.png",
-    "santa": "../../assets/mumu/mumu_05_santa_sticker_256.png",
-    "darkface": "../../assets/mumu/mumu_06_darkface_sticker_256.png",
-    "battle": "../../assets/mumu/mumu_07_battle_sticker_256.png",
-    "arthur": "../../assets/mumu/mumu_08_arthur_sticker_256.png",
-    "ninja": "../../assets/mumu/mumu_09_ninja_sticker_256.png",
-    "scarf": "../../assets/mumu/mumu_10_scarf_sticker_256.png",
-    "notbad": "../../assets/mumu/mumu_11_notbad_sticker_256.png",
-    "verygood": "../../assets/mumu/mumu_12_verygood_sticker_256.png",
-    "excellent": "../../assets/mumu/mumu_13_excellent_sticker_256.png",
-    "warrior": "../../assets/mumu/mumu_14_warrior_sticker_256.png",
-    "peek": "../../assets/mumu/mumu_15_peek_sticker_256.png",
-    "boss": "../../assets/mumu/mumu_16_boss_sticker_256.png"
-  },
-  "mumuPoseMeta": [
+  "mascotPoseMeta": [
     {
       "key": "lying",
-      "name": "悠閒躺躺姆",
+      "name": "融化小墨",
       "badge": "馬爾地夫・沙美島",
       "target": "sea-mv-kihavah",
       "desc": "在芭環礁水上屋與沙美島白沙灘徹底放空度假～"
     },
     {
       "key": "excellent",
-      "name": "覺得優秀姆",
+      "name": "開花小墨",
       "badge": "星耀樟宜",
       "target": "sea-sg-changi",
       "desc": "雨漩渦瀑布配松發肉骨茶與 Bacha Coffee 直接滿分！"
     },
     {
       "key": "verygood",
-      "name": "覺得很好姆",
+      "name": "吃光光小墨",
       "badge": "濱海灣・曼谷",
       "target": "sea-th-bkk-1",
       "desc": "魚尾獅水舞秀與曼谷大皇宮鄭王廟都超好拍！"
     },
     {
-      "key": "battle",
-      "name": "熱血出發姆",
+      "key": "draw",
+      "name": "抽籤小墨",
       "badge": "環球影城",
       "target": "sea-sg-sentosa",
       "desc": "衝進聖淘沙環球影城連刷變形金剛與侏羅紀！"
     },
     {
       "key": "boss",
-      "name": "墨鏡大爺姆",
+      "name": "墨鏡小墨",
       "badge": "芭達雅真理寺",
       "target": "sea-th-pattaya",
       "desc": "戴上墨鏡在海邊看全木雕真理寺氣場全開！"
     },
     {
-      "key": "warrior",
-      "name": "古城探險姆",
+      "key": "mountain",
+      "name": "登頂小墨",
       "badge": "大城遺跡",
       "target": "sea-th-ayutthaya",
       "desc": "探訪世界遺產瑪哈泰寺樹中佛頭與夕照古塔！"
     },
     {
       "key": "peek",
-      "name": "偷看探頭姆",
+      "name": "蒸籠小墨",
       "badge": "曼谷二訪",
       "target": "sea-th-bkk-2",
       "desc": "轉機也要鑽進曼谷巷弄吃船麵、做泰式按摩！"
     },
     {
       "key": "notbad",
-      "name": "覺得不錯姆",
+      "name": "蓋章小墨",
       "badge": "清邁古城",
       "target": "sea-th-chiangmai",
       "desc": "清邁柴迪隆寺與 Jing Jai 市集節奏剛剛好～"
@@ -398,8 +380,8 @@ window.STORY_ATLAS_DATA = {
       "season": "旱季晴朗 1 月",
       "weather": "27–31°C · 湛藍礁湖",
       "vibe": "🏝️ 水上別墅 × 海底餐廳",
-      "mumuPose": "lying",
-      "mumuNote": "搭水上飛機降落芭環礁！在 Anantara Kihavah 水上屋放空看海龜，還朝聖了 4.9★ 的 SEA 海底餐廳！",
+      "mascotPose": "lying",
+      "mascotNote": "搭水上飛機降落芭環礁！在 Anantara Kihavah 水上屋放空看海龜，還朝聖了 4.9★ 的 SEA 海底餐廳！",
       "photos": [
         {
           "src": "../../photos_web/202501/20250126_072929094_iOS-e7b2a5.webp",
@@ -533,8 +515,8 @@ window.STORY_ATLAS_DATA = {
       "season": "熱帶晴朗",
       "weather": "26–32°C",
       "vibe": "✈ 跨海航段",
-      "mumuPose": "front",
-      "mumuNote": "告別印度洋藍綠礁湖，飛回新加坡樟宜機場準備逛星耀樟宜與聖淘沙！",
+      "mascotPose": "front",
+      "mascotNote": "告別印度洋藍綠礁湖，飛回新加坡樟宜機場準備逛星耀樟宜與聖淘沙！",
       "photos": [
         {
           "src": "../../photos_web/202501/20250130_235254300_iOS-2d019e.webp",
@@ -568,8 +550,8 @@ window.STORY_ATLAS_DATA = {
       "season": "赤道盛夏",
       "weather": "26–32°C · 室內恆溫",
       "vibe": "🌿 雨漩渦 × 機場地標",
-      "mumuPose": "excellent",
-      "mumuNote": "一落地就被星耀樟宜 40 公尺高的雨漩渦震撼！回程還順道吃了松發肉骨茶與 Bacha Coffee～",
+      "mascotPose": "excellent",
+      "mascotNote": "一落地就被星耀樟宜 40 公尺高的雨漩渦震撼！回程還順道吃了松發肉骨茶與 Bacha Coffee～",
       "photos": [
         {
           "src": "../../photos_web/202501/20250130_235254300_iOS-2d019e.webp",
@@ -640,8 +622,8 @@ window.STORY_ATLAS_DATA = {
       "season": "赤道盛夏",
       "weather": "26–32°C · 傍晚微風",
       "vibe": "🦁 魚尾獅 × 河畔夜景",
-      "mumuPose": "verygood",
-      "mumuNote": "傍晚從富麗敦酒店散步到魚尾獅公園看金沙水舞秀，再去克拉克碼頭與亞洲文明博物館！",
+      "mascotPose": "verygood",
+      "mascotNote": "傍晚從富麗敦酒店散步到魚尾獅公園看金沙水舞秀，再去克拉克碼頭與亞洲文明博物館！",
       "photos": [
         {
           "src": "../../photos_web/202501/20250131_100555897_iOS-578a3c.webp",
@@ -730,8 +712,8 @@ window.STORY_ATLAS_DATA = {
       "season": "赤道盛夏",
       "weather": "27–33°C · 晴朗",
       "vibe": "🎢 環球影城 × 海洋館",
-      "mumuPose": "battle",
-      "mumuNote": "衝進聖淘沙玩遍環球影城變形金剛與侏羅紀河流探險，還有 S.E.A. 海洋館超療癒！",
+      "mascotPose": "draw",
+      "mascotNote": "衝進聖淘沙玩遍環球影城變形金剛與侏羅紀河流探險，還有 S.E.A. 海洋館超療癒！",
       "photos": [
         {
           "src": "../../photos_web/202501/20250131_051448459_iOS-a99c2d.webp",
@@ -812,8 +794,8 @@ window.STORY_ATLAS_DATA = {
       "season": "涼季晴朗 2 月",
       "weather": "25–32°C · 陽光海風",
       "vibe": "🪵 真理寺木雕 × 海濱度假",
-      "mumuPose": "boss",
-      "mumuNote": "飛抵曼谷 BKK 後直奔芭達雅！全柚木純手工雕琢的真理寺矗立海邊真的太壯觀了！",
+      "mascotPose": "boss",
+      "mascotNote": "飛抵曼谷 BKK 後直奔芭達雅！全柚木純手工雕琢的真理寺矗立海邊真的太壯觀了！",
       "photos": [
         {
           "src": "../../photos_web/202602/IMG_9724-4d206a.webp",
@@ -911,8 +893,8 @@ window.STORY_ATLAS_DATA = {
       "season": "涼季乾爽",
       "weather": "25–31°C · 碧海藍天",
       "vibe": "🔥 跳島浮潛 × 沙灘火舞",
-      "mumuPose": "lying",
-      "mumuNote": "從 Nuanthip Pier 搭快艇登上沙美島！白天出海跳島浮潛，晚上在沙灘邊看火舞秀超 chill～",
+      "mascotPose": "lying",
+      "mascotNote": "從 Nuanthip Pier 搭快艇登上沙美島！白天出海跳島浮潛，晚上在沙灘邊看火舞秀超 chill～",
       "photos": [
         {
           "src": "../../photos_web/202602/IMG_2015-597e19.webp",
@@ -1020,8 +1002,8 @@ window.STORY_ATLAS_DATA = {
       "season": "涼季晴朗",
       "weather": "24–33°C · 晴空",
       "vibe": "🧱 世界遺產 × 古都磚塔",
-      "mumuPose": "warrior",
-      "mumuNote": "從曼谷包車北上大城古城！親眼看到瑪哈泰寺樹根包覆的佛頭與柴瓦塔那蘭寺夕照紅磚塔群！",
+      "mascotPose": "mountain",
+      "mascotNote": "從曼谷包車北上大城古城！親眼看到瑪哈泰寺樹根包覆的佛頭與柴瓦塔那蘭寺夕照紅磚塔群！",
       "photos": [
         {
           "src": "../../photos_web/202602/IMG_2772-015672.webp",
@@ -1113,8 +1095,8 @@ window.STORY_ATLAS_DATA = {
       "season": "涼季尾聲",
       "weather": "26–34°C · 晴朗",
       "vibe": "👑 大皇宮 × 河濱夜景",
-      "mumuPose": "verygood",
-      "mumuNote": "逛完沙美島與大城回到曼谷！從大皇宮玉佛寺一路拍到鄭王廟，還有水門雞飯與恰圖恰市集！",
+      "mascotPose": "verygood",
+      "mascotNote": "逛完沙美島與大城回到曼谷！從大皇宮玉佛寺一路拍到鄭王廟，還有水門雞飯與恰圖恰市集！",
       "photos": [
         {
           "src": "../../photos_web/202602/IMG_3241-64bb39.webp",
@@ -1227,8 +1209,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 7 月",
       "weather": "28–34°C · 偶有午後陣雨",
       "vibe": "🛕 臥佛寺 × 泰式美食",
-      "mumuPose": "peek",
-      "mumuNote": "去肯亞前與回來後都在曼谷小住充電！吃了 Thong Smith 船麵、榮泰米粉湯、Let's Relax 按摩還逛了臥佛寺！",
+      "mascotPose": "peek",
+      "mascotNote": "去肯亞前與回來後都在曼谷小住充電！吃了 Thong Smith 船麵、榮泰米粉湯、Let's Relax 按摩還逛了臥佛寺！",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_4500(1)-68eb39.webp",
@@ -1380,8 +1362,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初秋涼爽 10 月",
       "weather": "23–30°C · 舒適微風",
       "vibe": "🏮 蘭納佛塔 × 文青市集",
-      "mumuPose": "notbad",
-      "mumuNote": "歐洲返台後飛來清邁慢活兩天！漫步柴迪隆寺、帕邢寺與塔佩門，早上還逛了超好拍的 Jing Jai Market！",
+      "mascotPose": "notbad",
+      "mascotNote": "歐洲返台後飛來清邁慢活兩天！漫步柴迪隆寺、帕邢寺與塔佩門，早上還逛了超好拍的 Jing Jai Market！",
       "photos": [
         {
           "src": "../../photos_web/202610/IMG_6245-7dedfc.webp",
@@ -1460,8 +1442,8 @@ window.STORY_ATLAS_DATA = {
       "season": "過往足跡",
       "vibe": "高棉石刻・叢林古寺",
       "diaryTripId": "wd-vis-19",
-      "mumuPose": "warrior",
-      "mumuNote": "走進叢林裡的千年石雕王朝，每一座塔都很有歷史氛圍！",
+      "mascotPose": "mountain",
+      "mascotNote": "走進叢林裡的千年石雕王朝，每一座塔都很有歷史氛圍！",
       "badge": "1",
       "photos": [],
       "foods": [],
@@ -1485,8 +1467,8 @@ window.STORY_ATLAS_DATA = {
       "w": 88.0,
       "h": 76.2,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_01_chiangmai.webp",
       "caption": "Wat Chedi Luang",
       "title": "清邁 · 柴迪隆寺與天燈"
@@ -1502,8 +1484,8 @@ window.STORY_ATLAS_DATA = {
       "w": 84.0,
       "h": 63.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_02_ayutthaya.webp",
       "caption": "Ayutthaya Ruins",
       "title": "大城 · 瑪哈泰寺樹中佛頭與古塔"
@@ -1519,8 +1501,8 @@ window.STORY_ATLAS_DATA = {
       "w": 82.0,
       "h": 63.4,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_03_bangkok_palace.webp",
       "caption": "Grand Palace & Wat Arun",
       "title": "曼谷 · 大皇宮與鄭王廟"
@@ -1536,8 +1518,8 @@ window.STORY_ATLAS_DATA = {
       "w": 80.0,
       "h": 75.2,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -20,
+      "mascotDx": 0,
+      "mascotDy": -20,
       "img": "assets/landmarks/lm_04_bangkok_bts.webp",
       "caption": "Bangkok BTS & EM",
       "title": "曼谷 · BTS 空鐵與 EM 區"
@@ -1553,8 +1535,8 @@ window.STORY_ATLAS_DATA = {
       "w": 82.0,
       "h": 67.8,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_05_pattaya.webp",
       "caption": "Sanctuary of Truth",
       "title": "芭達雅 · 真理寺海濱木雕聖殿"
@@ -1570,8 +1552,8 @@ window.STORY_ATLAS_DATA = {
       "w": 80.0,
       "h": 67.4,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -20,
+      "mascotDx": 0,
+      "mascotDy": -20,
       "img": "assets/landmarks/lm_06_samet.webp",
       "caption": "Koh Samet",
       "title": "沙美島 · 翡翠海灣與火舞"
@@ -1587,8 +1569,8 @@ window.STORY_ATLAS_DATA = {
       "w": 86.0,
       "h": 58.4,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -20,
+      "mascotDx": 0,
+      "mascotDy": -20,
       "img": "assets/landmarks/lm_07_angkor.webp",
       "caption": "Angkor Wat",
       "title": "柬埔寨 · 吳哥窟（過往足跡）"
@@ -1604,8 +1586,8 @@ window.STORY_ATLAS_DATA = {
       "w": 78.0,
       "h": 49.5,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -20,
+      "mascotDx": 0,
+      "mascotDy": -20,
       "img": "assets/landmarks/lm_08_maldives.webp",
       "caption": "Anantara Kihavah",
       "title": "馬爾地夫 · 芭環礁水上別墅"
@@ -1621,8 +1603,8 @@ window.STORY_ATLAS_DATA = {
       "w": 70.0,
       "h": 63.9,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -18,
+      "mascotDx": 0,
+      "mascotDy": -18,
       "img": "assets/landmarks/lm_09_changi.webp",
       "caption": "Jewel Changi",
       "title": "新加坡 · 星耀樟宜雨漩渦"
@@ -1638,8 +1620,8 @@ window.STORY_ATLAS_DATA = {
       "w": 72.0,
       "h": 55.9,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -18,
+      "mascotDx": 0,
+      "mascotDy": -18,
       "img": "assets/landmarks/lm_10_merlion.webp",
       "caption": "Merlion & Marina Bay",
       "title": "新加坡 · 魚尾獅與金沙"
@@ -1655,8 +1637,8 @@ window.STORY_ATLAS_DATA = {
       "w": 70.0,
       "h": 47.2,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -18,
+      "mascotDx": 0,
+      "mascotDy": -18,
       "img": "assets/landmarks/lm_11_sentosa.webp",
       "caption": "Sentosa & USS",
       "title": "新加坡 · 聖淘沙與環球影城"

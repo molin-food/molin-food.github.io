@@ -202,7 +202,7 @@ body {
   border-color: #d97706;
 }
 
-/* 東南亞站點密集：預設隱藏中文站名膠囊，僅於滑鼠移入或點選／姆姆抵達時顯示 */
+/* 東南亞站點密集：預設隱藏中文站名膠囊，僅於滑鼠移入或點選／小墨抵達時顯示 */
 .pin-label {
   opacity: 0;
   pointer-events: none;
@@ -259,18 +259,18 @@ body {
   border-left: 4px solid var(--trip-card-color, var(--story-accent));
 }
 
-.mumu-mood-card {
+.mascot-mood-card {
   background: linear-gradient(135deg, #f8fafc 0%, #ecfeff 100%);
   border: 1px solid #cbd5e1;
   border-left: 3.5px solid var(--story-accent);
 }
 
-.mumu-pose-pill {
+.mascot-pose-pill {
   background: #0f766e;
   color: #ffffff;
 }
 
-.mumu-pose-tag {
+.mascot-pose-tag {
   background: rgba(15, 118, 110, 0.10);
   color: #0f766e;
   border: 1px solid rgba(15, 118, 110, 0.24);

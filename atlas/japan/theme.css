@@ -164,7 +164,7 @@ body {
   border-color: #c93b2b;
 }
 
-/* 日本關西／首都圈站點極密集：預設隱藏中文站名膠囊，僅於滑鼠移入或點選／姆姆抵達時顯示 */
+/* 日本關西／首都圈站點極密集：預設隱藏中文站名膠囊，僅於滑鼠移入或點選／小墨抵達時顯示 */
 .pin-label {
   opacity: 0;
   pointer-events: none;
@@ -221,18 +221,18 @@ body {
   border-left: 4px solid var(--trip-card-color, var(--story-accent));
 }
 
-.mumu-mood-card {
+.mascot-mood-card {
   background: linear-gradient(135deg, #ffffff 0%, #f4efe6 100%);
   border: 1px solid #d8d1c5;
   border-left: 3.5px solid var(--story-accent-2);
 }
 
-.mumu-pose-pill {
+.mascot-pose-pill {
   background: #1e3a5f;
   color: #faf8f4;
 }
 
-.mumu-pose-tag {
+.mascot-pose-tag {
   background: rgba(201, 59, 43, 0.08);
   color: #a9281a;
   border: 1px solid rgba(201, 59, 43, 0.24);

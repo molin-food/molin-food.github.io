@@ -1,7 +1,7 @@
 /* ============================================================================
  * 大洲互動旅遊地圖標準引擎 (atlas/story-engine.js)
  * - 讀取 window.STORY_ATLAS_DATA，支援跨洲畫冊共用（北美、非洲、歐洲、日本）
- * - 功能：多趟分色路線切換、平滑 Pan & Zoom 聚焦、動態貝茲路徑與立體 8 方向姆姆走路、
+ * - 功能：多趟分色路線切換、平滑 Pan & Zoom 聚焦、動態貝茲路徑與立體 8 方向小墨走路、
  *         21 款共用寶物圖鑑與防劇透收集、實拍照輪播＋燈箱、高分美食連動、手機 Bottom Sheet
  * ============================================================================ */
 (function () {
@@ -18,87 +18,32 @@
   const STOPS = CFG.stops || [];
   const ROUTES = CFG.routes || [];
   const LANDMARKS = Array.isArray(CFG.landmarks) ? CFG.landmarks : [];
-  const MUMU_SPRITES = CFG.mumuSprites || {};
-  const MUMU_META = CFG.mumuPoseMeta || [];
+  const MASCOT_SPRITES = CFG.mascotSprites || {};
+  const MASCOT_META = CFG.mascotPoseMeta || [];
   const VB_W = (CFG.viewBox && CFG.viewBox.w) || 1440;
   const VB_H = (CFG.viewBox && CFG.viewBox.h) || 900;
 
-  const MUMU_DIR = (() => {
-    if (typeof CFG.mumuBase === "string" && CFG.mumuBase) {
-      return CFG.mumuBase.endsWith("/") ? CFG.mumuBase : CFG.mumuBase + "/";
-    }
-    const sample = MUMU_SPRITES.front || "";
-    if (sample && !/^data:/i.test(sample)) {
-      const slash = sample.lastIndexOf("/");
-      if (slash >= 0) return sample.slice(0, slash + 1);
-    }
-    return "../../assets/mumu/";
-  })();
-  const TURN_DIR = MUMU_DIR + "turn/";
-  const TURN_SPRITES = CFG.turnSprites && typeof CFG.turnSprites === "object" ? CFG.turnSprites : null;
-  const turnImgUrl = dir => (TURN_SPRITES && TURN_SPRITES[dir]) || (TURN_DIR + "mumu_" + dir + ".webp");
-  const FRONT_PHOTO = turnImgUrl("front");
+  const SKIN = window.MASCOT;               // 角色設定（mascot-skin.js）
+  const SITE = CFG.siteBase || "../../";
+  const turnUrl = d => (CFG.mascotTurns && CFG.mascotTurns[d]) || SITE + SKIN.turn + d + ".webp";   // mascotTurns：離線單檔用的內嵌圖
+  const FRONT_PHOTO = turnUrl("front");
   const TURN_DIRS = ["front", "front_right", "right", "back_right", "back", "back_left", "left", "front_left"];
-  const BAG_KEY = "mumu_stickers_v1";
+  const BAG_KEY = "mascot_stickers_v1";
   const SPEEDS = [1, 1.5, 2];
 
-  const S = {
-    front:     ["mumu_01_front_sticker_256.png",     "探險家姆姆",   "準備出發囉！"],
-    lying:     ["mumu_02_lying_sticker_256.png",     "悠閒躺躺姆",   "慢旅步調最舒服，先躺平再逛！"],
-    hippo:     ["mumu_03_hippo_sticker_256.png",     "河馬探險姆",   "非洲大草原與野生動物我來了！"],
-    arab:      ["mumu_04_arab_sticker_256.png",      "沙漠旅人姆",   "沙漠陽光刺眼，記得防曬！"],
-    santa:     ["mumu_05_santa_sticker_256.png",     "冬日節慶姆",   "聖誕快樂！逛街喝熱飲最適合～"],
-    darkface:  ["mumu_06_darkface_sticker_256.png",  "眼神死姆姆",   "這家口味跟我不太合拍…參考看看就好"],
-    battle:    ["mumu_07_battle_sticker_256.png",    "熱血出發姆",   "抽抽抽——！"],
-    arthur:    ["mumu_08_arthur_sticker_256.png",    "亞瑟騎士姆",   "穿梭歐洲古城與文藝復興殿堂！"],
-    ninja:     ["mumu_09_ninja_sticker_256.png",     "和風忍者姆",   "潛行日本巷弄與古剎神社中～"],
-    scarf:     ["mumu_10_scarf_sticker_256.png",     "圍巾保暖姆",   "冷風警報，圍巾圍緊一點！"],
-    notbad:    ["mumu_11_notbad_sticker_256.png",    "覺得不錯姆",   "水準在線！這家可以收進口袋名單"],
-    verygood:  ["mumu_12_verygood_sticker_256.png",  "覺得很好姆",   "大推！吃完很滿意！"],
-    excellent: ["mumu_13_excellent_sticker_256.png", "覺得優秀姆",   "滿分級神店！一定要再回訪！"],
-    warrior:   ["mumu_14_warrior_sticker_256.png",   "安地斯戰士姆", "翻山越嶺也要看這片世界級奇景！"],
-    peek:      ["mumu_15_peek_sticker_256.png",      "偷看探頭姆",   "巷口好像飄來熟悉的香味…"],
-    boss:      ["mumu_16_boss_sticker_256.png",      "墨鏡大爺姆",   "今天氣場全開，直接進場享受！"],
-    repair:    ["mumu_17_repair_sticker_256.png",    "維修工程姆",   "敲敲打打…馬上就好！"],
-    back:      ["mumu_18_back_sticker_256.png",      "轉身掰掰姆",   "我先去休息囉，想我再按右下角的 🐹"],
-    sleep:     ["mumu_19_sleep_sticker_256.png",     "眼罩睡覺姆",   "夜深了…呼嚕呼嚕"],
-    egg:       ["mumu_20_egg_sticker_256.png",       "抱蛋發呆姆",   "咦？什麼都沒找到…"],
-    eggfront:  ["mumu_21_eggfront_sticker_256.png",  "彩蛋姆姆",     "撿到一顆彩蛋！"]
-  };
+  const S = SKIN.stickers;
 
-  const HINT = {
-    front: "第一次和姆姆在地圖上走到目的地",
-    verygood: "走到一家 4.5★ 以上的店",
-    excellent: "走到三家不同的 4.5★ 以上的店",
-    notbad: "走到一家 3.5～4.4★ 的店",
-    darkface: "走日記路線時，踩到一家不到 3.5★ 的雷",
-    battle: "抽三次「今天吃什麼」",
-    ninja: "跟姆姆走完一天日本行程",
-    arthur: "跟姆姆走完一天歐洲行程",
-    hippo: "跟姆姆走完一天非洲行程",
-    boss: "跟姆姆走完一天美國或加拿大行程",
-    lying: "跟姆姆走完一天韓國、港星泰或馬爾地夫行程",
-    peek: "跟姆姆走完一天台灣行程",
-    warrior: "跟姆姆走完一天山區行程",
-    scarf: "跟姆姆走完一天 1 月或 2 月的行程",
-    santa: "12 月的旅行裡，或是聖誕節前後來逛逛",
-    arab: "國外旅遊裡有一份沙漠國家的景點清單",
-    repair: "請搜尋助手排一份行程",
-    back: "把姆姆收起來，再叫回來",
-    sleep: "夜深人靜的時候再來",
-    egg: "有時候，什麼都找不到也是一種收穫",
-    eggfront: "多點姆姆幾下，聽聽彩蛋推薦"
-  };
+  const HINT = SKIN.hints;
 
   const KEYS = Object.keys(HINT);
 
   const CONT = [
-    [/日本|沖繩|北海道|東京|京都|大阪|九州|奈良/, "ninja"],
-    [/阿聯酋|杜拜/, "arab"],
-    [/肯亞|坦尚尼亞|模里西斯|非洲/, "hippo"],
+    [/日本|沖繩|北海道|東京|京都|大阪|九州|奈良/, "japan"],
+    [/阿聯酋|杜拜/, "desert"],
+    [/肯亞|坦尚尼亞|模里西斯|非洲/, "safari"],
     [/美國|加拿大|美東|美西|美加/, "boss"],
-    [/秘魯|智利|阿根廷|巴西|玻利維亞|南美/, "warrior"],
-    [/英國|蘇格蘭|法國|德國|義大利|瑞士|奧地利|捷克|匈牙利|斯洛|西班牙|比利時|荷蘭|歐洲/, "arthur"],
+    [/秘魯|智利|阿根廷|巴西|玻利維亞|南美/, "mountain"],
+    [/英國|蘇格蘭|法國|德國|義大利|瑞士|奧地利|捷克|匈牙利|斯洛|西班牙|比利時|荷蘭|歐洲/, "europe"],
     [/韓國|濟州|首爾|釜山|香港|澳門|新加坡|泰國|曼谷|清邁|柬埔寨|馬爾地夫/, "lying"]
   ];
 
@@ -183,18 +128,17 @@
     return state.tripFilter === "all" ? STOPS : STOPS.filter(s => s.tripId === state.tripFilter);
   }
 
-  function getMumuMeta(key) {
-    return MUMU_META.find(p => p.key === key) || MUMU_META[0] || { key: "front", name: "探險家姆姆", badge: "旅程導覽", desc: "" };
+  function getMascotMeta(key) {
+    return MASCOT_META.find(p => p.key === key) || MASCOT_META[0] || { key: "front", name: "小墨", badge: "旅程導覽", desc: "" };
   }
 
   function stickerImgUrl(key) {
-    if (MUMU_SPRITES[key]) return MUMU_SPRITES[key];
-    if (S[key]) return MUMU_DIR + S[key][0];
-    return FRONT_PHOTO;
+    if (MASCOT_SPRITES[key]) return MASCOT_SPRITES[key];
+    return S[key] ? SITE + SKIN.dir + S[key][0] : FRONT_PHOTO;
   }
 
   /* ==========================================================================
-   * 共用 21 款寶物圖鑑讀寫 (mumu_stickers_v1) ＋ 掉落提示 ＋ 圖鑑彈窗
+   * 共用 21 款寶物圖鑑讀寫 (mascot_stickers_v1) ＋ 掉落提示 ＋ 圖鑑彈窗
    * ========================================================================== */
   let memBag = { got: {}, top: [], draws: 0 };
 
@@ -323,8 +267,8 @@
     const c = contOfTrip(tripObj);
     if (c && out.indexOf(c) < 0) out.push(c);
     const months = tripMonthSet(tripObj);
-    if (months.has(12) && out.indexOf("santa") < 0) out.push("santa");
-    if ((months.has(1) || months.has(2)) && out.indexOf("scarf") < 0) out.push("scarf");
+    if (months.has(12) && out.indexOf("xmas") < 0) out.push("xmas");
+    if ((months.has(1) || months.has(2)) && out.indexOf("winter") < 0) out.push("winter");
     const mTxt = [
       tripObj ? tripObj.name : "",
       tripObj ? tripObj.routeSummary : "",
@@ -332,7 +276,7 @@
       tripObj ? tripObj.badgeMetricLbl : "",
       tripObj ? tripObj.summary : ""
     ].join(" ");
-    if (MOUNTAIN_RE.test(mTxt) && out.indexOf("warrior") < 0) out.push("warrior");
+    if (MOUNTAIN_RE.test(mTxt) && out.indexOf("mountain") < 0) out.push("mountain");
     return out;
   }
 
@@ -349,7 +293,7 @@
     seq.forEach(s => {
       (Array.isArray(s.foods) ? s.foods : []).forEach(f => {
         if (f && (f.low || (f.rating != null && Number(f.rating) > 0 && Number(f.rating) < 3.5))) {
-          set.add("darkface");
+          set.add("bad");
           return;
         }
         const r = Number((f && f.rating) || 0);
@@ -446,11 +390,11 @@
     const n = countTotal(bag);
     const d = document.createElement("dialog");
     d.className = "sm-dex";
-    d.setAttribute("aria-label", "姆姆寶物圖鑑");
+    d.setAttribute("aria-label", "小墨寶物圖鑑");
     if (typeof d.showModal !== "function") return;
     d.innerHTML =
-      `<div class="sm-dh"><b>姆姆寶物圖鑑 ${n}／${KEYS.length}</b><button type="button" aria-label="關閉圖鑑">×</button></div>` +
-      `<p>${n === KEYS.length ? "全部收集完成！你是姆姆最好的旅伴。" : "在平面主站抽籤、3D 地球儀或手繪互動地圖跟姆姆走過旅程，就會撿到寶物（共用同一本圖鑑）。"} 紀錄只存在這台裝置的瀏覽器。</p><ul></ul>`;
+      `<div class="sm-dh"><b>小墨寶物圖鑑 ${n}／${KEYS.length}</b><button type="button" aria-label="關閉圖鑑">×</button></div>` +
+      `<p>${n === KEYS.length ? "全部收集完成！你是小墨最好的旅伴。" : "在平面主站抽籤、3D 地球儀或手繪互動地圖跟小墨走過旅程，就會撿到寶物（共用同一本圖鑑）。"} 紀錄只存在這台裝置的瀏覽器。</p><ul></ul>`;
     const ul = d.querySelector("ul");
     KEYS.forEach(k => {
       const li = document.createElement("li");
@@ -475,7 +419,7 @@
     d.addEventListener("close", () => d.remove());
     document.body.appendChild(d);
     d.showModal();
-    gaTrack("mumu_book", { total: n });
+    gaTrack("mascot_book", { total: n });
   }
 
   function mountStoryDexBtn() {
@@ -487,7 +431,7 @@
       btn.type = "button";
       btn.id = "storyDexBtn";
       btn.className = "home-pill sm-dex-btn";
-      btn.title = "查看姆姆寶物圖鑑";
+      btn.title = "查看小墨寶物圖鑑";
       btn.addEventListener("click", openDex);
       nav.appendChild(btn);
     }
@@ -517,7 +461,7 @@
     const moodHtml = buildMoodCardHtml(stop, bag);
     [desktopPanel, sheetBody].forEach(panel => {
       if (!panel) return;
-      const oldCard = panel.querySelector(".mumu-mood-card");
+      const oldCard = panel.querySelector(".mascot-mood-card");
       if (oldCard) {
         const tmp = document.createElement("div");
         tmp.innerHTML = moodHtml;
@@ -559,9 +503,9 @@
 
     mapCanvas.style.transform = `translate(${state.camera.tx.toFixed(2)}%, ${state.camera.ty.toFixed(2)}%) scale(${state.camera.scale.toFixed(3)})`;
     const invPin = Math.max(0.32, 1 / Math.pow(state.camera.scale, 0.86));
-    const invMumu = Math.max(0.40, 1 / Math.pow(state.camera.scale, 0.78));
+    const invMascot = Math.max(0.40, 1 / Math.pow(state.camera.scale, 0.78));
     mapCanvas.style.setProperty("--pin-inv-scale", invPin.toFixed(3));
-    mapCanvas.style.setProperty("--mumu-inv-scale", invMumu.toFixed(3));
+    mapCanvas.style.setProperty("--mascot-inv-scale", invMascot.toFixed(3));
     mapStage.classList.toggle("is-zoomed", state.camera.scale > 1.02);
     mapStage.classList.toggle("is-overview", state.camera.scale <= 1.25);
     updateLandmarkTransforms();
@@ -587,7 +531,7 @@
 
     mapStage.addEventListener("pointerdown", e => {
       if (state.camera.scale <= 1.02) return;
-      if (e.target.closest(".map-pin, .map-landmark, .map-zoom-ctrls, .story-mumu")) return;
+      if (e.target.closest(".map-pin, .map-landmark, .map-zoom-ctrls, .story-mascot")) return;
       dragging = true;
       startX = e.clientX;
       startY = e.clientY;
@@ -849,7 +793,7 @@
   }
 
   /* ==========================================================================
-   * 3D 8-Direction Mumu Walker on Canvas & Shared Route State
+   * 3D 8-Direction Mascot Walker on Canvas & Shared Route State
    * ========================================================================== */
   const walker = {
     el: null,
@@ -887,7 +831,7 @@
   function hydrateTurnFrames() {
     if (!walker.frames.length) return;
     walker.frames.forEach((im, idx) => {
-      const url = turnImgUrl(TURN_DIRS[idx]);
+      const url = turnUrl(TURN_DIRS[idx]);
       if (im.getAttribute("src") !== url) im.src = url;
     });
   }
@@ -903,7 +847,7 @@
           const im = new Image();
           im.onload = resolve;
           im.onerror = reject;
-          im.src = turnImgUrl(dir);
+          im.src = turnUrl(dir);
         }))
       ).then(() => {
         turnLoaded = true;
@@ -922,7 +866,7 @@
     walker.face = k;
     if (!walker.frames.length) return;
     if (!walker.frames[k].getAttribute("src")) {
-      walker.frames[k].src = turnImgUrl(TURN_DIRS[k]);
+      walker.frames[k].src = turnUrl(TURN_DIRS[k]);
     }
     walker.frames.forEach((im, i) => {
       im.classList.toggle("on", i === k);
@@ -950,17 +894,17 @@
     walker.el.classList.toggle("talk", Boolean(t));
   }
 
-  function mountStoryMumu() {
+  function mountStoryMascot() {
     if (travelerMarker) {
       travelerMarker.innerHTML = "";
       travelerMarker.style.display = "none";
     }
     if (!mapCanvas) return;
-    let el = document.getElementById("storyMumu");
+    let el = document.getElementById("storyMascot");
     if (!el) {
       el = document.createElement("div");
-      el.id = "storyMumu";
-      el.className = "story-mumu";
+      el.id = "storyMascot";
+      el.className = "story-mascot";
       el.hidden = true;
       el.innerHTML =
         '<div class="sm-shadow"></div>' +
@@ -986,7 +930,7 @@
           if (walker.paused) resumeLegLoop();
         } else if (walker.targetStop) {
           const cur = walker.targetStop;
-          const note = cur.mumuNote ? String(cur.mumuNote).split(/[！。!]/)[0] : "";
+          const note = cur.mascotNote ? String(cur.mascotNote).split(/[！。!]/)[0] : "";
           const label = cur.label || cur.title;
           setWalkerSay(note && walker.sayEl?.textContent === label ? note : label);
           updateBubblePlacement();
@@ -1056,8 +1000,8 @@
       const anchorX = ((typeof lm.x === "number" ? lm.x : stop.x) / 100) * VB_W + (lm.dx || 0);
       const anchorY = ((typeof lm.y === "number" ? lm.y : stop.y) / 100) * VB_H + (lm.dy || 0);
       return {
-        x: clamp(anchorX + (lm.mumuDx || 0) * eff, 44, VB_W - 44),
-        y: clamp(anchorY + (typeof lm.mumuDy === "number" ? lm.mumuDy : -16) * eff, 76, VB_H - 36)
+        x: clamp(anchorX + (lm.mascotDx || 0) * eff, 44, VB_W - 44),
+        y: clamp(anchorY + (typeof lm.mascotDy === "number" ? lm.mascotDy : -16) * eff, 76, VB_H - 36)
       };
     }
     return {
@@ -1316,9 +1260,9 @@
           if (!f) return;
           const isLow = Boolean(f.low || (f.rating != null && Number(f.rating) > 0 && Number(f.rating) < 3.5));
           if (isLow) {
-            if (!bag.got.darkface) {
-              bag.got.darkface = todayStr();
-              newly.push("darkface");
+            if (!bag.got.bad) {
+              bag.got.bad = todayStr();
+              newly.push("bad");
             }
             return;
           }
@@ -1490,7 +1434,7 @@
     walker.pendingJumpId = null;
     walker.onArrive = typeof o.onArrive === "function" ? o.onArrive : null;
 
-    if (!walker.el) mountStoryMumu();
+    if (!walker.el) mountStoryMascot();
     ensureTurnLoaded();
 
     const totalDist = walker.segments.reduce((acc, s) => acc + s.len, 0);
@@ -1698,22 +1642,22 @@
    * ========================================================================== */
   function buildMoodCardHtml(s, bag) {
     const g = (bag && bag.got) || {};
-    const mumuMeta = getMumuMeta(s.mumuPose);
-    const unlocked = Boolean(s.mumuPose && g[s.mumuPose]);
-    const avatarSrc = unlocked ? stickerImgUrl(s.mumuPose) : FRONT_PHOTO;
-    const avatarAlt = unlocked ? mumuMeta.name : "探險家姆姆";
-    const pillTxt = unlocked ? `✨ ${mumuMeta.name}（已解鎖換裝）` : "🐾 探險家姆姆";
-    const tagTxt = unlocked ? mumuMeta.badge : "🔒 探索解鎖造型";
+    const mascotMeta = getMascotMeta(s.mascotPose);
+    const unlocked = Boolean(s.mascotPose && g[s.mascotPose]);
+    const avatarSrc = unlocked ? stickerImgUrl(s.mascotPose) : FRONT_PHOTO;
+    const avatarAlt = unlocked ? mascotMeta.name : "小墨";
+    const pillTxt = unlocked ? `✨ ${mascotMeta.name}（已解鎖換裝）` : `${SKIN.icon} ${S.front[1]}`;
+    const tagTxt = unlocked ? mascotMeta.badge : "🔒 探索解鎖造型";
 
     return `
-      <div class="mumu-mood-card${unlocked ? " is-unlocked" : ""}">
-        <img class="mumu-mood-avatar" src="${esc(avatarSrc)}" alt="${esc(avatarAlt)}" />
-        <div class="mumu-mood-body">
-          <div class="mumu-mood-top">
-            <span class="mumu-pose-pill">${esc(pillTxt)}</span>
-            <span class="mumu-pose-tag">${esc(tagTxt)}</span>
+      <div class="mascot-mood-card${unlocked ? " is-unlocked" : ""}">
+        <img class="mascot-mood-avatar" src="${esc(avatarSrc)}" alt="${esc(avatarAlt)}" />
+        <div class="mascot-mood-body">
+          <div class="mascot-mood-top">
+            <span class="mascot-pose-pill">${esc(pillTxt)}</span>
+            <span class="mascot-pose-tag">${esc(tagTxt)}</span>
           </div>
-          <div class="mumu-mood-note">${esc(s.mumuNote || mumuMeta.desc)}</div>
+          <div class="mascot-mood-note">${esc(s.mascotNote || mascotMeta.desc)}</div>
         </div>
       </div>`;
   }
@@ -1761,10 +1705,10 @@
       <div class="section-block">
         <div class="sm-treasure-card">
           <div class="sm-treasure-head">
-            <img class="sm-treasure-front" src="${esc(FRONT_PHOTO)}" alt="探險家姆姆" />
+            <img class="sm-treasure-front" src="${esc(FRONT_PHOTO)}" alt="小墨" />
             <div class="sm-treasure-meta">
               <div class="sm-treasure-title">🎁 本冊可收集寶物 ${atlasGotCount}／${atlasCollectibles.length}（全站共 ${totalAll}／${KEYS.length}）</div>
-              <div class="sm-treasure-sub">跟著立體姆姆走完路線與餐廳，解鎖後回到各站會自動換裝並同步至主站＆3D地球儀圖鑑！</div>
+              <div class="sm-treasure-sub">跟著立體小墨走完路線與餐廳，解鎖後回到各站會自動換裝並同步至主站＆3D地球儀圖鑑！</div>
             </div>
             <button type="button" class="trip-mini-btn sm-treasure-open" data-action="open-dex">📖 寶物圖鑑</button>
           </div>
@@ -1789,16 +1733,16 @@
         <div class="index-list">
           ${seq.map(s => {
             const trip = TRIP_BY_ID[s.tripId] || {};
-            const meta = getMumuMeta(s.mumuPose);
-            const unlocked = Boolean(s.mumuPose && gotMap[s.mumuPose]);
-            const rowMumuSrc = unlocked ? stickerImgUrl(s.mumuPose) : FRONT_PHOTO;
-            const rowMumuAlt = unlocked ? meta.name : "探險家姆姆";
+            const meta = getMascotMeta(s.mascotPose);
+            const unlocked = Boolean(s.mascotPose && gotMap[s.mascotPose]);
+            const rowMascotSrc = unlocked ? stickerImgUrl(s.mascotPose) : FRONT_PHOTO;
+            const rowMascotAlt = unlocked ? meta.name : "小墨";
             const phLen = (s.photos && s.photos.length) || 0;
             return `
               <button type="button" class="index-row" data-jump-stop="${esc(s.id)}">
                 <span class="index-left">
                   <span class="trip-dot" style="background:${esc(trip.color || "#c04d29")};"></span>
-                  <img class="index-mumu" src="${esc(rowMumuSrc)}" alt="${esc(rowMumuAlt)}" loading="lazy" />
+                  <img class="index-mascot" src="${esc(rowMascotSrc)}" alt="${esc(rowMascotAlt)}" loading="lazy" />
                   <span class="index-title">${esc(s.title)}</span>
                 </span>
                 <span class="index-right">
@@ -1863,11 +1807,11 @@
         ` : ""}
       </div>` : "";
 
-    const mumuMoodCard = buildMoodCardHtml(s, bag);
+    const mascotMoodCard = buildMoodCardHtml(s, bag);
 
     const foodsHtml = (Array.isArray(s.foods) && s.foods.length > 0) ? `
       <div class="section-block">
-        <div class="section-title">🍽️ 姆姆認證高分美食（3.5★ 以上精選）</div>
+        <div class="section-title">🍽️ 小墨認證高分美食（3.5★ 以上精選）</div>
         <div class="food-list">
           ${s.foods.map((f, fi) => {
             const isLow = Boolean(f && (f.low || (f.rating != null && Number(f.rating) > 0 && Number(f.rating) < 3.5)));
@@ -1880,7 +1824,7 @@
               : (f.note ? `<div class="food-item-note">${esc(f.note)}</div>` : "");
             return `
               <div class="food-item">
-                <img class="food-mumu" src="${esc(FRONT_PHOTO)}" alt="姆姆推薦" />
+                <img class="food-mascot" src="${esc(FRONT_PHOTO)}" alt="小墨推薦" />
                 ${f.thumb ? `<img class="food-thumb" src="${esc(f.thumb)}" alt="${esc(f.name)}" data-food-lb="${fi}" loading="lazy" />` : ""}
                 <div class="food-item-body">
                   <div class="food-item-name">
@@ -1916,7 +1860,7 @@
       </div>
       ${dualHtml}
       ${carouselHtml}
-      ${mumuMoodCard}
+      ${mascotMoodCard}
       <div class="card-header">
         <div class="badge-row">
           <span class="pill pill-trip" style="background:${esc(trip.color || "#c04d29")};">${esc(trip.shortName || trip.name)}</span>
@@ -2570,7 +2514,7 @@
     renderFiltersAndLegend();
     renderTimeline();
     renderPins();
-    mountStoryMumu();
+    mountStoryMascot();
     mountStoryDexBtn();
     mountAtlasSwitcher();
 
@@ -2621,7 +2565,7 @@
     }
   }
 
-  window.StoryMumu = {
+  window.StoryMascot = {
     getState: () => ({
       phase: walker.phase,
       hasRaf: Boolean(walker.rafId),
@@ -2633,7 +2577,7 @@
       targetStopId: walker.targetStop ? walker.targetStop.id : null,
       tourPlaying: state.tourPlaying,
       tourSpeed: state.tourSpeed,
-      walkerCount: document.querySelectorAll("#storyMumu").length,
+      walkerCount: document.querySelectorAll("#storyMascot").length,
       walkerVisible: Boolean(walker.el && !walker.el.hidden),
       bag: readBag()
     }),

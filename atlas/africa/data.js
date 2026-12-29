@@ -14,7 +14,7 @@ window.STORY_ATLAS_DATA = {
     "cityOnlyLabel": "📍 僅看景點",
     "legendTransport": "🚙 / ✈ 遊獵與跨洋移動",
     "tourTripBtn": "▶ 導覽此段",
-    "mumuGalleryTitle": "🐾 解鎖 16 款非洲旅途姆姆造型（點擊跳往站點）",
+    "mascotGalleryTitle": "🐾 解鎖 16 款非洲旅途小墨造型（點擊跳往站點）",
     "tripsOverviewTitle": "🧭 兩大非洲主題分段總覽",
     "transportBadgeLabel": "跨區移動段"
   },
@@ -84,133 +84,115 @@ window.STORY_ATLAS_DATA = {
       }
     }
   ],
-  "mumuSprites": {
-    "front": "../../assets/mumu/mumu_01_front_sticker_256.png",
-    "lying": "../../assets/mumu/mumu_02_lying_sticker_256.png",
-    "hippo": "../../assets/mumu/mumu_03_hippo_sticker_256.png",
-    "arab": "../../assets/mumu/mumu_04_arab_sticker_256.png",
-    "santa": "../../assets/mumu/mumu_05_santa_sticker_256.png",
-    "darkface": "../../assets/mumu/mumu_06_darkface_sticker_256.png",
-    "battle": "../../assets/mumu/mumu_07_battle_sticker_256.png",
-    "arthur": "../../assets/mumu/mumu_08_arthur_sticker_256.png",
-    "ninja": "../../assets/mumu/mumu_09_ninja_sticker_256.png",
-    "scarf": "../../assets/mumu/mumu_10_scarf_sticker_256.png",
-    "notbad": "../../assets/mumu/mumu_11_notbad_sticker_256.png",
-    "verygood": "../../assets/mumu/mumu_12_verygood_sticker_256.png",
-    "excellent": "../../assets/mumu/mumu_13_excellent_sticker_256.png",
-    "warrior": "../../assets/mumu/mumu_14_warrior_sticker_256.png",
-    "peek": "../../assets/mumu/mumu_15_peek_sticker_256.png",
-    "boss": "../../assets/mumu/mumu_16_boss_sticker_256.png"
-  },
-  "mumuPoseMeta": [
+  "mascotPoseMeta": [
     {
       "key": "front",
-      "name": "探險家姆姆",
+      "name": "出發小墨",
       "badge": "奈洛比啟程",
       "target": "af-nairobi",
       "desc": "抵達肯亞首都開啟 17 天遊獵冒險，首站親手餵食長頸鹿！"
     },
     {
-      "key": "arab",
-      "name": "裂谷旅人姆",
+      "key": "desert",
+      "name": "裂谷旅人小墨",
       "badge": "東非大裂谷",
       "target": "af-leg-nbo-mara",
       "desc": "乘坐雙油箱吉普車翻越東非大裂谷，直奔金黃草原！"
     },
     {
-      "key": "hippo",
-      "name": "河馬探險姆",
+      "key": "safari",
+      "name": "草原小墨",
       "badge": "馬賽馬拉",
       "target": "af-masaimara",
       "desc": "單日解鎖 20 種野生動物＋草叢花豹吃疣豬珍貴現場！"
     },
     {
       "key": "peek",
-      "name": "探頭過關姆",
+      "name": "探頭過關小墨",
       "badge": "Isibania 跨國",
       "target": "af-leg-mara-ser",
       "desc": "歷經紅土馬殺雞路開往坦尚尼亞邊境，換資深老將帶路！"
     },
     {
-      "key": "battle",
-      "name": "熱血升空姆",
+      "key": "draw",
+      "name": "熱血升空小墨",
       "badge": "塞倫蓋堤氣球",
       "target": "af-serengeti",
       "desc": "04:25 摸黑搭熱氣球低空追著奔馳水牛大遷徙群超熱血！"
     },
     {
-      "key": "scarf",
-      "name": "圍巾保暖姆",
+      "key": "winter",
+      "name": "積雪小墨",
       "badge": "恩戈羅恩戈羅",
       "target": "af-ngorongoro",
       "desc": "攀上涼爽的破火山口高地，圍緊圍巾下探野生動物方舟！"
     },
     {
       "key": "notbad",
-      "name": "覺得不錯姆",
+      "name": "蓋章小墨",
       "badge": "塔蘭吉雷",
       "target": "af-tarangire",
       "desc": "曼雅拉湖景＋塔蘭吉雷巨型猴麵包樹群落超有非洲味！"
     },
     {
-      "key": "warrior",
-      "name": "雪峰戰士姆",
+      "key": "mountain",
+      "name": "雪峰登頂小墨",
       "badge": "吉力馬札羅",
       "target": "af-amboseli",
       "desc": "站在安博塞利濕地看著成群大象與非洲最高雪峰同框！"
     },
     {
-      "key": "santa",
-      "name": "夜航旅人姆",
+      "key": "xmas",
+      "name": "夜航旅人小墨",
       "badge": "跨印度洋夜飛",
       "target": "af-leg-nbo-mru",
       "desc": "搭肯亞航空 KQ274 橫越 3,100 km 印度洋清晨空降模里西斯！"
     },
     {
       "key": "boss",
-      "name": "墨鏡大爺姆",
+      "name": "墨鏡小墨",
       "badge": "海底瀑布空拍",
       "target": "af-lemorne",
       "desc": "戴墨鏡從 Bel Ombre 搭直升機俯瞰莫納山海底瀑布氣場全開！"
     },
     {
-      "key": "darkface",
-      "name": "眼神死姆姆",
+      "key": "bad",
+      "name": "踩雷小墨",
       "badge": "租車沒電驚魂",
       "target": "af-dolphin",
       "desc": "賞豚完發現車門沒電鎖死！多虧熱心島民幫忙找電纜救援～"
     },
     {
       "key": "verygood",
-      "name": "覺得很好姆",
+      "name": "吃光光小墨",
       "badge": "路易港植物園",
       "target": "af-portlouis",
       "desc": "阿爾比恩燈塔、科當水門珍奶配大王蓮池，節奏超舒服！"
     },
     {
       "key": "excellent",
-      "name": "覺得優秀姆",
+      "name": "開花小墨",
       "badge": "聖傑蘭唯逸 90分",
       "target": "af-saintgeran",
       "desc": "One&Only 水上餐廳 TAPASAKE 黑鱈魚與私人沙灘給滿分！"
     },
     {
       "key": "lying",
-      "name": "悠閒躺躺姆",
+      "name": "融化小墨",
       "badge": "藍海灣慢活",
       "target": "af-bluebay",
       "desc": "收官住進藍海灣海濱飯店吹印度洋海風躺平放空到起飛！"
     },
     {
-      "key": "arthur",
-      "name": "草原紳士姆",
+      "key": "europe",
+      "name": "草原紳士小墨",
       "badge": "Nimali 營地",
       "target": "af-serengeti",
       "desc": "塞倫蓋堤深處精品帳篷享用熱騰騰菲力牛排與香檳早餐！"
     },
     {
-      "key": "ninja",
-      "name": "黑夜潛行姆",
+      "key": "japan",
+      "name": "黑夜尋貓小墨",
       "badge": "六星神獸藪貓",
       "target": "af-serengeti",
       "desc": "塞倫蓋堤南部草原幸運目擊六星稀有度野生藪貓 Serval Cat！"
@@ -459,16 +441,12 @@ window.STORY_ATLAS_DATA = {
       "season": "東非乾季 7 月",
       "weather": "13–23°C · 涼爽微風",
       "vibe": "🦒 長頸鹿互動 × 草原啟程",
-      "mumuPose": "front",
-      "mumuNote": "清晨抵達肯亞奈洛比！第一天就近距離餵食羅斯柴爾德長頸鹿，還直擊了東非女工手繪釉燒陶珠的土火工藝生產線！",
+      "mascotPose": "front",
+      "mascotNote": "清晨抵達肯亞奈洛比！第一天就近距離餵食羅斯柴爾德長頸鹿，還直擊了東非女工手繪釉燒陶珠的土火工藝生產線！",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_4699-f6d848.webp",
           "caption": "奈洛比 Giraffe Centre 近距離餵食長頸鹿"
-        },
-        {
-          "src": "../../photos_web/202607/IMG_4672-b24329.webp",
-          "caption": "KOBE TOUGH 東非大地陶珠與皮革手作工坊"
         },
         {
           "src": "../../photos_web/202607/IMG_4692-2f0bb4.webp",
@@ -562,8 +540,8 @@ window.STORY_ATLAS_DATA = {
       "season": "東非乾季 7 月",
       "weather": "15–25°C · 高原晴朗",
       "vibe": "🚙 雙油箱吉普 × 斷層奇觀",
-      "mumuPose": "arab",
-      "mumuNote": "跳上雙油箱 Safari 越野吉普車往西翻越東非大裂谷！站在展望台俯瞰地球板塊張裂的壯闊谷地，正式告別城市柏油路～",
+      "mascotPose": "desert",
+      "mascotNote": "跳上雙油箱 Safari 越野吉普車往西翻越東非大裂谷！站在展望台俯瞰地球板塊張裂的壯闊谷地，正式告別城市柏油路～",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_4873-15fc7d.webp",
@@ -618,12 +596,12 @@ window.STORY_ATLAS_DATA = {
       "season": "東非乾季 7 月",
       "weather": "14–26°C · 草原乾爽",
       "vibe": "🐆 花豹奇遇 × 馬拉河畔",
-      "mumuPose": "hippo",
-      "mumuNote": "才到馬賽馬拉就解鎖超高人品！不但看過大象母子過馬路、母獅狩獵與獅王出沒，還剛好碰上十多台吉普車包圍拍花豹在草叢進食！",
+      "mascotPose": "safari",
+      "mascotNote": "才到馬賽馬拉就解鎖超高人品！不但看過大象母子過馬路、母獅狩獵與獅王出沒，還剛好碰上十多台吉普車包圍拍花豹在草叢進食！",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_4992-90a719.webp",
-          "caption": "馬賽馬拉無垠金黃草原與姆姆首拍紀念"
+          "caption": "馬賽馬拉無垠金黃草原首拍紀念"
         },
         {
           "src": "../../photos_web/202607/IMG_4962-d74784.webp",
@@ -719,8 +697,8 @@ window.STORY_ATLAS_DATA = {
       "season": "東非乾季 7 月",
       "weather": "16–27°C · 晴朗",
       "vibe": "🛂 陸路過海關 × 坦尚換車",
-      "mumuPose": "peek",
-      "mumuNote": "清晨告別馬賽馬拉，先經歷 3.5 小時天然紅土「馬殺雞路段」開往 Isibania 邊境，辦好通關與換匯後由 1989 年入行的老牌導遊 Levis 接棒直衝塞倫蓋堤！",
+      "mascotPose": "peek",
+      "mascotNote": "清晨告別馬賽馬拉，先經歷 3.5 小時天然紅土「馬殺雞路段」開往 Isibania 邊境，辦好通關與換匯後由 1989 年入行的老牌導遊 Levis 接棒直衝塞倫蓋堤！",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_5733(1)-6c37fd.webp",
@@ -775,8 +753,8 @@ window.STORY_ATLAS_DATA = {
       "season": "東非乾季 7 月",
       "weather": "15–28°C · 日夜溫差大",
       "vibe": "🎈 熱氣球高空 × 水牛大遷徙",
-      "mumuPose": "battle",
-      "mumuNote": "這趟非洲最燃的高光時刻！04:25 摸黑出發搭 16 人大熱氣球升空，順著風向一路追隨水牛群塵土飛揚地大遷徙，甚至還遇見六顆星罕見度的野生藪貓 Serval Cat！",
+      "mascotPose": "draw",
+      "mascotNote": "這趟非洲最燃的高光時刻！04:25 摸黑出發搭 16 人大熱氣球升空，順著風向一路追隨水牛群塵土飛揚地大遷徙，甚至還遇見六顆星罕見度的野生藪貓 Serval Cat！",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_6571-b267b9.webp",
@@ -784,7 +762,7 @@ window.STORY_ATLAS_DATA = {
         },
         {
           "src": "../../photos_web/202607/IMG_6409-b36b47.webp",
-          "caption": "清晨日出前熱氣球膨脹充氣準備升空與姆姆合影"
+          "caption": "清晨日出前熱氣球膨脹充氣準備升空"
         },
         {
           "src": "../../photos_web/202607/IMG_6382-8806f5.webp",
@@ -906,8 +884,8 @@ window.STORY_ATLAS_DATA = {
       "season": "高地涼季 7 月",
       "weather": "10–21°C · 火山口早晚偏涼",
       "vibe": "🌋 火山口方舟 × 人獸共存",
-      "mumuPose": "scarf",
-      "mumuNote": "跨越塞倫蓋堤南門來到馬賽人與野生動物共存的恩戈羅恩戈羅保護區！海拔爬升早晚超涼要圍好圍巾，下到火山口底部的濕地草原宛如天然野生方舟～",
+      "mascotPose": "winter",
+      "mascotNote": "跨越塞倫蓋堤南門來到馬賽人與野生動物共存的恩戈羅恩戈羅保護區！海拔爬升早晚超涼要圍好圍巾，下到火山口底部的濕地草原宛如天然野生方舟～",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_7431-401e87.webp",
@@ -978,8 +956,8 @@ window.STORY_ATLAS_DATA = {
       "season": "東非乾季 7 月",
       "weather": "15–26°C · 晴朗乾燥",
       "vibe": "🌳 猴麵包樹 × 裂谷湖景",
-      "mumuPose": "notbad",
-      "mumuNote": "離開恩戈羅恩戈羅看見大門口上百台吉普車在排隊入園太震撼！沿途停靠曼雅拉湖觀景台與寶石館吃點心游泳，進到塔蘭吉雷滿眼都是巨型猴麵包樹和大象！",
+      "mascotPose": "notbad",
+      "mascotNote": "離開恩戈羅恩戈羅看見大門口上百台吉普車在排隊入園太震撼！沿途停靠曼雅拉湖觀景台與寶石館吃點心游泳，進到塔蘭吉雷滿眼都是巨型猴麵包樹和大象！",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_8074-7444a2.webp",
@@ -1083,8 +1061,8 @@ window.STORY_ATLAS_DATA = {
       "season": "東非乾季 7 月",
       "weather": "14–25°C · 清晨山嵐見雪頂",
       "vibe": "🏔️ 吉力馬札羅 × 濕地象群",
-      "mumuPose": "warrior",
-      "mumuNote": "過 Namanga 海關回到肯亞，安博塞利就是非洲象與吉力馬札羅雪山的雙人舞台！連在 Oilepo 營地吃傳統燉牛肉配餅皮，抬頭都能看見非洲第一高峰～",
+      "mascotPose": "mountain",
+      "mascotNote": "過 Namanga 海關回到肯亞，安博塞利就是非洲象與吉力馬札羅雪山的雙人舞台！連在 Oilepo 營地吃傳統燉牛肉配餅皮，抬頭都能看見非洲第一高峰～",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_8415-94ad4d.webp",
@@ -1092,7 +1070,7 @@ window.STORY_ATLAS_DATA = {
         },
         {
           "src": "../../photos_web/202607/DSCF0288-73082e.webp",
-          "caption": "清晨破曉遙望白雪覆頂的吉力馬札羅火山與姆姆合影"
+          "caption": "清晨破曉遙望白雪覆頂的吉力馬札羅火山"
         },
         {
           "src": "../../photos_web/202607/IMG_8486-d8d540.webp",
@@ -1198,8 +1176,8 @@ window.STORY_ATLAS_DATA = {
       "season": "印度洋涼季 7 月",
       "weather": "機艙夜航 ➔ 21–25°C 海風",
       "vibe": "✈ 3,100 km 跨洋 × 切換海島",
-      "mumuPose": "santa",
-      "mumuNote": "回奈洛比機場路上順道載了兩位車拋錨的奧地利旅人一程！晚上在 Pride Lounge 休息後搭 KQ274 班機一人獨占一排三座，一覺醒來直接抵達印度洋珍珠模里西斯！",
+      "mascotPose": "xmas",
+      "mascotNote": "回奈洛比機場路上順道載了兩位車拋錨的奧地利旅人一程！晚上在 Pride Lounge 休息後搭 KQ274 班機一人獨占一排三座，一覺醒來直接抵達印度洋珍珠模里西斯！",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_1082-e9a9f5.webp",
@@ -1250,8 +1228,8 @@ window.STORY_ATLAS_DATA = {
       "season": "南半球涼季 7 月",
       "weather": "20–25°C · 晴空珊瑚礁海風",
       "vibe": "🚁 海底瀑布 × 熱帶飛瀑",
-      "mumuPose": "boss",
-      "mumuNote": "抵達模里西斯第一天直接解鎖人生清單！戴上墨鏡從 Bel Ombre 搭直升機飛越珊瑚礁潟湖與莫納山斷崖，下午再衝黑河谷看亞歷山德拉瀑布，帥到沒朋友！",
+      "mascotPose": "boss",
+      "mascotNote": "抵達模里西斯第一天直接解鎖人生清單！戴上墨鏡從 Bel Ombre 搭直升機飛越珊瑚礁潟湖與莫納山斷崖，下午再衝黑河谷看亞歷山德拉瀑布，帥到沒朋友！",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_1366-ece1ac.webp",
@@ -1275,7 +1253,7 @@ window.STORY_ATLAS_DATA = {
         },
         {
           "src": "../../photos_web/202607/IMG_1420-db058b.webp",
-          "caption": "Bel Ombre Heliport 直升機停機坪與姆姆合影"
+          "caption": "Bel Ombre Heliport 直升機停機坪"
         },
         {
           "src": "../../photos_web/202607/IMG_1280-41131c.webp",
@@ -1381,8 +1359,8 @@ window.STORY_ATLAS_DATA = {
       "season": "南半球涼季 7 月",
       "weather": "21–26°C · 晴朗海浪微湧",
       "vibe": "🐬 出海賞豚 × 彩虹火山土",
-      "mumuPose": "darkface",
-      "mumuNote": "上午賞豚看到海豚跳躍超開心，結果一上岸去開車發現租車電瓶居然沒電鎖都打不開！幸好模里西斯人都超級友善幫忙找電纜接電救援，驚險又好笑～",
+      "mascotPose": "bad",
+      "mascotNote": "上午賞豚看到海豚跳躍超開心，結果一上岸去開車發現租車電瓶居然沒電鎖都打不開！幸好模里西斯人都超級友善幫忙找電纜接電救援，驚險又好笑～",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_1635-81f101.webp",
@@ -1398,7 +1376,7 @@ window.STORY_ATLAS_DATA = {
         },
         {
           "src": "../../photos_web/202607/IMG_1776-bdc089.webp",
-          "caption": "夏瑪爾瀑布觀景台與姆姆打卡合影"
+          "caption": "夏瑪爾瀑布觀景台"
         },
         {
           "src": "../../photos_web/202607/IMG_1712-ce12c6.webp",
@@ -1490,12 +1468,12 @@ window.STORY_ATLAS_DATA = {
       "season": "南半球涼季 7 月",
       "weather": "22–26°C · 晴朗海風",
       "vibe": "🌿 巨型王蓮 × 首都港灣",
-      "mumuPose": "verygood",
-      "mumuNote": "一路往北順時針逛遍西北海岸！拍完紅白相間的阿爾比恩海崖燈塔，進路易港科當水門喝飯店精品珍奶，壓軸去皇家植物園看比臉還大的大王蓮超療癒～",
+      "mascotPose": "verygood",
+      "mascotNote": "一路往北順時針逛遍西北海岸！拍完紅白相間的阿爾比恩海崖燈塔，進路易港科當水門喝飯店精品珍奶，壓軸去皇家植物園看比臉還大的大王蓮超療癒～",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_2076-548bf2.webp",
-          "caption": "SSR 皇家植物園巨型亞馬遜大王蓮池與姆姆合影"
+          "caption": "SSR 皇家植物園巨型亞馬遜大王蓮池"
         },
         {
           "src": "../../photos_web/202607/IMG_1980-4b160a.webp",
@@ -1601,8 +1579,8 @@ window.STORY_ATLAS_DATA = {
       "season": "南半球涼季 7 月",
       "weather": "22–26°C · 椰林海風舒爽",
       "vibe": "⛪ 紅頂教堂 × One&Only 90分",
-      "mumuPose": "excellent",
-      "mumuNote": "打卡完極北端可愛的紅頂教堂後直奔這次滿意度高達 90 分的聖傑蘭唯逸！多座泳池、專屬管家與超長白沙灘根本像到馬爾地夫，晚上在水上 TAPASAKE 吃黑鱈魚太幸福～",
+      "mascotPose": "excellent",
+      "mascotNote": "打卡完極北端可愛的紅頂教堂後直奔這次滿意度高達 90 分的聖傑蘭唯逸！多座泳池、專屬管家與超長白沙灘根本像到馬爾地夫，晚上在水上 TAPASAKE 吃黑鱈魚太幸福～",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_2225-99731b.webp",
@@ -1696,8 +1674,8 @@ window.STORY_ATLAS_DATA = {
       "season": "南半球涼季 7 月",
       "weather": "21–25°C · 海灣晴朗舒爽",
       "vibe": "🏖️ 藍海灣漫步 × 環島收尾",
-      "mumuPose": "lying",
-      "mumuNote": "最後兩天沿東南海岸逛完魔鬼角古砲台，住進離機場只有 10 分鐘的藍海灣度假村躺平看海吃咖哩饢餅配甜白酒！為 17 天草原＋印度洋大冒險畫下完美句點～",
+      "mascotPose": "lying",
+      "mascotNote": "最後兩天沿東南海岸逛完魔鬼角古砲台，住進離機場只有 10 分鐘的藍海灣度假村躺平看海吃咖哩饢餅配甜白酒！為 17 天草原＋印度洋大冒險畫下完美句點～",
       "photos": [
         {
           "src": "../../photos_web/202607/IMG_2539-faf480.webp",
@@ -1788,8 +1766,8 @@ window.STORY_ATLAS_DATA = {
       "w": 90.0,
       "h": 68.6,
       "scale": 1.0,
-      "mumuDx": -8,
-      "mumuDy": -26,
+      "mascotDx": -8,
+      "mascotDy": -26,
       "img": "assets/landmarks/lm_nairobi.webp",
       "caption": "Giraffe Centre",
       "title": "奈洛比 · 長頸鹿中心與彩珠陶瓶"
@@ -1805,8 +1783,8 @@ window.STORY_ATLAS_DATA = {
       "w": 76.0,
       "h": 54.5,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_riftvalley.webp",
       "caption": "Great Rift Valley",
       "title": "東非大裂谷 · 斷層展望台"
@@ -1822,8 +1800,8 @@ window.STORY_ATLAS_DATA = {
       "w": 88.0,
       "h": 57.2,
       "scale": 1.0,
-      "mumuDx": -4,
-      "mumuDy": -22,
+      "mascotDx": -4,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_masaimara.webp",
       "caption": "Masai Mara",
       "title": "馬賽馬拉 · 金合歡樹與花豹"
@@ -1839,8 +1817,8 @@ window.STORY_ATLAS_DATA = {
       "w": 102.0,
       "h": 72.6,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -26,
+      "mascotDx": 0,
+      "mascotDy": -26,
       "img": "assets/landmarks/lm_serengeti.webp",
       "caption": "Serengeti Balloon Safari",
       "title": "塞倫蓋堤 · 清晨熱氣球與河馬池"
@@ -1856,8 +1834,8 @@ window.STORY_ATLAS_DATA = {
       "w": 86.0,
       "h": 55.1,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -20,
+      "mascotDx": 0,
+      "mascotDy": -20,
       "img": "assets/landmarks/lm_ngorongoro.webp",
       "caption": "Ngorongoro Crater",
       "title": "恩戈羅恩戈羅 · 火山口保護區"
@@ -1873,8 +1851,8 @@ window.STORY_ATLAS_DATA = {
       "w": 92.0,
       "h": 67.1,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_tarangire.webp",
       "caption": "Tarangire Baobabs",
       "title": "塔蘭吉雷 · 巨型猴麵包樹與象群"
@@ -1890,8 +1868,8 @@ window.STORY_ATLAS_DATA = {
       "w": 108.0,
       "h": 78.1,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_kilimanjaro.webp",
       "caption": "Mt. Kilimanjaro",
       "title": "安博塞利 · 吉力馬札羅雪峰象群"
@@ -1907,8 +1885,8 @@ window.STORY_ATLAS_DATA = {
       "w": 98.0,
       "h": 63.1,
       "scale": 1.0,
-      "mumuDx": 12,
-      "mumuDy": -24,
+      "mascotDx": 12,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_lemorne.webp",
       "caption": "Le Morne & Underwater Waterfall",
       "title": "莫納山 · 海底瀑布與直升機"
@@ -1924,8 +1902,8 @@ window.STORY_ATLAS_DATA = {
       "w": 92.0,
       "h": 63.3,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_chamarel.webp",
       "caption": "Chamarel Seven Colored Earth",
       "title": "黑河谷 · 夏瑪爾七色土與瀑布"
@@ -1941,8 +1919,8 @@ window.STORY_ATLAS_DATA = {
       "w": 82.0,
       "h": 60.5,
       "scale": 1.0,
-      "mumuDx": -4,
-      "mumuDy": -22,
+      "mascotDx": -4,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_dolphin.webp",
       "caption": "Dolphin Bay & Crystal Rock",
       "title": "西岸 · 躍海海豚群與水晶岩"
@@ -1958,8 +1936,8 @@ window.STORY_ATLAS_DATA = {
       "w": 84.0,
       "h": 59.3,
       "scale": 1.0,
-      "mumuDx": -4,
-      "mumuDy": -24,
+      "mascotDx": -4,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_portlouis.webp",
       "caption": "Albion Lighthouse & Port Louis",
       "title": "西北岸 · 阿爾比恩燈塔與路易港"
@@ -1975,8 +1953,8 @@ window.STORY_ATLAS_DATA = {
       "w": 76.0,
       "h": 57.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_botanical.webp",
       "caption": "SSR Botanical Garden",
       "title": "龐普勒穆斯 · 皇家植物園大王蓮"
@@ -1992,8 +1970,8 @@ window.STORY_ATLAS_DATA = {
       "w": 90.0,
       "h": 56.1,
       "scale": 1.0,
-      "mumuDx": -6,
-      "mumuDy": -22,
+      "mascotDx": -6,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_capmalheureux.webp",
       "caption": "Cap Malheureux & One&Only",
       "title": "極北紅頂教堂 · 聖傑蘭唯逸潟湖"

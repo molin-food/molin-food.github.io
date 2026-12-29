@@ -407,25 +407,25 @@ body {
   border-left: 4px solid var(--trip-card-color, var(--story-accent));
 }
 
-.mumu-mood-card {
+.mascot-mood-card {
   background: linear-gradient(135deg, #ffffff 0%, #f4f7fb 100%);
   border: 1px solid #d5e0ec;
   border-left: 3.5px solid var(--story-accent);
   box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
 }
 
-.mumu-mood-avatar,
-.food-mumu,
-.mumu-tile img {
+.mascot-mood-avatar,
+.food-mascot,
+.mascot-tile img {
   filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.16));
 }
 
-.mumu-pose-pill {
+.mascot-pose-pill {
   background: #0f172a;
   color: #ffffff;
 }
 
-.mumu-pose-tag {
+.mascot-pose-tag {
   background: #eff6ff;
   color: #1e4e79;
   border: 1px solid #bfdbfe;
@@ -462,7 +462,7 @@ body {
   border-color: #1e4e79;
 }
 
-.mumu-food-tag {
+.mascot-food-tag {
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: #991b1b;
@@ -475,12 +475,12 @@ body {
   color: #334155;
 }
 
-.mumu-tile {
+.mascot-tile {
   background: #ffffff;
   border: 1px solid #e2e8f0;
 }
 
-.mumu-tile:hover {
+.mascot-tile:hover {
   border-color: #0f172a;
   background: #f8fafc;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);

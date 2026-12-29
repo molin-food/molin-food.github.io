@@ -14,7 +14,7 @@ window.STORY_ATLAS_DATA = {
     "cityOnlyLabel": "📍 僅看景點",
     "legendTransport": "✈ 跨歐飛行航段",
     "tourTripBtn": "▶ 導覽此段",
-    "mumuGalleryTitle": "🐾 解鎖 16 款歐洲旅途姆姆造型（點擊跳往站點）",
+    "mascotGalleryTitle": "🐾 解鎖 16 款歐洲旅途小墨造型（點擊跳往站點）",
     "tripsOverviewTitle": "🧭 五大歐洲經典旅程總覽",
     "transportBadgeLabel": "跨區航段"
   },
@@ -144,133 +144,115 @@ window.STORY_ATLAS_DATA = {
       }
     }
   ],
-  "mumuSprites": {
-    "front": "../../assets/mumu/mumu_01_front_sticker_256.png",
-    "lying": "../../assets/mumu/mumu_02_lying_sticker_256.png",
-    "hippo": "../../assets/mumu/mumu_03_hippo_sticker_256.png",
-    "arab": "../../assets/mumu/mumu_04_arab_sticker_256.png",
-    "santa": "../../assets/mumu/mumu_05_santa_sticker_256.png",
-    "darkface": "../../assets/mumu/mumu_06_darkface_sticker_256.png",
-    "battle": "../../assets/mumu/mumu_07_battle_sticker_256.png",
-    "arthur": "../../assets/mumu/mumu_08_arthur_sticker_256.png",
-    "ninja": "../../assets/mumu/mumu_09_ninja_sticker_256.png",
-    "scarf": "../../assets/mumu/mumu_10_scarf_sticker_256.png",
-    "notbad": "../../assets/mumu/mumu_11_notbad_sticker_256.png",
-    "verygood": "../../assets/mumu/mumu_12_verygood_sticker_256.png",
-    "excellent": "../../assets/mumu/mumu_13_excellent_sticker_256.png",
-    "warrior": "../../assets/mumu/mumu_14_warrior_sticker_256.png",
-    "peek": "../../assets/mumu/mumu_15_peek_sticker_256.png",
-    "boss": "../../assets/mumu/mumu_16_boss_sticker_256.png"
-  },
-  "mumuPoseMeta": [
+  "mascotPoseMeta": [
     {
       "key": "front",
-      "name": "探險家姆姆",
+      "name": "出發小墨",
       "badge": "南義啟程",
       "target": "eu-napoli",
       "desc": "從拿坡里與阿瑪菲海岸開啟歐洲五趟壯遊的第一頁！"
     },
     {
-      "key": "arab",
-      "name": "古城旅人姆",
+      "key": "desert",
+      "name": "古城旅人小墨",
       "badge": "龐貝遺跡",
       "target": "eu-pompei",
       "desc": "頂著南義烈日走進兩千年前龐貝古城石板街道～"
     },
     {
-      "key": "arthur",
-      "name": "亞瑟騎士姆",
+      "key": "europe",
+      "name": "歐洲散步小墨",
       "badge": "羅馬梵蒂岡",
       "target": "eu-roma",
       "desc": "穿梭羅馬競技場、聖天使堡與梵蒂岡文藝復興殿堂！"
     },
     {
       "key": "verygood",
-      "name": "覺得很好姆",
+      "name": "吃光光小墨",
       "badge": "佛羅倫斯",
       "target": "eu-firenze",
       "desc": "在托斯卡尼紅瓦夕陽與大衛像面前給出大好評！"
     },
     {
       "key": "excellent",
-      "name": "覺得優秀姆",
+      "name": "開花小墨",
       "badge": "威尼斯水都",
       "target": "eu-venice-1",
       "desc": "從聖馬可廣場到彩色島與西班牙聖塞巴斯提安都滿分！"
     },
     {
       "key": "boss",
-      "name": "墨鏡大爺姆",
+      "name": "墨鏡小墨",
       "badge": "倫敦柏林",
       "target": "eu-london",
       "desc": "戴上墨鏡巡禮倫敦大笨鐘與柏林布蘭登堡門氣場全開！"
     },
     {
       "key": "notbad",
-      "name": "覺得不錯姆",
+      "name": "蓋章小墨",
       "badge": "牛津劍橋",
       "target": "eu-oxbridge",
       "desc": "康河撐篙、布魯塞爾大廣場與藍色教堂水準都在線！"
     },
     {
-      "key": "battle",
-      "name": "熱血外科姆",
+      "key": "draw",
+      "name": "熱血外科小墨",
       "badge": "哈雷交換",
       "target": "eu-halle",
       "desc": "切達峽谷健行＋德國哈雷大學醫院交換學習全速前進！"
     },
     {
       "key": "peek",
-      "name": "偷看探頭姆",
+      "name": "蒸籠小墨",
       "badge": "曼城湖區",
       "target": "eu-manchester-2",
       "desc": "探頭走進約翰萊蘭茲圖書館與法國安希小威尼斯！"
     },
     {
-      "key": "warrior",
-      "name": "高地戰士姆",
+      "key": "mountain",
+      "name": "高地登頂小墨",
       "badge": "斯凱島老人岩",
       "target": "eu-highlands",
       "desc": "翻越蘇格蘭高地、格倫科峽谷與 Bastei 砂岩奇峰！"
     },
     {
       "key": "lying",
-      "name": "悠閒躺躺姆",
+      "name": "融化小墨",
       "badge": "阿姆斯特丹",
       "target": "eu-amsterdam",
       "desc": "在羊角村水鄉與二訪威尼斯大運河畔慢活放空～"
     },
     {
-      "key": "scarf",
-      "name": "圍巾保暖姆",
+      "key": "winter",
+      "name": "積雪小墨",
       "badge": "少女峰雪巔",
       "target": "eu-jungfrau",
       "desc": "海拔三千多公尺少女峰與夏夫堡山頂記得把圍巾圍緊！"
     },
     {
-      "key": "santa",
-      "name": "跨區飛翔姆",
+      "key": "xmas",
+      "name": "跨區飛翔小墨",
       "badge": "維也納✈曼城",
       "target": "eu-leg-vie-man",
       "desc": "從新天鵝堡童話森林一路飛躍歐陸串聯多國精華！"
     },
     {
-      "key": "hippo",
-      "name": "運河探險姆",
+      "key": "safari",
+      "name": "運河探險小墨",
       "badge": "海牙台夫特",
       "target": "eu-hague-delft",
       "desc": "看遍小孩堤防整排百年風車與荷蘭運河水鄉風景～"
     },
     {
-      "key": "ninja",
-      "name": "夜行快閃姆",
+      "key": "japan",
+      "name": "夜行快閃小墨",
       "badge": "布拉格晨光",
       "target": "eu-prague",
       "desc": "清晨六點潛行查理大橋捕捉無人的百塔之城金色日出！"
     },
     {
-      "key": "darkface",
-      "name": "眼神死姆姆",
+      "key": "bad",
+      "name": "踩雷小墨",
       "badge": "轉車趕路中",
       "target": "eu-frankfurt",
       "desc": "歐洲跨國火車偶爾誤點趕轉乘，好在風景美到馬上回血！"
@@ -1134,8 +1116,8 @@ window.STORY_ATLAS_DATA = {
       "season": "地中海盛夏 7 月",
       "weather": "27–34°C · 晴朗海風",
       "vibe": "🍋 南義海岸 × 藍洞跳島",
-      "mumuPose": "front",
-      "mumuNote": "飛抵拿坡里展開義大利 15 天旅程！沿著阿瑪菲懸崖公路吹海風，還搭小船鑽進卡布里島夢幻藍洞～",
+      "mascotPose": "front",
+      "mascotNote": "飛抵拿坡里展開義大利 15 天旅程！沿著阿瑪菲懸崖公路吹海風，還搭小船鑽進卡布里島夢幻藍洞～",
       "photos": [
         {
           "src": "../../photos_web/202307/20230706_125445180_iOS-14c937.webp",
@@ -1251,8 +1233,8 @@ window.STORY_ATLAS_DATA = {
       "season": "地中海盛夏 7 月",
       "weather": "28–35°C · 乾燥晴天",
       "vibe": "🏛️ 古羅馬遺跡 × 皇宮花園",
-      "mumuPose": "arab",
-      "mumuNote": "走進維蘇威火山灰封存的龐貝古城遺跡，午後再訪氣勢磅礡的卡塞塔皇宮！",
+      "mascotPose": "desert",
+      "mascotNote": "走進維蘇威火山灰封存的龐貝古城遺跡，午後再訪氣勢磅礡的卡塞塔皇宮！",
       "photos": [
         {
           "src": "../../photos_web/202307/20230708_080632828_iOS-7b4a5a.webp",
@@ -1317,8 +1299,8 @@ window.STORY_ATLAS_DATA = {
       "season": "地中海盛夏 7 月",
       "weather": "28–35°C · 古城豔陽",
       "vibe": "🏟️ 競技場 × 梵蒂岡藝術殿堂",
-      "mumuPose": "arthur",
-      "mumuNote": "在羅馬連走聖天使堡、梵蒂岡博物館、西斯汀禮拜堂、羅馬競技場與萬神殿，每條巷弄都是千年歷史！",
+      "mascotPose": "europe",
+      "mascotNote": "在羅馬連走聖天使堡、梵蒂岡博物館、西斯汀禮拜堂、羅馬競技場與萬神殿，每條巷弄都是千年歷史！",
       "photos": [
         {
           "src": "../../photos_web/202307/20230709_084516072_iOS-d983a6.webp",
@@ -1437,8 +1419,8 @@ window.STORY_ATLAS_DATA = {
       "season": "托斯卡尼盛夏 7 月",
       "weather": "27–34°C · 晴空萬里",
       "vibe": "🎨 文藝復興 × 托斯卡尼夕陽",
-      "mumuPose": "verygood",
-      "mumuNote": "在佛羅倫斯看遍米開朗基羅大衛像與烏菲茲名畫，傍晚登上米開朗基羅廣場看紅瓦夕陽！",
+      "mascotPose": "verygood",
+      "mascotNote": "在佛羅倫斯看遍米開朗基羅大衛像與烏菲茲名畫，傍晚登上米開朗基羅廣場看紅瓦夕陽！",
       "photos": [
         {
           "src": "../../photos_web/202307/20230713_101309312_iOS-5813e7.webp",
@@ -1543,8 +1525,8 @@ window.STORY_ATLAS_DATA = {
       "season": "北義盛夏 7 月",
       "weather": "25–32°C · 潟湖微風",
       "vibe": "🛶 水都貢多拉 × 彩色島",
-      "mumuPose": "excellent",
-      "mumuNote": "首次踏上威尼斯！從聖馬可廣場、總督宮一路搭船到繽紛的彩色島 Burano，水都巷弄迷路也超浪漫！",
+      "mascotPose": "excellent",
+      "mascotNote": "首次踏上威尼斯！從聖馬可廣場、總督宮一路搭船到繽紛的彩色島 Burano，水都巷弄迷路也超浪漫！",
       "photos": [
         {
           "src": "../../photos_web/202307/20230715_070452750_iOS-260fd9.webp",
@@ -1664,13 +1646,9 @@ window.STORY_ATLAS_DATA = {
       "season": "英倫仲夏 7 月",
       "weather": "16–24°C · 多雲時晴",
       "vibe": "🎡 泰晤士河 × 皇家古典",
-      "mumuPose": "boss",
-      "mumuNote": "從倫敦眼與大笨鐘出發，一路逛到格林威治本初子午線、倫敦塔橋與大英博物館，英倫經典一次收齊！",
+      "mascotPose": "boss",
+      "mascotNote": "從倫敦眼與大笨鐘出發，一路逛到格林威治本初子午線、倫敦塔橋與大英博物館，英倫經典一次收齊！",
       "photos": [
-        {
-          "src": "../../photos_web/202407/20240723_162114403_iOS-47ff2c.webp",
-          "caption": "倫敦眼"
-        },
         {
           "src": "../../photos_web/202407/20240723_172831956_iOS-cefb19.webp",
           "caption": "聖詹姆斯公園"
@@ -1749,8 +1727,8 @@ window.STORY_ATLAS_DATA = {
       "season": "英倫仲夏 7 月",
       "weather": "15–23°C · 清爽微涼",
       "vibe": "🎓 雙城學府 × 史前巨石陣",
-      "mumuPose": "notbad",
-      "mumuNote": "走訪溫莎古堡與神秘的史前巨石陣，接著連刷牛津大學與劍橋康河撐篙，書卷氣息滿點！",
+      "mascotPose": "notbad",
+      "mascotNote": "走訪溫莎古堡與神秘的史前巨石陣，接著連刷牛津大學與劍橋康河撐篙，書卷氣息滿點！",
       "photos": [
         {
           "src": "../../photos_web/202407/20240725_091002177_iOS-286135.webp",
@@ -1759,10 +1737,6 @@ window.STORY_ATLAS_DATA = {
         {
           "src": "../../photos_web/202407/20240725_152021195_iOS-48f3dc.webp",
           "caption": "巨石陣"
-        },
-        {
-          "src": "../../photos_web/202407/20240723_162114403_iOS-47ff2c.webp",
-          "caption": "倫敦眼"
         },
         {
           "src": "../../photos_web/202407/20240726_105127636_iOS-30a123.webp",
@@ -1836,8 +1810,8 @@ window.STORY_ATLAS_DATA = {
       "season": "英倫仲夏 7 月",
       "weather": "15–22°C · 峽谷微風",
       "vibe": "🧀 峽谷健行 × 英國西南營隊",
-      "mumuPose": "battle",
-      "mumuNote": "深入英國最大的石灰岩切達峽谷健行，參觀百年切達起司工廠，還順遊了充滿塗鴉藝術的布里斯托！",
+      "mascotPose": "draw",
+      "mascotNote": "深入英國最大的石灰岩切達峽谷健行，參觀百年切達起司工廠，還順遊了充滿塗鴉藝術的布里斯托！",
       "photos": [
         {
           "src": "../../photos_web/202407/20240727_081854728_iOS-08a385.webp",
@@ -1937,8 +1911,8 @@ window.STORY_ATLAS_DATA = {
       "season": "英格蘭盛夏 8 月",
       "weather": "14–21°C · 涼爽偶晴",
       "vibe": "⚽ 紅磚古城 × 哥德圖書館",
-      "mumuPose": "peek",
-      "mumuNote": "北上抵達曼徹斯特！像走進魔法世界般的約翰萊蘭茲圖書館超震撼，紅磚運河區也非常適合散步～",
+      "mascotPose": "peek",
+      "mascotNote": "北上抵達曼徹斯特！像走進魔法世界般的約翰萊蘭茲圖書館超震撼，紅磚運河區也非常適合散步～",
       "photos": [
         {
           "src": "../../photos_web/202408/20240801_111854063_iOS-1a1478.webp",
@@ -2023,8 +1997,8 @@ window.STORY_ATLAS_DATA = {
       "season": "蘇格蘭盛夏 8 月",
       "weather": "12–19°C · 清涼海風",
       "vibe": "🏰 皇家哩大道 × 高地序曲",
-      "mumuPose": "arthur",
-      "mumuNote": "愛丁堡整座城市就像中世紀電影現場！從皇家哩大道走到愛丁堡城堡，傍晚登上卡爾頓山看全城暮色。",
+      "mascotPose": "europe",
+      "mascotNote": "愛丁堡整座城市就像中世紀電影現場！從皇家哩大道走到愛丁堡城堡，傍晚登上卡爾頓山看全城暮色。",
       "photos": [
         {
           "src": "../../photos_web/202408/20240803_121128952_iOS-3aa0c3.webp",
@@ -2114,8 +2088,8 @@ window.STORY_ATLAS_DATA = {
       "season": "高地盛夏 8 月",
       "weather": "10–17°C · 多變山風",
       "vibe": "🚂 蒸汽火車 × 斯凱島老人岩",
-      "mumuPose": "warrior",
-      "mumuNote": "三天縱貫蘇格蘭高地與斯凱島！親眼看到雅各比蒸汽火車駛過格倫芬南高架橋，還爬上老人岩俯瞰大海！",
+      "mascotPose": "mountain",
+      "mascotNote": "三天縱貫蘇格蘭高地與斯凱島！親眼看到雅各比蒸汽火車駛過格倫芬南高架橋，還爬上老人岩俯瞰大海！",
       "photos": [
         {
           "src": "../../photos_web/202408/20240805_105114035_iOS-609787.webp",
@@ -2211,8 +2185,8 @@ window.STORY_ATLAS_DATA = {
       "season": "蘇格蘭盛夏 8 月",
       "weather": "13–19°C · 晴時多雲",
       "vibe": "🎻 維多利亞拱廊 × 英倫收官",
-      "mumuPose": "verygood",
-      "mumuNote": "旅程最後一天在格拉斯哥逛喬治廣場與精緻的 Argyll Arcade 古董拱廊街，為 19 天英蘇之旅畫下句點！",
+      "mascotPose": "verygood",
+      "mascotNote": "旅程最後一天在格拉斯哥逛喬治廣場與精緻的 Argyll Arcade 古董拱廊街，為 19 天英蘇之旅畫下句點！",
       "photos": [
         {
           "src": "../../photos_web/202408/20240808_074733405_iOS-be79e6.webp",
@@ -2294,8 +2268,8 @@ window.STORY_ATLAS_DATA = {
       "season": "西歐初夏 6 月",
       "weather": "14–22°C · 舒適晴朗",
       "vibe": "🧇 黃金大廣場 × 鬆餅巧克力",
-      "mumuPose": "notbad",
-      "mumuNote": "跨大西洋飛抵布魯塞爾！一走進被金箔裝飾包圍的大廣場超驚豔，隔天還搭火車去典雅的魯汶古城～",
+      "mascotPose": "notbad",
+      "mascotNote": "跨大西洋飛抵布魯塞爾！一走進被金箔裝飾包圍的大廣場超驚豔，隔天還搭火車去典雅的魯汶古城～",
       "photos": [
         {
           "src": "../../photos_web/202506/IMG_3310-332c0b.webp",
@@ -2415,8 +2389,8 @@ window.STORY_ATLAS_DATA = {
       "season": "西歐初夏 6 月",
       "weather": "15–22°C · 微風晴天",
       "vibe": "⛪ 鐵道大教堂 × 鑽石之都",
-      "mumuPose": "verygood",
-      "mumuNote": "一下火車就被「鐵道大教堂」安特衛普中央車站的穹頂美哭！市區充滿巴洛克與哥德式藝術氛圍。",
+      "mascotPose": "verygood",
+      "mascotNote": "一下火車就被「鐵道大教堂」安特衛普中央車站的穹頂美哭！市區充滿巴洛克與哥德式藝術氛圍。",
       "photos": [
         {
           "src": "../../photos_web/202506/IMG_3982-5e693a.webp",
@@ -2512,8 +2486,8 @@ window.STORY_ATLAS_DATA = {
       "season": "荷蘭初夏 6 月",
       "weather": "14–21°C · 海風涼爽",
       "vibe": "🎨 珍珠少女 × 小孩堤防風車",
-      "mumuPose": "excellent",
-      "mumuNote": "親眼看到維梅爾《戴珍珠耳環的少女》！還去小孩堤防看整排百年風車轉動，並在台夫特運河旁喝咖啡～",
+      "mascotPose": "excellent",
+      "mascotNote": "親眼看到維梅爾《戴珍珠耳環的少女》！還去小孩堤防看整排百年風車轉動，並在台夫特運河旁喝咖啡～",
       "photos": [
         {
           "src": "../../photos_web/202506/IMG_4371-48b97e.webp",
@@ -2620,8 +2594,8 @@ window.STORY_ATLAS_DATA = {
       "season": "荷蘭初夏 6 月",
       "weather": "14–22°C · 水鄉晴朗",
       "vibe": "🌷 運河山牆屋 × 羊角村水鄉",
-      "mumuPose": "lying",
-      "mumuNote": "在阿姆斯特丹連看梵谷美術館與國家博物館，再一路玩到童話般的羊角村與贊丹綠色積木屋，超療癒！",
+      "mascotPose": "lying",
+      "mascotNote": "在阿姆斯特丹連看梵谷美術館與國家博物館，再一路玩到童話般的羊角村與贊丹綠色積木屋，超療癒！",
       "photos": [
         {
           "src": "../../photos_web/202506/IMG_5244-a83c87.webp",
@@ -2744,8 +2718,8 @@ window.STORY_ATLAS_DATA = {
       "season": "荷蘭初夏 6 月",
       "weather": "15–22°C · 水鄉晴朗",
       "vibe": "🛶 羊角村水鄉 × 贊丹積木屋",
-      "mumuPose": "lying",
-      "mumuNote": "終於來到荷比獨立第 5 站羊角村！自己開電動小船穿過蘆葦屋頂與小木橋，午後再逛贊丹綠色積木屋超夢幻～",
+      "mascotPose": "lying",
+      "mascotNote": "終於來到荷比獨立第 5 站羊角村！自己開電動小船穿過蘆葦屋頂與小木橋，午後再逛贊丹綠色積木屋超夢幻～",
       "photos": [
         {
           "src": "../../photos_web/202506/IMG_6546-383aa4.webp",
@@ -2841,8 +2815,8 @@ window.STORY_ATLAS_DATA = {
       "season": "中歐初夏 6 月",
       "weather": "18–27°C · 晴朗溫暖",
       "vibe": "🎻 音樂之都 × 藝術史博物館",
-      "mumuPose": "front",
-      "mumuNote": "歐陸 49 天暑期交換從維也納正式起跑！走進金碧輝煌的藝術史博物館與國家歌劇院，氣勢滿分！",
+      "mascotPose": "front",
+      "mascotNote": "歐陸 49 天暑期交換從維也納正式起跑！走進金碧輝煌的藝術史博物館與國家歌劇院，氣勢滿分！",
       "photos": [
         {
           "src": "../../photos_web/202506/IMG_7058-f56b90.webp",
@@ -2942,8 +2916,8 @@ window.STORY_ATLAS_DATA = {
       "season": "阿爾卑斯初夏 6 月",
       "weather": "15–24°C · 湖畔清朗",
       "vibe": "🏔️ 世界遺產鹽湖 × 明信片角度",
-      "mumuPose": "verygood",
-      "mumuNote": "住進宛如仙境的哈修塔特湖畔！清晨趁觀光客還沒來時走去經典明信片角度，湖面平靜得像鏡子一樣！",
+      "mascotPose": "verygood",
+      "mascotNote": "住進宛如仙境的哈修塔特湖畔！清晨趁觀光客還沒來時走去經典明信片角度，湖面平靜得像鏡子一樣！",
       "photos": [
         {
           "src": "../../photos_web/202506/IMG_7837-f43e86.webp",
@@ -3058,8 +3032,8 @@ window.STORY_ATLAS_DATA = {
       "season": "阿爾卑斯初夏 6 月",
       "weather": "16–25°C · 翠綠湖光",
       "vibe": "🚤 國王湖紅洋蔥教堂 × 莫札特古城",
-      "mumuPose": "excellent",
-      "mumuNote": "以薩爾斯堡為基地搭巴士跨境去德國國王湖！電動船划進碧綠峽灣聽到小號回音那刻真的雞皮疙瘩！",
+      "mascotPose": "excellent",
+      "mascotNote": "以薩爾斯堡為基地搭巴士跨境去德國國王湖！電動船划進碧綠峽灣聽到小號回音那刻真的雞皮疙瘩！",
       "photos": [
         {
           "src": "../../photos_web/202506/IMG_7837-f43e86.webp",
@@ -3183,8 +3157,8 @@ window.STORY_ATLAS_DATA = {
       "season": "中歐仲夏 6–7 月",
       "weather": "18–28°C · 陽光長晝",
       "vibe": "🏥 外科交換基地 × 薩克森古城",
-      "mumuPose": "battle",
-      "mumuNote": "在德國哈雷大學醫院度過充實的外科交換月！白天進開刀房看 Whipple 手術，週末就以哈雷為基地放射狀探索德國中部～",
+      "mascotPose": "draw",
+      "mascotNote": "在德國哈雷大學醫院度過充實的外科交換月！白天進開刀房看 Whipple 手術，週末就以哈雷為基地放射狀探索德國中部～",
       "photos": [
         {
           "src": "../../photos_web/202506/IMG_9859-f80e4f.webp",
@@ -3321,8 +3295,8 @@ window.STORY_ATLAS_DATA = {
       "season": "北德仲夏 7 月",
       "weather": "19–29°C · 晴朗熱鬧",
       "vibe": "🧱 布蘭登堡門 × 現代史現場",
-      "mumuPose": "boss",
-      "mumuNote": "週末北上柏林！站在布蘭登堡門與柏林圍牆前感受冷戰與統一的歷史張力，博物館島也超好逛！",
+      "mascotPose": "boss",
+      "mascotNote": "週末北上柏林！站在布蘭登堡門與柏林圍牆前感受冷戰與統一的歷史張力，博物館島也超好逛！",
       "photos": [
         {
           "src": "../../photos_web/202506/IMG_0367-be1416.webp",
@@ -3428,8 +3402,8 @@ window.STORY_ATLAS_DATA = {
       "season": "中歐仲夏 7 月",
       "weather": "19–28°C · 晴空微風",
       "vibe": "🪨 巴洛克古城 × Bastei 砂岩橋",
-      "mumuPose": "warrior",
-      "mumuNote": "德累斯頓古城修復得超美！隔天一早衝去薩克森小瑞士國家公園的 Bastei 石橋，懸崖砂岩柱超壯觀！",
+      "mascotPose": "mountain",
+      "mascotNote": "德累斯頓古城修復得超美！隔天一早衝去薩克森小瑞士國家公園的 Bastei 石橋，懸崖砂岩柱超壯觀！",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_1287-a6a3ec.webp",
@@ -3547,8 +3521,8 @@ window.STORY_ATLAS_DATA = {
       "season": "波希米亞仲夏 7 月",
       "weather": "19–28°C · 金色陽光",
       "vibe": "🌉 百塔之城 × 查理大橋",
-      "mumuPose": "arthur",
-      "mumuNote": "跨進捷克布拉格！整座老城都是金色尖塔與紅屋頂，清晨走上查理大橋看城堡日出真的永生難忘！",
+      "mascotPose": "europe",
+      "mascotNote": "跨進捷克布拉格！整座老城都是金色尖塔與紅屋頂，清晨走上查理大橋看城堡日出真的永生難忘！",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_2226-0f7de0.webp",
@@ -3671,8 +3645,8 @@ window.STORY_ATLAS_DATA = {
       "season": "巴伐利亞仲夏 7 月",
       "weather": "18–27°C · 晴朗山景",
       "vibe": "🏰 童話新天鵝堡 × 巴伐利亞",
-      "mumuPose": "santa",
-      "mumuNote": "沿著羅曼蒂克大道南下，終於看到雲霧山林間的白色新天鵝堡！瑪莉恩橋拍過去的角度就像童話書封面！",
+      "mascotPose": "xmas",
+      "mascotNote": "沿著羅曼蒂克大道南下，終於看到雲霧山林間的白色新天鵝堡！瑪莉恩橋拍過去的角度就像童話書封面！",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_4204-2c9407.webp",
@@ -3776,8 +3750,8 @@ window.STORY_ATLAS_DATA = {
       "season": "德國仲夏 7 月",
       "weather": "20–29°C · 晴時多雲",
       "vibe": "🚄 跨國南下 × 羅馬廣場",
-      "mumuPose": "notbad",
-      "mumuNote": "完成哈雷交換！經由紐倫堡與法蘭克福鐵道轉進，準備迎接接下來 12 天的瑞士阿爾卑斯與北義山湖大縱走！",
+      "mascotPose": "notbad",
+      "mascotNote": "完成哈雷交換！經由紐倫堡與法蘭克福鐵道轉進，準備迎接接下來 12 天的瑞士阿爾卑斯與北義山湖大縱走！",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_5736-a4db9c.webp",
@@ -3875,8 +3849,8 @@ window.STORY_ATLAS_DATA = {
       "season": "瑞士盛夏 7 月",
       "weather": "14–25°C · 湖光山色",
       "vibe": "🌉 卡貝爾橋 × 石丹峰敞篷纜車",
-      "mumuPose": "verygood",
-      "mumuNote": "沿著科莫湖與盧加諾湖進到瑞士琉森！站在卡貝爾木橋看水塔，隔天搭世界首座雙層敞篷纜車登上石丹峰吹山風！",
+      "mascotPose": "verygood",
+      "mascotNote": "沿著科莫湖與盧加諾湖進到瑞士琉森！站在卡貝爾木橋看水塔，隔天搭世界首座雙層敞篷纜車登上石丹峰吹山風！",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_6141-6a4d7c.webp",
@@ -3998,8 +3972,8 @@ window.STORY_ATLAS_DATA = {
       "season": "瑞士阿爾卑斯 7 月",
       "weather": "0–18°C · 雪峰豔陽",
       "vibe": "🏔️ 歐洲之巔少女峰 × 阿萊奇冰川",
-      "mumuPose": "scarf",
-      "mumuNote": "圍上圍巾登上海拔 3,454 公尺的少女峰！站在斯芬克斯天文台看綿延的阿萊奇大冰川真的震撼到失語！",
+      "mascotPose": "winter",
+      "mascotNote": "圍上圍巾登上海拔 3,454 公尺的少女峰！站在斯芬克斯天文台看綿延的阿萊奇大冰川真的震撼到失語！",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_7261-131973.webp",
@@ -4089,8 +4063,8 @@ window.STORY_ATLAS_DATA = {
       "season": "瑞士盛夏 7 月",
       "weather": "15–24°C · 晴朗山谷",
       "vibe": "🚂 黃金列車 × 伯恩鐘樓老城",
-      "mumuPose": "notbad",
-      "mumuNote": "一早去如寶石般清澈的藍湖，中午在伯恩逛愛因斯坦故居與鐘樓，傍晚搭黃金列車一路看牧場湖景往西行！",
+      "mascotPose": "notbad",
+      "mascotNote": "一早去如寶石般清澈的藍湖，中午在伯恩逛愛因斯坦故居與鐘樓，傍晚搭黃金列車一路看牧場湖景往西行！",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_7599-ac1716.webp",
@@ -4187,8 +4161,8 @@ window.STORY_ATLAS_DATA = {
       "season": "法瑞邊境盛夏 7 月",
       "weather": "8–25°C · 高山澄澈",
       "vibe": "🚠 南針峰纜車 × 法國安希運河",
-      "mumuPose": "peek",
-      "mumuNote": "沿著日內瓦湖經過西庸城堡與沃韋，跨進法國安希花海運河小鎮，再到夏夢尼搭南針峰纜車直面西歐最高峰白朗峰！",
+      "mascotPose": "peek",
+      "mascotNote": "沿著日內瓦湖經過西庸城堡與沃韋，跨進法國安希花海運河小鎮，再到夏夢尼搭南針峰纜車直面西歐最高峰白朗峰！",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_8926-b3e2bd.webp",
@@ -4309,8 +4283,8 @@ window.STORY_ATLAS_DATA = {
       "season": "瑞士阿爾卑斯 7 月",
       "weather": "6–21°C · 晴朗山谷",
       "vibe": "🔺 馬特洪峰倒影 × 冰河列車",
-      "mumuPose": "excellent",
-      "mumuNote": "在策馬特利菲爾湖拍到馬特洪峰完美的三角錐金字塔倒影！隔天搭上冰河列車一路穿過阿爾卑斯山谷進義大利～",
+      "mascotPose": "excellent",
+      "mascotNote": "在策馬特利菲爾湖拍到馬特洪峰完美的三角錐金字塔倒影！隔天搭上冰河列車一路穿過阿爾卑斯山谷進義大利～",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_0335-80b5df.webp",
@@ -4427,8 +4401,8 @@ window.STORY_ATLAS_DATA = {
       "season": "北義盛夏 7 月",
       "weather": "24–33°C · 晴熱明朗",
       "vibe": "⛪ 米蘭大教堂 × 維羅納古城",
-      "mumuPose": "verygood",
-      "mumuNote": "從阿爾卑斯山一路南下到時尚之都米蘭！登上米蘭大教堂屋頂看滿城尖塔，隔天再逛浪漫的維羅納古城。",
+      "mascotPose": "verygood",
+      "mascotNote": "從阿爾卑斯山一路南下到時尚之都米蘭！登上米蘭大教堂屋頂看滿城尖塔，隔天再逛浪漫的維羅納古城。",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_2704-df13b9.webp",
@@ -4550,8 +4524,8 @@ window.STORY_ATLAS_DATA = {
       "season": "北義盛夏 7 月",
       "weather": "25–32°C · 潟湖晴天",
       "vibe": "🎭 帕多瓦古城 × 二訪水都收官",
-      "mumuPose": "lying",
-      "mumuNote": "49 天歐陸交換的終點站！先逛完帕多瓦再回到熟悉的威尼斯，坐在大運河邊回味這一個半月的跨國冒險～",
+      "mascotPose": "lying",
+      "mascotNote": "49 天歐陸交換的終點站！先逛完帕多瓦再回到熟悉的威尼斯，坐在大運河邊回味這一個半月的跨國冒險～",
       "photos": [
         {
           "src": "../../photos_web/202507/IMG_3728-f69def.webp",
@@ -4672,8 +4646,8 @@ window.STORY_ATLAS_DATA = {
       "season": "波希米亞初秋 9 月",
       "weather": "15–28°C · 晴朗少雲",
       "vibe": "🏰 童話 CK 小鎮 × 伏爾塔瓦河彎",
-      "mumuPose": "front",
-      "mumuNote": "一下維也納機場就搭巴士直奔捷克庫倫洛夫！爬上彩繪塔 360 度俯瞰橘紅屋頂與河流大彎，還吃了地窖烤豬腳！",
+      "mascotPose": "front",
+      "mascotNote": "一下維也納機場就搭巴士直奔捷克庫倫洛夫！爬上彩繪塔 360 度俯瞰橘紅屋頂與河流大彎，還吃了地窖烤豬腳！",
       "photos": [
         {
           "src": "../../photos_web/202609/IMG_6476-9f119f.webp",
@@ -4780,8 +4754,8 @@ window.STORY_ATLAS_DATA = {
       "season": "中歐初秋 9 月",
       "weather": "15–26°C · 晴轉微涼",
       "vibe": "👑 美泉宮 Sisi × 維也納大學",
-      "mumuPose": "arthur",
-      "mumuNote": "二訪維也納！這次深入維也納大學校舍、沃蒂夫哥德教堂與普拉特遊樂園，還完整走了美泉宮皇帝套房導覽～",
+      "mascotPose": "europe",
+      "mascotNote": "二訪維也納！這次深入維也納大學校舍、沃蒂夫哥德教堂與普拉特遊樂園，還完整走了美泉宮皇帝套房導覽～",
       "photos": [
         {
           "src": "../../photos_web/202609/IMG_7156-eb4b0e.webp",
@@ -4888,8 +4862,8 @@ window.STORY_ATLAS_DATA = {
       "season": "中歐初秋 9 月",
       "weather": "16–24°C · 晴朗舒服",
       "vibe": "💙 夢幻藍色教堂 × 多瑙河古城",
-      "mumuPose": "notbad",
-      "mumuNote": "從維也納搭火車只要一小時就到斯洛伐克首都！超可愛的粉藍色聖伊莉莎白教堂像童話蛋糕一樣！",
+      "mascotPose": "notbad",
+      "mascotNote": "從維也納搭火車只要一小時就到斯洛伐克首都！超可愛的粉藍色聖伊莉莎白教堂像童話蛋糕一樣！",
       "photos": [
         {
           "src": "../../photos_web/202609/IMG_8015-c14e67.webp",
@@ -4947,8 +4921,8 @@ window.STORY_ATLAS_DATA = {
       "season": "中歐初秋 9 月",
       "weather": "17–25°C · 夜景迷人",
       "vibe": "✨ 多瑙河黃金夜景 × 國會大廈",
-      "mumuPose": "excellent",
-      "mumuNote": "布達佩斯的夜景真的無敵！晚上坐在多瑙河畔對岸看整座亮起金光的匈牙利國會大廈，完全捨不得離開！",
+      "mascotPose": "excellent",
+      "mascotNote": "布達佩斯的夜景真的無敵！晚上坐在多瑙河畔對岸看整座亮起金光的匈牙利國會大廈，完全捨不得離開！",
       "photos": [
         {
           "src": "../../photos_web/202609/IMG_8167-84fcf7.webp",
@@ -5046,8 +5020,8 @@ window.STORY_ATLAS_DATA = {
       "season": "阿爾卑斯南麓 9 月",
       "weather": "14–23°C · 湖光山色",
       "vibe": "🐉 飛龍古城 × 布萊德湖心島",
-      "mumuPose": "verygood",
-      "mumuNote": "走進斯洛維尼亞綠意盎然的首都盧布爾雅那，隔天在布萊德湖划船登湖心小島、爬上懸崖城堡喝奶油蛋糕下午茶！",
+      "mascotPose": "verygood",
+      "mascotNote": "走進斯洛維尼亞綠意盎然的首都盧布爾雅那，隔天在布萊德湖划船登湖心小島、爬上懸崖城堡喝奶油蛋糕下午茶！",
       "photos": [
         {
           "src": "../../photos_web/202609/IMG_8724-f99a09.webp",
@@ -5168,8 +5142,8 @@ window.STORY_ATLAS_DATA = {
       "season": "奧地利湖區 9 月",
       "weather": "12–22°C · 涼爽山風",
       "vibe": "🚞 夏夫堡齒軌火車 × 奧地利湖區",
-      "mumuPose": "scarf",
-      "mumuNote": "在格拉茲喝杯咖啡看紅屋頂，再搭上聖沃夫岡的復古紅色夏夫堡高山小火車，山頂 360 度環繞七座阿爾卑斯湖泊超震撼！",
+      "mascotPose": "winter",
+      "mascotNote": "在格拉茲喝杯咖啡看紅屋頂，再搭上聖沃夫岡的復古紅色夏夫堡高山小火車，山頂 360 度環繞七座阿爾卑斯湖泊超震撼！",
       "photos": [
         {
           "src": "../../photos_web/202609/IMG_9318-c09fa8.webp",
@@ -5292,8 +5266,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初秋跨區航段 9 月",
       "weather": "高空萬里晴空",
       "vibe": "✈️ 跨歐飛躍 × 再訪英倫",
-      "mumuPose": "santa",
-      "mumuNote": "告別奧地利湖區，從維也納搭機直飛曼徹斯特，準備開逛英國湖區與利物浦！",
+      "mascotPose": "xmas",
+      "mascotNote": "告別奧地利湖區，從維也納搭機直飛曼徹斯特，準備開逛英國湖區與利物浦！",
       "photos": [
         {
           "src": "../../photos_web/202609/IMG_2160-a2df5e.webp",
@@ -5363,8 +5337,8 @@ window.STORY_ATLAS_DATA = {
       "season": "北英格蘭初秋 9 月",
       "weather": "11–18°C · 微雨轉晴",
       "vibe": "🦢 英國湖區 × 披頭四利物浦",
-      "mumuPose": "peek",
-      "mumuNote": "二訪曼徹斯特當基地，一天衝去詩意的英國湖區看溫德米爾湖與彼得兔，一天去利物浦聽披頭四與看紅磚碼頭！",
+      "mascotPose": "peek",
+      "mascotNote": "二訪曼徹斯特當基地，一天衝去詩意的英國湖區看溫德米爾湖與彼得兔，一天去利物浦聽披頭四與看紅磚碼頭！",
       "photos": [
         {
           "src": "../../photos_web/202609/IMG_2160-a2df5e.webp",
@@ -5488,8 +5462,8 @@ window.STORY_ATLAS_DATA = {
       "season": "伊比利初秋 9 月",
       "weather": "晴朗海風",
       "vibe": "✈️ 南飛比斯開灣 × 巴斯克啟程",
-      "mumuPose": "boss",
-      "mumuNote": "從英格蘭直飛西班牙北部巴斯克大城畢爾包！準備大吃 Pintxos 小菜與看古根漢美術館啦～",
+      "mascotPose": "boss",
+      "mascotNote": "從英格蘭直飛西班牙北部巴斯克大城畢爾包！準備大吃 Pintxos 小菜與看古根漢美術館啦～",
       "photos": [
         {
           "src": "../../photos_web/202609/IMG_4115-ec0248.webp",
@@ -5544,8 +5518,8 @@ window.STORY_ATLAS_DATA = {
       "season": "西班牙北岸初秋 9 月",
       "weather": "17–24°C · 大西洋暖陽",
       "vibe": "🦪 古根漢銀曲 × 聖塞巴斯提安",
-      "mumuPose": "excellent",
-      "mumuNote": "在畢爾包古根漢美術館前拍照打卡，再一路玩聖坦德海岸、格爾尼卡，並在世界美食之都聖塞巴斯提安連吃超多 Pintxos 與起司蛋糕！",
+      "mascotPose": "excellent",
+      "mascotNote": "在畢爾包古根漢美術館前拍照打卡，再一路玩聖坦德海岸、格爾尼卡，並在世界美食之都聖塞巴斯提安連吃超多 Pintxos 與起司蛋糕！",
       "photos": [
         {
           "src": "../../photos_web/202609/IMG_4115-ec0248.webp",
@@ -5671,8 +5645,8 @@ window.STORY_ATLAS_DATA = {
       "season": "地中海初秋 9 月",
       "weather": "20–26°C · 地中海豔陽",
       "vibe": "⛪ 高第聖家堂 × 地中海收官",
-      "mumuPose": "verygood",
-      "mumuNote": "壓軸登場的是高第的聖家堂！陽光穿過彩繪玻璃灑進白色石柱森林那一刻真的美到說不出話～",
+      "mascotPose": "verygood",
+      "mascotNote": "壓軸登場的是高第的聖家堂！陽光穿過彩繪玻璃灑進白色石柱森林那一刻真的美到說不出話～",
       "photos": [
         {
           "src": "../../photos_web/202609/IMG_5806-acbc88.webp",
@@ -5777,8 +5751,8 @@ window.STORY_ATLAS_DATA = {
       "w": 96.0,
       "h": 62.6,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_highlands.webp",
       "caption": "Scottish Highlands",
       "title": "蘇格蘭高地 · 老人岩與蒸汽火車"
@@ -5794,8 +5768,8 @@ window.STORY_ATLAS_DATA = {
       "w": 92.0,
       "h": 62.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_london.webp",
       "caption": "London",
       "title": "倫敦 · 大笨鐘與塔橋"
@@ -5811,8 +5785,8 @@ window.STORY_ATLAS_DATA = {
       "w": 94.0,
       "h": 56.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_amsterdam.webp",
       "caption": "Amsterdam",
       "title": "阿姆斯特丹 · 運河山牆屋與風車"
@@ -5828,8 +5802,8 @@ window.STORY_ATLAS_DATA = {
       "w": 92.0,
       "h": 60.7,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_bilbao.webp",
       "caption": "Bilbao",
       "title": "畢爾包 · 古根漢美術館"
@@ -5845,8 +5819,8 @@ window.STORY_ATLAS_DATA = {
       "w": 80.0,
       "h": 99.1,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_barcelona.webp",
       "caption": "Sagrada Família",
       "title": "巴塞隆納 · 聖家堂"
@@ -5862,8 +5836,8 @@ window.STORY_ATLAS_DATA = {
       "w": 112.0,
       "h": 82.1,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_jungfrau.webp",
       "caption": "Jungfraujoch",
       "title": "少女峰 · 高山紅色齒軌列車"
@@ -5879,8 +5853,8 @@ window.STORY_ATLAS_DATA = {
       "w": 104.0,
       "h": 91.4,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_matterhorn.webp",
       "caption": "Matterhorn",
       "title": "策馬特 · 馬特洪峰雪峰"
@@ -5896,8 +5870,8 @@ window.STORY_ATLAS_DATA = {
       "w": 92.0,
       "h": 51.7,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_berlin.webp",
       "caption": "Berlin",
       "title": "柏林 · 布蘭登堡門"
@@ -5913,8 +5887,8 @@ window.STORY_ATLAS_DATA = {
       "w": 86.0,
       "h": 77.4,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_neuschwanstein.webp",
       "caption": "Neuschwanstein",
       "title": "巴伐利亞 · 新天鵝堡"
@@ -5930,8 +5904,8 @@ window.STORY_ATLAS_DATA = {
       "w": 94.0,
       "h": 63.3,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_prague.webp",
       "caption": "Prague",
       "title": "布拉格 · 查理大橋與城堡"
@@ -5947,8 +5921,8 @@ window.STORY_ATLAS_DATA = {
       "w": 102.0,
       "h": 36.4,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -20,
+      "mascotDx": 0,
+      "mascotDy": -20,
       "img": "assets/landmarks/lm_vienna.webp",
       "caption": "Vienna",
       "title": "維也納 · 美泉宮"
@@ -5964,8 +5938,8 @@ window.STORY_ATLAS_DATA = {
       "w": 96.0,
       "h": 63.3,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_budapest.webp",
       "caption": "Budapest",
       "title": "布達佩斯 · 國會大廈與鏈橋"
@@ -5981,8 +5955,8 @@ window.STORY_ATLAS_DATA = {
       "w": 86.0,
       "h": 84.4,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_venice.webp",
       "caption": "Venice",
       "title": "威尼斯 · 聖馬可鐘樓與貢多拉"
@@ -5998,8 +5972,8 @@ window.STORY_ATLAS_DATA = {
       "w": 92.0,
       "h": 64.2,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_colosseum.webp",
       "caption": "Colosseum",
       "title": "羅馬 · 羅馬競技場"
@@ -6015,8 +5989,8 @@ window.STORY_ATLAS_DATA = {
       "w": 86.0,
       "h": 60.8,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_pompeii.webp",
       "caption": "Pompeii",
       "title": "龐貝古城 · 維蘇威火山遺跡"
@@ -6032,8 +6006,8 @@ window.STORY_ATLAS_DATA = {
       "w": 68.0,
       "h": 107.4,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_pisa.webp",
       "caption": "Leaning Tower of Pisa",
       "title": "比薩 · 比薩斜塔"
@@ -6049,8 +6023,8 @@ window.STORY_ATLAS_DATA = {
       "w": 84.0,
       "h": 60.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_hallstatt.webp",
       "caption": "Hallstatt",
       "title": "哈修塔特 · 湖畔尖塔教堂"
@@ -6066,8 +6040,8 @@ window.STORY_ATLAS_DATA = {
       "w": 84.0,
       "h": 59.4,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_manchester.webp",
       "caption": "Manchester",
       "title": "曼徹斯特 · 工業革命蒸汽火車頭"
@@ -6083,8 +6057,8 @@ window.STORY_ATLAS_DATA = {
       "w": 84.0,
       "h": 58.4,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_edinburgh.webp",
       "caption": "Edinburgh Castle",
       "title": "愛丁堡 · 火山岩上愛丁堡城堡"
@@ -6100,8 +6074,8 @@ window.STORY_ATLAS_DATA = {
       "w": 76.0,
       "h": 51.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_cheddar.webp",
       "caption": "Cheddar Cheese",
       "title": "切達 · 百年傳統切達起司"
@@ -6117,8 +6091,8 @@ window.STORY_ATLAS_DATA = {
       "w": 76.0,
       "h": 72.9,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_brussels.webp",
       "caption": "Brussels Chocolate",
       "title": "布魯塞爾 · 比利時手工夾心巧克力"
@@ -6134,8 +6108,8 @@ window.STORY_ATLAS_DATA = {
       "w": 84.0,
       "h": 60.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_giethoorn.webp",
       "caption": "Giethoorn",
       "title": "羊角村 · 蘆葦屋與運河木橋"
@@ -6151,8 +6125,8 @@ window.STORY_ATLAS_DATA = {
       "w": 82.0,
       "h": 58.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_bled.webp",
       "caption": "Lake Bled",
       "title": "布萊德湖 · 湖心島聖母升天教堂"

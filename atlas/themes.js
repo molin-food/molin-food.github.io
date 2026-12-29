@@ -1,6 +1,6 @@
 /* ============================================================================
  * 美食地圖 3D 地球與多區域主題設定 (atlas/themes.js)
- * - 16 款姆姆貼圖對應與情境挑圖
+ * - 角色貼圖對應與情境挑圖
  * - 全球 & 十大區域（含南美預覽）鏡頭參數與座標分區
  * - 區域專屬 MapLibre 向量地圖即時換膚（羊皮紙 / 文藝復興 / 日式和紙 / 韓風都會 / 維港旅誌 / 熱帶都會 / 現代摩登 / 台味復古 / 草原探險 / 亞洲秘境）
  * ============================================================================ */
@@ -9,24 +9,12 @@
 
   const BASE = typeof window.ATLAS_BASE === "string" ? window.ATLAS_BASE : "./";
 
-  const MUMU_STICKERS = {
-    front:     { src: BASE + "assets/mumu/mumu_01_front_sticker_256.png",     label: "探險家姆姆", quote: "準備出發囉！轉動地球找靈感～" },
-    lying:     { src: BASE + "assets/mumu/mumu_02_lying_sticker_256.png",     label: "悠閒躺躺姆", quote: "慢旅步調最舒服，先躺平再逛！" },
-    hippo:     { src: BASE + "assets/mumu/mumu_03_hippo_sticker_256.png",     label: "河馬探險姆", quote: "非洲大草原與野生動物我來了！" },
-    arab:      { src: BASE + "assets/mumu/mumu_04_arab_sticker_256.png",      label: "沙漠旅人姆", quote: "荒漠與鹽沼陽光刺眼，記得防曬！" },
-    santa:     { src: BASE + "assets/mumu/mumu_05_santa_sticker_256.png",     label: "冬日節慶姆", quote: "浪漫氣氛拉滿，逛街喝熱飲最適合！" },
-    darkface:  { src: BASE + "assets/mumu/mumu_06_darkface_sticker_256.png",  label: "眼神死姆姆", quote: "這家口味跟我不太合拍…參考看看就好" },
-    battle:    { src: BASE + "assets/mumu/mumu_07_battle_sticker_256.png",    label: "熱血出發姆", quote: "這趟挑戰行程太猛啦，全速前進！" },
-    arthur:    { src: BASE + "assets/mumu/mumu_08_arthur_sticker_256.png",    label: "亞瑟騎士姆", quote: "穿梭歐洲古城與文藝復興殿堂！" },
-    ninja:     { src: BASE + "assets/mumu/mumu_09_ninja_sticker_256.png",     label: "和風忍者姆", quote: "潛行日本巷弄與古剎神社中～" },
-    scarf:     { src: BASE + "assets/mumu/mumu_10_scarf_sticker_256.png",     label: "圍巾保暖姆", quote: "高海拔／冷風警報，圍巾圍緊一點！" },
-    notbad:    { src: BASE + "assets/mumu/mumu_11_notbad_sticker_256.png",    label: "覺得不錯姆", quote: "水準在線！這家可以收進口袋名單" },
-    verygood:  { src: BASE + "assets/mumu/mumu_12_verygood_sticker_256.png",  label: "覺得很好姆", quote: "大推！這趟吃下來很滿意！" },
-    excellent: { src: BASE + "assets/mumu/mumu_13_excellent_sticker_256.png", label: "覺得優秀姆", quote: "滿分級神店！一定要再回訪！" },
-    warrior:   { src: BASE + "assets/mumu/mumu_14_warrior_sticker_256.png",   label: "安地斯戰士姆", quote: "翻山越嶺也要看這片世界級奇景！" },
-    peek:      { src: BASE + "assets/mumu/mumu_15_peek_sticker_256.png",      label: "偷看探頭姆", quote: "巷口好像飄來熟悉的香味…" },
-    boss:      { src: BASE + "assets/mumu/mumu_16_boss_sticker_256.png",      label: "墨鏡大爺姆", quote: "今天氣場全開，直接進場享受！" }
-  };
+  const SKIN = window.MASCOT;               // 角色設定（mascot-skin.js）
+  const MASCOT_STICKERS = {};
+  Object.keys(SKIN.stickers).forEach(k => {
+    const t = SKIN.stickers[k];
+    MASCOT_STICKERS[k] = { src: BASE + SKIN.dir + t[0], label: t[1], quote: t[2] };
+  });
 
   const REGIONS = [
     {
@@ -40,7 +28,7 @@
       zoom: 1.58,
       pitch: 16,
       bearing: 0,
-      mumu: "front",
+      mascot: "front",
       medallionLngLat: null
     },
     {
@@ -54,7 +42,7 @@
       zoom: 7.05,
       pitch: 34,
       bearing: -4,
-      mumu: "peek",
+      mascot: "peek",
       medallionLngLat: [121.6, 23.8],
       medallionOffset: [58, 22]
     },
@@ -69,7 +57,7 @@
       zoom: 5.15,
       pitch: 34,
       bearing: -6,
-      mumu: "ninja",
+      mascot: "japan",
       medallionLngLat: [138.2, 36.0],
       medallionOffset: [78, -6],
       storyUrl: BASE + "atlas/japan/",
@@ -86,7 +74,7 @@
       zoom: 5.75,
       pitch: 32,
       bearing: 0,
-      mumu: "front",
+      mascot: "front",
       medallionLngLat: [127.8, 36.3],
       medallionOffset: [2, -48],
       storyUrl: BASE + "atlas/korea/",
@@ -103,7 +91,7 @@
       zoom: 9.2,
       pitch: 30,
       bearing: 0,
-      mumu: "excellent",
+      mascot: "excellent",
       medallionLngLat: [114.0, 22.3],
       medallionOffset: [-42, -6],
       storyUrl: BASE + "atlas/hk-macau/",
@@ -120,7 +108,7 @@
       zoom: 3.95,
       pitch: 24,
       bearing: 0,
-      mumu: "lying",
+      mascot: "lying",
       medallionLngLat: [101.2, 12.8],
       medallionOffset: [-18, 34],
       storyUrl: BASE + "atlas/southeast-asia/",
@@ -137,7 +125,7 @@
       zoom: 4.05,
       pitch: 28,
       bearing: 0,
-      mumu: "arthur",
+      mascot: "europe",
       medallionLngLat: [11.0, 48.5],
       storyUrl: BASE + "atlas/europe/",
       storyLabel: "🗺️ 開啟歐洲手繪互動地圖 ↗"
@@ -153,7 +141,7 @@
       zoom: 3.15,
       pitch: 24,
       bearing: 0,
-      mumu: "boss",
+      mascot: "boss",
       medallionLngLat: [-99.0, 40.5],
       storyUrl: BASE + "atlas/north-america/",
       storyLabel: "🗺️ 開啟北美手繪互動地圖 ↗"
@@ -169,7 +157,7 @@
       zoom: 2.95,
       pitch: 28,
       bearing: 0,
-      mumu: "warrior",
+      mascot: "mountain",
       medallionLngLat: [-63.0, -22.0],
       externalUrl: "https://molin-food.github.io/south-america-map/"
     },
@@ -184,7 +172,7 @@
       zoom: 4.15,
       pitch: 28,
       bearing: 0,
-      mumu: "hippo",
+      mascot: "safari",
       medallionLngLat: [36.5, -3.5],
       medallionOffset: [0, 8],
       storyUrl: BASE + "atlas/africa/",
@@ -201,7 +189,7 @@
       zoom: 7.2,
       pitch: 28,
       bearing: 0,
-      mumu: "arab",
+      mascot: "desert",
       medallionLngLat: [55.27, 25.20],
       medallionOffset: [-14, -18]
     }
@@ -324,39 +312,39 @@
     return Array.from(found);
   }
 
-  function pickMumuForRestaurant(r, regionId) {
+  function pickMascotForRestaurant(r, regionId) {
     const rating = Number(r && (r.rating || r.score) || 0);
     if (rating >= 4.5) return "excellent";
     if (rating >= 4.0) return "verygood";
     if (rating >= 3.5) return "notbad";
-    if (rating > 0 && rating < 3.0) return "darkface";
+    if (rating > 0 && rating < 3.0) return "bad";
     const reg = REGION_BY_ID[regionId];
-    return (reg && reg.mumu) || "peek";
+    return (reg && reg.mascot) || "peek";
   }
 
-  const REGION_SPOT_MUMU = {
+  const REGION_SPOT_MASCOT = {
     "taiwan":        ["peek", "verygood", "front", "lying"],
-    "japan":         ["ninja", "excellent", "peek", "scarf"],
-    "korea":         ["front", "verygood", "excellent", "santa"],
+    "japan":         ["japan", "excellent", "peek", "winter"],
+    "korea":         ["front", "verygood", "excellent", "xmas"],
     "hk-macau":      ["excellent", "verygood", "peek", "boss"],
     "southeast-asia":["lying", "verygood", "excellent", "boss"],
-    "europe":        ["arthur", "santa", "boss", "verygood"],
-    "north-america": ["boss", "front", "santa", "excellent"],
-    "south-america": ["warrior", "scarf", "arab", "battle"],
-    "africa":        ["hippo", "warrior", "battle", "arab"],
-    "other-asia":    ["arab", "boss", "front", "verygood"],
-    "global":        ["front", "battle", "verygood", "boss"]
+    "europe":        ["europe", "xmas", "boss", "verygood"],
+    "north-america": ["boss", "front", "xmas", "excellent"],
+    "south-america": ["mountain", "winter", "desert", "draw"],
+    "africa":        ["safari", "mountain", "draw", "desert"],
+    "other-asia":    ["desert", "boss", "front", "verygood"],
+    "global":        ["front", "draw", "verygood", "boss"]
   };
 
-  function pickMumuForSpot(spot, regionId, idx) {
+  function pickMascotForSpot(spot, regionId, idx) {
     const text = ((spot && (spot.name || spot.title || "")) + " " + (spot && (spot.subtitle || ""))).toLowerCase();
-    if (/冰川|雪|高地|山|岳|山頂|海拔|冷|寒|雪景|fitz|torres|uyuni|jungfrau|少女峰/.test(text)) return "scarf";
-    if (/沙漠|太陽|太陽門|沙|atacama|wadi|陽光/.test(text)) return "arab";
-    if (/聖誕|市集|教堂|夜景|點燈|christmas/.test(text)) return "santa";
-    if (/遊獵|草原|動物|河馬|犀牛|長頸鹿|safari|serengeti|mara/.test(text)) return "hippo";
-    if (/城堡|皇宮|神殿|博物館|羅浮宮|大英|羅馬|雅典|castle|palace/.test(text)) return "arthur";
-    if (/寺|神社|鳥居|京都|奈良|東京|富士山|淺草|嵐山/.test(text)) return "ninja";
-    const pool = REGION_SPOT_MUMU[regionId] || REGION_SPOT_MUMU.global;
+    if (/冰川|雪|高地|山|岳|山頂|海拔|冷|寒|雪景|fitz|torres|uyuni|jungfrau|少女峰/.test(text)) return "winter";
+    if (/沙漠|太陽|太陽門|沙|atacama|wadi|陽光/.test(text)) return "desert";
+    if (/聖誕|市集|教堂|夜景|點燈|christmas/.test(text)) return "xmas";
+    if (/遊獵|草原|動物|河馬|犀牛|長頸鹿|safari|serengeti|mara/.test(text)) return "safari";
+    if (/城堡|皇宮|神殿|博物館|羅浮宮|大英|羅馬|雅典|castle|palace/.test(text)) return "europe";
+    if (/寺|神社|鳥居|京都|奈良|東京|富士山|淺草|嵐山/.test(text)) return "japan";
+    const pool = REGION_SPOT_MASCOT[regionId] || REGION_SPOT_MASCOT.global;
     return pool[(idx || 0) % pool.length];
   }
 
@@ -833,27 +821,27 @@
     externalUrl: "https://molin-food.github.io/south-america-map/",
     summary: [
       "31 天 360° 零回頭大圓路線：智利 ➔ 阿根廷 ➔ 巴西 ➔ 秘魯 ➔ 玻利維亞 ➔ 智利阿塔卡馬。",
-      "點選任一站點可切換姆姆解說，或點擊下方按鈕直接進入完整手繪羊皮紙專題網站！"
+      "點選任一站點可切換小墨解說，或點擊下方按鈕直接進入完整手繪羊皮紙專題網站！"
     ],
     stops: [
-      { n: 1, date: "4/9", flag: "🇨🇱", name: "智利聖地牙哥 Santiago", subtitle: "安地斯雪山環抱的現代化首都｜免簽入境・城市散步調時差", climate: "10–22°C", lng: -70.6693, lat: -33.4489, elevation: "570 m", mumu: "front", notes: ["4/9 清晨抵達後飯店寄放行李，悠閒逛市區與搭纜車，品嘗海鮮與在地美食後早早回房休息。", "入住：市區優質連鎖飯店 NH Ciudad de Santiago。"] },
-      { n: 2, date: "4/10 – 4/17", flag: "🇨🇱", name: "納塔萊斯港 & 百內國家公園", subtitle: "湖心景觀飯店 ＋ 官方全包式山屋步道（熱餐・床位・大型渡輪接駁）", climate: "0–10°C", lng: -73.0, lat: -50.9423, elevation: "150–900 m", mumu: "scarf", notes: ["4/11 沿湖遊覽大瀑布與雪山展望點，夜宿湖心小島飯店賞日落；4/12 寄放大行李並參加官方說明會。", "4/13–4/17 沿規劃完善的國家公園步道欣賞百內三塔、法國谷紅葉與格雷冰川，搭渡輪與巴士回鎮上慶祝。", "入住園內湖畔飯店 Hostería Pehoé，開窗即見雪山與湖泊。"] },
-      { n: 3, date: "4/18 – 4/19", flag: "🇦🇷", name: "埃爾卡拉法特 & 莫雷諾大冰川", subtitle: "平緩森林木棧道 ＋ 大型雙冰川觀光遊船近距離賞藍冰", climate: "1–10°C", lng: -73.05, lat: -50.4967, elevation: "200–350 m", mumu: "scarf", notes: ["4/18 午後入住連棟小屋，黃昏賞鳥散步；4/19 搭大型遊船近賞雙冰川與紅葉森林，並漫步莫雷諾景觀棧道。", "登岸漫步平整安全的國家公園木棧道 2 小時，近看藍色萬年冰壁。"] },
-      { n: 4, date: "4/20 – 4/21", flag: "🇦🇷", name: "查爾騰鎮 El Chaltén & 菲茨羅伊峰", subtitle: "歐風寧靜山谷小鎮連住兩晚｜瀑布短途散步 ＋ 滿山深秋楓紅映雪峰", climate: "-2–9°C", lng: -72.8868, lat: -49.3314, elevation: "400–1,170 m", mumu: "warrior", notes: ["4/20 抵達可愛山城入住，午後開車到森林瀑布口散步 10 分鐘拍照並登觀景台看鎮景。", "4/21 欣賞世界知名的菲茨羅伊峰秋色紅林與翡翠湖泊，晚上回鎮上吃熱騰騰晚餐好好睡一覺。", "入住整潔獨立小屋 Casa Uno 連住兩晚免搬行李。"] },
-      { n: 5, date: "4/22 – 4/24", flag: "🇦🇷", name: "布宜諾斯艾利斯 & 彭巴草原莊園", subtitle: "優雅歐風市區連住三晚 ＋ 精緻探戈秀晚宴 ＋ 百年草原牧場觀光", climate: "14–24°C", lng: -58.3816, lat: -34.6037, elevation: "25 m", mumu: "boss", notes: ["4/22 傍晚抵達公寓入住吃牛排；4/23 漫步古典歐式建築與世界最美書店、欣賞阿根廷探戈舞秀。", "4/24 搭專車造訪百年彭巴草原莊園，看馬術表演、吃傳統炭烤午餐，傍晚七點早早回房休息。", "下榻綠蔭優雅的 Palermo 住宅精華區公寓連住 3 晚。"] },
-      { n: 6, date: "4/25 – 4/26", flag: "🇦🇷🇧🇷", name: "伊瓜蘇雙側瀑布（園區小火車・直升機・鳥園）", subtitle: "一次看遍阿根廷與巴西兩側壯麗瀑布 ＋ 直升機高空賞瀑 ＋ 巨嘴鳥園", climate: "18–28°C", lng: -54.4367, lat: -25.6953, elevation: "190 m", mumu: "battle", notes: ["4/25 搭園區小火車與景觀步道欣賞壯觀瀑布群，傍晚入住市中心飯店享巴西晚餐。", "4/26 上午看巴西側寬銀幕瀑布全景，午後搭直升機從空中看彩虹水霧並參觀色彩繽紛的巨嘴鳥園。", "4/25 搭阿根廷園區小火車輕鬆賞魔鬼咽喉，傍晚宿巴西市中心飯店 SJ Tour。"] },
-      { n: 7, date: "4/26 – 4/28", flag: "🇧🇷", name: "巴西里約熱內盧 Rio de Janeiro", subtitle: "Copacabana 海濱飯店 ＋ 全日專車觀光（基督像・百年咖啡廳・糖麵包山）", climate: "21–29°C", lng: -43.1729, lat: -22.9068, elevation: "0–710 m", mumu: "verygood", notes: ["4/27 全日由專業包車接送，輕鬆看遍救世基督像、彩繪階梯、百年古典咖啡廳與糖麵包山海港夕陽。", "4/28 上午在海濱大道悠閒散步喝咖啡、整理行李，午後搭專車赴機場。", "入住熱鬧著名的 Copacabana 海濱 Hotel Nacional Inn 連住 2 晚。"] },
-      { n: 8, date: "4/28 – 4/29", flag: "🇵🇪", name: "秘魯利馬 Lima", subtitle: "世界文化遺產老城區 ＋ 太平洋海濱公園 ＋ 正宗秘魯海鮮料理", climate: "17–23°C", lng: -77.0428, lat: -12.0464, elevation: "0–150 m", mumu: "excellent", notes: ["4/28 晚間入住 Miraflores 海濱飯店；4/29 白天悠閒逛完歷史老城與海岸公園、吃午餐，傍晚搭機往庫斯科。", "品嘗聞名全球的秘魯清新海鮮料理與當地鮮榨果汁。"] },
-      { n: 9, date: "4/29–4/30 & 5/2–5/3", flag: "🇵🇪", name: "庫斯科 Cusco & Palccoyo 平緩彩虹山", subtitle: "印加石砌美麗山城連住同一家旅宿 ＋ 5/3 輕鬆賞人少平坦的 Palccoyo 彩山", climate: "3–19°C", lng: -71.9675, lat: -13.5319, elevation: "3,400–4,900 m", mumu: "arthur", notes: ["4/30 上午辦妥正式簽證，午後在古都石板街慢走喝熱茶、看羊駝與傳統手工藝品。", "5/3 參加正規當地團前往風景平緩、遊客不多的 Palccoyo 彩色山丘欣賞七彩大地與雪山。", "前後兩段皆入住同一家含早餐精品飯店 Torre Dorada，並可寄放行李。"] },
-      { n: 10, date: "5/1 – 5/2", flag: "🇵🇪", name: "聖谷・熱水鎮 & 天空之城馬丘比丘", subtitle: "專車遊覽印加聖谷 ＋ 玻璃景觀火車 ＋ 搭接駁車輕鬆造訪天空之城", climate: "11–22°C", lng: -72.545, lat: -13.1631, elevation: "2,040–2,430 m", mumu: "warrior", notes: ["5/1 暢遊聖谷梯田與古鎮，傍晚搭玻璃天窗觀光火車進入雲霧山谷熱水鎮住宿。", "5/2 清晨輕鬆參觀天空之城馬丘比丘與可愛草泥馬，午後搭火車悠閒返回庫斯科。", "5/1 入住海拔僅 2,040m 的山腳熱水鎮 Casa Inka B&B，溫暖好眠。"] },
-      { n: 11, date: "5/4", flag: "🇧🇴", name: "玻利維亞拉巴斯 La Paz & 高空纜車", subtitle: "世界最長都會高空纜車網 ＋ 下榻老城中心藝術精品飯店", climate: "2–16°C", lng: -68.1193, lat: -16.4897, elevation: "3,640–4,100 m", mumu: "peek", notes: ["5/4 下午搭高空纜車欣賞立體山谷美景並散步殖民老街，傍晚早早回精品飯店休息。", "入住老城中心 Illampu Art Boutique Hotel，步行可逛老街與市集。"] },
-      { n: 12, date: "5/5 – 5/6", flag: "🇧🇴", name: "烏尤尼鹽沼・天空之鏡 & 紅湖火烈鳥", subtitle: "口碑正規四驅車專業團（含住宿三餐與嚮導）｜鹽磚旅館・火烈鳥彩色湖", climate: "-10–13°C", lng: -67.4891, lat: -20.1338, elevation: "3,660–4,300 m", mumu: "battle", notes: ["5/5 暢遊純白無垠的烏尤尼鹽沼與天空之鏡夕陽，晚間入住特色鹽磚旅館。", "5/6 搭乘穩固四驅車欣賞火山群、彩色潟湖成群火烈鳥與天然紅湖，已備齊厚羽絨與暖暖包保暖。"] },
-      { n: 13, date: "5/7 – 5/9", flag: "🇨🇱", name: "智利阿塔卡馬沙漠 San Pedro de Atacama", subtitle: "土磚風可愛小鎮連住兩晚｜月亮谷夕陽・天文望遠鏡賞銀河・彩虹谷與藍綠鹽湖", climate: "4–23°C", lng: -68.1997, lat: -22.9087, elevation: "2,408 m", mumu: "arab", notes: ["5/7 午後入住沙漠小鎮休息，傍晚賞月亮谷紅岩日落，晚間透過天文望遠鏡看清澈南半球銀河。", "5/8 上午訪七彩岩石的彩虹谷、下午看隱藏七色鹽湖夕陽；5/9 睡飽吃早午餐後搭門對門接駁車赴機場。", "入住乾淨溫馨附早餐的 Hostal Illari 連住 2 晚。"] }
+      { n: 1, date: "4/9", flag: "🇨🇱", name: "智利聖地牙哥 Santiago", subtitle: "安地斯雪山環抱的現代化首都｜免簽入境・城市散步調時差", climate: "10–22°C", lng: -70.6693, lat: -33.4489, elevation: "570 m", mascot: "front", notes: ["4/9 清晨抵達後飯店寄放行李，悠閒逛市區與搭纜車，品嘗海鮮與在地美食後早早回房休息。", "入住：市區優質連鎖飯店 NH Ciudad de Santiago。"] },
+      { n: 2, date: "4/10 – 4/17", flag: "🇨🇱", name: "納塔萊斯港 & 百內國家公園", subtitle: "湖心景觀飯店 ＋ 官方全包式山屋步道（熱餐・床位・大型渡輪接駁）", climate: "0–10°C", lng: -73.0, lat: -50.9423, elevation: "150–900 m", mascot: "winter", notes: ["4/11 沿湖遊覽大瀑布與雪山展望點，夜宿湖心小島飯店賞日落；4/12 寄放大行李並參加官方說明會。", "4/13–4/17 沿規劃完善的國家公園步道欣賞百內三塔、法國谷紅葉與格雷冰川，搭渡輪與巴士回鎮上慶祝。", "入住園內湖畔飯店 Hostería Pehoé，開窗即見雪山與湖泊。"] },
+      { n: 3, date: "4/18 – 4/19", flag: "🇦🇷", name: "埃爾卡拉法特 & 莫雷諾大冰川", subtitle: "平緩森林木棧道 ＋ 大型雙冰川觀光遊船近距離賞藍冰", climate: "1–10°C", lng: -73.05, lat: -50.4967, elevation: "200–350 m", mascot: "winter", notes: ["4/18 午後入住連棟小屋，黃昏賞鳥散步；4/19 搭大型遊船近賞雙冰川與紅葉森林，並漫步莫雷諾景觀棧道。", "登岸漫步平整安全的國家公園木棧道 2 小時，近看藍色萬年冰壁。"] },
+      { n: 4, date: "4/20 – 4/21", flag: "🇦🇷", name: "查爾騰鎮 El Chaltén & 菲茨羅伊峰", subtitle: "歐風寧靜山谷小鎮連住兩晚｜瀑布短途散步 ＋ 滿山深秋楓紅映雪峰", climate: "-2–9°C", lng: -72.8868, lat: -49.3314, elevation: "400–1,170 m", mascot: "mountain", notes: ["4/20 抵達可愛山城入住，午後開車到森林瀑布口散步 10 分鐘拍照並登觀景台看鎮景。", "4/21 欣賞世界知名的菲茨羅伊峰秋色紅林與翡翠湖泊，晚上回鎮上吃熱騰騰晚餐好好睡一覺。", "入住整潔獨立小屋 Casa Uno 連住兩晚免搬行李。"] },
+      { n: 5, date: "4/22 – 4/24", flag: "🇦🇷", name: "布宜諾斯艾利斯 & 彭巴草原莊園", subtitle: "優雅歐風市區連住三晚 ＋ 精緻探戈秀晚宴 ＋ 百年草原牧場觀光", climate: "14–24°C", lng: -58.3816, lat: -34.6037, elevation: "25 m", mascot: "boss", notes: ["4/22 傍晚抵達公寓入住吃牛排；4/23 漫步古典歐式建築與世界最美書店、欣賞阿根廷探戈舞秀。", "4/24 搭專車造訪百年彭巴草原莊園，看馬術表演、吃傳統炭烤午餐，傍晚七點早早回房休息。", "下榻綠蔭優雅的 Palermo 住宅精華區公寓連住 3 晚。"] },
+      { n: 6, date: "4/25 – 4/26", flag: "🇦🇷🇧🇷", name: "伊瓜蘇雙側瀑布（園區小火車・直升機・鳥園）", subtitle: "一次看遍阿根廷與巴西兩側壯麗瀑布 ＋ 直升機高空賞瀑 ＋ 巨嘴鳥園", climate: "18–28°C", lng: -54.4367, lat: -25.6953, elevation: "190 m", mascot: "draw", notes: ["4/25 搭園區小火車與景觀步道欣賞壯觀瀑布群，傍晚入住市中心飯店享巴西晚餐。", "4/26 上午看巴西側寬銀幕瀑布全景，午後搭直升機從空中看彩虹水霧並參觀色彩繽紛的巨嘴鳥園。", "4/25 搭阿根廷園區小火車輕鬆賞魔鬼咽喉，傍晚宿巴西市中心飯店 SJ Tour。"] },
+      { n: 7, date: "4/26 – 4/28", flag: "🇧🇷", name: "巴西里約熱內盧 Rio de Janeiro", subtitle: "Copacabana 海濱飯店 ＋ 全日專車觀光（基督像・百年咖啡廳・糖麵包山）", climate: "21–29°C", lng: -43.1729, lat: -22.9068, elevation: "0–710 m", mascot: "verygood", notes: ["4/27 全日由專業包車接送，輕鬆看遍救世基督像、彩繪階梯、百年古典咖啡廳與糖麵包山海港夕陽。", "4/28 上午在海濱大道悠閒散步喝咖啡、整理行李，午後搭專車赴機場。", "入住熱鬧著名的 Copacabana 海濱 Hotel Nacional Inn 連住 2 晚。"] },
+      { n: 8, date: "4/28 – 4/29", flag: "🇵🇪", name: "秘魯利馬 Lima", subtitle: "世界文化遺產老城區 ＋ 太平洋海濱公園 ＋ 正宗秘魯海鮮料理", climate: "17–23°C", lng: -77.0428, lat: -12.0464, elevation: "0–150 m", mascot: "excellent", notes: ["4/28 晚間入住 Miraflores 海濱飯店；4/29 白天悠閒逛完歷史老城與海岸公園、吃午餐，傍晚搭機往庫斯科。", "品嘗聞名全球的秘魯清新海鮮料理與當地鮮榨果汁。"] },
+      { n: 9, date: "4/29–4/30 & 5/2–5/3", flag: "🇵🇪", name: "庫斯科 Cusco & Palccoyo 平緩彩虹山", subtitle: "印加石砌美麗山城連住同一家旅宿 ＋ 5/3 輕鬆賞人少平坦的 Palccoyo 彩山", climate: "3–19°C", lng: -71.9675, lat: -13.5319, elevation: "3,400–4,900 m", mascot: "europe", notes: ["4/30 上午辦妥正式簽證，午後在古都石板街慢走喝熱茶、看羊駝與傳統手工藝品。", "5/3 參加正規當地團前往風景平緩、遊客不多的 Palccoyo 彩色山丘欣賞七彩大地與雪山。", "前後兩段皆入住同一家含早餐精品飯店 Torre Dorada，並可寄放行李。"] },
+      { n: 10, date: "5/1 – 5/2", flag: "🇵🇪", name: "聖谷・熱水鎮 & 天空之城馬丘比丘", subtitle: "專車遊覽印加聖谷 ＋ 玻璃景觀火車 ＋ 搭接駁車輕鬆造訪天空之城", climate: "11–22°C", lng: -72.545, lat: -13.1631, elevation: "2,040–2,430 m", mascot: "mountain", notes: ["5/1 暢遊聖谷梯田與古鎮，傍晚搭玻璃天窗觀光火車進入雲霧山谷熱水鎮住宿。", "5/2 清晨輕鬆參觀天空之城馬丘比丘與可愛草泥馬，午後搭火車悠閒返回庫斯科。", "5/1 入住海拔僅 2,040m 的山腳熱水鎮 Casa Inka B&B，溫暖好眠。"] },
+      { n: 11, date: "5/4", flag: "🇧🇴", name: "玻利維亞拉巴斯 La Paz & 高空纜車", subtitle: "世界最長都會高空纜車網 ＋ 下榻老城中心藝術精品飯店", climate: "2–16°C", lng: -68.1193, lat: -16.4897, elevation: "3,640–4,100 m", mascot: "peek", notes: ["5/4 下午搭高空纜車欣賞立體山谷美景並散步殖民老街，傍晚早早回精品飯店休息。", "入住老城中心 Illampu Art Boutique Hotel，步行可逛老街與市集。"] },
+      { n: 12, date: "5/5 – 5/6", flag: "🇧🇴", name: "烏尤尼鹽沼・天空之鏡 & 紅湖火烈鳥", subtitle: "口碑正規四驅車專業團（含住宿三餐與嚮導）｜鹽磚旅館・火烈鳥彩色湖", climate: "-10–13°C", lng: -67.4891, lat: -20.1338, elevation: "3,660–4,300 m", mascot: "draw", notes: ["5/5 暢遊純白無垠的烏尤尼鹽沼與天空之鏡夕陽，晚間入住特色鹽磚旅館。", "5/6 搭乘穩固四驅車欣賞火山群、彩色潟湖成群火烈鳥與天然紅湖，已備齊厚羽絨與暖暖包保暖。"] },
+      { n: 13, date: "5/7 – 5/9", flag: "🇨🇱", name: "智利阿塔卡馬沙漠 San Pedro de Atacama", subtitle: "土磚風可愛小鎮連住兩晚｜月亮谷夕陽・天文望遠鏡賞銀河・彩虹谷與藍綠鹽湖", climate: "4–23°C", lng: -68.1997, lat: -22.9087, elevation: "2,408 m", mascot: "desert", notes: ["5/7 午後入住沙漠小鎮休息，傍晚賞月亮谷紅岩日落，晚間透過天文望遠鏡看清澈南半球銀河。", "5/8 上午訪七彩岩石的彩虹谷、下午看隱藏七色鹽湖夕陽；5/9 睡飽吃早午餐後搭門對門接駁車赴機場。", "入住乾淨溫馨附早餐的 Hostal Illari 連住 2 晚。"] }
     ]
   };
 
   window.ATLAS_CONFIG = {
-    MUMU_STICKERS,
+    MASCOT_STICKERS,
     REGIONS,
     REGION_BY_ID,
     TWO_STEP_CATALOG,
@@ -863,8 +851,8 @@
     classifyCoord,
     regionForCityOrGroup,
     getTripRegions,
-    pickMumuForRestaurant,
-    pickMumuForSpot,
+    pickMascotForRestaurant,
+    pickMascotForSpot,
     applyMapTheme
   };
   window.PROTO_CONFIG = window.ATLAS_CONFIG;

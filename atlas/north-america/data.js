@@ -95,133 +95,115 @@ window.STORY_ATLAS_DATA = {
       }
     }
   ],
-  "mumuSprites": {
-    "front": "../../assets/mumu/mumu_01_front_sticker_256.png",
-    "lying": "../../assets/mumu/mumu_02_lying_sticker_256.png",
-    "hippo": "../../assets/mumu/mumu_03_hippo_sticker_256.png",
-    "arab": "../../assets/mumu/mumu_04_arab_sticker_256.png",
-    "santa": "../../assets/mumu/mumu_05_santa_sticker_256.png",
-    "darkface": "../../assets/mumu/mumu_06_darkface_sticker_256.png",
-    "battle": "../../assets/mumu/mumu_07_battle_sticker_256.png",
-    "arthur": "../../assets/mumu/mumu_08_arthur_sticker_256.png",
-    "ninja": "../../assets/mumu/mumu_09_ninja_sticker_256.png",
-    "scarf": "../../assets/mumu/mumu_10_scarf_sticker_256.png",
-    "notbad": "../../assets/mumu/mumu_11_notbad_sticker_256.png",
-    "verygood": "../../assets/mumu/mumu_12_verygood_sticker_256.png",
-    "excellent": "../../assets/mumu/mumu_13_excellent_sticker_256.png",
-    "warrior": "../../assets/mumu/mumu_14_warrior_sticker_256.png",
-    "peek": "../../assets/mumu/mumu_15_peek_sticker_256.png",
-    "boss": "../../assets/mumu/mumu_16_boss_sticker_256.png"
-  },
-  "mumuPoseMeta": [
+  "mascotPoseMeta": [
     {
       "key": "front",
-      "name": "探險家姆姆",
+      "name": "出發小墨",
       "badge": "美加東啟程",
       "target": "e23-boston",
       "desc": "從波士頓哈佛與 MIT 紅磚校園出發，展開美加東首趟之旅！"
     },
     {
       "key": "lying",
-      "name": "悠閒躺躺姆",
+      "name": "融化小墨",
       "badge": "跨州轉場",
       "target": "e23-leg-bos-nyc",
       "desc": "搭車慢步南下曼哈頓，養精蓄銳準備迎接摩天大樓群！"
     },
     {
       "key": "boss",
-      "name": "墨鏡大爺姆",
+      "name": "墨鏡小墨",
       "badge": "曼哈頓氣場",
       "target": "e23-nyc",
       "desc": "自由女神、SUMMIT 鏡屋與百老匯連環登場，氣場全開！"
     },
     {
-      "key": "battle",
-      "name": "熱血出發姆",
+      "key": "draw",
+      "name": "抽籤小墨",
       "badge": "飛抵多倫多",
       "target": "e23-leg-nyc-tor",
       "desc": "8/19 飛越美加邊境直奔多倫多皮爾遜機場，展開安大略湖畔之旅！"
     },
     {
-      "key": "warrior",
-      "name": "激流戰士姆",
+      "key": "mountain",
+      "name": "激流勇闖小墨",
       "badge": "尼加拉瀑布",
       "target": "e23-niagara",
       "desc": "乘 Niagara City Cruises 直衝水霧核心，感受雷鳴水勢！"
     },
     {
       "key": "notbad",
-      "name": "覺得不錯姆",
+      "name": "蓋章小墨",
       "badge": "自駕奔瀑布",
       "target": "e23-leg-tor-nia",
       "desc": "8/20 從多倫多租車沿安大略湖西岸一路自駕南下尼加拉瓜大瀑布！"
     },
     {
-      "key": "arthur",
-      "name": "古堡騎士姆",
+      "key": "europe",
+      "name": "古堡散步小墨",
       "badge": "多倫多城堡",
       "target": "e23-toronto",
       "desc": "登上 CN Tower 俯瞰多倫多，再訪百年優雅城堡 Casa Loma！"
     },
     {
       "key": "peek",
-      "name": "偷看探頭姆",
+      "name": "蒸籠小墨",
       "badge": "好萊塢巡禮",
       "target": "w23-la",
       "desc": "天使之城聖誕假期登場！探頭找好萊塢星光大道名人手印～"
     },
     {
-      "key": "darkface",
-      "name": "眼神死姆姆",
+      "key": "bad",
+      "name": "踩雷小墨",
       "badge": "長途拉車",
       "target": "w23-leg-la-gc",
       "desc": "跨越莫哈韋荒漠一路開向大峽谷，黃昏氣溫直逼零度凍手啦！"
     },
     {
-      "key": "arab",
-      "name": "紅岩旅人姆",
+      "key": "desert",
+      "name": "紅岩旅人小墨",
       "badge": "科羅拉多高原",
       "target": "w23-grandcanyon",
       "desc": "大峽谷南緣與東緣紅岩峭壁層疊壯闊，陽光下宛如史詩畫卷！"
     },
     {
       "key": "verygood",
-      "name": "覺得很好姆",
+      "name": "吃光光小墨",
       "badge": "羚羊與馬蹄",
       "target": "w23-antelope",
       "desc": "為廣角而生的羚羊峽谷光影＋科羅拉多河馬蹄灣大迴轉！"
     },
     {
-      "key": "santa",
-      "name": "冬日節慶姆",
+      "key": "xmas",
+      "name": "聖誕樹小墨",
       "badge": "賭城霓虹",
       "target": "w23-vegas",
       "desc": "Las Vegas 聖誕跨年氣氛拉滿，百樂宮噴泉與發光球體超夢幻！"
     },
     {
-      "key": "ninja",
-      "name": "灣區潛行姆",
+      "key": "japan",
+      "name": "灣區潛行小墨",
       "badge": "加州轉場",
       "target": "w23-leg-las-sf",
       "desc": "從霓虹沙漠飛越內華達山脈，潛入舊金山灣區準備跨年！"
     },
     {
       "key": "excellent",
-      "name": "覺得優秀姆",
+      "name": "開花小墨",
       "badge": "跨年與勇士",
       "target": "w23-sf",
       "desc": "金門大橋、跨年 15 分鐘煙火秀加 Chase Center 近距離看 Curry！"
     },
     {
-      "key": "scarf",
-      "name": "圍巾保暖姆",
+      "key": "winter",
+      "name": "積雪小墨",
       "badge": "太浩湖滑雪",
       "target": "w23-tahoe",
       "desc": "戴緊圍巾雪鏡衝上 Heavenly 滑雪場，把加州粉雪滑個過癮！"
     },
     {
-      "key": "hippo",
-      "name": "自然探險姆",
+      "key": "safari",
+      "name": "自然探險小墨",
       "badge": "優勝美地",
       "target": "w23-yosemite",
       "desc": "走進優勝美地花崗岩山谷與瀑布群，擁抱純淨北美荒野奇觀！"
@@ -525,8 +507,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "19–28°C · 晴朗海風",
       "vibe": "🎓 學院紅磚 × 港灣歷史",
-      "mumuPose": "front",
-      "mumuNote": "從大韓航空轉機進波士頓！第一站先逛哈佛廣場、桑德斯劇院與 MIT 博物館，再去北端小義大利大吃漢堡跟炸肉排！",
+      "mascotPose": "front",
+      "mascotNote": "從大韓航空轉機進波士頓！第一站先逛哈佛廣場、桑德斯劇院與 MIT 博物館，再去北端小義大利大吃漢堡跟炸肉排！",
       "photos": [
         {
           "src": "../../photos_web/202308/20230812_145623938_iOS-7d63c7.webp",
@@ -658,8 +640,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "21–29°C · 晴朗",
       "vibe": "🚌 跨州走廊轉場",
-      "mumuPose": "lying",
-      "mumuNote": "一路沿新英格蘭走廊南下曼哈頓，先在車上躺平養足體力，接下來五天要在紐約爆走爆吃！",
+      "mascotPose": "lying",
+      "mascotNote": "一路沿新英格蘭走廊南下曼哈頓，先在車上躺平養足體力，接下來五天要在紐約爆走爆吃！",
       "photos": [
         {
           "src": "../../photos_web/202308/20230818_180152666_iOS-ac57db.webp",
@@ -698,8 +680,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "22–30°C · 晴熱都會",
       "vibe": "🗽 經典地標全制霸 × 漢堡牛排巡禮",
-      "mumuPose": "boss",
-      "mumuNote": "墨鏡一戴誰都不愛！一次走完大都會盔甲展、自由女神、SUMMIT 雲端鏡屋，還吃遍 Katz's 燻牛肉三明治與 Peter Luger！",
+      "mascotPose": "boss",
+      "mascotNote": "墨鏡一戴誰都不愛！一次走完大都會盔甲展、自由女神、SUMMIT 雲端鏡屋，還吃遍 Katz's 燻牛肉三明治與 Peter Luger！",
       "photos": [
         {
           "src": "../../photos_web/202308/20230816_150659902_iOS-76be47.webp",
@@ -855,8 +837,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "19–26°C · 晴朗湖風",
       "vibe": "✈ 北上安大略省跨國飛行",
-      "mumuPose": "battle",
-      "mumuNote": "8/19 全速飛抵多倫多皮爾遜機場！明天就準備租車自駕直衝尼加拉瓜大瀑布！",
+      "mascotPose": "draw",
+      "mascotNote": "8/19 全速飛抵多倫多皮爾遜機場！明天就準備租車自駕直衝尼加拉瓜大瀑布！",
       "photos": [
         {
           "src": "../../photos_web/202308/20230822_201554081_iOS-b7a67a.webp",
@@ -895,8 +877,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "18–26°C · 爽朗湖風",
       "vibe": "🚗 安大略湖畔去程自駕",
-      "mumuPose": "notbad",
-      "mumuNote": "沿著安大略湖西岸公路開向尼加拉瓜！中途先在 Gairloch Gardens 湖畔花園散散步～",
+      "mascotPose": "notbad",
+      "mascotNote": "沿著安大略湖西岸公路開向尼加拉瓜！中途先在 Gairloch Gardens 湖畔花園散散步～",
       "photos": [
         {
           "src": "../../photos_web/202308/20230820_165811752_iOS-24c3fb.webp",
@@ -938,8 +920,8 @@ window.STORY_ATLAS_DATA = {
       "season": "盛夏 8 月",
       "weather": "17–25°C · 瀑布水霧清涼",
       "vibe": "🌊 跨國激流奇景 × 旋轉餐廳",
-      "mumuPose": "warrior",
-      "mumuNote": "穿上紅色雨衣直衝馬蹄瀑布正下方！滿天水霧與隆隆水聲簡直像大自然的交響樂！",
+      "mascotPose": "mountain",
+      "mascotNote": "穿上紅色雨衣直衝馬蹄瀑布正下方！滿天水霧與隆隆水聲簡直像大自然的交響樂！",
       "photos": [
         {
           "src": "../../photos_web/202308/20230821_163218503_iOS-b9b786.webp",
@@ -1040,8 +1022,8 @@ window.STORY_ATLAS_DATA = {
       "season": "夏末 8 月",
       "weather": "18–25°C · 舒爽微風",
       "vibe": "🚗 瀑布北返多倫多自駕",
-      "mumuPose": "lying",
-      "mumuNote": "被瀑布水霧洗禮完超滿足！自駕順順開回多倫多，接下來五天慢慢逛高塔、水族館跟古堡！",
+      "mascotPose": "lying",
+      "mascotNote": "被瀑布水霧洗禮完超滿足！自駕順順開回多倫多，接下來五天慢慢逛高塔、水族館跟古堡！",
       "photos": [
         {
           "src": "../../photos_web/202308/20230820_201639501_iOS-0909e2.webp",
@@ -1079,8 +1061,8 @@ window.STORY_ATLAS_DATA = {
       "season": "夏末 8 月",
       "weather": "16–25°C · 清爽宜人",
       "vibe": "🍁 加拿大都會 × 湖島與古堡",
-      "mumuPose": "arthur",
-      "mumuNote": "美加東最後一站換上亞瑟騎士裝逛 Casa Loma 城堡！再把多倫多群島夜景與超道地泰菜、墨西哥捲一次打包！",
+      "mascotPose": "europe",
+      "mascotNote": "美加東最後一站逛百年古堡 Casa Loma！再把多倫多群島夜景與超道地泰菜、墨西哥捲一次打包！",
       "photos": [
         {
           "src": "../../photos_web/202308/20230823_002406164_iOS-5bf46e.webp",
@@ -1217,15 +1199,11 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 12 月（聖誕節）",
       "weather": "10–20°C · 乾燥晴朗",
       "vibe": "🎬 好萊塢星光 × NBA 聖誕氣氛",
-      "mumuPose": "peek",
-      "mumuNote": "聖誕節飛進洛杉磯！一邊聽天使之后主教座堂磅礴管風琴、在格里斐斯看城市全景，還朝聖了 Crypto.com Arena 聖誕大戰！",
+      "mascotPose": "peek",
+      "mascotNote": "聖誕節飛進洛杉磯！一邊聽天使之后主教座堂磅礴管風琴、在格里斐斯看城市全景，還朝聖了 Crypto.com Arena 聖誕大戰！",
       "photos": [
         {
           "src": "../../photos_web/202312/20231224_193102312_iOS-023111.webp",
-          "caption": "格里斐斯天文台俯瞰好萊塢與洛城夜色"
-        },
-        {
-          "src": "../../photos_web/202312/20231224_193514303_iOS-4bba73.webp",
           "caption": "格里斐斯天文台俯瞰好萊塢與洛城夜色"
         },
         {
@@ -1349,8 +1327,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 12 月",
       "weather": "0–12°C · 高原寒風",
       "vibe": "🚙 沙漠長途公路",
-      "mumuPose": "darkface",
-      "mumuNote": "長途橫跨莫哈韋沙漠衝到科羅拉多高原，傍晚接近 0°C 寒風一吹，手一伸出來拍照直接凍僵！",
+      "mascotPose": "bad",
+      "mascotNote": "長途橫跨莫哈韋沙漠衝到科羅拉多高原，傍晚接近 0°C 寒風一吹，手一伸出來拍照直接凍僵！",
       "photos": [
         {
           "src": "../../photos_web/202312/20231228_000526208_iOS-f90f0f.webp",
@@ -1387,8 +1365,8 @@ window.STORY_ATLAS_DATA = {
       "season": "隆冬 12 月",
       "weather": "0–8°C · 乾燥晴冷",
       "vibe": "🏜️ 世界自然遺產紅岩峽谷",
-      "mumuPose": "arab",
-      "mumuNote": "站在南緣 Mather Point 望進千層紅岩峽谷真的太震撼！上午先看 IMAX 地質歷史，下午沿南緣開向東緣！",
+      "mascotPose": "desert",
+      "mascotNote": "站在南緣 Mather Point 望進千層紅岩峽谷真的太震撼！上午先看 IMAX 地質歷史，下午沿南緣開向東緣！",
       "photos": [
         {
           "src": "../../photos_web/202312/20231227_225252233_iOS-cb50a2.webp",
@@ -1455,8 +1433,8 @@ window.STORY_ATLAS_DATA = {
       "season": "隆冬 12 月",
       "weather": "-1–9°C · 晴朗",
       "vibe": "🪨 光影狹縫峽谷 × 大河迴轉",
-      "mumuPose": "verygood",
-      "mumuNote": "羚羊峽谷根本是為廣角鏡頭而生的奇景，不用修圖就美到不真實！馬蹄灣居高臨下也超壯觀！",
+      "mascotPose": "verygood",
+      "mascotNote": "羚羊峽谷根本是為廣角鏡頭而生的奇景，不用修圖就美到不真實！馬蹄灣居高臨下也超壯觀！",
       "photos": [
         {
           "src": "../../photos_web/202312/20231228_183603226_iOS-86a9b8.webp",
@@ -1547,8 +1525,8 @@ window.STORY_ATLAS_DATA = {
       "season": "跨年前夕 12 月",
       "weather": "4–14°C · 清冷乾燥",
       "vibe": "🎰 不夜城霓虹 × 世界地標大道",
-      "mumuPose": "santa",
-      "mumuNote": "跨年氣氛拉滿的不夜城！沿大道一次集齊紐約自由女神、巴黎艾菲爾鐵塔與發光巨蛋 MSG Sphere，再去百樂宮吃滿分早午餐！",
+      "mascotPose": "xmas",
+      "mascotNote": "跨年氣氛拉滿的不夜城！沿大道一次集齊紐約自由女神、巴黎艾菲爾鐵塔與發光巨蛋 MSG Sphere，再去百樂宮吃滿分早午餐！",
       "photos": [
         {
           "src": "../../photos_web/202312/20231229_133423560_iOS-997a5c.webp",
@@ -1644,8 +1622,8 @@ window.STORY_ATLAS_DATA = {
       "season": "跨年檔期",
       "weather": "9–15°C · 濕潤海風",
       "vibe": "✈ 跨山入灣區轉場",
-      "mumuPose": "ninja",
-      "mumuNote": "一眨眼從內華達沙漠飛越山脈落地北加州！第一站先直奔 UC Berkeley 百年校園！",
+      "mascotPose": "japan",
+      "mascotNote": "一眨眼從內華達沙漠飛越山脈落地北加州！第一站先直奔 UC Berkeley 百年校園！",
       "photos": [
         {
           "src": "../../photos_web/202312/20231230_185332416_iOS-4c5dad.webp",
@@ -1687,8 +1665,8 @@ window.STORY_ATLAS_DATA = {
       "season": "跨年冬日 12–1 月",
       "weather": "8–15°C · 海風涼爽偶雨",
       "vibe": "🌉 金門紅橋 × 跨年煙火 × NBA 勇士",
-      "mumuPose": "excellent",
-      "mumuNote": "跨年夜 Ferry Building 放足 15 分鐘煙火超盛大！還坐在 Chase Center 球員通道超近看 Curry 暖身，再去穆爾森林看千年紅木！",
+      "mascotPose": "excellent",
+      "mascotNote": "跨年夜 Ferry Building 放足 15 分鐘煙火超盛大！還坐在 Chase Center 球員通道超近看 Curry 暖身，再去穆爾森林看千年紅木！",
       "photos": [
         {
           "src": "../../photos_web/202312/20231231_204521549_iOS-888692.webp",
@@ -1819,8 +1797,8 @@ window.STORY_ATLAS_DATA = {
       "season": "隆冬雪季 1 月",
       "weather": "-5–4°C · 白雪晴空",
       "vibe": "⛷ 高山粉雪 × 碧藍冰湖",
-      "mumuPose": "scarf",
-      "mumuNote": "圍巾跟雪鏡都準備好啦！在 Heavenly Mountain Resort 滑整天雪，從山頂纜車看太浩湖簡直美如明信片！",
+      "mascotPose": "winter",
+      "mascotNote": "圍巾跟雪鏡都準備好啦！在 Heavenly Mountain Resort 滑整天雪，從山頂纜車看太浩湖簡直美如明信片！",
       "photos": [
         {
           "src": "../../photos_web/202401/20240102_222904225_iOS-d642ea.webp",
@@ -1885,8 +1863,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 1 月",
       "weather": "9–16°C · 舒適晴朗",
       "vibe": "🍎 科技總部 × 頂尖大學校園",
-      "mumuPose": "front",
-      "mumuNote": "探訪 Apple Park 飛碟總部與超大超有設計感的史丹佛大學！徒步走了 7.5 公里，從羅丹地獄之門逛到黃仁勳工程中心！",
+      "mascotPose": "front",
+      "mascotNote": "探訪 Apple Park 飛碟總部與超大超有設計感的史丹佛大學！徒步走了 7.5 公里，從羅丹地獄之門逛到黃仁勳工程中心！",
       "photos": [
         {
           "src": "../../photos_web/202401/20240103_220346244_iOS-33f1c9.webp",
@@ -1970,8 +1948,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 1 月",
       "weather": "-2–7°C · 清冽山谷空氣",
       "vibe": "🌲 花崗岩山谷 × 冰霧瀑布",
-      "mumuPose": "hippo",
-      "mumuNote": "Tunnel View 一望進整個優勝美地山谷真的太震撼！就算冬天水量較少，海拔 1,200m 的全美最高瀑布依舊超級壯觀！",
+      "mascotPose": "safari",
+      "mascotNote": "Tunnel View 一望進整個優勝美地山谷真的太震撼！就算冬天水量較少，海拔 1,200m 的全美最高瀑布依舊超級壯觀！",
       "photos": [
         {
           "src": "../../photos_web/202401/20240105_192436785_iOS-d38288.webp",
@@ -2043,8 +2021,8 @@ window.STORY_ATLAS_DATA = {
       "season": "冬季 1 月",
       "weather": "10–16°C · 海岸陣雨微涼",
       "vibe": "🌊 太平洋一號公路 × 童話海濱小鎮",
-      "mumuPose": "lying",
-      "mumuNote": "在步調超慢的 Carmel 童話小鎮吃頓美味餐酒館，沿一號公路聽太平洋浪濤聲，幸運地在雨停瞬間趕完 McWay 瀑布步道！",
+      "mascotPose": "lying",
+      "mascotNote": "在步調超慢的 Carmel 童話小鎮吃頓美味餐酒館，沿一號公路聽太平洋浪濤聲，幸運地在雨停瞬間趕完 McWay 瀑布步道！",
       "photos": [
         {
           "src": "../../photos_web/202401/20240107_010052131_iOS-f47e6a.webp",
@@ -2116,8 +2094,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初夏 5 月底",
       "weather": "16–25°C · 晴朗綠蔭",
       "vibe": "🏛️ 首都大理石紀念建築 × 史密森尼博物館",
-      "mumuPose": "arthur",
-      "mumuNote": "走在國家廣場壯觀的大理石紀念堂之間超像走進歷史課本！史密森尼系列博物館與美術館幾乎全免費，逛到眼花撩亂！",
+      "mascotPose": "europe",
+      "mascotNote": "走在國家廣場壯觀的大理石紀念堂之間超像走進歷史課本！史密森尼系列博物館與美術館幾乎全免費，逛到眼花撩亂！",
       "photos": [
         {
           "src": "../../photos_web/202505/20250526_182110479_iOS-cf7fb2.webp",
@@ -2248,8 +2226,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初夏 5 月底",
       "weather": "17–24°C · 港灣晴朗",
       "vibe": "🏥 百年醫學殿堂 × NBA 季後賽",
-      "mumuPose": "battle",
-      "mumuNote": "這天節奏太熱血！白天參觀約翰霍普金斯最古老的圓頂建築（聽說查房 run 就是這裡發源的！），晚上直衝麥迪遜廣場花園 NBA 季後賽！",
+      "mascotPose": "draw",
+      "mascotNote": "這天節奏太熱血！白天參觀約翰霍普金斯最古老的圓頂建築（聽說查房 run 就是這裡發源的！），晚上直衝麥迪遜廣場花園 NBA 季後賽！",
       "photos": [
         {
           "src": "../../photos_web/202505/20250529_173310107_iOS-12dbcb.webp",
@@ -2320,8 +2298,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初夏 5–6 月交界",
       "weather": "18–26°C · 宜人初夏",
       "vibe": "🚆 東北走廊轉場",
-      "mumuPose": "notbad",
-      "mumuNote": "準備二訪曼哈頓！這次主攻 2023 年沒看完的古根漢、大都會印象派、MoMA、Edge 夕陽與百老匯音樂劇！",
+      "mascotPose": "notbad",
+      "mascotNote": "準備二訪曼哈頓！這次主攻 2023 年沒看完的古根漢、大都會印象派、MoMA、Edge 夕陽與百老匯音樂劇！",
       "photos": [
         {
           "src": "../../photos_web/202505/20250531_132132006_iOS-51d284.webp",
@@ -2365,8 +2343,8 @@ window.STORY_ATLAS_DATA = {
       "season": "初夏 6 月初",
       "weather": "18–26°C · 微風晴朗",
       "vibe": "🎨 世界頂級美術館 × 百老匯 × 5.0★ 牛排",
-      "mumuPose": "excellent",
-      "mumuNote": "二訪紐約把質感拉滿！大都會 800-820 印象派真跡、古根漢螺旋建築、Edge 夜景，還要二刷 5.0★ Peter Luger 與 La Maison du Chocolat！",
+      "mascotPose": "excellent",
+      "mascotNote": "二訪紐約把質感拉滿！大都會 800-820 印象派真跡、古根漢螺旋建築、Edge 夜景，還要二刷 5.0★ Peter Luger 與 La Maison du Chocolat！",
       "photos": [
         {
           "src": "../../photos_web/202506/20250601_150717546_iOS-a1ccd7.webp",
@@ -2526,8 +2504,8 @@ window.STORY_ATLAS_DATA = {
       "w": 104.0,
       "h": 71.3,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_sf.webp",
       "caption": "Golden Gate Bridge",
       "title": "舊金山 · 金門大橋"
@@ -2543,8 +2521,8 @@ window.STORY_ATLAS_DATA = {
       "w": 92.0,
       "h": 76.8,
       "scale": 1.0,
-      "mumuDx": 16,
-      "mumuDy": -24,
+      "mascotDx": 16,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_tahoe.webp",
       "caption": "Lake Tahoe",
       "title": "太浩湖 · 雪峰纜車"
@@ -2560,8 +2538,8 @@ window.STORY_ATLAS_DATA = {
       "w": 92.0,
       "h": 60.9,
       "scale": 1.0,
-      "mumuDx": 20,
-      "mumuDy": 4,
+      "mascotDx": 20,
+      "mascotDy": 4,
       "img": "assets/landmarks/lm_yosemite.webp",
       "caption": "Yosemite Falls",
       "title": "優勝美地 · 半圓丘與瀑布"
@@ -2577,8 +2555,8 @@ window.STORY_ATLAS_DATA = {
       "w": 46.5,
       "h": 62.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -24,
+      "mascotDx": 0,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_silicon.webp",
       "caption": "Stanford Hoover Tower",
       "title": "矽谷 · 史丹佛胡佛塔"
@@ -2594,8 +2572,8 @@ window.STORY_ATLAS_DATA = {
       "w": 86.0,
       "h": 72.6,
       "scale": 1.0,
-      "mumuDx": 6,
-      "mumuDy": -24,
+      "mascotDx": 6,
+      "mascotDy": -24,
       "img": "assets/landmarks/lm_bigsur.webp",
       "caption": "Big Sur Highway 1",
       "title": "一號公路 · Big Sur 拱橋"
@@ -2611,8 +2589,8 @@ window.STORY_ATLAS_DATA = {
       "w": 98.0,
       "h": 49.6,
       "scale": 1.0,
-      "mumuDx": -4,
-      "mumuDy": -16,
+      "mascotDx": -4,
+      "mascotDy": -16,
       "img": "assets/landmarks/lm_la.webp",
       "caption": "Hollywood",
       "title": "洛杉磯 · Hollywood 標誌"
@@ -2628,8 +2606,8 @@ window.STORY_ATLAS_DATA = {
       "w": 60.5,
       "h": 80.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -30,
+      "mascotDx": 0,
+      "mascotDy": -30,
       "img": "assets/landmarks/lm_vegas.webp",
       "caption": "Las Vegas Strip",
       "title": "拉斯維加斯 · 大道霓虹"
@@ -2645,8 +2623,8 @@ window.STORY_ATLAS_DATA = {
       "w": 96.0,
       "h": 63.8,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_grandcanyon.webp",
       "caption": "Grand Canyon",
       "title": "大峽谷國家公園"
@@ -2662,8 +2640,8 @@ window.STORY_ATLAS_DATA = {
       "w": 79.0,
       "h": 80.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -28,
+      "mascotDx": 0,
+      "mascotDy": -28,
       "img": "assets/landmarks/lm_antelope.webp",
       "caption": "Antelope Canyon",
       "title": "羚羊峽谷 · 砂岩光影"
@@ -2679,8 +2657,8 @@ window.STORY_ATLAS_DATA = {
       "w": 84.0,
       "h": 83.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -30,
+      "mascotDx": 0,
+      "mascotDy": -30,
       "img": "assets/landmarks/lm_toronto.webp",
       "caption": "CN Tower · Toronto",
       "title": "多倫多 · CN Tower"
@@ -2696,8 +2674,8 @@ window.STORY_ATLAS_DATA = {
       "w": 96.0,
       "h": 60.4,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_niagara.webp",
       "caption": "Niagara Falls",
       "title": "尼加拉瓜大瀑布"
@@ -2713,8 +2691,8 @@ window.STORY_ATLAS_DATA = {
       "w": 88.0,
       "h": 75.3,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -28,
+      "mascotDx": 0,
+      "mascotDy": -28,
       "img": "assets/landmarks/lm_boston.webp",
       "caption": "Harvard Yard · Boston",
       "title": "波士頓 · 哈佛紅磚鐘塔"
@@ -2730,8 +2708,8 @@ window.STORY_ATLAS_DATA = {
       "w": 74.6,
       "h": 86.0,
       "scale": 1.0,
-      "mumuDx": -12,
-      "mumuDy": -32,
+      "mascotDx": -12,
+      "mascotDy": -32,
       "img": "assets/landmarks/lm_nyc.webp",
       "caption": "Statue of Liberty · NYC",
       "title": "紐約 · 自由女神像",
@@ -2755,8 +2733,8 @@ window.STORY_ATLAS_DATA = {
       "w": 56.8,
       "h": 74.0,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -28,
+      "mascotDx": 0,
+      "mascotDy": -28,
       "img": "assets/landmarks/lm_baltimore.webp",
       "caption": "Johns Hopkins Dome",
       "title": "巴爾的摩 · 約翰霍普金斯醫院"
@@ -2772,8 +2750,8 @@ window.STORY_ATLAS_DATA = {
       "w": 92.0,
       "h": 68.5,
       "scale": 1.0,
-      "mumuDx": 0,
-      "mumuDy": -22,
+      "mascotDx": 0,
+      "mascotDy": -22,
       "img": "assets/landmarks/lm_dc.webp",
       "caption": "U.S. Capitol · D.C.",
       "title": "華盛頓 D.C. · 美國國會大廈"

@@ -99,7 +99,7 @@ def check_data_and_images(restaurants: list[dict], errors: list[str]) -> tuple[d
         for lm in data.get("landmarks") or []:
             if lm.get("img"):
                 img_refs.append((f"landmark:{lm.get('id')}", lm["img"]))
-        for k, v in (data.get("mumuSprites") or {}).items():
+        for k, v in (data.get("mascotSprites") or {}).items():
             if v:
                 img_refs.append((f"sprite:{k}", v))
         for stop in data.get("stops") or []:
