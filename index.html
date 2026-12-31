@@ -280,6 +280,8 @@
   .fmode button[aria-pressed="true"] { background: var(--accent); color: #fff; }
   .meta.hitwhy { color: var(--accent); font-weight: 600; }
   .loose-h { margin: 16px 2px 8px; font-size: .84rem; color: var(--muted); }
+  .tier-h { font-weight: 700; color: var(--ink, inherit); }
+  .hitbad, .meta.hitwhy.hitbad { color: var(--muted); }
   .p-loose { margin-top: 12px; }
   .p-loose summary { cursor: pointer; font-size: .88rem; color: var(--muted); padding: 6px 0; }
   .pf-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
@@ -925,7 +927,7 @@ window.PhotoUI = (function () {
     if (!state.q.trim()) return rows;
     var rk = FoodSearch.rank(rows, [state.q]);      // 每個詞都要符合，依符合程度再依星等排（food_search.js）
     if (!rk.hits.size && !FoodSearch.parse(state.q).toks.length) return rows;
-    found = { more: rk.more.slice(0, 60), hits: rk.hits };
+    found = { more: rk.more.slice(0, 60), hits: rk.hits, split: rk.split };
     return rk.main;
   }
   var found = { more: [], hits: null };      // 搜尋的符合原因與「其他相關結果」
@@ -975,6 +977,15 @@ window.PhotoUI = (function () {
     }
   }
 
+  function tierHead(rows, ri, nMain) {      // 搜菜名：依那道菜的評價分段的標題（food_search.js 的 FS.TIER）
+    if (!found.split || ri >= nMain) return "";
+    var at = function (i) { return found.hits.get(rows[i]).tier; }, t = at(ri);
+    if (ri && at(ri - 1) === t) return "";
+    for (var n = 0, i = ri; i < nMain && at(i) === t; i++) n++;
+    return '<p class="loose-h tier-h t' + t + '">' + ["👍 ", "", "👎 "][t] + esc(FoodSearch.TIER[t]) + "・" + n + " 家</p>";
+  }
+  function isBadDish(r) { var h = found.hits && found.hits.get(r); return !!h && h.tier === 2; }
+
   function renderList(rows) {
     var el = document.getElementById("list");
     if (!rows.length) { el.innerHTML = '<p class="empty">' + (state.near ? "20 km 內沒有現在有開、4★ 以上的店（只算我吃過的店）" : "沒有符合的餐廳") + "</p>"; return; }
@@ -995,9 +1006,9 @@ window.PhotoUI = (function () {
       var pl = PhotoUI.shop(r), photos = PhotoUI.strip("shop:" + r.id, pl, r.name);
       var head = pl.length ? '<div class="card-emoji has-photo"><img class="cthumb" loading="lazy" src="' + esc(PhotoUI.thumb(pl)) + '" alt=""><span class="cbadge">' + emojiOf(r) + "</span></div>"
         : '<div class="card-emoji">' + emojiOf(r) + "</div>";
-      return (state.loose && ri === nMain ? '<p class="loose-h">其他相關結果（只符合一部分）</p>' : "") + '<article class="card' + (state.openId === r.id ? " open" : "") + '" data-id="' + esc(r.id) + '">' +
+      return tierHead(rows, ri, nMain) + (state.loose && ri === nMain ? '<p class="loose-h">其他相關結果（只符合一部分）</p>' : "") + '<article class="card' + (state.openId === r.id ? " open" : "") + '" data-id="' + esc(r.id) + '">' +
         '<div class="card-head">' + head +
-        '<div class="card-title"><h2>' + esc(r.name) + '</h2><div class="meta">' + nearMeta(r) + meta + "</div>" + (gapHtml(r, true) ? '<div class="meta gapline">' + gapHtml(r, true) + "</div>" : "") + (why ? '<div class="meta hitwhy">🔎 ' + esc(why) + "</div>" : "") + "</div>" +
+        '<div class="card-title"><h2>' + esc(r.name) + '</h2><div class="meta">' + nearMeta(r) + meta + "</div>" + (gapHtml(r, true) ? '<div class="meta gapline">' + gapHtml(r, true) + "</div>" : "") + (why ? '<div class="meta hitwhy' + (isBadDish(r) ? " hitbad" : "") + '">🔎 ' + esc(why) + "</div>" : "") + "</div>" +
         '<div class="rating">' + esc(shopStar(r)) + "</div></div>" +
         (r.summary ? '<p class="summary">' + esc(r.summary) + "</p>" : "") +
         '<div class="detail">' + photos + notes + items +
@@ -1019,6 +1030,7 @@ window.PhotoUI = (function () {
         (latest ? " · " + esc(fmtDate(latest.date)) : "") + (r.cost ? " · " + esc(r.cost) : "") + (r.revisit ? " · 再訪：" + esc(r.revisit) : "") + (r.closed ? " · 已歇業" : "") + "</div>" +
         (gapHtml(r) ? '<div class="pop-meta">' + gapHtml(r) + "</div>" : "") +
         PhotoUI.strip("shop:" + r.id, PhotoUI.shop(r), r.name, { max: 4, cls: "pop-photos" }) +
+        (isBadDish(r) ? '<p class="pop-sum hitbad">👎 ' + esc(FoodSearch.whyText(found.hits.get(r))) + "</p>" : "") +
         (r.summary ? '<p class="pop-sum">' + esc(r.summary) + "</p>" : "") +
         dishes.map(function (l) {
           return '<div class="pop-dish"><span>' + esc(l.name) + "</span><span>" + (star(l.rating) || esc(l.grade || "")) + "</span></div>";
@@ -1158,7 +1170,7 @@ window.PhotoUI = (function () {
     var noFilter = !state.near && state.group === "全部" && state.cat === "全部" && state.area === "全部" && state.price === "全部" && !state.q.trim();
     var pick = state.loose && current.length > found.more.length ? current.slice(0, current.length - found.more.length) : current;      // 「其他相關結果」展開時不抽它們
     return pick.filter(function (r) {
-      return drawable(r) && (!noFilter || (r.area && !r.region && !FOREIGN_AREA.test(r.area)));
+      return drawable(r) && !isBadDish(r) && (!noFilter || (r.area && !r.region && !FOREIGN_AREA.test(r.area)));
     });
   }
   function drawSelect() {
@@ -2031,13 +2043,14 @@ window.PhotoUI = (function () {
       }).join("") : '<p class="empty">沒有找到符合的景點：試著把拉桿調回 3、拿掉主題，或換個目的地。</p>';
       out.innerHTML = h3;
     } else {
-      var r = res.intent === "shops" ? { shops: res.shops, more: res.more, spots: [] } : res.results, h2 = '<p class="note">' + esc(res.text) + "</p>";
+      var r = res.intent === "shops" ? { shops: res.shops, bad: res.bad, more: res.more, spots: [] } : res.results, h2 = '<p class="note">' + esc(res.text) + "</p>";
       if (!r.shops.length && !r.spots.length) h2 += '<p class="empty">沒有找到完全符合的餐廳：試著降低星等、放寬預算、少打幾個字，或換個目的地。</p>';
       var asked = reqObj ? reqObj.keywords.length : (r.req && r.req.keywords.length), shopRow = function (s) {
         return '<div class="p-sec"><a class="p-it to-shop" href="#" data-id="' + esc(s.id) + '">' + fx(s.name) + "</a> ★" + (s.est ? "約" : "") + (s.rating || 0).toFixed(1) + ' <span class="p-tag">' + esc([s.category, s.cost].filter(Boolean).join("｜")) + "</span>" +
           (s.why ? '<div class="p-tag p-why">🔎 ' + esc(s.why) + "</div>" : "") + "</div>";
       };
-      if (r.shops.length) h2 += "<h3 class=\"day-h\">餐廳（" + (asked ? "依符合程度，再依評分" : "依評分") + "）</h3>" + r.shops.map(shopRow).join("");
+      if (r.shops.length) h2 += "<h3 class=\"day-h\">餐廳（" + (asked ? "先看那道菜的評價，再看整家店" : "依評分") + "）</h3>" + r.shops.map(shopRow).join("");
+      if (r.bad && r.bad.length) h2 += '<details class="p-loose"' + (r.shops.length ? "" : " open") + "><summary>👎 有賣，但這道我不推的 " + r.bad.length + " 家</summary>" + r.bad.map(shopRow).join("") + "</details>";
       if (r.more && r.more.length) h2 += '<details class="p-loose"' + (r.shops.length ? "" : " open") + "><summary>其他相關結果：只符合一部分的 " + r.more.length + " 家</summary>" + r.more.map(shopRow).join("") + "</details>";
       if (r.spots.length) h2 += "<h3 class=\"day-h\">景點</h3>" + r.spots.map(function (s) {
         return '<div class="p-sec"><a class="p-it p-spot" data-sid="' + esc(s.id) + '" data-lat="' + s.lat + '" data-lng="' + s.lng + '">' + fx(s.name) + '</a> <span class="p-tag">' + esc((tripOf(s.trip) || {}).title || "") + "</span></div>";

@@ -566,12 +566,12 @@
     r.keywords = out.concat(r.keywords.filter(function (k) { return !out.some(function (o) { return o.indexOf(k) >= 0; }); }));      // 前面用固定清單認出的（拉麵）已包含在某一項裡就不重複
   }
   var _words = null;
-  function foodHit(req, r) {      // 這家店符不符合「想吃什麼」：1.2＝店名／分類／品項符合、0.6＝評語提到、0＝沒有
+  function foodHit(req, r) {      // 這家店符不符合「想吃什麼」：1.2＝店名／分類／品項符合（那道好吃再 +0.4）、0.6＝評語提到、0＝沒有、-1＝有賣但那道不推（不排進行程）
     if (!req._food) req._food = new Map();
     var c = req._food.get(r.id); if (c != null) return c;
-    var ls = req.keywords.map(function (k) { var m = window.FoodSearch.match(r, k); return m && m.lv ? m.lv : 9; });
-    var lv = req.foodMode === "all" ? Math.max.apply(null, ls) : Math.min.apply(null, ls);
-    c = lv < 4 ? 1.2 : lv === 4 ? 0.6 : 0; req._food.set(r.id, c); return c;
+    var ls = req.keywords.map(function (k) { var m = window.FoodSearch.match(r, k); return !m || !m.lv ? 0 : m.tier === 2 ? -1 : m.lv === 4 ? 0.6 : m.judged && m.tier === 0 ? 1.6 : 1.2; });
+    var hi = Math.max.apply(null, ls), lo = Math.min.apply(null, ls);
+    c = req.foodMode === "all" ? lo : hi > 0 ? hi : lo; req._food.set(r.id, c); return c;
   }
   function parseClock(t) { var m = /(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }
   function rangeDur(t) { var m = /(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return null; var d = (+m[3] * 60 + +m[4]) - (+m[1] * 60 + +m[2]); return d > 0 && d < 600 ? d : null; }
@@ -1047,7 +1047,7 @@
       if (slot === "早餐" && mealKind(r).kind === "早餐") s += 1;      // 早餐優先排真正的早餐店
       if (r.brand && used["b:" + r.brand]) s -= 3;      // 同一個品牌（HARBS、Venchi…）一趟不要排很多次
       if (req.districts && req.districts.length && inDistricts(req, r)) s += 0.8;      // 指定行政區：區內的店優先
-      if (req.keywords.length) s += foodHit(req, r);
+      if (req.keywords.length) { var fh = foodHit(req, r); if (fh < 0 && !hh) return; s += Math.max(0, fh); }
       if (s > bs) { bs = s; best = r; }
     });
     return best;
@@ -1685,6 +1685,7 @@
     var seenN = {};
     return res.filter(function (r) { var k = r.name.replace(/\s+/g, "").toLowerCase(); if (seenN[k]) return false; seenN[k] = 1; return true; });
   }
+  function badNote(r) { return r.totalBad ? "（其中 " + r.totalBad + " 家這道不推，放在最下面）" : ""; }
   P.shopPool = shopPool;      // 「想吃什麼」打字建議的家數用
   P.search = function (req) {
     var allowed = allowedSet(req);
@@ -1705,7 +1706,9 @@
       });
       spots.sort(function (a, b) { return b.score - a.score; });
     }
-    return { req: req, shops: res.slice(0, 30), more: rk.more.slice(0, 30), spots: spots.slice(0, 20).map(function (x) { return x.s; }), totalShops: res.length };
+    // 有賣但那道不推的另外放（bad），不佔推薦名額
+    var isBad = function (r) { var h = rk.hits.get(r); return !!h && h.tier === 2; }, ok = res.filter(function (r) { return !isBad(r); }), bad = res.filter(isBad);
+    return { req: req, shops: ok.slice(0, 30), bad: bad.slice(0, 30), totalBad: bad.length, more: rk.more.slice(0, 30), spots: spots.slice(0, 20).map(function (x) { return x.s; }), totalShops: res.length };
   };
 
   // ---------- 表單 ----------
@@ -1810,14 +1813,14 @@
   P.searchShopsForm = function (f, today) {
     f = Object.assign({}, f, { days: 0, people: 0, start: "", end: "", themes: [], prefLv: {}, who: "", pace: "", night: true, breakfast: false, late: false, dessert: "", hotel: "" });
     var req = P.reqFromForm(f, today), r = P.search(req);
-    return { intent: "shops", req: req, shops: r.shops, more: r.more, total: r.totalShops, text: "找到 " + r.totalShops + " 家餐廳" + (r.totalShops > r.shops.length ? (req.keywords.length ? "，列出最符合的 " : "，列出評分最高的 ") + r.shops.length + " 家" : "") + "。（" + condOnly(req, /^(\d+ 天|\d+ 人|主題|偏好|要排|住：|節奏|不排夜間)/) + "）" };
+    return { intent: "shops", req: req, shops: r.shops, bad: r.bad, more: r.more, total: r.totalShops, text: "找到 " + r.totalShops + " 家餐廳" + badNote(r) + (r.totalShops - r.totalBad > r.shops.length ? (req.keywords.length ? "，列出最符合的 " : "，列出評分最高的 ") + r.shops.length + " 家" : "") + "。（" + condOnly(req, /^(\d+ 天|\d+ 人|主題|偏好|要排|住：|節奏|不排夜間)/) + "）" };
   };
-  P.searchForm = function (f, today) { var req = P.reqFromForm(f, today); var r = P.search(req); return { intent: "search", results: r, text: "找到 " + r.totalShops + " 家餐廳、" + r.spots.length + " 個景點。（" + P.conditions(req) + "）" }; };
+  P.searchForm = function (f, today) { var req = P.reqFromForm(f, today); var r = P.search(req); return { intent: "search", results: r, text: "找到 " + r.totalShops + " 家餐廳" + badNote(r) + "、" + r.spots.length + " 個景點。（" + P.conditions(req) + "）" }; };
   P.run = function (q, today) {
     var req = P.parse(q, today);
     if (req.intent === "plan") { var plan = P.plan(req); return { intent: "plan", plan: plan, text: P.toText(plan) }; }
     var r = P.search(req);
-    return { intent: "search", results: r, text: "找到 " + r.totalShops + " 家餐廳、" + r.spots.length + " 個景點。（" + P.conditions(req) + "）" };
+    return { intent: "search", results: r, text: "找到 " + r.totalShops + " 家餐廳" + badNote(r) + "、" + r.spots.length + " 個景點。（" + P.conditions(req) + "）" };
   };
   P._metroOf = metroOf; P._cityOf = cityOf; P._sunrise = sunriseMin; P.sunText = sunText;
   P._isDessert = function (r) { return isDessert(r); };

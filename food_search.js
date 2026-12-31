@@ -6,6 +6,10 @@
      4 要靠評語才湊齊
      0 只符合一部分 → 放在「其他相關結果」
    詞必須出現在「同一道品項（含它的評語）」或「店名／分類／地點」，不會把 A 品項的抹茶和 B 品項的蛋糕湊成抹茶蛋糕。
+   單道評價（2026-12-31）：搜「炒飯」先看「炒飯」那道好不好吃，再看整家店的星等，分三段（FS.TIER）：
+     0 這道好吃（≥3.8） 1 普通或沒有單獨評分 2 有賣但不推（≤2.0，放最下面）
+     同一道吃過多次以最近一次為準；有好幾種（肉絲蛋、蝦仁）取最好的；專賣店（店名／分類就是它）沒有單道評分時看整家店。
+     不從評語的語氣猜好壞。搜店名、地點、價位時不分段。
    要加同義詞：改下面的 LEX（第一個是標準寫法，後面是同義或屬於它的東西；只有左邊找得到右邊，反過來要另外寫一行）。 */
 (function () {
   "use strict";
@@ -170,9 +174,48 @@
     }
     return false;
   }
-  // 回傳 null 或 {lv, w（部分符合的分量）, why:{k, t, star, pre}}
+  // ---------- 單道評價 ----------
+  var GRADE = { "上上上": 4.85, "上上": 4.5, "上": 4, "中上": 3.35, "中": 2.5, "中下": 1.5, "下": 0.5 };      // 等級 → 分數，取使用者區間的中間值（2026-12-31 確認：上 3.8–4.2、上上 4.3–4.7、上上上 4.8–4.9；「中」2.0–3.0 算普通）
+  var GOOD = 3.8, BAD = 2.0, UNRATED = 3.5;
+  FS.TIER = ["這道好吃（3.8★ 以上）", "普通，或沒有單獨評分", "有賣，但這道我不推（2.0★ 以下）"];
+  function dishScore(l) { return rate(l) || GRADE[l.grade] || 0; }
+  function tierOf(s) { return s >= GOOD ? 0 : s > BAD ? 1 : 2; }
+  function verdict(r, x, Q, m) {      // 補上 tier（哪一段）、s（排序用分數）、judged（有單道評分）、byName（搜的是店名）
+    var F = Q.food; m.tier = 0; m.s = 0;
+    if (!F.length || /^約?nt\d/.test(Q.key)) return m;      // 只搜地點、價位
+    if (x.name.k === Q.key || (phrase(x.name, Q.key) && F.some(function (t) { return !t.known; }))) { m.byName = true; return m; }
+    var full = function (f) { return phrase(f, Q.foodKey) || (F.length === 1 && hasAny(f, F[0].alts)); };
+    var left = F.filter(function (t) { return !hasAny(x.name, t.alts) && !hasAny(x.cat, t.alts); });
+    var tests = [full, function (f) { return F.every(function (t) { return hasAny(f, t.alts); }); }];
+    if (left.length && left.length < F.length) tests.push(function (f) { return left.every(function (t) { return hasAny(f, t.alts); }); });
+    var best = null;
+    tests.some(function (test) {
+      var seen = {};      // 造訪由新到舊：同一道只看最近一次有評分的
+      x.units.forEach(function (u) {
+        if (!u.d || !test(u.d)) return;
+        var s = dishScore(u.line), k = key(cleanDish(u.o)) || u.d.k; if (!s || seen[k]) return;
+        seen[k] = 1; if (!best || s > best.s) best = { u: u, s: s };
+      });
+      return best;
+    });
+    if (best) {
+      m.judged = true; m.s = best.s; m.tier = tierOf(best.s);
+      m.why = { k: "品項", t: best.u.o, star: rate(best.u.line), grade: best.u.line.grade || "", pre: m.why.pre || "" };
+      if (m.tier === 2 && starOf(r) >= best.s + 0.5) m.why.shop = (r.est || !r.rating ? "約" : "") + "★" + starOf(r).toFixed(1);
+      return m;
+    }
+    var own = full(x.name) || full(x.cat1), st = starOf(r);
+    m.s = own && st ? st : UNRATED; m.tier = tierOf(m.s);
+    if (m.why.k !== "評語") m.why.none = own && st ? "依整家店評價" : "沒有單獨評分";
+    return m;
+  }
   FS.match = function (r, Q) {
     if (typeof Q === "string") Q = FS.parse(Q);
+    var m = match(r, Q);
+    return m && m.lv ? verdict(r, idx(r), Q, m) : m;
+  };
+  // 回傳 null 或 {lv, w（部分符合的分量）, why:{k, t, star, pre}}
+  function match(r, Q) {
     if (!Q.toks.length) return null;
     var x = idx(r), T = Q.toks, i, u, miss = 0;
     if (/^約?nt\d/.test(Q.key)) return x.place.k.indexOf(Q.key) >= 0 ? { lv: 3, why: placeWhy(r, []) } : null;      // 價位（NT$100-300）：整串比，不拆
@@ -230,23 +273,28 @@
       Qs.forEach(function (Q) { var m = FS.match(r, Q); if (!m) return; m.q = Q.q; if (m.lv) ms.push(m); else part.push(m); });
       var ok = mode === "all" ? ms.length === Qs.length : ms.length > 0;
       if (ok) {
-        ms.sort(function (a, b) { return a.lv - b.lv; });
-        hits.set(r, { n: ms.length, lv: mode === "all" ? ms[ms.length - 1].lv : ms[0].lv, whys: ms.map(function (m) { return m.why; }) }); main.push(r);
+        ms.sort(function (a, b) { return a.tier - b.tier || a.lv - b.lv || b.s - a.s; });
+        var all = mode === "all", most = function (k) { return Math.max.apply(null, ms.map(function (m) { return m[k]; })); };
+        hits.set(r, { n: ms.filter(function (m) { return m.tier < 2; }).length, tier: all ? most("tier") : ms[0].tier, lv: all ? most("lv") : ms[0].lv, s: all ? Math.min.apply(null, ms.map(function (m) { return m.s; })) : ms[0].s,
+          judged: ms.some(function (m) { return m.judged; }), byName: ms.some(function (m) { return m.byName; }), whys: ms.map(function (m) { return m.why; }) }); main.push(r);
       } else if (ms.length || part.length) {
         hits.set(r, { n: ms.length, lv: 0, w: ms.length * 100 + part.reduce(function (a, m) { return a + m.w; }, 0), whys: ms.concat(part).map(function (m) { return m.why; }) }); more.push(r);
       }
     });
-    main.sort(function (a, b) { var x = hits.get(a), y = hits.get(b); return y.n - x.n || x.lv - y.lv || starOf(b) - starOf(a); });
+    main.sort(function (a, b) { var x = hits.get(a), y = hits.get(b); return (x.tier === 2) - (y.tier === 2) || y.n - x.n || x.tier - y.tier || x.lv - y.lv || y.s - x.s || starOf(b) - starOf(a); });
     more.sort(function (a, b) { var x = hits.get(a), y = hits.get(b); return y.w - x.w || starOf(b) - starOf(a); });
-    return { main: main, more: more, hits: hits };
+    var hs = main.map(function (r) { return hits.get(r); });
+    var split = hs.some(function (h) { return h.judged; }) && !hs.some(function (h) { return h.byName; });      // 要不要分三段顯示
+    return { main: main, more: more, hits: hits, split: split };
   };
   FS.whyText = function (h, max) {      // 「符合品項：濃厚雞白湯拉麵 ★4.6」
     if (!h) return "";
     var seen = {};
     return h.whys.map(function (w) {
-      if (!w || !w.t || (w.k === "店名" && !w.pre)) return w && w.k === "店名" ? "店名符合" : "";
+      var none = w && w.none ? "（" + w.none + "）" : "";
+      if (!w || !w.t || (w.k === "店名" && !w.pre)) return w && w.k === "店名" ? "店名符合" + none : "";
       var s = w.star ? " ★" + (Math.round(w.star * 10) / 10).toFixed(1) : w.grade ? "（" + w.grade + "）" : "";
-      return (w.part ? "只符合" : w.k === "評語" ? "評語提到" : "符合") + (w.k === "評語" ? "" : (w.pre ? w.pre + "＋" : "") + w.k) + "：" + w.t + s;
+      return (w.part ? "只符合" : w.k === "評語" ? "評語提到" : "符合") + (w.k === "評語" ? "" : (w.pre ? w.pre + "＋" : "") + w.k) + "：" + w.t + s + none + (w.shop ? "，但整家店 " + w.shop : "");
     }).filter(function (t) { if (!t || seen[t]) return false; seen[t] = 1; return true; }).slice(0, max || 2).join("；");
   };
 

@@ -45,6 +45,7 @@
     // 食物搜尋（2026-12-28）：一項裡的詞都要符合，不是中一個就算
     { name: "搜尋雞白湯拉麵", q: "雞白湯拉麵", checks: ["search", "foodSearch", "perf"], expect: { kw: "雞白湯拉麵", minShops: 10, maxShops: 60, why: /白湯/, top: 5, more: true } },
     { name: "搜尋台北雞白湯拉麵", q: "推薦台北好吃的雞白湯拉麵", checks: ["search", "foodSearch"], expect: { kw: "雞白湯拉麵", minShops: 5, maxShops: 50, why: /白湯/, top: 5 } },
+    { name: "搜尋炒飯：看那道菜的評價", q: "台北炒飯", checks: ["search", "foodSearch", "dishTier"], expect: { kw: "炒飯", minShops: 5, maxShops: 60, before: ["心潮飯店", "京鼎樓"], bad: /京鼎樓/ } },
     { name: "搜尋味噌拉麵", q: "味噌拉麵", checks: ["search", "foodSearch"], expect: { kw: "味噌拉麵", minShops: 1, maxShops: 30, not: /鰻魚飯專賣店/ } },
     { name: "搜尋拉麵和和牛", q: "東京拉麵和和牛", checks: ["search"], expect: { kw: "和牛", minShops: 5 } },
     { name: "搜尋清湯＝清燉", q: "清湯牛肉麵", checks: ["search", "foodSearch"], expect: { kw: "清湯牛肉麵", minShops: 5, maxShops: 40, why: /清燉|清湯/, top: 5 } },

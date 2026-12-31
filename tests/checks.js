@@ -174,19 +174,41 @@
   };
 
   CH.foodSearch = function (res, c, ctx) {      // 前幾名的符合原因要對、符合程度由高到低、不該出現的店沒出現、打字建議的家數＝實際家數
-    var e = [], x = c.expect || {}, r = res.results, FS = window.FoodSearch, q = r.req.keywords[0], last = 0;
+    var e = [], x = c.expect || {}, r = res.results, FS = window.FoodSearch, q = r.req.keywords[0], last = -1;
     r.shops.forEach(function (s, i) {
       var m = FS.match(s, q);
       if (!m || !m.lv) { e.push("沒有完全符合卻列出：" + s.name); return; }
-      if (m.lv < last) e.push("排序錯：" + s.name); last = m.lv;
+      if (m.tier === 2) e.push("這道不推卻列在推薦：" + s.name);
+      if (m.tier * 10 + m.lv < last) e.push("排序錯：" + s.name); last = m.tier * 10 + m.lv;      // 先看那道菜的評價，再看符合程度
       if (x.why && i < (x.top || 5) && !x.why.test(s.why)) e.push("前幾名原因不對：" + s.name + "｜" + s.why);
       if (x.not && x.not.test(s.name)) e.push("不該出現：" + s.name);
     });
+    (r.bad || []).forEach(function (s) { var m = FS.match(s, q); if (!m || m.tier !== 2) e.push("不該放進不推：" + s.name); });
+    if (x.bad && !(r.bad || []).some(function (s) { return x.bad.test(s.name) && /但整家店/.test(s.why); })) e.push("不推的沒有列出或沒註明");
+    if (x.before) { var ns = r.shops.concat(r.bad || []).map(function (s) { return s.name; }), a = ns.indexOf(x.before[0]), b = ns.indexOf(x.before[1]); if (a < 0 || b < 0 || a > b) e.push("應該排在前面：" + x.before.join(" → ") + "（" + a + "、" + b + "）"); }
     if (x.more && !r.more.length) e.push("沒有其他相關結果");
     r.more.forEach(function (s) { if (r.shops.indexOf(s) >= 0) e.push("重複列在其他相關：" + s.name); });
     var pool = window.Planner.shopPool(r.req);
     if (FS.count(q, pool) !== r.totalShops) e.push("建議家數 " + FS.count(q, pool) + " ≠ 結果 " + r.totalShops);
     return e.length ? e.slice(0, 5) : null;
+  };
+
+  CH.dishTier = function () {      // 單道評價的規則（用假資料，不受食評更新影響）
+    var FS = window.FoodSearch, e = [], mk = function (name, cat, rating, visits, summary) { return { name: name, category: cat, group: "中式料理", rating: rating, summary: summary || "", info: [], visits: visits }; };
+    var d = function (n, v) { var o = { t: "dish", name: n }; o[typeof v === "number" ? "rating" : "grade"] = v; return o; }, v = function () { return { lines: [].slice.call(arguments) }; };
+    var t = function (what, r, q, tier, why) { var m = FS.match(r, q); if (!m || m.tier !== tier) e.push(what + "：" + (m ? "第 " + m.tier + " 段" : "沒符合")); else if (why && !why.test(FS.whyText({ whys: [m.why] }))) e.push(what + " 原因：" + FS.whyText({ whys: [m.why] })); };
+    t("店好但炒飯難吃", mk("甲店", "小吃", 4.5, [v(d("炒飯", 2), d("水餃", 4.8))]), "炒飯", 2, /★2\.0，但整家店 ★4\.5/);
+    t("店普通但炒飯好吃", mk("乙店", "小吃", 3.5, [v(d("炒飯", 4.3))]), "炒飯", 0);
+    t("等級也算", mk("丙店", "小吃", 4.5, [v(d("蝦仁炒飯", "中下"))]), "炒飯", 2);
+    t("「中」算普通", mk("丑店", "小吃", 4.5, [v(d("炒飯", "中"))]), "炒飯", 1);
+    t("2.5 分和「中」一樣算普通", mk("寅店", "小吃", 4.5, [v(d("炒飯", 2.5))]), "炒飯", 1);
+    t("取最好的一種", mk("丁店", "小吃", 4, [v(d("蝦仁炒飯", 2), d("肉絲炒飯", 4.2))]), "炒飯", 0, /肉絲炒飯/);
+    t("以最近一次為準", mk("戊店", "小吃", 4, [v(d("炒飯 $90", 2)), v(d("炒飯 $80", 4.5))]), "炒飯", 2);
+    t("沒評分", mk("己店", "小吃", 4.8, [v({ t: "dish", name: "炒飯" })]), "炒飯", 1, /沒有單獨評分/);
+    t("只在評語提到", mk("庚店", "小吃", 4.8, [], "炒飯不會太油"), "炒飯", 1, /評語提到/);
+    t("專賣店沒單道評分看整家店", mk("辛牛肉麵", "牛肉麵", 4.5, []), "牛肉麵", 0, /依整家店評價/);
+    t("搜店名不受單道影響", mk("壬記炒飯", "小吃", 4.5, [v(d("炒飯", 2))]), "壬記炒飯", 0);
+    return e.length ? e : null;
   };
 
   CH.dawn = function (res, c) {      // 清晨景點（逆富士、日出）：只在「清晨」、前一天有過夜提示、清晨那天沒有跨區移動
